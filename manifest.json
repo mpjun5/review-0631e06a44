@@ -374,6 +374,22 @@
           "deleted": null
         }
       ]
+    },
+    {
+      "name": "Jan 2027 Refresher Course",
+      "slug": "jan-2027-refresher-course",
+      "docs": [
+        {
+          "title": "H2 Math Refresher Course - Summary",
+          "slug": "h2-math-refresher-course-summary",
+          "updated": "25 Dec 2026, 10:41 PM SGT",
+          "size_kb": 1237,
+          "source": "src/jan-2027-refresher-course/h2-math-refresher-course-summary/refresher_summary.tex",
+          "type": "Summary",
+          "status": "in progress",
+          "deleted": null
+        }
+      ]
     }
   ]
 }
