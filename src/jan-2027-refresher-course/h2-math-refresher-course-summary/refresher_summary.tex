@@ -63,7 +63,6 @@ noax/.style={width=4.8cm,height=4.4cm,axis lines=none,ticks=none,clip=false,axis
 
 %% ================================================================ SUMMARY 1
 \clearpage\thispagestyle{empty}\null\clearpage\IfFileExists{notes_hw.tocextra}{\input{notes_hw.tocextra}}{} %FRONTTOC
-\setcounter{chapter}{2}
 \clearpage
 \inchap{Graphing Techniques}
 \section{Key Features of a Curve}
@@ -286,7 +285,6 @@ Intersection between a parametric curve and another curve: sometimes both equati
 \draw[red,dashed](-2,-2)--(2,2);\draw[red,dashed](-2,2)--(2,-2);\fill(0,0)circle(1.5pt)(0,1)circle(1.5pt)(0,-1)circle(1.5pt);\draw[<->](0.3,0)--(0.3,1);
 \node[anchor=west,font=\small]at(0.3,0.5){$b$};\node[anchor=east,font=\small]at(-0.2,0){$(h,k)$};\node[anchor=south,red,font=\small]at(2,2){$y-k=\frac{b}{a}(x-h)$};\node[anchor=north,red,font=\small]at(2,-2){$y-k=-\frac{b}{a}(x-h)$};\end{tikzpicture}}
 \begin{caution}\fhlp{\textbf{Ellipse and hyperbola:} before reading off $a$, $b$ and $(h,k)$, make sure the RHS is $1$ and the coefficients of $(x-h)^{2}$ and $(y-k)^{2}$ are $1$.}\end{caution}
-\setcounter{chapter}{3}
 \clearpage
 \inchap{Graphing Transformations}
 \newcommand{\tg}[3]{\begin{tikzpicture}\begin{axis}[mini,width=4.6cm,height=3.8cm,#1]\addplot[blue,semithick,domain=-1:3,samples=80]{x*(x-2)};#2\Om#3\end{axis}\end{tikzpicture}}
@@ -402,7 +400,6 @@ $\mathrm{B}^{-1}$ & reflect about the $y$-axis & replace $x$ with $-x$ & $y=2\e^
 $\mathrm{A}^{-1}$ & translate $2$ units in the positive $x$ direction & replace $x$ with $x-2$ & $y=2\e^{x+1}$\\\hline
 \end{tabular}\par}\smallskip
 \centerline{$\therefore\ \mathrm{f}(x)=2\e^{x+1}$}
-\setcounter{chapter}{4}
 \clearpage
 \inchap{Functions}
 \section{Functions, Domain and Range}
@@ -527,7 +524,6 @@ Check one-to-one using the ranges of the pieces (they must not overlap and each 
 {\begin{tikzpicture}\begin{axis}[mini,width=5.4cm,height=5.4cm,xmin=-0.5,xmax=5.5,ymin=-0.5,ymax=5.5,axis equal image]
 \addplot[blue,semithick,domain=0:1,samples=40]{x^2};\addplot[green!50!black,semithick,domain=1:3]{2*x-1};
 \addplot[black,only marks,mark=*,mark size=1.2pt] coordinates{(1,1)(3,5)};\node[anchor=north west,font=\small] at (axis cs:1,1){$(1,1)$};\node[anchor=east,font=\small] at (axis cs:3,5){$(3,5)$};\Om\end{axis}\end{tikzpicture}}
-\setcounter{chapter}{8}
 \clearpage
 \inchap{Applications of Differentiation}
 \section{Tangents \& Normals}
@@ -598,7 +594,6 @@ Given $y=x^{2}-4x+1$ and $\dfrac{\mathrm{d}x}{\mathrm{d}t}=3$, find the rate of 
 &=6\times3\\
 \therefore\ \frac{\mathrm{d}y}{\mathrm{d}t}&=18}
 
-\setcounter{chapter}{9}
 \clearpage
 \inchap{Power Series}
 \section{Standard Formulae (MF27)}
@@ -637,7 +632,6 @@ $\sin\left(\frac{\pi}{4}+\theta\right)\not\approx\frac{\pi}{4}+\theta$
 \item Values of $x$ closer to 0 give better approximations as higher powers of $x$ are less significant.
 \item Values of $x$ outside the range of validity give an inaccurate approximation.
 \end{itemize}
-\setcounter{chapter}{6}
 \clearpage
 \inchap{Arithmetic and Geometric Progressions}
 An \textbf{arithmetic progression (AP)} is a sequence with a common difference $d$, e.g.\ $2,\ 5,\ 8,\ 11,\ \dots$\par
@@ -701,15 +695,10 @@ The dosage of medicine given to a patient needs to be carefully managed in order
 \end{enumerate}
 \item Doctors can manage the medication so that the daily dosage of medicine increases as an arithmetic progression. Explain in context why the arithmetic progression is not a preferred model for the dosage of medication.\hfill[1]
 \end{enumerate}
-\setcounter{chapter}{10}
 \input{ch11_notes}
-\setcounter{chapter}{11}
 \input{ch12_notes}
-\setcounter{chapter}{12}
 \input{ch13_notes}
-\setcounter{chapter}{13}
 \input{ch14_notes}
-\setcounter{chapter}{5}
 \clearpage
 \inchap{Sequences and Series}
 \newcommand{\gcph}[1]{\par\noindent\fbox{\parbox{0.6\textwidth}{\centering\small\color{red}[GC SCREEN PLACEHOLDER] #1}}\par\smallskip}
