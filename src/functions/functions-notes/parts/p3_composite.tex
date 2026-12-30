@@ -1,0 +1,349 @@
+% =====================================================================
+\clearpage
+\section{Composite Functions}
+% =====================================================================
+A shop takes $10\%$ off every price, and then adds $9\%$ GST to what is left. Each step is a function; doing one after the other is a new function, the \textbf{composite}. Chaining machines like this is natural, but there is a catch: the second machine must be able to accept \emph{everything} the first machine produces.
+
+% ---------------------------------------------------------------------
+\subsection{Composite Functions and When They Exist}
+% ---------------------------------------------------------------------
+\begin{definition}{Composite function}
+Let $\f$ and $\g$ be functions with $\Ran{\g} \subseteq \Dom{\f}$. The \textbf{composite function} $\f\g$ is defined by
+\[
+\f\g(x) = \f\big(\g(x)\big), \qquad x \in \Dom{\g}.
+\]
+$\f\g$ exists if and only if $\Ran{\g} \subseteq \Dom{\f}$, and then $\Dom{\f\g} = \Dom{\g}$.
+\end{definition}
+In words: $\f\g$ means ``do $\g$ first, then $\f$''. (Read it from the right, the side nearest the $x$.) Every output of $\g$ is fed into $\f$, so every output of $\g$ must be an allowed input of $\f$. That is the condition $\Ran{\g} \subseteq \Dom{\f}$. The inputs of $\f\g$ are the inputs of $\g$, so $\Dom{\f\g} = \Dom{\g}$. We write $\f^{2}$ for $\f\f$, $\f^{3}$ for $\f\f\f$, and so on.
+
+\begin{center}
+\compdiag[0.92]{all inputs\\ $x$}{outputs\\ $\g(x)$}{(the rest of $\Dom{\f}$\\ is never used)}{$\f\big(\g(x)\big)$}{(not all of $\Ran{\f}$\\ is reached)}
+\end{center}
+Read the diagram from left to right. The red set $\Ran{\g}$ must fit \emph{inside} $\Dom{\f}$. Only the part of $\f$ that acts on $\Ran{\g}$ is ever used, so $\Ran{\f\g}$ (teal) is usually smaller than $\Ran{\f}$. This is what Section \ref{sub:rangecomp} uses to find the range.
+
+\begin{caution}
+In general $\f\g \neq \g\f$. Both may exist and be different; one may exist when the other does not. Always check the condition for the composite you are asked about: for $\g\f$ it is $\Ran{\f} \subseteq \Dom{\g}$.
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:discrete]
+The functions $\f$ and $\g$ are defined by
+\[
+\g : x \maps x + 1,\ x \in \{0, 1, 2\}, \qquad \f : x \maps x^{2},\ x \in \{1, 2, 3, 4\}.
+\]
+\begin{enumerate}[(a)]
+  \item Show that $\f\g$ exists, and find its range.
+  \item Explain why $\g\f$ does not exist.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[setov=blue!60!black] (0,0) ellipse (0.6 and 1.15);
+  \draw[setov=gray!70!black] (3,0) ellipse (0.65 and 1.45);
+  \draw[setov=orange!80!black] (6,0) ellipse (0.65 and 1.45);
+  \node at (0,1.45) {$\Dom{\g}$}; \node at (3,1.75) {$\Dom{\f}$}; \node at (6,1.75) {$\Ran{\f}$};
+  \foreach \v/\t in {0/0.65,1/0,2/-0.65} \node (a\v) at (0,\t) {$\v$};
+  \foreach \v/\t in {1/0.95,2/0.32,3/-0.32,4/-0.95} \node (b\v) at (3,\t) {$\v$};
+  \foreach \v/\t in {1/0.95,4/0.32,9/-0.32,16/-0.95} \node (c\v) at (6,\t) {$\v$};
+  \draw[maparr, blue!70!black] (a0) -- (b1); \draw[maparr, blue!70!black] (a1) -- (b2); \draw[maparr, blue!70!black] (a2) -- (b3);
+  \draw[maparr, red!70!black] (b1) -- (c1); \draw[maparr, red!70!black] (b2) -- (c4); \draw[maparr, red!70!black] (b3) -- (c9); \draw[maparr, red!70!black] (b4) -- (c16);
+  \node[blue!70!black] at (1.5,1.2) {$\g$}; \node[red!70!black] at (4.5,1.2) {$\f$};
+\end{tikzpicture}
+\end{center}
+(a)\quad $\Ran{\g} = \{1, 2, 3\} \subseteq \{1, 2, 3, 4\} = \Dom{\f}$, so $\f\g$ exists. Following the arrows, $\f\g(0) = 1$, $\f\g(1) = 4$, $\f\g(2) = 9$, and $\Ran{\f\g} = \ans{ex1531}{\{1, 4, 9\}}$. ($16$ is in $\Ran{\f}$ but is never reached from $\Dom{\g}$.)
+
+(b)\quad $\Ran{\f} = \{1, 4, 9, 16\} \not\subseteq \{0, 1, 2\} = \Dom{\g}$. For example $\f(2) = 4$, and $\g(4)$ is not defined. So \ans{ex1531b}{$\g\f$ does not exist}.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:sqrtcomp]
+The functions $\f$ and $\g$ are defined by
+\[
+\f : x \maps \sqrt{x - 3},\ x \in \RR,\ x \geq 3, \qquad \g : x \maps x^{2} + 2,\ x \in \RR.
+\]
+\begin{enumerate}[(a)]
+  \item Show that $\f\g$ does not exist.
+  \item Show that $\g\f$ exists. Define $\g\f$ in a similar form and find its range.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\Ran{\g} = [2, \infty)$ and $\Dom{\f} = [3, \infty)$. Since $\Ran{\g} \not\subseteq \Dom{\f}$, \ans{ex1532a}{$\f\g$ does not exist}. (For example $\g(0) = 2$, and $\f(2) = \sqrt{-1}$ is not defined.)
+
+(b)\quad $\Ran{\f} = [0, \infty) \subseteq \RR = \Dom{\g}$, so $\g\f$ exists.
+\[
+\g\f(x) = \big(\sqrt{x - 3}\big)^{2} + 2 = x - 1, \qquad \text{so} \qquad \g\f : x \maps \ans{ex1532b}{x - 1},\ \ \ans{ex1532bd}{x \in \RR,\ x \geq 3}.
+\]
+The domain is $\Dom{\f}$, \emph{not} $\RR$, even though the rule $x - 1$ makes sense everywhere. Its range is $\ans{ex1532br}{[2, \infty)}$.
+}
+
+\begin{mistake}
+\textbf{Common mistake:} testing the wrong sets. In Example \ref{ex:sqrtcomp}(a), asked whether $\f\g$ exists:
+\begin{align*}
+&\text{``}\Dom{\g} = \RR \text{ and } \f \text{ is defined on } \Dom{\f} = [3, \infty)\text{, so } \f\g \text{ exists''} & &\wrong \\
+&\text{``}\Ran{\f} = [0, \infty) \subseteq \RR = \Dom{\g}\text{, so } \f\g \text{ exists''} & &\wrong\,\wrong \ (\text{that is the test for } \g\f) \\
+&\text{``}\Ran{\g} = [2, \infty) \not\subseteq [3, \infty) = \Dom{\f}\text{, so } \f\g \text{ does not exist''} & &\cmark
+\end{align*}
+For $\f\g$: the \textbf{range} of the function applied \textbf{first} ($\g$), inside the \textbf{domain} of the one applied second ($\f$).
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:recipcomp]
+The functions $\f$ and $\g$ are defined by $\f(x) = \dfrac{1}{x - 2},\ x \in \RR,\ x \neq 2$, and $\g(x) = x^{2} + 1,\ x \in \RR$.
+\begin{enumerate}[(a)]
+  \item Explain why $\f\g$ does not exist.
+  \item Find $\g\f(x)$, and state the domain and range of $\g\f$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\Ran{\g} = [1, \infty)$ contains $2$, but $2 \notin \Dom{\f}$. So $\Ran{\g} \not\subseteq \Dom{\f}$ and \ans{ex1533a}{$\f\g$ does not exist}. (Indeed $\g(1) = 2$ and $\f(2)$ is undefined.)
+
+(b)\quad $\Ran{\f} = \RR \setminus \{0\} \subseteq \RR = \Dom{\g}$, so $\g\f$ exists.
+\[
+\g\f(x) = \ans{ex1533b}{\dfrac{1}{(x - 2)^{2}} + 1}, \qquad \Dom{\g\f} = \Dom{\f}: \ \ans{ex1533bd}{x \in \RR,\ x \neq 2}.
+\]
+$\g$ acts on $\Ran{\f} = \RR \setminus \{0\}$, where $x^{2} + 1$ takes every value greater than $1$ but never $1$ itself. So $\Ran{\g\f} = \ans{ex1533br}{(1, \infty)}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Range of a Composite Function}\label{sub:rangecomp}
+% ---------------------------------------------------------------------
+The mapping diagram gives the method. To find $\Ran{\f\g}$ we do not need the formula for $\f\g$ at all: we need $\Ran{\g}$, and the graph of $\f$.
+
+\textbf{Two stages.}
+\begin{enumerate}
+  \item Find $\Ran{\g}$ (sketch $\g$ over $\Dom{\g}$).
+  \item Sketch $y = \f(x)$ \emph{only over} $x \in \Ran{\g}$. The range of that piece is $\Ran{\f\g}$.
+\end{enumerate}
+In short: $\Dom{\g} \xrightarrow{\ \g\ } \Ran{\g} \xrightarrow{\ \f\ } \Ran{\f\g}$. The diagram shows the sets for the next example.
+\begin{center}
+\compdiag[0.9]{$x \leq 1$\\ $(-\infty, 1]$}{$(0, e]$}{$\Dom{\f} = \RR$}{$[-1, 3)$}{$\Ran{\f} = [-1, \infty)$}
+\end{center}
+The alternative is to sketch $y = \f\g(x)$ over $\Dom{\g}$ on the GC. It is a good check, but the two-stage method shows the working, and it works even when $\f\g(x)$ is messy.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:rangecomp]
+The functions $\f$ and $\g$ are defined by $\f(x) = x^{2} - 4x + 3,\ x \in \RR$, and $\g(x) = e^{x},\ x \in \RR,\ x \leq 1$.
+\begin{enumerate}[(a)]
+  \item Show that $\f\g$ exists and find $\f\g(x)$.
+  \item Find the range of $\f\g$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\Ran{\g} = (0, e] \subseteq \RR = \Dom{\f}$, so $\f\g$ exists, and $\f\g(x) = \ans{ex1534a}{e^{2x} - 4e^{x} + 3}$, \ $x \in \RR,\ x \leq 1$.
+
+(b)\quad Stage 1: $\Ran{\g} = (0, e]$. \ Stage 2: sketch $\f(x) = (x-2)^{2} - 1$ for $0 < x \leq e$ only.
+
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.8cm, height=5.4cm, xmin=-1, xmax=4.6, ymin=-1.8, ymax=4.4]
+  \domband{0}{2.718} \ranband{-1}{3}
+  \addplot[fcurve, domain=0:2.718] {x^2-4*x+3}; % CHECK f1534
+  \addplot[fcurve, densely dotted, thin, domain=2.718:4.2] {x^2-4*x+3};
+  \addplot[fcurve, densely dotted, thin, domain=-0.3:0] {x^2-4*x+3};
+  \node[odot, label=right:{$(0, 3)$}] at (axis cs:0,3) {}; \onpt{f1534}{0}{3}
+  \node[cdot, label=below:{$(2, -1)$}] at (axis cs:2,-1) {}; \onpt{f1534}{2}{-1}
+  \node[cdot, label=right:{$(e, e^{2} - 4e + 3)$}] at (axis cs:2.718,-0.484) {};
+  \node[below] at (axis cs:2.85,0) {$e$};
+  \draw[proj] (axis cs:2,-1) -- (axis cs:0,-1);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+The green band is now $\Ran{\g} = (0, e]$, \emph{not} $\Dom{\g}$. On it, $\f$ has its minimum $-1$ at $x = 2$ (inside $(0, e]$, since $e \approx 2.72$). As $x \to 0^{+}$, $\f(x) \to 3$, but $0$ is not in $\Ran{\g}$, so $3$ is not reached; and $\f(e) = e^{2} - 4e + 3 \approx -0.48 < 3$. So
+\[
+\Dom{\g} \xrightarrow{\ \g\ } (0, e] \xrightarrow{\ \f\ } [-1, 3),
+\]
+and $\Ran{\f\g} = \ans{ex1534}{[-1, 3)}$.
+\end{minipage}
+}
+
+\textbf{Check with the graph of $\f\g$ itself.} On the GC, \texttt{Y1 = (e\^{}(2X) - 4e\^{}X + 3)/(X$\leq$1)}:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=9cm, height=4.4cm, xmin=-6.4, xmax=2, ymin=-1.6, ymax=3.8]
+  \domband{-6.2}{1} \ranband{-1}{3}
+  \addplot[hcurve, domain=-6.2:1] {exp(2*x)-4*exp(x)+3}; % CHECK fg1534
+  \draw[asym] (axis cs:-6.3,3) -- (axis cs:1.8,3) node[right] {$y = 3$};
+  \node[cdot, label=below:{$(\ln 2, -1)$}] at (axis cs:0.6931,-1) {}; \onpt{fg1534}{0.693147}{-1}
+  \node[cdot] at (axis cs:1,-0.4841) {}; \onpt{fg1534}{1}{-0.484071}
+  \draw[proj] (axis cs:0.6931,-1) -- (axis cs:0,-1);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The minimum is at $x = \ln 2$ (where $e^{x} = 2$), and the curve flattens towards $y = 3$ as $x \to -\infty$: the same range $[-1, 3)$.
+
+\begin{mistake}
+\textbf{Common mistake:} giving the range of $\f$ as the range of $\f\g$. In Example \ref{ex:rangecomp}:
+\begin{align*}
+\Ran{\f\g} &= \Ran{\f} = [-1, \infty) & &\wrong \quad \text{(uses all of } \Dom{\f} = \RR\text{)} \\
+\Ran{\f\g} &= [\f(0), \f(e)] = [3,\, e^{2} - 4e + 3] & &\wrong\,\wrong \quad \text{(ends only, and upside down)} \\
+\Ran{\f\g} &= [-1, 3) \quad (\f \text{ applied to } \Ran{\g} = (0, e] \text{ only}) & &\cmark
+\end{align*}
+$\f$ only ever receives the outputs of $\g$. Shade $\Ran{\g}$ on the $x$-axis before you read off any range.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:rangecomp2]
+The functions $\f$ and $\g$ are defined by
+\[
+\f : x \maps \dfrac{6}{x + 1},\ x \in \RR,\ x > -1, \qquad \g : x \maps x^{2} - 2x + 2,\ x \in \RR,\ 0 \leq x \leq 3.
+\]
+Show that $\f\g$ exists, find $\f\g(x)$, and find the range of $\f\g$.
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+$\g(x) = (x-1)^{2} + 1$ on $[0, 3]$: minimum $\g(1) = 1$, and $\g(0) = 2$, $\g(3) = 5$. So $\Ran{\g} = [1, 5] \subseteq (-1, \infty) = \Dom{\f}$, and $\f\g$ exists:
+\[
+\f\g(x) = \ans{ex1535a}{\dfrac{6}{x^{2} - 2x + 3}}, \quad x \in \RR,\ 0 \leq x \leq 3.
+\]
+$\f$ is decreasing on $[1, 5]$: $\f(1) = 3$ and $\f(5) = 1$, so
+\[
+[0, 3] \xrightarrow{\ \g\ } [1, 5] \xrightarrow{\ \f\ } [1, 3],
+\]
+and $\Ran{\f\g} = \ans{ex1535}{[1, 3]}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.8cm, height=5.6cm, xmin=-1.6, xmax=6.4, ymin=-0.8, ymax=7]
+  \domband{1}{5} \ranband{1}{3}
+  \addplot[fcurve, domain=1:5] {6/(x+1)}; % CHECK f1535
+  \addplot[fcurve, densely dotted, thin, domain=-0.15:1] {6/(x+1)};
+  \addplot[fcurve, densely dotted, thin, domain=5:6.2] {6/(x+1)};
+  \draw[asym] (axis cs:-1,-0.7) -- (axis cs:-1,6.9) node[above] {$x = -1$};
+  \node[cdot, label=above right:{$(1, 3)$}] at (axis cs:1,3) {}; \onpt{f1535}{1}{3}
+  \node[cdot, label=above right:{$(5, 1)$}] at (axis cs:5,1) {}; \onpt{f1535}{5}{1}
+  \draw[proj] (axis cs:1,3) -- (axis cs:0,3); \draw[proj] (axis cs:5,1) -- (axis cs:0,1);
+  \node[below] at (axis cs:3,-0.05) {$\Ran{\g}$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Composing f with Itself, and with its Inverse}
+% ---------------------------------------------------------------------
+$\f^{2} = \f\f$ exists when $\Ran{\f} \subseteq \Dom{\f}$. Repeating a function can produce a pattern, and a pattern lets us find $\f^{100}$ without a hundred substitutions. Composing $\f$ with its own inverse undoes it.
+
+\begin{theorem}{Composing with the inverse}
+If $\finv$ exists, then
+\[
+\finv\f(x) = x \ \text{ for } x \in \Dom{\f}, \qquad \f\finv(x) = x \ \text{ for } x \in \Dom{\finv} = \Ran{\f}.
+\]
+The two composites have the same rule, $x$, but their domains are usually \textbf{different}, so they are usually different functions.
+\end{theorem}
+In words: go forward then back, or back then forward, and you return to where you started. But $\finv\f$ starts in $\Dom{\f}$, and $\f\finv$ starts in $\Ran{\f}$.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \foreach \X/\c/\l in {0/blue/{$\Dom{\f}$},2.6/orange/{$\Ran{\f}$},5.2/blue/{$\Dom{\f}$}} {
+    \draw[setov=\c!60!black] (\X,0) ellipse (0.7 and 0.95); \node at (\X,1.25) {\l};}
+  \node (a) at (0,0) {$x$}; \node (b) at (2.6,0) {$\f(x)$}; \node (c) at (5.2,0) {$x$};
+  \draw[maparr, blue!70!black] (a) -- node[above] {$\f$} (b);
+  \draw[maparr, red!70!black] (b) -- node[above] {$\finv$} (c);
+  \node at (2.6,-1.35) {$\finv\f(x) = x$, \ $x \in \Dom{\f}$};
+  \begin{scope}[xshift=8.3cm]
+  \foreach \X/\c/\l in {0/orange/{$\Ran{\f}$},2.6/blue/{$\Dom{\f}$},5.2/orange/{$\Ran{\f}$}} {
+    \draw[setov=\c!60!black] (\X,0) ellipse (0.7 and 0.95); \node at (\X,1.25) {\l};}
+  \node (a) at (0,0) {$x$}; \node (b) at (2.6,0) {$\finv(x)$}; \node (c) at (5.2,0) {$x$};
+  \draw[maparr, red!70!black] (a) -- node[above] {$\finv$} (b);
+  \draw[maparr, blue!70!black] (b) -- node[above] {$\f$} (c);
+  \node at (2.6,-1.35) {$\f\finv(x) = x$, \ $x \in \Ran{\f}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:cycle]
+The function $\f$ is defined by $\f(x) = \dfrac{1}{1 - x},\ x \in \RR,\ x \neq 0,\ x \neq 1$. You may assume that $\Ran{\f} = \Dom{\f}$.
+\begin{enumerate}[(a)]
+  \item Find $\f^{2}(x)$ and $\f^{3}(x)$.
+  \item Hence find $\f^{100}(3)$, and write down $\finv(x)$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\f^{2}(x) = \f\!\left(\dfrac{1}{1-x}\right) = \dfrac{1}{1 - \dfrac{1}{1-x}} = \dfrac{1-x}{(1-x) - 1} = \dfrac{1-x}{-x} = \ans{ex1536a}{\dfrac{x-1}{x}}$.
+
+$\f^{3}(x) = \f\!\left(\dfrac{x-1}{x}\right) = \dfrac{1}{1 - \dfrac{x-1}{x}} = \dfrac{1}{\dfrac{1}{x}} = \ans{ex1536b}{x}$.
+
+(b)\quad $\f^{3}$ does nothing, so $\f^{99} = (\f^{3})^{33}$ does nothing and $\f^{100} = \f$. Then $\f^{100}(3) = \f(3) = \dfrac{1}{1-3} = \ans{ex1536c}{-\dfrac{1}{2}}$.
+
+Since $\f\,\f^{2}(x) = x$, applying $\f^{2}$ undoes $\f$: \ $\finv(x) = \f^{2}(x) = \ans{ex1536d}{\dfrac{x-1}{x}}$, \ $x \in \RR,\ x \neq 0,\ x \neq 1$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:lninv]
+The function $\f$ is defined by $\f(x) = \ln(x + 2),\ x \in \RR,\ x > -2$.
+\begin{enumerate}[(a)]
+  \item Find $\finv(x)$ and state its domain.
+  \item Find $\f\finv(x)$ and $\finv\f(x)$, with their domains. Sketch the graphs of $y = \f\finv(x)$ and $y = \finv\f(x)$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\Ran{\f} = \RR$. From $y = \ln(x+2)$, $x = e^{y} - 2$. So $\finv(x) = \ans{ex1537}{e^{x} - 2}$, \ $\ans{ex1537d}{x \in \RR}$.
+
+(b)\quad $\f\finv(x) = \ln\big((e^{x} - 2) + 2\big) = x$, for $\ans{ex1537a}{x \in \RR}$ (the domain of $\finv$).
+
+$\finv\f(x) = e^{\ln(x+2)} - 2 = x$, for $\ans{ex1537b}{x \in \RR,\ x > -2}$ (the domain of $\f$).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.6cm, height=5.2cm, xmin=-3.6, xmax=3.6, ymin=-3.6, ymax=3.6, axis equal image]
+  \addplot[fcurve, domain=-3.4:3.4] {x};
+  \node[right, blue!75!black] at (axis cs:0.2,-2.6) {$y = \f\finv(x)$};
+  \node[left] at (axis cs:-0.3,3.0) {all $x$};
+\end{axis}
+\end{tikzpicture}
+\hspace{10mm}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.6cm, height=5.2cm, xmin=-3.6, xmax=3.6, ymin=-3.6, ymax=3.6, axis equal image]
+  \domband{-2}{3.4}
+  \addplot[hcurve, domain=-2:3.4] {x};
+  \node[odot, label=left:{$(-2, -2)$}] at (axis cs:-2,-2) {};
+  \node[right, teal!50!black] at (axis cs:0.2,-2.6) {$y = \finv\f(x)$};
+  \node[left] at (axis cs:-0.3,3.0) {$x > -2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Same rule, different domains: the left graph is the whole line, the right one stops (open circle) at $(-2, -2)$. They are different functions.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:fifsets]
+The function $\f$ is defined by $\f(x) = 1 + \sqrt{x - 2},\ x \in \RR,\ x \geq 2$. Find $\finv(x)$, and find the set of values of $x$ for which $\f\finv(x) = \finv\f(x)$.
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+$\Ran{\f} = [1, \infty)$. From $y = 1 + \sqrt{x - 2}$: \ $x = (y - 1)^{2} + 2$, so
+\[
+\finv(x) = \ans{ex1538}{(x-1)^{2} + 2}, \quad \ans{ex1538d}{x \in \RR,\ x \geq 1}.
+\]
+$\f\finv(x) = x$ for $x \geq 1$ (green), and $\finv\f(x) = x$ for $x \geq 2$ (teal). Both sides are defined, and equal, exactly when $x \geq 1$ and $x \geq 2$. The set is
+\[
+\ans{ex1538s}{\{x \in \RR : x \geq 2\}}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=5.4cm, xmin=-0.5, xmax=5.4, ymin=-0.5, ymax=5.4, axis equal image]
+  \addplot[green!55!black, line width=3.5pt, opacity=0.5, domain=1:5.2] {x};
+  \addplot[teal!60!black, very thick, domain=2:5.2] {x};
+  \node[cdot, label=right:{$(1, 1)$}] at (axis cs:1,1) {};
+  \node[cdot, label=right:{$(2, 2)$}] at (axis cs:2,2) {};
+  \node[green!45!black, left, font=\scriptsize] at (axis cs:3.3,4.3) {$y = \f\finv(x)$};
+  \node[teal!50!black, right, font=\scriptsize] at (axis cs:3.6,2.5) {$y = \finv\f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+\begin{caution}
+``Simplifies to $x$'' does not mean ``is defined for every $x$''. In Example \ref{ex:fifsets}, $\finv\f(1)$ is not defined, because $1 \notin \Dom{\f}$, even though the simplified rule would give $1$.
+\end{caution}

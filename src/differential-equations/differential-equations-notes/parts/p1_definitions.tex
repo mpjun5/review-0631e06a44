@@ -1,0 +1,240 @@
+% =====================================================================
+\clearpage
+\section{Definitions and Examples}
+% =====================================================================
+Before we solve anything, we answer three questions.
+\begin{enumerate}
+    \item What is a differential equation?
+    \item What does it mean to \emph{solve} a differential equation?
+    \item What are general and particular solutions, and when do we give which?
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\subsection{What is a Differential Equation?}
+% ---------------------------------------------------------------------
+\begin{definition}{Differential Equation}
+A \textbf{differential equation} (DE) is an equation that connects an unknown function and its derivatives.
+\end{definition}
+
+Each function below satisfies the DE next to it. You have seen questions like these in Maclaurin series: ``given $y = \ldots$, show that $y$ satisfies the differential equation \ldots''. Differentiate and substitute to check any row yourself.
+
+% [V3 R3] Table reorganised by order (all rows checked with sympy, checks/verify_table_r3.py)
+\begin{center}
+\renewcommand{\arraystretch}{2.15}
+\begin{tabular}{|c|>{$\displaystyle}c<{$}|>{$\displaystyle}c<{$}|>{\footnotesize\raggedright\arraybackslash}m{2.55cm}|}
+\hline
+\textbf{Order} & \text{\textbf{Function} $y$} & \text{\textbf{Differential equation it satisfies}} & \normalsize\textbf{Note} \\ \hline
+\multirow{4}{*}{$1$} & y = Ae^{x} & \dydx = y & \\ \cline{2-4}
+ & y = \tan^{-1} x + C & \dydx = \dfrac{1}{1 + x^2} & direct integration (right-hand side in $x$ only) \\ \cline{2-4}
+ & y = e^{\sin x} & \dydx = y\cos x & \\ \cline{2-4}
+ & y = \ln(\sec x) + C & \dydx = \tan x & direct integration (right-hand side in $x$ only) \\ \hline
+\multirow{2}{*}{$2$} & y = A\sin x + B\cos x & \ddydx = -y & \\ \cline{2-4}
+ & y = \ln(1 + \sin x) & \ddydx + e^{-y} = 0 & see Example 11.1.1 \\ \hline
+\multirow{2}{*}{$3$} & y = Ax^2 + Bx + C & \dfrac{d^{3}y}{dx^{3}} = 0 & \\ \cline{2-4}
+ & y = e^{2x} & \dfrac{d^{3}y}{dx^{3}} = 8y & \\ \hline
+\multirow{2}{*}{$n$} & y = e^{kx} & \dfrac{d^{n}y}{dx^{n}} = k^{n}y & \\ \cline{2-4}
+ & \text{any polynomial of degree at most $n - 1$} & \dfrac{d^{n}y}{dx^{n}} = 0 & \\ \hline
+$\infty$ & \text{any polynomial, or } y = e^{x} & y(x + 1) = \sum_{n=0}^{\infty} \dfrac{1}{n!}\,\dfrac{d^{n}y}{dx^{n}} & Taylor's theorem; it involves derivatives of every order \\ \hline
+\end{tabular}
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Show that $y = \ln(1 + \sin x)$ satisfies the differential equation $\ddydx + e^{-y} = 0$.
+\end{example}
+\solution{
+% [V3 R4] three columns (y | dy/dx | d2y/dx2), then the substitution full width (checked with sympy)
+\par\smallskip\noindent % [R6] was \medskip and arraystretch 2.4
+{\renewcommand{\arraystretch}{1.9}%
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.27\linewidth}!{\vrule}>{\centering\arraybackslash}p{0.33\linewidth}!{\vrule}>{\centering\arraybackslash}p{0.33\linewidth}@{}}
+$\displaystyle y = \ln(1 + \sin x)$ &
+$\displaystyle \dydx = \dfrac{\cos x}{1 + \sin x}$ &
+$\displaystyle \ddydx = -\dfrac{1}{1 + \sin x}$
+\end{tabular}}
+{\setlength{\jot}{1.1ex}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{3pt}% [R6] tighter line gaps (was 2.2ex) so pp. 5-6 fit on one page
+\begin{align*}
+\therefore\ \text{LHS} &= \ddydx + e^{-y} \\
+&= -\dfrac{1}{1 + \sin x} + e^{-\ln(1 + \sin x)} \\
+&= -\dfrac{1}{1 + \sin x} + \dfrac{1}{1 + \sin x} \\
+&= 0 \ \text{(shown)}
+\end{align*}}
+}
+% [R6] page break removed so Examples 11.1.2-11.1.3 move up onto page 5
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Given that $y = \left(\sin^{-1} x\right)^2$, show that $\left(1 - x^2\right)\ddydx - x\dydx = 2$.
+\end{example}
+\solution{
+{\setlength{\jot}{1.1ex}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}% [R6] tighter line gaps (was 2.2ex) so pp. 5-6 fit on one page
+\begin{align*}
+y &= \left(\sin^{-1} x\right)^2 \\
+\dydx &= 2\sin^{-1} x \cdot \dfrac{1}{\sqrt{1 - x^2}} \\
+&= \dfrac{2\sin^{-1} x}{\sqrt{1 - x^2}} \\
+\sqrt{1 - x^2}\,\dydx &= 2\sin^{-1} x \\
+\sqrt{1 - x^2}\,\ddydx + \left(-\dfrac{x}{\sqrt{1 - x^2}}\right)\dydx &= \dfrac{2}{\sqrt{1 - x^2}} \\
+\left(1 - x^2\right)\ddydx - x\dydx &= 2 \ \text{(shown)}
+\end{align*}}
+}
+
+% [R6] 'i' box (Maclaurin series use of the DE) removed to make room; source in backup-r6/parts/p1_definitions.tex
+
+\begin{definition}[drop shadow, after skip=2mm]{Order and Degree of a Differential Equation} % [R6] after skip was 6mm (fits pp. 5-6 on one page)
+\begin{itemize}
+    \item The \textbf{order} of a DE is the order of the highest derivative in the equation.
+    \item The \textbf{degree} of a DE is the power of the highest derivative in the equation.
+\end{itemize}
+\end{definition}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[before skip=3mm] % [R6] was 5mm
+State the order and the degree of each differential equation.\\[1mm]
+(a) $\dydx + y = x^2$ \qquad (b) $\ddydx + \left(\dydx\right)^3 = 0$ \qquad (c) $\left(\dydx\right)^2 = 4y$ \qquad (d) $\ddt{\theta} = -k(\theta - 25)$
+\end{example}
+\solution{
+% [R6] answers on one line, like the question (was one per line) so pp. 5-6 fit on one page
+\noindent\begin{tabular}{@{}p{0.235\linewidth}@{}p{0.27\linewidth}@{}p{0.25\linewidth}@{}p{0.24\linewidth}@{}}
+(a) First order, degree $1$. & (b) Second order, degree $1$. & (c) First order, degree $2$. & (d) First order, degree $1$.
+\end{tabular}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{What Does it Mean to Solve a DE?}
+% ---------------------------------------------------------------------
+Solving a DE means finding the unknown function. To check an answer, differentiate it and put it back into the DE, just as you would substitute $x = 2$ back into $x^2 - 5x + 6 = 0$.
+
+\begin{definition}{Solution of a Differential Equation}
+A function $y = f(x)$ is a \textbf{solution} of a DE if the equation is true when $y$ and its derivatives are substituted into it.
+\end{definition}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Show that $y = 3e^{2x}$ is a solution of the differential equation $\dydx = 2y$.
+\end{example}
+\solution{
+\begin{salign}
+y &= 3e^{2x} \\
+\dydx &= 6e^{2x} \\
+&= 2\left(3e^{2x}\right) \\
+&= 2y \ \text{(shown)}
+\end{salign}
+}
+
+% [R6] '?' box (y = x^3 is a solution of x dy/dx = 3y ...) removed; source in backup-r6/parts/p1_definitions.tex
+
+\begin{info}
+In this chapter, our main goal is to \textbf{solve} any given differential equation (within the syllabus): start from the DE and end with the function.
+\end{info}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Is $y = x^3 + 1$ a solution of the differential equation $x\dydx = 3y$?
+\end{example}
+\solution{
+\begin{salign}
+y &= x^3 + 1 \\
+\dydx &= 3x^2
+\end{salign}
+% [V3 R4] LHS | RHS in two columns
+{\setlength{\jot}{1.6ex}\noindent
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.47\linewidth}!{\vrule}>{\centering\arraybackslash}p{0.47\linewidth}@{}}
+$\begin{aligned} \text{LHS} &= x\dydx \\ &= x\left(3x^2\right) \\ &= 3x^3 \end{aligned}$ &
+$\begin{aligned} \text{RHS} &= 3y \\ &= 3\left(x^3 + 1\right) \\ &= 3x^3 + 3 \end{aligned}$
+\end{tabular}\par}
+\begin{salign}
+\therefore\ x\dydx &\neq 3y \\
+\therefore\ y &= x^3 + 1 \ \text{is not a solution.}
+\end{salign}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{General and Particular Solutions}
+% ---------------------------------------------------------------------
+Integrating always gives a ``$+\,C$''. For example, $\dydx = 2x$ is solved by $y = x^2 + C$ for \emph{every} value of $C$: a whole family of curves. If we also know one point on the curve, we can find $C$.
+
+\begin{definition}{General and Particular Solutions}
+\begin{itemize}
+    \item A \textbf{general solution} still has the arbitrary constant: \emph{$+\,C$ still there}. \quad e.g.\ $y = x^2 + C$
+    \item A \textbf{particular solution} has no arbitrary constant: \emph{$+\,C$ no longer there}. \quad e.g.\ $y = x^2 + 1$
+\end{itemize}
+\end{definition}
+
+% [V3 R4] the two family graphs side by side
+\noindent\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.2cm, height=5.6cm, xmin=-2.6, xmax=2.6, ymin=-3.2, ymax=6.2]
+  \foreach \c in {-2,-1,0,2} {
+    \addplot[member, domain=-2:2, forget plot] {x^2 + \c};
+  }
+  \addplot[curve, very thick, domain=-2:2] {x^2 + 1};
+  \node[pt] at (axis cs:1,2) {};
+  \draw[gray, thin] (axis cs:0.97,2.08) -- (axis cs:0.5,4.25);
+  \node[above] at (axis cs:0.5,4.25) {$(1, 2)$};
+  \node[right] at (axis cs:2.05,6) {$C = 2$};
+  \node[right, blue] at (axis cs:2.05,5) {$C = 1$};
+  \node[right] at (axis cs:2.05,4) {$C = 0$};
+  \node[right] at (axis cs:2.05,3) {$C = -1$};
+  \node[right] at (axis cs:2.05,2) {$C = -2$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize The general solution $y = x^2 + C$ (family).\\ The particular solution through $(1, 2)$ is $y = x^2 + 1$.\par}
+\end{minipage}\hfill
+% [V3 R3] second family: the logistic DE dy/dx = y(1 - y) (k = 1)
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[sketch, width=8.2cm, height=5.8cm, xmin=-3.2, xmax=4.6, ymin=-0.45, ymax=2.6]
+  \addplot[asym, domain=-3:4.2, samples=2] {1};
+  \addplot[asym, domain=-3:4.2, samples=2] {0};
+  \foreach \A in {4, 0.25} {
+    \addplot[member, domain=-3:4.2, forget plot] {1/(1 + \A*exp(-x))};
+  }
+  \addplot[member, domain=-0.182:4.2, forget plot] {1/(1 - 0.5*exp(-x))};
+  \addplot[member, domain=-0.588:4.2, forget plot] {1/(1 - 0.3333*exp(-x))};
+  \addplot[curve, very thick, domain=-3:4.2] {1/(1 + exp(-x))};
+  \node[pt] at (axis cs:0,0.5) {};
+  % [V3 R4] labels moved into clear space (no overlaps)
+  \draw[gray, thin] (axis cs:0.04,0.53) -- (axis cs:0.95,1.5);
+  \node[right, blue] at (axis cs:0.9,1.55) {$A = 1$: \ $y(0) = \frac{1}{2}$};
+  \node[below right] at (axis cs:1.5,0.5) {$A = 4$};
+  \node at (axis cs:-2.15,0.68) {$A = \frac{1}{4}$};
+  \node[right] at (axis cs:0.3,2.25) {$A = -\frac{1}{2}$};
+  \node[left] at (axis cs:-0.65,2.3) {$A = -\frac{1}{3}$};
+  \node[left] at (axis cs:-3,1) {$y = 1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize The general solution $y = \frac{1}{1 + Ae^{-x}}$ of $\frac{dy}{dx} = y(1 - y)$ (family).\\ Dashed: $y = 0$, $y = 1$. Highlighted: $y(0) = \frac{1}{2}$ ($A = 1$).\par}
+\end{minipage}
+\par\medskip
+
+\textbf{When do we give which?}
+\begin{itemize}
+    \item No extra information given $\;\Rightarrow\;$ give the \textbf{general} solution.
+    \item Given a condition such as ``when $x = 1$, $y = 2$'' $\;\Rightarrow\;$ use it to find $C$ and give the \textbf{particular} solution.
+\end{itemize}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+\begin{enumerate}[(a)]
+    \item Solve the differential equation $\dydx = x^2 + 1$. State whether your answer is a general or particular solution.
+    \item It is now given that $y = 3$ when $x = 1$. Find the particular solution.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\vspace{-3mm}
+\begin{salign}
+y &= \int \left(x^2 + 1\right) dx \\
+&= \dfrac{x^3}{3} + x + C \ \text{(general solution)}
+\end{salign}
+(b)\vspace{-3mm}
+\begin{salign}
+x = 1,\ y = 3: \quad 3 &= \dfrac{1^3}{3} + 1 + C \\
+C &= \dfrac{5}{3} \\
+\therefore\ y &= \dfrac{x^3}{3} + x + \dfrac{5}{3} \ \text{(particular solution)}
+\end{salign}
+}

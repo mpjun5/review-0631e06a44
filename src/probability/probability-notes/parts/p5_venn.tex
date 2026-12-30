@@ -1,0 +1,198 @@
+% =====================================================================
+\clearpage
+\section{Venn Diagrams}
+% =====================================================================
+A Venn diagram for two events has exactly four regions, and every probability question about $A$ and $B$ is a question about those four numbers. Find the four numbers and the rest is adding.
+
+% ---------------------------------------------------------------------
+\subsection{Filling in a Venn Diagram}
+% ---------------------------------------------------------------------
+\begin{center}
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\venn[1.45]{}{}{$A\cap B'$}{$A\cap B$}{$A'\cap B$}{$A'\cap B'$}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}
+\textbf{Method.}
+\begin{enumerate}
+  \item Put \textbf{one} number in each of the four regions. Start with the middle, $\Pr(A\cap B)$, if you can.
+  \item $\Pr(A)$ is the \textbf{two} regions inside $A$; it is \emph{not} the left region alone.
+  \item The four regions add up to $1$.
+  \item Unknown region? Call it $x$ and write an equation.
+\end{enumerate}
+\end{minipage}
+\end{center}
+The same diagram works with \textbf{numbers of people} instead of probabilities: divide by the total at the end.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+In a class of $30$ students, $18$ take Physics, $12$ take Economics and $5$ take neither. A student is chosen at random. Find the probability that the student takes
+\begin{enumerate}[(a)]
+  \item both subjects, \qquad (b)\ \ exactly one of the subjects, \qquad (c)\ \ Physics, given that the student takes Economics.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\renewcommand{\vennA}{P}\renewcommand{\vennB}{E}%
+\venn[1.1]{}{}{$\ans{cls1}{13}$}{$\ans{cls2}{5}$}{$\ans{cls3}{7}$}{$5$}}\\[1mm]
+{\small $13 + 5 + 7 + 5 = 30$ \ \cmark}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}
+Inside the two circles there are $30 - 5 = 25$ students. The circles hold $18 + 12 = 30$ entries, so $30 - 25 = 5$ students are counted twice: they take both. Then Physics only $= 18 - 5 = 13$ and Economics only $= 12 - 5 = 7$.
+
+(a)\quad $\Pr(\text{both}) = \dfrac{5}{30} = \ans{cls4}{\dfrac{1}{6}}$.
+
+(b)\quad $\Pr(\text{exactly one}) = \dfrac{13 + 7}{30} = \ans{cls5}{\dfrac{2}{3}}$.
+
+(c)\quad The reduced sample space is the $12$ Economics students; $5$ of them take Physics. $\Pr(P\given E) = \ans{cls6}{\dfrac{5}{12}}$.
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+For events $A$ and $B$, \ $\Pr(A\cap B') = \dfrac{1}{4}$, \ $\Pr(A'\cap B) = \dfrac{1}{3}$ and $\Pr(A'\cap B') = \dfrac{1}{6}$.
+\begin{enumerate}[(a)]
+  \item Find $\Pr(A\cap B)$, $\Pr(A)$ and $\Pr(B)$.
+  \item Determine whether $A$ and $B$ are independent.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.6\textwidth}
+(a)\quad Three of the four regions are given. They add up to $1$:
+\[
+\Pr(A\cap B) = 1 - \dfrac{1}{4} - \dfrac{1}{3} - \dfrac{1}{6} = \ans{vn1}{\dfrac{1}{4}}.
+\]
+$\Pr(A) = \dfrac{1}{4} + \dfrac{1}{4} = \ans{vn2}{\dfrac{1}{2}}$, \quad $\Pr(B) = \dfrac{1}{3} + \dfrac{1}{4} = \ans{vn3}{\dfrac{7}{12}}$.
+
+(b)\quad $\Pr(A)\Pr(B) = \dfrac{1}{2}\times\dfrac{7}{12} = \ans{vn4}{\dfrac{7}{24}}$, but $\Pr(A\cap B) = \dfrac{1}{4} = \dfrac{6}{24}$. Not equal, so $A$ and $B$ are \textbf{not} independent.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\venn[1.05]{}{}{$\dfrac{1}{4}$}{$x$}{$\dfrac{1}{3}$}{$\dfrac{1}{6}$}\\[1mm]
+{\small $x = \Pr(A\cap B)$}
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Events $A$ and $B$ are independent, with $\Pr(A\cap B) = \dfrac{1}{6}$ and $\Pr(A\cup B) = \dfrac{2}{3}$. Given that $\Pr(A) > \Pr(B)$, find $\Pr(A)$ and $\Pr(B)$, and the probability that exactly one of $A$ and $B$ happens.
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.62\textwidth}
+Let $\Pr(A) = a$ and $\Pr(B) = b$. Independence gives $ab = \dfrac{1}{6}$. The addition rule gives $a + b - \dfrac{1}{6} = \dfrac{2}{3}$, so $a + b = \dfrac{5}{6}$.
+
+So $a$ and $b$ are the roots of $t^{2} - \dfrac{5}{6}t + \dfrac{1}{6} = 0$, that is $6t^{2} - 5t + 1 = 0$, or $(2t - 1)(3t - 1) = 0$.
+
+Since $a > b$: \ $\Pr(A) = \ans{vq1}{\dfrac{1}{2}}$ and $\Pr(B) = \ans{vq2}{\dfrac{1}{3}}$.
+
+$\Pr(\text{exactly one}) = \Pr(A\cup B) - \Pr(A\cap B) = \dfrac{2}{3} - \dfrac{1}{6} = \ans{vq3}{\dfrac{1}{2}}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\textwidth}
+\centering
+\venn[1.0]{}{}{$\dfrac{1}{3}$}{$\dfrac{1}{6}$}{$\dfrac{1}{6}$}{$\dfrac{1}{3}$}\\[1mm]
+{\small Check: $\dfrac{1}{3} + \dfrac{1}{6} = \dfrac{1}{2}$ \ \cmark\\ $\dfrac{1}{6} + \dfrac{1}{6} = \dfrac{1}{3}$ \ \cmark}
+\end{minipage}
+}
+
+\begin{info}
+\textbf{GC: solving for the unknown.} For a quadratic such as $6t^{2} - 5t + 1 = 0$: \tikey{apps} PlySmlt2, \textsf{Polynomial Root Finder}, degree $2$, enter $6, -5, 1$, \textsf{SOLVE}. Switch to fractions (or use \textsf{\textgreater Frac}) to get $\dfrac{1}{2}$ and $\dfrac{1}{3}$.
+\end{info}
+
+Three events need three circles and eight regions. The method is the same: start in the middle and work outwards.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Of $50$ students, $21$ are in the Art club ($A$), $18$ in the Band ($B$) and $15$ in the Chess club ($C$). $7$ are in both Art and Band, $6$ in both Art and Chess, $5$ in both Band and Chess, and $2$ are in all three. One student is chosen at random. Find the probability that the student is in
+\begin{enumerate}[(a)]
+  \item none of the clubs, \qquad (b)\ \ exactly one club, \qquad (c)\ \ the Art club, given that the student is in exactly two clubs.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\vennthree[1.05]{$A$}{$B$}{$C$}{$\ans{v3a}{10}$}{$\ans{v3b}{8}$}{$\ans{v3c}{6}$}{$\ans{v3ab}{5}$}{$\ans{v3ac}{4}$}{$\ans{v3bc}{3}$}{$2$}{$\ans{v3n}{12}$}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+Middle first: $2$ in all three. Then the ``two clubs only'' regions: $7 - 2 = 5$, \ $6 - 2 = 4$, \ $5 - 2 = 3$. Then the ``one club only'' regions: $21 - 5 - 4 - 2 = 10$, \ $18 - 5 - 3 - 2 = 8$, \ $15 - 4 - 3 - 2 = 6$. The circles hold $38$ students.
+
+(a)\quad $\Pr(\text{none}) = \dfrac{50 - 38}{50} = \ans{v3p1}{\dfrac{6}{25}}$.
+
+(b)\quad $\Pr(\text{exactly one}) = \dfrac{10 + 8 + 6}{50} = \ans{v3p2}{\dfrac{12}{25}}$.
+
+(c)\quad $5 + 4 + 3 = 12$ students are in exactly two clubs, and $5 + 4 = 9$ of them are in Art: \ $\ans{v3p3}{\dfrac{3}{4}}$.
+\end{minipage}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Greatest and Least Values of $\Pr(A\cap B)$}
+% ---------------------------------------------------------------------
+If only $\Pr(A)$ and $\Pr(B)$ are known, the overlap is not fixed. Imagine sliding the two circles. The overlap is \textbf{largest} when the smaller circle sits completely inside the larger one. It is \textbf{smallest} when the circles are pulled as far apart as possible: either they stop overlapping (overlap $0$), or, if they are too big for that, they cover the whole of $S$.
+\begin{center}
+\begin{tabular}{>{\centering}p{4.9cm}>{\centering}p{4.9cm}>{\centering\arraybackslash}p{4.9cm}}
+\begin{tikzpicture}[scale=0.75]
+\draw[thick] (-2,-1.3) rectangle (2,1.3);
+\fill[vshade] (-0.15,0) circle (0.68);
+\draw[thick, blue!50!black] (0,0) circle (1.12); \draw[thick, red!55!black] (-0.15,0) circle (0.68);
+\node[font=\small\bfseries, blue!50!black] at (-1.6,0.95) {$A$}; \node[font=\small\bfseries, red!55!black] at (-0.15,0.42) {$B$};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=0.75]
+\draw[thick] (-2,-1.3) rectangle (2,1.3);
+\fill[vshade] (-1.05,0) circle (0.78); \fill[vshade] (1.05,0) circle (0.66);
+\draw[thick, blue!50!black] (-1.05,0) circle (0.78); \draw[thick, red!55!black] (1.05,0) circle (0.66);
+\node[font=\small\bfseries, blue!50!black] at (-1.6,0.95) {$A$}; \node[font=\small\bfseries, red!55!black] at (1.6,0.95) {$B$};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=0.75]
+\fill[vshade!35] (-2,-1.3) rectangle (2,1.3);
+\begin{scope}\clip (-2,-1.3) rectangle (0.45,1.3); \fill[blue!12] (-2,-1.3) rectangle (0.45,1.3); \end{scope}
+\begin{scope}\clip (-0.45,-1.3) rectangle (2,1.3); \fill[red!12] (-0.45,-1.3) rectangle (2,1.3); \end{scope}
+\fill[vshade] (-0.45,-1.3) rectangle (0.45,1.3);
+\draw[thick] (-2,-1.3) rectangle (2,1.3);
+\draw[thick, blue!50!black] (-1.97,-1.27) rectangle (0.45,1.27); \draw[thick, red!55!black] (-0.45,-1.24) rectangle (1.97,1.24);
+\node[font=\small\bfseries, blue!50!black] at (-1.6,0.9) {$A$}; \node[font=\small\bfseries, red!55!black] at (1.6,0.9) {$B$};
+\end{tikzpicture}
+\\[1mm]
+\small greatest:\\ $B$ inside $A$ & \small least, if $\Pr(A) + \Pr(B) \le 1$:\\ no overlap & \small least, if $\Pr(A) + \Pr(B) > 1$:\\ $A\cup B = S$ (drawn as rectangles)
+\end{tabular}
+\end{center}
+
+\begin{theorem}{Range of $\Pr(A\cap B)$}
+\[
+\max\big(0,\ \Pr(A) + \Pr(B) - 1\big) \ \le\ \Pr(A\cap B) \ \le\ \min\big(\Pr(A),\ \Pr(B)\big).
+\]
+\end{theorem}
+The upper bound: $A\cap B$ is inside $A$ and inside $B$, so it cannot be bigger than either. The lower bound: $\Pr(A\cup B) \le 1$, so $\Pr(A) + \Pr(B) - \Pr(A\cap B) \le 1$. Do not learn the formula; draw the two pictures.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+$\Pr(A) = \dfrac{3}{5}$ and $\Pr(B) = \dfrac{1}{2}$.
+\begin{enumerate}[(a)]
+  \item Find the greatest and least possible values of $\Pr(A\cap B)$.
+  \item Can $A$ and $B$ be mutually exclusive?
+  \item Given that $A$ and $B$ are independent, find $\Pr(A\cap B)$ and check that it lies in your range.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad Greatest: $B$ inside $A$, \ $\Pr(A\cap B) = \Pr(B) = \ans{mm1}{\dfrac{1}{2}}$. \ Least: $\dfrac{3}{5} + \dfrac{1}{2} = \dfrac{11}{10} > 1$, so the circles must overlap by at least $\dfrac{11}{10} - 1 = \ans{mm2}{\dfrac{1}{10}}$.
+
+(b)\quad No: the overlap is at least $\dfrac{1}{10}$, never $0$. (This answers the question in Section \chapnum.2.2.)
+
+(c)\quad $\Pr(A\cap B) = \dfrac{3}{5}\times\dfrac{1}{2} = \ans{mm3}{\dfrac{3}{10}}$, and $\dfrac{1}{10} \le \dfrac{3}{10} \le \dfrac{1}{2}$ \ \cmark.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+$\Pr(A) = \dfrac{1}{3}$ and $\Pr(B) = \dfrac{1}{4}$. Find the range of possible values of
+\begin{enumerate}[(a)]
+  \item $\Pr(A\cap B)$, \qquad (b)\ \ $\Pr(A\cup B)$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{7}{12} \le 1$, so the circles can be pulled apart completely: the least value is $0$. The greatest is $\Pr(B) = \dfrac{1}{4}$. So $\ans{mm4}{0} \le \Pr(A\cap B) \le \ans{mm5}{\dfrac{1}{4}}$.
+
+(b)\quad $\Pr(A\cup B) = \dfrac{7}{12} - \Pr(A\cap B)$ is largest when the overlap is smallest. So $\dfrac{7}{12} - \dfrac{1}{4} \le \Pr(A\cup B) \le \dfrac{7}{12} - 0$, that is, $\ans{mm6}{\dfrac{1}{3}} \le \Pr(A\cup B) \le \ans{mm7}{\dfrac{7}{12}}$. The biggest union comes from the \textbf{smallest} overlap: check with the pictures (when $B$ is inside $A$, the union is just $A$).
+}
+

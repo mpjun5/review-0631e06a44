@@ -1,0 +1,93 @@
+% =====================================================================
+\clearpage
+\section{Objects That Are Not All Different}
+% =====================================================================
+\begin{question}
+Swapping the two O's in \textsf{BOOK} gives \textsf{BOOK} again. Is the number of different arrangements of the letters of \textsf{BOOK} more or less than $4! = 24$? By how much?
+\end{question}
+
+\textbf{A small case first: \textsf{AAB}.} Pretend the two A's are different by giving them labels, A$_1$ and A$_2$. Then there are $3! = 6$ arrangements. Now rub out the labels: the arrangements in each column become the \textbf{same} word.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+\oc{aab}{A$_1$A$_2$B} & \oc{aab}{A$_1$BA$_2$} & \oc{aab}{BA$_1$A$_2$} \\
+\oc{aab}{A$_2$A$_1$B} & \oc{aab}{A$_2$BA$_1$} & \oc{aab}{BA$_2$A$_1$} \\ \hline
+$\downarrow$ \ \textbf{\oc{aabw}{AAB}} & $\downarrow$ \ \textbf{\oc{aabw}{ABA}} & $\downarrow$ \ \textbf{\oc{aabw}{BAA}} \\ \hline
+\end{tabular}
+\qquad
+\begin{tabular}{l}
+$3! = 6$ labelled arrangements,\\
+in groups of $2! = 2$ (swap A$_1$, A$_2$),\\[1mm]
+so \ $\dfrac{3!}{2!} = \ans{aab}{3}$ \ different words.
+\end{tabular}
+\end{center}
+
+\textbf{Now \textsf{BOOK}.} Label the O's as O$_1$ and O$_2$: there are $4! = 24$ labelled arrangements. They come in \textbf{pairs} that differ only by swapping O$_1$ and O$_2$, and each pair gives \textbf{one} word:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|c|c|c|}
+\hline
+\oc{book24}{BKO$_1$O$_2$}, \oc{book24}{BKO$_2$O$_1$} $\to$ \textbf{\oc{book12}{BKOO}} & \oc{book24}{BO$_1$KO$_2$}, \oc{book24}{BO$_2$KO$_1$} $\to$ \textbf{\oc{book12}{BOKO}} & \oc{book24}{BO$_1$O$_2$K}, \oc{book24}{BO$_2$O$_1$K} $\to$ \textbf{\oc{book12}{BOOK}} \\ \hline
+\oc{book24}{KBO$_1$O$_2$}, \oc{book24}{KBO$_2$O$_1$} $\to$ \textbf{\oc{book12}{KBOO}} & \oc{book24}{KO$_1$BO$_2$}, \oc{book24}{KO$_2$BO$_1$} $\to$ \textbf{\oc{book12}{KOBO}} & \oc{book24}{KO$_1$O$_2$B}, \oc{book24}{KO$_2$O$_1$B} $\to$ \textbf{\oc{book12}{KOOB}} \\ \hline
+\oc{book24}{O$_1$BKO$_2$}, \oc{book24}{O$_2$BKO$_1$} $\to$ \textbf{\oc{book12}{OBKO}} & \oc{book24}{O$_1$BO$_2$K}, \oc{book24}{O$_2$BO$_1$K} $\to$ \textbf{\oc{book12}{OBOK}} & \oc{book24}{O$_1$KBO$_2$}, \oc{book24}{O$_2$KBO$_1$} $\to$ \textbf{\oc{book12}{OKBO}} \\ \hline
+\oc{book24}{O$_1$KO$_2$B}, \oc{book24}{O$_2$KO$_1$B} $\to$ \textbf{\oc{book12}{OKOB}} & \oc{book24}{O$_1$O$_2$BK}, \oc{book24}{O$_2$O$_1$BK} $\to$ \textbf{\oc{book12}{OOBK}} & \oc{book24}{O$_1$O$_2$KB}, \oc{book24}{O$_2$O$_1$KB} $\to$ \textbf{\oc{book12}{OOKB}} \\ \hline
+\end{tabular}\\[2mm]
+\normalsize
+$24$ labelled arrangements $\div\ 2! = \dfrac{4!}{2!} = \ans{book12}{12}$ different arrangements of \textsf{BOOK}.
+\end{center}
+
+If a letter appears 3 times, the labels can be shuffled in $3!$ ways, so we divide by $3!$; and so on for each repeated letter.
+
+\begin{theorem}{Arrangements of Objects Not All Different}
+The number of ways to arrange $n$ objects in a row, where $p$ of them are alike (of one kind), $q$ are alike (of another kind), $r$ are alike (of a third kind), and so on, is
+\[
+\dfrac{n!}{p!\,q!\,r!\cdots} .
+\]
+\end{theorem}
+In words: arrange everything as if all were different ($n!$), then divide by the number of ways to shuffle each group of identical objects among themselves.
+
+\begin{mistake}
+\textbf{Common mistake:} forgetting to divide (for every repeated letter). \ Arrangements of the letters of \textsf{BANANA} (3 A's, 2 N's, 1 B):
+\begin{align*}
+6! &= 720 & &\wrong\,\wrong \quad \text{(treats all 6 letters as different)} \\
+\dfrac{6!}{3!} &= 120 & &\wrong \quad \text{(forgot the two N's)} \\
+\dfrac{6!}{3!\,2!} &= \ans{banana}{60} & &\cmark
+\end{align*}
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\newpage
+\begin{example}
+\begin{enumerate}[(a)]
+    \item Find the number of arrangements of the letters of the word \textsf{COMMITTEE}.
+    \item Nine flags are hung in a row: 4 identical red flags, 3 identical blue flags and 2 identical green flags. How many different displays are there?
+\end{enumerate}
+\end{example}
+\solution{
+(a) \textsf{COMMITTEE} has 9 letters: M, T and E each appear twice. \ $\dfrac{9!}{2!\,2!\,2!} = \ans{committee}{45\,360}$.\\[2mm]
+(b) $\dfrac{9!}{4!\,3!\,2!} = \ans{flags}{1260}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+\begin{minipage}[c]{0.66\textwidth}
+An ant walks along the lines of the grid from $P$ to $Q$, moving only \textbf{R}ight or \textbf{U}p one unit at a time. One possible route is \textsf{RRURU} (shown). How many routes are there from $P$ to $Q$?
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+\draw[black!35] (0,0) grid (3,2);
+\draw[red!75!black, very thick, -{Stealth}] (0,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2);
+\fill (0,0) circle (2pt) node[below left] {$P$};
+\fill (3,2) circle (2pt) node[above right] {$Q$};
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+\solution{
+Every route is a word made of 3 R's and 2 U's, and every such word is a route. So the number of routes is \ $\dfrac{5!}{3!\,2!} = \ans{paths}{10}$:\\[1mm]
+\oc{paths}{RRRUU}, \oc{paths}{RRURU}, \oc{paths}{RRUUR}, \oc{paths}{RURRU}, \oc{paths}{RURUR}, \oc{paths}{RUURR}, \oc{paths}{URRRU}, \oc{paths}{URRUR}, \oc{paths}{URURR}, \oc{paths}{UURRR}.
+}

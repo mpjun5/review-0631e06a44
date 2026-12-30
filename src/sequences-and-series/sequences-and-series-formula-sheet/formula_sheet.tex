@@ -1,0 +1,367 @@
+% =====================================================================
+% Sequences and Series Formula Sheet (H2 Math, Maximus Pung Jun).
+% One-page formula sheet + proofs. Build: xelatex (Times New Roman).
+% Fonts: ../common via definite_integrals/common/prelim_fonts.tex
+% =====================================================================
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{setspace}
+
+% Paths: formula_sheet lives under sequences_series/; fonts from DI common
+\makeatletter
+\def\input@path{{../../definite_integrals/common/}}
+\makeatother
+\input{prelim_fonts}
+
+\geometry{a4paper, margin=16mm, top=18mm, bottom=18mm, headsep=5mm, headheight=14pt}
+
+% ---- header / footer (homework style) --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Sequences and Series Formula Sheet}
+\rhead{\small Compiled by Maximus Pung Jun}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---- boxed formula sections (DI summary house style) -----------------
+\newtcolorbox{fboxsec}[1]{%
+  enhanced,
+  before skip=3.5mm,
+  after skip=3.5mm,
+  left=4mm, right=4mm, top=2mm, bottom=2.5mm,
+  colback=black!4!white,
+  colframe=black!75!white,
+  boxrule=0.7pt,
+  arc=1.5pt,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=black!8!white,
+  toptitle=1.2mm, bottomtitle=1.2mm,
+  title=#1
+}
+
+% ---- proof environment (amsthm Proof. + QED square) ------------------
+\renewcommand{\qedsymbol}{$\square$}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}%
+  \normalfont\topsep3pt plus1pt\relax
+  \trivlist
+  \item[\hskip\labelsep\itshape #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+% ---- numbered theorem boxes (statement only; proof below) ------------
+\newcounter{ssthm}
+\newtcolorbox{thmbox}[1]{%
+  enhanced,
+  before skip=1.2mm,
+  after skip=1.0mm,
+  left=2.5mm, right=2.5mm, top=1.2mm, bottom=1.2mm,
+  colback=blue!3!white,
+  colframe=blue!35!black!55,
+  boxrule=0.65pt,
+  arc=1.2pt,
+  fonttitle=\bfseries\small,
+  coltitle=black,
+  colbacktitle=blue!8!white,
+  toptitle=0.9mm, bottomtitle=0.9mm,
+  title=#1
+}
+\newcommand{\thmtitle}[1]{%
+  \stepcounter{ssthm}%
+  Theorem~\thessthm\ (#1)%
+}
+\newcommand{\thmtitlechal}[1]{%
+  \stepcounter{ssthm}%
+  Theorem~\thessthm\ (#1)\ {\normalfont\mdseries\small\textcolor{black!50}{(Challenging)}}%
+}
+
+\newtcolorbox{hintbox}{%
+  enhanced,
+  before skip=0.4mm,
+  after skip=0.6mm,
+  left=2.2mm, right=2.2mm, top=0.7mm, bottom=0.7mm,
+  colback=black!3!white,
+  colframe=black!40!white,
+  boxrule=0.5pt,
+  arc=1pt,
+  fontupper=\small\itshape
+}
+\newcommand{\proofhint}[1]{%
+  \begin{hintbox}\textbf{\upshape Hint.}\ #1\end{hintbox}%
+}
+
+% Keep theorem box + hint + proof together on one page
+\newenvironment{resultblock}{%
+  \par\needspace{14\baselineskip}%
+  \begin{samepage}%
+  \vspace{0.4ex}%
+}{%
+  \end{samepage}%
+  \vspace{0.8ex}%
+}
+
+\setlength{\parindent}{0pt}
+% Slightly tighter displays on proofs pages
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlength{\parskip}{0.4ex}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.25ex, topsep=0.4ex, parsep=0pt}
+
+\begin{document}
+
+% =====================================================================
+% PAGE 1 --- Formula sheet
+% =====================================================================
+\vspace*{2mm}
+\begin{fboxsec}{1.\ Arithmetic Progression (AP)}
+First term $a$, common difference $d$.
+\begin{align*}
+u_n &= a + (n-1)d \\[1ex]
+S_n &= \frac{n}{2}\bigl[2a + (n-1)d\bigr]
+     = \frac{n}{2}\,(a + \ell)
+\end{align*}
+where $\ell = u_n$ is the last term.
+\end{fboxsec}
+
+\vfill
+\begin{fboxsec}{2.\ Geometric Progression (GP)}
+First term $a$, common ratio $r$.
+\begin{align*}
+u_n &= a\,r^{n-1} \\[1ex]
+S_n &= \frac{a\,(1 - r^n)}{1 - r}
+     = \frac{a\,(r^n - 1)}{r - 1},
+     \qquad r \neq 1
+\end{align*}
+\textbf{Sum to infinity.} If $|r| < 1$, the series converges and
+\[
+S_\infty = \frac{a}{1 - r}.
+\]
+Valid \textbf{only} when $|r| < 1$. If $|r| \ge 1$, $r^n$ does not tend to $0$, so $S_n$ diverges (no finite $S_\infty$).
+\end{fboxsec}
+
+\vfill
+\begin{fboxsec}{3.\ Summation Results}
+\begin{align*}
+\sum_{r=1}^{n} r &= \frac{n(n+1)}{2} \\[1ex]
+\sum_{r=1}^{n} a^r &= \frac{a\,(a^n - 1)}{a - 1},
+  \qquad a \neq 1
+\end{align*}
+(The second sum is a GP with first term $a$ and common ratio $a$.)
+
+\vspace{1ex}
+\noindent\textit{Useful relation (standard H2).}
+\[
+u_n = S_n - S_{n-1}
+\quad (n \ge 2),\qquad
+u_1 = S_1.
+\]
+\end{fboxsec}
+
+\vfill
+{\centering\small\textcolor{black!55}{H2 Mathematics\,$\cdot$\,Sequences and Series\,$\cdot$\,Formula Sheet}\par}
+
+\clearpage
+
+% =====================================================================
+% PROOFS
+% =====================================================================
+\section*{Proofs}\vspace{-1.5ex}
+{\small\textcolor{black!60}{Each formula from the sheet is stated as a theorem and proved below without induction.}\par}
+\vspace{0.3ex}
+
+% ---- 1 AP u_n ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitle{AP: $u_n$}}
+For an AP with first term $a$ and common difference $d$,
+\[
+u_n = a + (n-1)d.
+\]
+\end{thmbox}
+\begin{proof}
+An arithmetic progression has first term $a$ and common difference $d$, so each term is obtained by adding $d$ to the previous one:
+\[
+u_1 = a,\quad
+u_2 = a + d,\quad
+u_3 = a + 2d,\quad
+u_4 = a + 3d,\quad \ldots
+\]
+The pattern is clear: the $n$th term has $(n-1)$ lots of $d$ added to $a$. Hence
+\[
+u_n = a + (n-1)d.
+\]
+\end{proof}
+\end{resultblock}
+
+% ---- 2 AP S_n (Challenging) ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitlechal{AP: $S_n$}}
+For an AP with first term $a$ and common difference $d$,
+\[
+S_n = \frac{n}{2}\bigl[2a + (n-1)d\bigr]
+= \frac{n}{2}\,(a + \ell),
+\]
+where $\ell = u_n$ is the last term.
+\end{thmbox}
+\proofhint{Write $S_n$ forwards, then write it again in reverse order underneath, and add the two lines term by term.}
+\begin{proof}
+Write the sum of the first $n$ terms forwards and reversed:
+\begin{align*}
+S_n &= a + (a+d) + (a+2d) + \cdots + \bigl(a+(n-1)d\bigr), \\
+S_n &= \bigl(a+(n-1)d\bigr) + \bigl(a+(n-2)d\bigr) + \cdots + (a+d) + a.
+\end{align*}
+Adding term by term, each pair sums to $2a + (n-1)d$:
+\[
+2S_n = n\bigl[2a + (n-1)d\bigr].
+\]
+Therefore
+\[
+S_n = \frac{n}{2}\bigl[2a + (n-1)d\bigr].
+\]
+If $\ell = a + (n-1)d$ denotes the last term, then
+$2a + (n-1)d = a + \ell$, so
+\[
+S_n = \frac{n}{2}\,(a + \ell).
+\]
+\end{proof}
+\end{resultblock}
+
+% ---- 3 GP u_n ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitle{GP: $u_n$}}
+For a GP with first term $a$ and common ratio $r$,
+\[
+u_n = a\,r^{n-1}.
+\]
+\end{thmbox}
+\begin{proof}
+A geometric progression has first term $a$ and common ratio $r$, so each term is obtained by multiplying the previous one by $r$:
+\[
+u_1 = a,\quad
+u_2 = a\,r,\quad
+u_3 = a\,r^2,\quad
+u_4 = a\,r^3,\quad \ldots
+\]
+The pattern is clear: the $n$th term is $a$ multiplied by $r$ a total of $(n-1)$ times. Hence
+\[
+u_n = a\,r^{n-1}.
+\]
+\end{proof}
+\end{resultblock}
+
+% ---- 4 GP S_n (Challenging) ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitlechal{GP: $S_n$}}
+For a GP with first term $a$ and common ratio $r \neq 1$,
+\[
+S_n = \frac{a\,(1 - r^n)}{1 - r}
+= \frac{a\,(r^n - 1)}{r - 1}.
+\]
+\end{thmbox}
+\proofhint{Multiply $S_n$ by $r$, then subtract $rS_n$ from $S_n$. Most terms cancel.}
+\begin{proof}
+Let
+\[
+S_n = a + ar + ar^2 + \cdots + ar^{n-1}.
+\]
+Multiply by $r$:
+\[
+rS_n = ar + ar^2 + \cdots + ar^{n-1} + ar^n.
+\]
+Subtract:
+\begin{align*}
+S_n - rS_n
+&= a - ar^n \\
+S_n(1 - r)
+&= a\,(1 - r^n).
+\end{align*}
+For $r \neq 1$,
+\[
+S_n = \frac{a\,(1 - r^n)}{1 - r}
+= \frac{a\,(r^n - 1)}{r - 1}.
+\]
+\end{proof}
+\end{resultblock}
+
+% ---- 5 S_infinity ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitle{Sum to Infinity: $S_\infty$}}
+For a GP with first term $a$ and common ratio $r$ satisfying $|r| < 1$,
+\[
+S_\infty = \frac{a}{1 - r}.
+\]
+(The sum diverges if $|r| \ge 1$.)
+\end{thmbox}
+\begin{proof}
+From the GP sum,
+\[
+S_n = \frac{a\,(1 - r^n)}{1 - r}
+\qquad (r \neq 1).
+\]
+If $|r| < 1$, then $r^n \to 0$ as $n \to \infty$ (powers of a number strictly between $-1$ and $1$ shrink towards zero). Hence
+\[
+S_\infty = \lim_{n\to\infty} S_n = \frac{a\,(1 - 0)}{1 - r} = \frac{a}{1 - r}.
+\]
+If $|r| > 1$, then $|r^n| \to \infty$, so $S_n$ has no finite limit. If $r = 1$, then $S_n = na \to \infty$ (unless $a = 0$). If $r = -1$, the partial sums oscillate and do not converge. Thus a finite $S_\infty$ exists \textbf{only} when $|r| < 1$.
+\end{proof}
+\end{resultblock}
+
+% ---- 6 sum r ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitle{Summation: $1+2+\cdots+n$}}
+\[
+\sum_{r=1}^{n} r = \frac{n(n+1)}{2}.
+\]
+\end{thmbox}
+\begin{proof}
+The sum $\displaystyle\sum_{r=1}^{n} r = 1 + 2 + \cdots + n$ is an AP with first term $a = 1$ and common difference $d = 1$. Using the AP formula,
+\[
+S_n = \frac{n}{2}\bigl[2(1) + (n-1)(1)\bigr] = \frac{n}{2}\,(n+1) = \frac{n(n+1)}{2}.
+\]
+Alternatively (Gauss's trick): writing $S = 1 + 2 + \cdots + n$ forwards and reversed and adding gives $2S = n(n+1)$, so $S = n(n+1)/2$.
+\end{proof}
+\end{resultblock}
+
+% ---- 7 sum a^r ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitle{Summation: $a+a^2+\cdots+a^n$}}
+For $a \neq 1$,
+\[
+\sum_{r=1}^{n} a^r = \frac{a\,(a^n - 1)}{a - 1}.
+\]
+\end{thmbox}
+\begin{proof}
+The sum $\displaystyle\sum_{r=1}^{n} a^r = a + a^2 + \cdots + a^n$ is a GP with first term $a$ and common ratio $a$. For $a \neq 1$, the GP sum formula gives
+\[
+\sum_{r=1}^{n} a^r = \frac{a\,(1 - a^n)}{1 - a} = \frac{a\,(a^n - 1)}{a - 1}.
+\]
+\end{proof}
+\end{resultblock}
+
+% ---- 8 relation ----
+\begin{resultblock}
+\begin{thmbox}{\thmtitle{Relation: $u_n = S_n - S_{n-1}$}}
+\[
+u_n = S_n - S_{n-1}
+\quad (n \ge 2),\qquad
+u_1 = S_1.
+\]
+\end{thmbox}
+\begin{proof}
+By definition, $S_n = u_1 + u_2 + \cdots + u_n$ and $S_{n-1} = u_1 + u_2 + \cdots + u_{n-1}$ for $n \ge 2$, so subtracting gives $S_n - S_{n-1} = u_n$. When $n = 1$, we have $S_1 = u_1$, so $u_1 = S_1$.
+\end{proof}
+\end{resultblock}
+
+\end{document}

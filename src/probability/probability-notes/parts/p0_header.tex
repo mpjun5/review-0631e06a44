@@ -1,0 +1,58 @@
+% =====================================================================
+% Chapter \chapnum: Probability, H2 Mathematics 9758, syllabus 6.1
+% (the probability part; the counting part is Chapter \pncchap).
+% Every worked example is marked
+%   % EXAMPLE: placeholder, Maximus to review/replace
+% Blue `question' boxes = thought-provoking questions only.
+% Worked examples = `example' box (see preamble_build.tex).
+% Every final answer goes through \ans{key}{value}; every dice grid,
+% Venn shading, listed outcome and tree leaf carries a key
+% (../prob_common.tex), so that ../checks/verify.py can check them.
+% =====================================================================
+
+\chapter{Probability}
+
+\localtableofcontents
+
+\vspace{3mm}
+\subsection*{Why this chapter?}
+In 1654 a French gambler, the Chevalier de M\'er\'e, asked Blaise Pascal why he kept losing money on a bet he was sure was fair. Pascal wrote to Pierre de Fermat, and in a handful of letters the two of them worked out how to \emph{measure} chance. Their method was simple: list every way the game can go, check that the ways are equally likely, and count. That is still where this chapter starts.
+
+Today the same ideas run weather forecasts, medical tests, insurance premiums and spam filters. You do not need to know any of these contexts for the examination; they are common examples, and every question gives you the information you need.
+
+\begin{question}
+De M\'er\'e's two bets were: (1) at least one six in $4$ throws of one die; (2) at least one double six in $24$ throws of two dice. His argument was that each bet ``should'' win with the same probability, because $\dfrac{4}{6} = \dfrac{24}{36}$. What is wrong with that argument? (The answer is at the end of the chapter.)
+\end{question}
+
+\begin{info}
+\textbf{How to read this chapter.} Every new idea starts with a \textbf{small} experiment in which \textbf{every} outcome is written down: a list, a $6\times 6$ grid, a shaded Venn diagram or a full tree. Look at the picture first, then the formula. In an examination question, draw the same picture before you calculate.
+\end{info}
+
+This chapter uses the counting methods of Chapter~\pncchap\ (Permutations and Combinations) in Sections \chapnum.1 and \chapnum.8. Section \chapnum.6.3 uses the sum to infinity of a geometric series.
+
+\subsection*{The chapter at a glance}
+Come back to this page when you revise. Most questions start with one of these pictures.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\small
+\begin{tabular}{|p{6.3cm}|p{6.3cm}|c|}
+\hline
+\textbf{The question \ldots} & \textbf{Draw or use \ldots} & \textbf{Section} \\ \hline
+has a small number of equally likely outcomes & a list, or a \textbf{grid} (two dice: $6\times 6$) & \chapnum.1, \chapnum.7 \\ \hline
+gives probabilities of $A$, $B$, $A\cap B$, $A\cup B$ & a \textbf{Venn diagram} with one number per region & \chapnum.2, \chapnum.5 \\ \hline
+says ``given that'' & $\Pr(A\given B) = \dfrac{\Pr(A\cap B)}{\Pr(B)}$, or the reduced sample space & \chapnum.3 \\ \hline
+asks ``are $A$ and $B$ independent?'' & compare $\Pr(A\cap B)$ with $\Pr(A)\,\Pr(B)$ & \chapnum.4 \\ \hline
+happens in \textbf{stages} (draws, days, games) & a \textbf{tree diagram} & \chapnum.6 \\ \hline
+gives counts in two categories & a \textbf{two-way table} & \chapnum.7 \\ \hline
+draws, chooses or arranges many objects & \textbf{P\&C}: $\dfrac{\text{number of ways for } A}{\text{total number of ways}}$ & \chapnum.8 \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{The three results in the syllabus} (they are \emph{not} in MF27, so learn them):
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+$\Pr(A') = 1 - \Pr(A)$ & $\Pr(A\cup B) = \Pr(A) + \Pr(B) - \Pr(A\cap B)$ & $\Pr(A\given B) = \dfrac{\Pr(A\cap B)}{\Pr(B)}$ \\ \hline
+\end{tabular}
+\end{center}

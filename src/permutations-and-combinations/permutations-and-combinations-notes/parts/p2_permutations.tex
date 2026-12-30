@@ -1,0 +1,207 @@
+% =====================================================================
+\clearpage
+\section{Permutations}
+% =====================================================================
+A \textbf{permutation} is an \textbf{arrangement}: the \emph{order} matters. ABC and CBA are different permutations of the letters A, B, C.
+
+% ---------------------------------------------------------------------
+\subsection{Arranging \texorpdfstring{$n$}{n} Different Objects: \texorpdfstring{$n!$}{n!}}
+% ---------------------------------------------------------------------
+\begin{question}
+In how many ways can 10 students line up in a row for a photo? Guess before you work it out: about a hundred? a thousand? a million?
+\end{question}
+
+Start with \textbf{3} letters A, B, C in a row. Fill the 1st place, then the 2nd, then the 3rd. The tree lists \textbf{every} arrangement:
+
+\begin{center}
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{forest} pnc, for tree={l sep=9mm, s sep=1.1mm}
+[Start
+  [A [B [C, leafout={\oc{abc}{ABC}}]] [C [B, leafout={\oc{abc}{ACB}}]]]
+  [B [A [C, leafout={\oc{abc}{BAC}}]] [C [A, leafout={\oc{abc}{BCA}}]]]
+  [C [A [B, leafout={\oc{abc}{CAB}}]] [B [A, leafout={\oc{abc}{CBA}}]]]
+]
+\end{forest}\\[1mm]
+{\small\hspace*{8mm}1st \hspace{6mm} 2nd \hspace{6mm} 3rd place}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\slots{3/1st place, 2/2nd place, 1/3rd place}\\[3mm]
+$= 3 \times 2 \times 1 = \ans{abc}{6}$ arrangements.\\[3mm]
+{\small 3 choices for the 1st place; whichever letter is used, \textbf{2} are left for the 2nd place, then \textbf{1} for the 3rd.}
+\end{minipage}
+\end{center}
+
+\begin{definition}{Factorial}
+For a positive integer $n$, \ \ $n! = n \times (n - 1) \times (n - 2) \times \cdots \times 2 \times 1$ \ (read ``$n$ factorial''), \ and \ $0! = 1$.\\[1mm]
+The number of ways to arrange $n$ \textbf{different} objects in a row is $n!$.
+\end{definition}
+For example, $4! = 24$ and $5! = 120$. Factorials grow very fast: the answer to the question above is $10! = \ans{photo10}{3\,628\,800}$. \ (Why is $0! = 1$? Since $n! = n \times (n - 1)!$, we get $1! = 1 \times 0!$, so $0!$ must be $1$.)
+
+
+\begin{theorem}{{$n!$, $\nPr{n}{r}$ and $\nCr{n}{r}$ on the GC (TI-84 Plus CE)}}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}l@{}}
+$n!$: & key in $n$, \ \tikey{math} \tikey{$\blacktriangleleft$} (\textsf{PROB}) \ \textsf{4:!} \ \tikey{enter} & e.g.\ \textsf{10!} gives $3628800$ \\
+$\nPr{n}{r}$: & key in $n$, \ \tikey{math} \tikey{$\blacktriangleleft$} (\textsf{PROB}) \ \textsf{2:nPr}, \ key in $r$, \ \tikey{enter} & e.g.\ \textsf{8 nPr 3} gives $336$ \\
+$\nCr{n}{r}$: & key in $n$, \ \tikey{math} \tikey{$\blacktriangleleft$} (\textsf{PROB}) \ \textsf{3:nCr}, \ key in $r$, \ \tikey{enter} & e.g.\ \textsf{7 nCr 3} gives $35$
+\end{tabular}
+\end{theorem}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+(a) In how many ways can 5 different books be arranged on a shelf?\\[1mm]
+(b) Eight runners finish a race, with no ties. In how many orders can they finish?
+\end{example}
+\solution{
+(a) $5! = \ans{books5}{120}$. \qquad\qquad (b) $8! = \ans{runners8}{40\,320}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+The letters of the word \textsf{MATHS} are arranged in a row.
+\begin{enumerate}[(a)]
+    \item How many different arrangements are there?
+    \item How many of these arrangements end with the letter \textsf{S}?
+\end{enumerate}
+\end{example}
+\solution{
+(a) $5! = \ans{maths}{120}$. \quad (b) S last, then the other 4: \slots[0.75]{4/, 3/, 2/, 1/, 1/S} $= 4! = \ans{mathsS}{24}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Arranging \texorpdfstring{$r$}{r} of \texorpdfstring{$n$}{n} Different Objects: \texorpdfstring{$\nPr{n}{r}$}{nPr}}
+% ---------------------------------------------------------------------
+Often we arrange only \emph{some} of the objects. A class of 4 students, A, B, C and D, elects a \textbf{President} and a \textbf{Secretary}, who must be different people. The grid shows \textbf{every} pair; the diagonal is crossed out because one person cannot hold both posts.
+
+\begin{center}
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\diagbox{P}{S} & \hd{A} & \hd{B} & \hd{C} & \hd{D} \\ \hline
+\hd{A} & \ocx{ps}{AA} & \ocy{ps}{AB} & \ocy{ps}{AC} & \ocy{ps}{AD} \\ \hline
+\hd{B} & \ocy{ps}{BA} & \ocx{ps}{BB} & \ocy{ps}{BC} & \ocy{ps}{BD} \\ \hline
+\hd{C} & \ocy{ps}{CA} & \ocy{ps}{CB} & \ocx{ps}{CC} & \ocy{ps}{CD} \\ \hline
+\hd{D} & \ocy{ps}{DA} & \ocy{ps}{DB} & \ocy{ps}{DC} & \ocx{ps}{DD} \\ \hline
+\end{tabular}\\[1mm]
+{\small (first letter = President, second = Secretary)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\slots{4/President, 3/Secretary}\\[3mm]
+$= 4 \times 3 = \ans{ps}{12}$ \ ordered pairs.\\[3mm]
+{\small $4$ rows with $3$ ticks each. \textsf{AB} (A is President) and \textsf{BA} (B is President) are \textbf{different}: order matters.}
+\end{minipage}
+\end{center}
+
+We stopped after $r = 2$ places, so the product $4 \times 3$ is the start of $4!$ \emph{without} the last part $2 \times 1$:
+\[
+4 \times 3 = \dfrac{4 \times 3 \times 2 \times 1}{2 \times 1} = \dfrac{4!}{2!} .
+\]
+
+\begin{definition}{Permutations \texorpdfstring{$\nPr{n}{r}$}{nPr}}
+The number of ways to arrange $r$ objects chosen from $n$ \textbf{different} objects (each used at most once) is
+\[
+\nPr{n}{r} = n(n - 1)(n - 2)\cdots(n - r + 1) = \dfrac{n!}{(n - r)!}, \qquad 0 \leq r \leq n .
+\]
+\end{definition}
+There are $r$ places to fill: $n$ choices for the 1st, $n - 1$ for the 2nd, and so on. In particular, $\nPr{n}{n} = \dfrac{n!}{0!} = n!$.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Eight runners take part in a race. In how many ways can the gold, silver and bronze medals be awarded (no ties)?
+\end{example}
+\solution{
+\slots[0.85]{8/gold, 7/silver, 6/bronze} \ $= \nPr{8}{3} = \dfrac{8!}{5!} = \ans{medals}{336}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Three-digit numbers are formed from the digits 1, 2, 3, 4, 5, 6, 7, with no digit used more than once.
+\begin{enumerate}[(a)]
+    \item How many such numbers are there?
+    \item How many of them are greater than 500?
+\end{enumerate}
+\end{example}
+\solution{
+(a) $\nPr{7}{3} = 7 \times 6 \times 5 = \ans{three7}{210}$.\\[1mm]
+(b) The first digit must be 5, 6 or 7: \ \slots[0.85]{3/1st digit, 6/2nd, 5/3rd} \ $= \ans{three7b}{90}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Repetition Allowed: \texorpdfstring{$n^r$}{n to the r}}
+% ---------------------------------------------------------------------
+If objects can be \textbf{used again}, every place has all $n$ choices. Compare 2-digit codes made from the digits 1, 2, 3:
+
+\begin{center}
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\textbf{Repetition allowed}\\[2mm]
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\diagbox{1st}{2nd} & \hd{1} & \hd{2} & \hd{3} \\ \hline
+\hd{1} & \oc{rep}{11} & \oc{rep}{12} & \oc{rep}{13} \\ \hline
+\hd{2} & \oc{rep}{21} & \oc{rep}{22} & \oc{rep}{23} \\ \hline
+\hd{3} & \oc{rep}{31} & \oc{rep}{32} & \oc{rep}{33} \\ \hline
+\end{tabular}\\[2mm]
+\slots[0.8]{3/1st, 3/2nd} $= 3^2 = \ans{rep}{9}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\textbf{No repetition}\\[2mm]
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\diagbox{1st}{2nd} & \hd{1} & \hd{2} & \hd{3} \\ \hline
+\hd{1} & \ocx{norep}{11} & \ocy{norep}{12} & \ocy{norep}{13} \\ \hline
+\hd{2} & \ocy{norep}{21} & \ocx{norep}{22} & \ocy{norep}{23} \\ \hline
+\hd{3} & \ocy{norep}{31} & \ocy{norep}{32} & \ocx{norep}{33} \\ \hline
+\end{tabular}\\[2mm]
+\slots[0.8]{3/1st, 2/2nd} $= \nPr{3}{2} = \ans{norep}{6}$
+\end{minipage}
+\end{center}
+
+\begin{theorem}{Arrangements with Repetition}
+The number of ways to arrange $r$ objects in a row, where each object is chosen from $n$ different types and \textbf{repetition is allowed}, is
+\[
+\underbrace{n \times n \times \cdots \times n}_{r \text{ places}} = n^r .
+\]
+\end{theorem}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A bank card PIN has 4 digits, each from 0 to 9.
+\begin{enumerate}[(a)]
+    \item How many PINs are possible?
+    \item How many PINs have no repeated digit?
+    \item How many PINs have at least one repeated digit?
+\end{enumerate}
+\end{example}
+\solution{
+(a) \slots[0.8]{10/, 10/, 10/, 10/} \ $= 10^4 = \ans{pin}{10\,000}$. \qquad
+(b) \slots[0.8]{10/, 9/, 8/, 7/} \ $= \nPr{10}{4} = \ans{pinb}{5040}$.\\[2mm]
+(c) Every PIN has either no repeated digit or at least one, so: \ $10\,000 - 5040 = \ans{pinc}{4960}$ \ (the \textbf{complement} method, Section~\ref{sec:atleast}).
+}
+
+\begin{mistake}
+\textbf{Common mistake:} mixing up $n^r$ and $r^n$. \ Each of 4 students joins one of 3 CCAs. In how many ways can this happen?
+\begin{align*}
+4^3 &= \ans{ccawrong}{64} & &\wrong \quad \text{(this lets each CCA ``choose'' one of the 4 students)} \\
+3 \times 3 \times 3 \times 3 = 3^4 &= \ans{cca}{81} & &\cmark \quad \text{(each \textbf{student} makes a choice from 3 CCAs)}
+\end{align*}
+Ask \emph{who is choosing}: the base is the number of choices, the power is the number of choosers.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Three different letters are to be posted, and there are 5 post boxes. Each letter can go into any post box. In how many ways can the letters be posted?
+\end{example}
+\solution{
+Each letter has 5 choices: \ \slots[0.8]{5/1st letter, 5/2nd letter, 5/3rd letter} \ $= 5^3 = \ans{post}{125}$.
+}

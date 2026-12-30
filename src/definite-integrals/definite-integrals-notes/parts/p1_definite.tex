@@ -1,0 +1,319 @@
+% =====================================================================
+\clearpage
+\section{The Definite Integral}
+% =====================================================================
+Every area and volume in this chapter is a definite integral. We first make sure we can evaluate one, then see \emph{why} it measures area.
+
+% ---------------------------------------------------------------------
+\subsection{Evaluating Definite Integrals}
+% ---------------------------------------------------------------------
+An indefinite integral $\displaystyle\int f(x)\,dx$ is a \emph{function} (plus $C$). A definite integral $\displaystyle\int_a^b f(x)\,dx$ is a \emph{number}: $a$ is the \textbf{lower limit} and $b$ is the \textbf{upper limit}.
+
+\begin{definition}{Definite Integral}
+If $F'(x) = f(x)$ (that is, $F$ is an integral of $f$), then
+\[
+\int_a^b f(x)\,dx = \Big[\,F(x)\,\Big]_a^b = F(b) - F(a).
+\]
+\end{definition}
+
+There is no $+\,C$: it would cancel, since $\big(F(b) + C\big) - \big(F(a) + C\big) = F(b) - F(a)$.
+
+\begin{theorem}{Properties of Definite Integrals}
+\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{@{}l@{}}
+1.\ \ $\displaystyle\int_a^a f(x)\,dx = 0$ \\
+2.\ \ $\displaystyle\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$ \ \ (swapping the limits changes the sign) \\
+3.\ \ $\displaystyle\int_a^b f(x)\,dx + \int_b^c f(x)\,dx = \int_a^c f(x)\,dx$ \ \ (we can split an integral at any point $b$) \\
+4.\ \ $\displaystyle\int_a^b k\,f(x)\,dx = k\int_a^b f(x)\,dx$, \ where $k$ is a constant
+\end{tabular}
+\end{theorem}
+
+\begin{example}
+Find the exact value of each integral.
+\begin{parts}
+    \item $\displaystyle\int_1^4 \left(3\sqrt{x} - \dfrac{2}{x^2}\right) dx$ \mk{3}
+    \item $\displaystyle\int_0^{\pi/6} \cos 3x\,dx$ \mk{2}
+    \item $\displaystyle\int_0^1 \dfrac{2x}{x^2 + 1}\,dx$ \mk{2}
+\end{parts}
+\end{example}
+\solution{
+\begin{tabular}{@{}l@{\ \ }l@{}}
+(a) & $\displaystyle\int_1^4 \left(3x^{\frac{1}{2}} - 2x^{-2}\right) dx = \Big[\,2x^{\frac{3}{2}} + \dfrac{2}{x}\,\Big]_1^4 = \left(16 + \dfrac{1}{2}\right) - (2 + 2) = \dfrac{25}{2}$ \\[6mm]
+(b) & $\displaystyle\int_0^{\pi/6} \cos 3x\,dx = \Big[\,\dfrac{1}{3}\sin 3x\,\Big]_0^{\pi/6} = \dfrac{1}{3}\sin\dfrac{\pi}{2} - 0 = \dfrac{1}{3}$ \\[6mm]
+(c) & $\displaystyle\int_0^1 \dfrac{2x}{x^2 + 1}\,dx = \Big[\,\ln\left(x^2 + 1\right)\Big]_0^1 = \ln 2 - \ln 1 = \ln 2$
+\end{tabular}
+}
+
+\begin{example}
+Use the substitution $x = \sin\theta$ to find the exact value of $\displaystyle\int_0^{\frac{1}{2}} \sqrt{1 - x^2}\,dx$. \mk{5}
+\end{example}
+\solution{
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\quad}l@{}}
+\step{1} & $x = \sin\theta \ \Rightarrow\ \sqrt{1 - x^2} = \sqrt{1 - \sin^2\theta} = \cos\theta$ \\
+\step{2} & $\dfrac{dx}{d\theta} = \cos\theta \ \Rightarrow\ dx = \cos\theta\,d\theta$ \\
+\step{3} & $x = 0 \ \Rightarrow\ \theta = 0, \qquad x = \dfrac{1}{2} \ \Rightarrow\ \theta = \dfrac{\pi}{6}$
+\end{tabular}
+\begin{align*}
+\int_0^{\frac{1}{2}} \sqrt{1 - x^2}\,dx &= \int_0^{\frac{\pi}{6}} \cos\theta\,\cos\theta\,d\theta = \int_0^{\frac{\pi}{6}} \cos^2\theta\,d\theta \\
+&= \dfrac{1}{2}\int_0^{\frac{\pi}{6}} \left(1 + \cos 2\theta\right) d\theta = \dfrac{1}{2}\Big[\,\theta + \dfrac{1}{2}\sin 2\theta\,\Big]_0^{\frac{\pi}{6}} \\
+&= \dfrac{1}{2}\left(\dfrac{\pi}{6} + \dfrac{\sqrt{3}}{4}\right) = \dfrac{\pi}{12} + \dfrac{\sqrt{3}}{8}
+\end{align*}
+}
+
+The question always gives the substitution. The three steps are the same every time: \textbf{substitute} for $x$, \textbf{replace} $dx$, and \textbf{change the limits}, so you never need to go back to $x$.
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Definite Integral as a Limit of a Sum}
+% ---------------------------------------------------------------------
+\begin{definition}{The Definite Integral as a Limit of a Sum}
+If $f(x) \geq 0$ for $a \leq x \leq b$, the area under $y = f(x)$ from $x = a$ to $x = b$ is
+\[
+\int_a^b f(x)\,dx \;=\; \lim_{n \to \infty} \sum_{r=1}^{n} f(x_r)\,\delta x, \qquad \delta x = \dfrac{b - a}{n},
+\]
+where $f(x_r)\,\delta x$ is the area of the $r$th rectangle. (The sign $\int$ is a stretched S, for ``sum''.)
+\end{definition}
+
+Split $[a, b]$ into $n$ strips of equal width and replace each strip by a rectangle. Rectangles that stay \emph{under} the curve give a total that is too small, the \textbf{lower sum} $L_n$. Rectangles that reach \emph{over} the curve give a total that is too big, the \textbf{upper sum} $U_n$.
+
+\chgremoved{Removed Example 10.1.3 question (statement, sum of r^2 hint, parts (a) to (g) with marks). Later examples in 10.1 renumbered: 10.1.4 is now 10.1.3.}{removed here: Example 10.1.3 question}
+
+% [limitsum] rectangle diagrams for the limit-of-a-sum pages
+% \limrects{N}{0 = lower, 1 = upper}{colour}{tick labels}
+\newcommand{\limrectsW}{9cm}\newcommand{\limrectsH}{7.2cm}% size (the page-4 overview is smaller)
+\newcommand{\limrects}[4]{%
+\begin{tikzpicture}
+\begin{axis}[sketch, width=\limrectsW, height=\limrectsH, xmin=-0.1, xmax=1.3, ymin=-0.1, ymax=1.3]
+  \pgfmathtruncatemacro{\lastk}{#1 - 1}
+  \foreach \k in {0,...,\lastk} {
+    \edef\temp{\noexpand\filldraw[fill=#3!12, draw=#3!80!black, thin] (axis cs:{\k/#1},0) rectangle (axis cs:{(\k+1)/#1},{((\k+#2)/#1)^2});}
+    \temp
+  }
+  \addplot[black, thick, smooth, samples=80, domain=0:1.1] {x^2};
+  \draw[dashed] (axis cs:1,0) -- (axis cs:1,1);
+  #4
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:1.1,1.21) {$y = x^2$};
+\end{axis}
+\end{tikzpicture}}
+\newcommand{\limticksfive}{%
+  \foreach \k in {1,...,4} {\edef\temp{\noexpand\node[below, font=\noexpand\scriptsize] at (axis cs:{\k/5},0) {$\noexpand\dfrac{\k}{5}$};}\temp}
+  \node[below, font=\scriptsize] at (axis cs:1,-0.01) {$1$};}
+\newcommand{\limticksten}{%
+  \foreach \k in {1,...,9} {\edef\temp{\noexpand\node[below, font=\noexpand\scriptsize] at (axis cs:{\k/10},0) {$\noexpand\dfrac{\k}{10}$};}\temp}
+  \node[below, font=\scriptsize] at (axis cs:1,-0.01) {$1$};}
+% \limrectsn{0 = lower, 1 = upper}{colour}{height label}: n rectangles (8 drawn),
+% drawn with an ellipsis: 7 strips, the third-last left empty with ... in its place; ticks 1/n..4/n, (n-2)/n, (n-1)/n, n/n (Sat: rth-rectangle label, height label, arrow and the (r-1)/n, r/n ticks removed; #3 kept but unused)
+\newcommand{\limrectsnW}{9cm}\newcommand{\limrectsnH}{7.2cm}% size (smaller on the upper-sum page so it fits on one page)
+\newcommand{\limrectsn}[3]{%
+\begin{tikzpicture}
+\begin{axis}[sketch, width=\limrectsnW, height=\limrectsnH, xmin=-0.1, xmax=1.3, ymin=-0.1, ymax=1.3]
+  % 7 strips of width 1/7; the third-last strip (4/7 to 5/7) is left empty with '...' in its place
+  \foreach \xl in {0, 1/7, 2/7, 3/7, 5/7, 6/7} {
+    \edef\temp{\noexpand\filldraw[fill=#2!12, draw=#2!80!black, thin] (axis cs:{\xl},0) rectangle (axis cs:{\xl+1/7},{(\xl+#1/7)^2});}
+    \temp
+  }
+  \addplot[black, thick, smooth, samples=80, domain=0:1.1] {x^2};
+  \draw[dashed] (axis cs:1,0) -- (axis cs:1,1);
+  \node[font=\large] at (axis cs:{9/14},{0.5*(4/7+#1/7)^2 + 0.03}) {$\cdots$};
+  % every drawn rectangle edge labelled, '...' under the gap (rule 15 Oct 2026); n/n at the right end
+  \node[below, font=\scriptsize] at (axis cs:{1/7},0) {$\dfrac{1}{n}$};
+  \node[below, font=\scriptsize] at (axis cs:{2/7},0) {$\dfrac{2}{n}$};
+  \node[below, font=\scriptsize] at (axis cs:{3/7},0) {$\dfrac{3}{n}$};
+  \node[below, font=\scriptsize] at (axis cs:{4/7},0) {$\dfrac{4}{n}$};
+  \node[below, font=\scriptsize] at (axis cs:{9/14},-0.02) {$\cdots$};
+  \node[below, font=\scriptsize] at (axis cs:{5/7},0) {$\dfrac{n\!-\!2}{n}$};
+  \node[below, font=\scriptsize] at (axis cs:{6/7},0) {$\dfrac{n\!-\!1}{n}$};
+  \node[below, font=\scriptsize] at (axis cs:1,0) {$\dfrac{n}{n}$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:1.1,1.21) {$y = x^2$};
+\end{axis}
+\end{tikzpicture}}
+
+\begin{chgblock}{New simple 5-rectangle illustration (quick overview). p.4 and p.6 combined: graph now beside the working (6 cm wide, was 7 cm) so the 10-rectangle working fits on the same page.}
+\noindent\begin{minipage}[c]{0.42\textwidth}
+\centering
+{\renewcommand\limrectsW{6cm}\renewcommand\limrectsH{4.9cm}\limrects{5}{0}{blue}{\limticksfive}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+For example, let $R$ be the region under $y = x^2$ from $x = 0$ to $x = 1$. With $5$ lower rectangles, each of width $\dfrac{1}{5}$:
+\begin{align*}
+\text{Area of } R &\approx \dfrac{1}{5}\left(\dfrac{0}{5}\right)^2 + \dfrac{1}{5}\left(\dfrac{1}{5}\right)^2 + \dfrac{1}{5}\left(\dfrac{2}{5}\right)^2 \\
+&\qquad + \dfrac{1}{5}\left(\dfrac{3}{5}\right)^2 + \dfrac{1}{5}\left(\dfrac{4}{5}\right)^2 \\
+&= \dfrac{30}{125} \\
+&= \dfrac{6}{25}
+\end{align*}
+\end{minipage}
+\end{chgblock}
+
+% [Sat] 'Lower Sum with 5 Rectangles' page removed (duplicated the page-4 example); source in parts/_removed/lower_sum_5_rectangles_page.tex
+\chgremoved{Removed: Lower sum with 5 rectangles (duplicated the p.4 example). Source kept in parts/_removed/lower_sum_5_rectangles_page.tex.}{removed here: Lower sum with 5 rectangles page}
+
+% ---------------------------------------------------------------------
+\medskip
+\begin{chgblock}{p.4 and p.6 combined: the 10-rectangle working now follows the 5-rectangle example on the same page (no page break, no 10-rectangle diagram). Part labels converted to headings: was part (b) of the removed Example 10.1.3; label and marks removed, working unchanged and now shown as worked text in the student copy too. Earlier change: New: lower sum with 10 rectangles, on its own page with its own diagram. Sum of base x height terms written out before simplifying. Equations aligned on =, one per line.}
+\subsubsection{Lower Sum with 10 Rectangles}
+\chg{New lead-in (the Lower sum with 5 rectangles page was removed)}{With thinner rectangles:} use $10$ lower rectangles, each with base $\dfrac{1}{10}$. The heights are the $y$-values at $x = 0, \dfrac{1}{10}, \dfrac{2}{10}, \ldots, \dfrac{9}{10}$.
+\chgremoved{Removed 10-rectangle diagram (working kept); the old diagram code is noted in parts/_removed/lower_sum_5_rectangles_page.tex.}{removed here: 10-rectangle diagram}
+
+\begin{align*}
+L_{10} &= \dfrac{1}{10} \times 0^2 + \dfrac{1}{10} \times \left(\dfrac{1}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{2}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{3}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{4}{10}\right)^2 \\
+&\qquad + \dfrac{1}{10} \times \left(\dfrac{5}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{6}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{7}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{8}{10}\right)^2 + \dfrac{1}{10} \times \left(\dfrac{9}{10}\right)^2 \\
+&= \dfrac{0}{1000} + \dfrac{1}{1000} + \dfrac{4}{1000} + \dfrac{9}{1000} + \dfrac{16}{1000} + \dfrac{25}{1000} + \dfrac{36}{1000} + \dfrac{49}{1000} + \dfrac{64}{1000} + \dfrac{81}{1000} \\
+&= \dfrac{285}{1000} \\
+&= 0.285
+\end{align*}
+Still an underestimate, but closer to $\dfrac{1}{3}$ than \chg{Reference fixed: the 5-rectangle value now points to the example above (the L5 page was removed)}{the $5$-rectangle estimate $\dfrac{6}{25} = 0.24$ above}: thinner rectangles leave less of the region uncovered.
+
+\end{chgblock}
+
+% ---------------------------------------------------------------------
+\clearpage
+\begin{chgblock}{Part labels converted to headings: was part (c) of the removed Example 10.1.3; label and marks removed, working unchanged and now shown as worked text in the student copy too. Earlier change: New: lower sum with n rectangles, on its own page with its own diagram (rth rectangle: width 1/n, height ((r-1)/n)^2). Sum written term by term first, then 1/n^3 factored out, sum of r^2 formula, simplify, limit 1/3. Equations aligned on =, one per line.}
+\subsubsection{Lower Sum with $n$ Rectangles}
+\begin{chgblock}{Rule 15 Oct 2026: no general r-th rectangle; the heights are listed (first three, ..., last) and the sum below is written out term by term.}
+Each rectangle has width $\dfrac{1}{n}$ and takes its height at the \textbf{left} end of its base, so the heights are
+\[ \left(\dfrac{0}{n}\right)^2,\ \left(\dfrac{1}{n}\right)^2,\ \left(\dfrac{2}{n}\right)^2,\ \ldots,\ \left(\dfrac{n - 1}{n}\right)^2. \]
+\end{chgblock}
+We use $\displaystyle\sum_{r=1}^{n} r^2 = \dfrac{1}{6}n(n + 1)(2n + 1)$ (a standard result).
+\begin{center}
+\chg{Removed r-th labels: r-th rectangle width label, height label and arrow (and the darker r-th rectangle). Removed (r-1)/n and r/n tick labels. Every drawn rectangle labelled; n/n at the end (ticks 1/n, 2/n, 3/n, 4/n, then (n-2)/n, (n-1)/n, n/n; none under the gap). Rectangles shown with ellipsis. Third-last rectangle replaced by ... (gap near the end of the row, then the last 2 rectangles).}{\limrectsn{0}{blue}{$\left(\dfrac{r - 1}{n}\right)^2$}}
+\end{center}
+
+\begin{align*}
+L_n &= \dfrac{1}{n} \times \left(\dfrac{0}{n}\right)^2 + \dfrac{1}{n} \times \left(\dfrac{1}{n}\right)^2 + \dfrac{1}{n} \times \left(\dfrac{2}{n}\right)^2 + \cdots + \dfrac{1}{n} \times \left(\dfrac{n - 1}{n}\right)^2 \\
+&= \dfrac{0^2}{n^3} + \dfrac{1^2}{n^3} + \dfrac{2^2}{n^3} + \cdots + \dfrac{(n - 1)^2}{n^3} \\
+&= \dfrac{1}{n^3}\left[1^2 + 2^2 + \cdots + (n - 1)^2\right] \\
+&= \dfrac{1}{n^3}\sum_{r=1}^{n - 1} r^2 \\
+&= \dfrac{1}{n^3} \times \dfrac{1}{6}(n - 1)n(2n - 1) \qquad \text{(formula with $n$ replaced by $n - 1$)} \\
+&= \dfrac{(n - 1)(2n - 1)}{6n^2}
+\end{align*}
+\chgremoved{Removed n = 5 check}{removed here: check with $n = 5$}
+\begin{chgblock}{Limit: expand numerator, divide by n^2 (was: factorised as (1/6)(1 - 1/n)(2 - 1/n))}
+\begin{align*}
+L_n &= \dfrac{(n - 1)(2n - 1)}{6n^2} \\
+&= \dfrac{2n^2 - 3n + 1}{6n^2} \\
+&= \dfrac{2 - \dfrac{3}{n} + \dfrac{1}{n^2}}{6} \qquad \text{(dividing top and bottom by $n^2$)}
+\end{align*}
+As $n \to \infty$, $\dfrac{3}{n} \to 0$ and $\dfrac{1}{n^2} \to 0$, so
+\begin{align*}
+\lim_{n \to \infty} L_n &= \dfrac{2}{6} \\
+&= \dfrac{1}{3}
+\end{align*}
+\end{chgblock}
+
+\end{chgblock}
+
+% ---------------------------------------------------------------------
+\clearpage
+\ifnum\reviewcopy=1
+\begin{chgblock}{Removed: upper sum with 5 and with 10 rectangles (the two pages after the lower sum with n rectangles). Source kept in parts/_removed/upper_sum_5_and_10_pages.tex.}
+\textbf{Removed: upper sum with 5 and with 10 rectangles.} (Placeholder in the review copy only.)
+\end{chgblock}
+\fi
+\begin{chgblock}{Part labels converted to headings: was parts (f) and (g) of the removed Example 10.1.3; label and marks removed, working unchanged and now shown as worked text in the student copy too. Earlier change: New: upper sum with n rectangles, on its own page with its own diagram (rth rectangle: width 1/n, height (r/n)^2). Sum written term by term first, then 1/n^3 factored out, sum of r^2 formula, simplify, limit 1/3; then the exact area by integration. Equations aligned on =, one per line.}
+\subsubsection{Upper Sum with $n$ Rectangles}
+\chg{New lead-in sentence (the upper sum with 5 and 10 rectangles pages were removed)}{Similarly, using $n$ \textbf{upper} rectangles:} each rectangle reaches the curve at the \textbf{right} end of its base, so it reaches over the curve.
+\begin{chgblock}{Rule 15 Oct 2026: no general r-th rectangle; the heights are listed (first three, ..., last) and the sum below is written out term by term.}
+Each rectangle has width $\dfrac{1}{n}$ and takes its height at the \textbf{right} end of its base, so the heights are
+\[ \left(\dfrac{1}{n}\right)^2,\ \left(\dfrac{2}{n}\right)^2,\ \left(\dfrac{3}{n}\right)^2,\ \ldots,\ \left(\dfrac{n}{n}\right)^2. \]
+\end{chgblock}
+\begin{center}
+\chg{Removed r-th labels: r-th rectangle width label, height label and arrow (and the darker r-th rectangle). Removed (r-1)/n and r/n tick labels. Every drawn rectangle labelled; n/n at the end (ticks 1/n, 2/n, 3/n, 4/n, then (n-2)/n, (n-1)/n, n/n; none under the gap). Rectangles shown with ellipsis. Third-last rectangle replaced by ... (gap near the end of the row, then the last 2 rectangles). Diagram made smaller (8.4 cm wide, was 9 cm) so the page no longer spills onto a near-empty page.}{{\renewcommand\limrectsnW{8.4cm}\renewcommand\limrectsnH{6.2cm}\limrectsn{1}{red}{$\left(\dfrac{r}{n}\right)^2$}}}
+\end{center}
+
+\begin{align*}
+U_n &= \dfrac{1}{n} \times \left(\dfrac{1}{n}\right)^2 + \dfrac{1}{n} \times \left(\dfrac{2}{n}\right)^2 + \dfrac{1}{n} \times \left(\dfrac{3}{n}\right)^2 + \cdots + \dfrac{1}{n} \times \left(\dfrac{n}{n}\right)^2 \\
+&= \dfrac{1^2}{n^3} + \dfrac{2^2}{n^3} + \dfrac{3^2}{n^3} + \cdots + \dfrac{n^2}{n^3} \\
+&= \dfrac{1}{n^3}\left[1^2 + 2^2 + \cdots + n^2\right] \\
+&= \dfrac{1}{n^3}\sum_{r=1}^{n} r^2 \\
+&= \dfrac{1}{n^3} \times \dfrac{1}{6}n(n + 1)(2n + 1) \\
+&= \dfrac{(n + 1)(2n + 1)}{6n^2}
+\end{align*}
+\chgremoved{Removed n = 5 check (the upper-sum page had the identical check, removed too)}{removed here: check with $n = 5$}
+\begin{chgblock}{Limit: expand numerator, divide by n^2 (was: factorised as (1/6)(1 + 1/n)(2 + 1/n))}
+\begin{align*}
+U_n &= \dfrac{(n + 1)(2n + 1)}{6n^2} \\
+&= \dfrac{2n^2 + 3n + 1}{6n^2} \\
+&= \dfrac{2 + \dfrac{3}{n} + \dfrac{1}{n^2}}{6} \qquad \text{(dividing top and bottom by $n^2$)}
+\end{align*}
+As $n \to \infty$, $\dfrac{3}{n} \to 0$ and $\dfrac{1}{n^2} \to 0$, so
+\begin{align*}
+\lim_{n \to \infty} U_n &= \dfrac{2}{6} \\
+&= \dfrac{1}{3}
+\end{align*}
+\end{chgblock}
+\chgremoved{Removed: page on the error R (the 'The Exact Area' block that spilled onto p.9: L_n < area of R < U_n, therefore area = 1/3, and the 'By integration' working). Replaced by the one-line conclusion below. Source in parts/_removed/exact_area_page.tex.}{removed here: The Exact Area page}
+\medskip
+\chg{New one-line conclusion (replaces the removed exact-area page)}{$\therefore\ \displaystyle\lim_{n \to \infty} L_n = \lim_{n \to \infty} U_n = \dfrac{1}{3} = \int_0^1 x^2\,dx$, the exact area of $R$.}
+
+\end{chgblock}
+
+\chgremoved{Removed: What happens as n increases? (paragraph, table of L_n and U_n for n = 5, 10, 100, 1000, and the closing paragraph about the GC and the worksheet). Source kept in parts/_removed/what_happens_as_n_increases.tex.}{removed here: What happens as $n$ increases?}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Using the GC to Evaluate Definite Integrals}
+% ---------------------------------------------------------------------
+\begin{question}
+Try to find $\displaystyle\int e^{-x^2}\,dx$ using every technique you know. What goes wrong?
+\end{question}
+
+Some integrals, like $\int e^{-x^2}\,dx$, cannot be written in terms of the functions we know, so we cannot evaluate them exactly by hand. The GC adds up very thin strips for us (as in Section 10.1.2) and gives an accurate decimal value.
+
+\textbf{Definite integrals on the GC (TI-84 Plus CE).}
+\begin{enumerate}
+    \item \textbf{From the home screen:} press \gckey{MATH} and choose \gc{9:fnInt(}. Fill in the template with the lower limit, the upper limit, the function and the variable, then press \gckey{ENTER}.
+    \begin{chgblock}{Removed GC screen image; replaced with text description. GC screen description reworded (Sat): no longer says 'the filled-in template'.}
+    The screen shows \ \gcint{0}{2}{e\textasciicircum(-X²)}{X} \ and, below it at the right end of the screen, the value \gc{.8820813908}.
+    \end{chgblock}
+    \item \textbf{From a graph:} enter the function in \gckey{Y=} and graph it. Press \gckey{2nd} \gckey{TRACE} (\gc{CALC}) and choose \gc{7:∫f(x)dx}. Key in the lower limit and the upper limit. The GC shades the region and shows the value.
+\end{enumerate}
+
+\begin{example}
+Use your GC to evaluate each integral, giving your answers correct to 3 significant figures.
+\begin{parts}
+    \item $\displaystyle\int_0^2 e^{-x^2}\,dx$ \mk{1}
+    \item $\displaystyle\int_0^2 \sqrt{1 + x^3}\,dx$ \mk{1}
+\end{parts}
+\end{example}
+\solution{
+\begin{tabular}{@{}l@{\ \ }l@{}}
+(a) & Using GC, \ $\displaystyle\int_0^2 e^{-x^2}\,dx = 0.88208\ldots \approx 0.882$ \\[4mm]
+(b) & Using GC, \ $\displaystyle\int_0^2 \sqrt{1 + x^3}\,dx = 3.2413\ldots \approx 3.24$
+\end{tabular}
+}
+
+\begin{minipage}[c]{0.46\textwidth}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.2cm, height=4.8cm, xmin=-0.3, xmax=2.6, ymin=-0.2, ymax=1.35]
+  \addplot[curve, name path=f, domain=0:2.4] {exp(-x^2)};
+  \path[name path=ax] (axis cs:0,0) -- (axis cs:2,0);
+  \addplot[fill=black!18, draw=none] fill between[of=f and ax, soft clip={domain=0:2}];
+  \addplot[curve, domain=0:2.4] {exp(-x^2)};
+  \draw[thin] (axis cs:2,0) -- (axis cs:2,{exp(-4)});
+  \node[below] at (axis cs:2,0) {$2$};
+  \node[left] at (axis cs:0,1) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[above right] at (axis cs:0.75,0.6) {$y = e^{-x^2}$};
+  \node at (axis cs:0.45,0.35) {$0.882$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize The value in (a) is the shaded area.}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\textwidth}
+\begin{caution}[before skip=0mm, after skip=3mm]
+\begin{itemize}
+    \item If the question does \textbf{not} ask for an exact value, you may use \gc{fnInt} on the GC directly for the answer.
+    \item If it asks for an \textbf{exact} value, or says ``show that'', integrate by hand. The GC is then only a check.
+    \item Use \gc{RADIAN} mode (\gckey{MODE}) when the integrand has $\sin$, $\cos$ or $\tan$.
+\end{itemize}
+\end{caution}
+\begin{info}[before skip=0mm, after skip=0mm]
+In this way, we can always use the GC to check the exact value of our answer: evaluate the integral with \gc{fnInt} and compare it with the decimal value of your exact answer.
+\end{info}
+\end{minipage}

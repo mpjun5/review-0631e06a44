@@ -1,0 +1,175 @@
+% =====================================================================
+% [V3 R2] Item 13: out-of-syllabus section at the end of the chapter.
+% Every page from here on has a grey line in the left margin (\oosmargin,
+% defined in preamble_build.tex) and "Out of syllabus" in the header.
+% =====================================================================
+\clearpage
+\oosmargin
+\rhead{\textcolor{gray}{\textbf{Out of syllabus}}\quad Chapter \thechapter: \leftmark}
+\section{Beyond the Syllabus}
+% =====================================================================
+\oosnote
+
+% ---------------------------------------------------------------------
+\subsection{Other Types of Differential Equations}
+% ---------------------------------------------------------------------
+The DEs in H2 Mathematics are \textbf{ordinary} differential equations (ODEs): the unknown is a function of \emph{one} variable, such as $y = f(x)$. In mathematics there are many other types of DEs. For example, in a \textbf{partial} differential equation (PDE) the unknown depends on \emph{several} variables, such as $u = f(x, t)$, the temperature $u$ at position $x$ and time $t$ along a metal rod. Its derivatives are partial derivatives such as $\dfrac{\partial u}{\partial t}$ (differentiate with respect to $t$, keeping $x$ fixed).
+
+DEs are used everywhere. Some examples of each type:
+% [V3 R4] compact 3 x 3 grid so 'Other Types' fits on one page (same DEs, same figures; figures at one common size)
+\par\smallskip\noindent
+\begin{tabular}{@{}p{0.325\textwidth}@{\hspace{0.0125\textwidth}}p{0.325\textwidth}@{\hspace{0.0125\textwidth}}p{0.325\textwidth}@{}}
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{PDE: heat equation}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{\partial u}{\partial t} = \kappa\,\dfrac{\partial^{2} u}{\partial x^{2}}$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_heat.pdf}\\[-0.5mm]
+{\tiny Sample solution $u = e^{-\pi^2 t}\sin \pi x$ ($\kappa = 1$).\par}
+\end{minipage} &
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{PDE: wave equation}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{\partial^{2} u}{\partial t^{2}} = c^{2}\,\dfrac{\partial^{2} u}{\partial x^{2}}$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_wave.pdf}\\[-0.5mm]
+{\tiny Sample solution $u = \sin \pi x\cos \pi t$ ($c = 1$).\par}
+\end{minipage} &
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{PDE: Black--Scholes}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{\partial V}{\partial t} + \dfrac{1}{2}\sigma^{2}S^{2}\dfrac{\partial^{2} V}{\partial S^{2}} + rS\dfrac{\partial V}{\partial S} - rV = 0$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_bs.pdf}\\[-0.5mm]
+{\tiny Call option price $V(S, t)$ ($K = 100$, $r = 0.05$, $\sigma = 0.2$, $T = 1$).\par}
+\end{minipage} \\[2mm]
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{PDE: Schr\"odinger}\\[1.5mm]
+{\scriptsize$\displaystyle i\hbar\,\dfrac{\partial \Psi}{\partial t} = -\dfrac{\hbar^{2}}{2m}\,\dfrac{\partial^{2} \Psi}{\partial x^{2}} + V(x)\,\Psi$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_schrodinger.pdf}\\[-0.5mm]
+{\tiny $|\Psi|^2$ for a free wave packet ($V = 0$, $\hbar = m = 1$).\par}
+\end{minipage} &
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{Nonlinear ODE: pendulum}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{d^{2}\theta}{dt^{2}} + \dfrac{g}{L}\sin\theta = 0$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_pendulum.pdf}\\[-0.5mm]
+{\tiny Family of swings released from rest ($g/L = 1$); highlighted: $\theta(0) = 1$, $\theta'(0) = 0$.\par}
+\end{minipage} &
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{ODE system: predator--prey}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{dx}{dt} = ax - bxy, \qquad \dfrac{dy}{dt} = -cy + dxy$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_predator.pdf}\\[-0.5mm]
+{\tiny Family of orbits ($a = 1$, $b = 0.5$, $c = 0.75$, $d = 0.25$); highlighted: $x(0) = 1.5$, $y(0) = 2$.\par}
+\end{minipage} \\[2mm]
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{Linear ODE (const.\ coeffs)}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{d^{2}y}{dx^{2}} + 2\dfrac{dy}{dx} - 3y = 0$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_linear.pdf}\\[-0.5mm]
+{\tiny Family $y = Ae^{x} + Be^{-3x}$; highlighted: $y(0) = 2$, $y'(0) = -2$ ($A = B = 1$).\par}
+\end{minipage} &
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{Delay DE}\\[1.5mm]
+{\scriptsize$\displaystyle \dfrac{dy}{dt} = -y(t - 1)$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_delay.pdf}\\[-0.5mm]
+{\tiny Family with constant histories; highlighted: $y = 1$ for $-1 \leq t \leq 0$.\par}
+\end{minipage} &
+\begin{minipage}[t]{\linewidth}\centering
+\textbf{Stochastic DE} (noise $dW$)\\[1.5mm]
+{\scriptsize$\displaystyle dX = \mu X\,dt + \sigma X\,dW$}\\[1.5mm]
+\includegraphics[width=0.92\linewidth,height=3.3cm,keepaspectratio]{figs/beyond_stochastic.pdf}\\[-0.5mm]
+{\tiny Sample paths ($\mu = 0.1$, $\sigma = 0.3$); highlighted: one path with $X(0) = 1$; dashed: $e^{\mu t}$.\par}
+\end{minipage} \\[2mm]
+\end{tabular}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Linear DEs with Constant Coefficients}
+% ---------------------------------------------------------------------
+\begin{question}
+For $\dfrac{dy}{dx} = 3y$ the answer is $y = Ae^{3x}$. What happens if we try $y = e^{\lambda x}$ in a DE such as $\dfrac{d^{2}y}{dx^{2}} + 2\dfrac{dy}{dx} - 3y = 0$?
+\end{question}
+
+Every derivative of $e^{\lambda x}$ is a multiple of $e^{\lambda x}$: $y' = \lambda e^{\lambda x}$, $y'' = \lambda^{2}e^{\lambda x}$. Substituting gives $\left(\lambda^{2} + 2\lambda - 3\right)e^{\lambda x} = 0$. Since $e^{\lambda x} \neq 0$, we need $\lambda^{2} + 2\lambda - 3 = 0$, a quadratic equation.
+
+\begin{theorem}{Linear Homogeneous DEs with Constant Coefficients}
+The $n$th-order DE
+\[
+a_n\,y^{(n)} + a_{n-1}\,y^{(n-1)} + \cdots + a_1\,y' + a_0\,y = 0, \qquad a_0, \ldots, a_n \text{ constants},\ a_n \neq 0,
+\]
+has \textbf{characteristic} (auxiliary) \textbf{equation}
+\[
+a_n\lambda^{n} + a_{n-1}\lambda^{n-1} + \cdots + a_1\lambda + a_0 = 0 .
+\]
+If its roots $\lambda_1, \lambda_2, \ldots, \lambda_n$ are real and distinct, the general solution is
+\[
+y = C_1e^{\lambda_1x} + C_2e^{\lambda_2x} + \cdots + C_ne^{\lambda_nx} .
+\]
+\end{theorem}
+
+\begin{itemize}
+    \item \textbf{Repeated root} $\lambda$ (twice): the two terms are $(C_1 + C_2x)e^{\lambda x}$.
+    \item \textbf{Complex roots} $\alpha \pm \beta i$: the two terms are $e^{\alpha x}\left(C_1\cos\beta x + C_2\sin\beta x\right)$. \ (This explains $y = A\sin x + B\cos x$ in the table of Section 11.1.1: there $\lambda^2 + 1 = 0$, so $\lambda = \pm i$.)
+\end{itemize}
+
+% [V3 R4] old Example 11.6.1 (y'' + 2y' - 3y = 0, y(0) = 2, y'(0) = -2) removed; source in backup-r4/removed_ex_11_6_1.tex
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Find the general solution of $\dfrac{d^{3}y}{dx^{3}} - 2\dfrac{d^{2}y}{dx^{2}} - \dfrac{dy}{dx} + 2y = 0$.
+\end{example}
+\solution{
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\lambda^{3} - 2\lambda^{2} - \lambda + 2 &=& 0 \\[2.4ex]
+\lambda^{2}(\lambda - 2) - (\lambda - 2) &=& 0 \\[2.4ex]
+\left(\lambda^{2} - 1\right)(\lambda - 2) &=& 0 \\[2.4ex]
+(\lambda - 1)(\lambda + 1)(\lambda - 2) &=& 0 \\[2.4ex]
+\lambda &=& 1, \ -1, \ 2 \\[2.4ex]
+\therefore\ y &=& Ae^{x} + Be^{-x} + Ce^{2x}
+\end{array}
+\]
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Why It Works: Matrices and Eigenvectors}
+% ---------------------------------------------------------------------
+Here is a proof of the theorem for distinct roots, using matrices (eigenvalues, eigenvectors and diagonalisation). Divide the DE by $a_n$, so that we may take $a_n = 1$:
+\[
+y^{(n)} = -a_0\,y - a_1\,y' - \cdots - a_{n-1}\,y^{(n-1)} .
+\]
+
+\textbf{Step 1: one $n$th-order DE becomes $n$ first-order DEs.} Put $Y = \left(y,\ y',\ \ldots,\ y^{(n-1)}\right)^{T}$. Then $Y' = AY$, where $A$ is the \textbf{companion matrix}
+\[
+A = \begin{pmatrix}
+0 & 1 & 0 & \cdots & 0 \\
+0 & 0 & 1 & \cdots & 0 \\
+\vdots & & & \ddots & \vdots \\
+0 & 0 & 0 & \cdots & 1 \\
+-a_0 & -a_1 & -a_2 & \cdots & -a_{n-1}
+\end{pmatrix}.
+\]
+(Each row says that the derivative of one entry of $Y$ is the next entry; the last row is the DE itself.)
+
+\medskip
+\textbf{Step 2: the eigenvalues of $A$ are the roots of the characteristic equation.} Let $p(\lambda) = \lambda^{n} + a_{n-1}\lambda^{n-1} + \cdots + a_0$ and $v = \left(1,\ \lambda,\ \lambda^{2},\ \ldots,\ \lambda^{n-1}\right)^{T}$. Then
+\[
+Av = \left(\lambda,\ \lambda^{2},\ \ldots,\ \lambda^{n-1},\ -a_0 - a_1\lambda - \cdots - a_{n-1}\lambda^{n-1}\right)^{T}.
+\]
+If $p(\lambda) = 0$, the last entry equals $\lambda^{n}$, so $Av = \lambda v$: every root $\lambda_i$ of $p$ is an eigenvalue of $A$, with eigenvector $v_i = \left(1, \lambda_i, \ldots, \lambda_i^{n-1}\right)^{T}$. (In fact $\det(\lambda I - A) = p(\lambda)$; for $n = 2$, $\det\begin{pmatrix} \lambda & -1 \\ a_0 & \lambda + a_1 \end{pmatrix} = \lambda^{2} + a_1\lambda + a_0$.)
+
+\medskip
+\textbf{Step 3: diagonalise.} \emph{Assume the $n$ roots $\lambda_1, \ldots, \lambda_n$ are distinct.} Then the eigenvectors are linearly independent, so $P = \left(v_1 \ v_2 \ \cdots \ v_n\right)$ is invertible and $A = PDP^{-1}$ with $D = \operatorname{diag}(\lambda_1, \ldots, \lambda_n)$.
+
+\medskip
+\textbf{Step 4: decouple and solve.} Let $Z = P^{-1}Y$. Since $P$ is a constant matrix,
+\[
+Z' = P^{-1}Y' = P^{-1}AY = P^{-1}\left(PDP^{-1}\right)Y = DZ .
+\]
+So each entry satisfies its own first-order DE, $z_i' = \lambda_i z_i$, which we solve by separating the variables: $z_i = c_ie^{\lambda_ix}$.
+
+\medskip
+\textbf{Step 5: transform back.} $Y = PZ = c_1e^{\lambda_1x}v_1 + \cdots + c_ne^{\lambda_nx}v_n$. The first entry of $Y$ is $y$, and the first entry of each $v_i$ is $1$, so
+\[
+y = c_1e^{\lambda_1x} + c_2e^{\lambda_2x} + \cdots + c_ne^{\lambda_nx} . \qquad\blacksquare
+\]
+
+\medskip
+\textbf{Check with the example.} For $y'' + 2y' - 3y = 0$: $A = \begin{pmatrix} 0 & 1 \\ 3 & -2 \end{pmatrix}$, with $\det(\lambda I - A) = \lambda^{2} + 2\lambda - 3$, eigenvalues $1$ and $-3$, and eigenvectors $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ -3 \end{pmatrix}$. So $y = c_1e^{x} + c_2e^{-3x}$.
+
+\medskip
+\textbf{What if the roots repeat?} Then $A$ has fewer than $n$ independent eigenvectors and cannot be diagonalised, so Step~3 fails. This is why a repeated root gives the different-looking terms $(C_1 + C_2x)e^{\lambda x}$. Complex roots \emph{can} be diagonalised (over the complex numbers), and combining $e^{(\alpha + \beta i)x}$ and $e^{(\alpha - \beta i)x}$ gives $e^{\alpha x}\left(C_1\cos\beta x + C_2\sin\beta x\right)$.

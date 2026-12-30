@@ -1,0 +1,63 @@
+% Vectors I Additional worksheet: questions, text exactly as in the sources.
+% 1 JPJC 2023 Prelim Q3      'Vectors Lines Prelim Qns.pdf' p1
+% 2 NYJC 2021 Common Test Q5 'Vectors Lines Practice Qns.pdf' p4
+% 3 SEAB 9758 SP1 Q6         seab_9758_sp_1.pdf p3
+% 4 RI 2021 Prelim P2 Q4     RI_2021_Prelim_P2.pdf p3
+\providecommand{\vb}[1]{\mathbf{#1}}
+\providecommand{\cv}[3]{\begin{pmatrix}#1\\#2\\#3\end{pmatrix}}
+\makeatletter
+% third-level part: shows label #1, records marks under key #2
+\newcommand{\ptt}[2]{\gdef\ri@cur{#2}\item[#1]}
+\makeatother
+\newcommand{\figcircle}{\begin{tikzpicture}[scale=1.15,font=\normalsize,line join=round]
+\draw[semithick] (0,0) circle (1.5);
+\coordinate (A) at (-1.5,0);\coordinate (B) at (1.5,0);\coordinate (C) at ({1.5*cos(68)},{1.5*sin(68)});
+\draw[semithick] (A)--(B);\draw[semithick] (A)--(C)--(B);
+\fill (0,0) circle (1.6pt);
+\node[left] at (A){$A$};\node[right] at (B){$B$};\node[above] at (C){$C$};\node[below=2pt] at (0,0){$O$};
+\end{tikzpicture}}
+
+\defQ{1}{JPJC 2023 Prelim}{%
+\begin{qparts}
+\pt{(a)} The points $P,Q$ and $R$ have position vectors $\vb{p},\vb{q}$ and $\vb{r}$ respectively. $P$ and $Q$ are fixed points and $R$ is a variable point. Describe geometrically the set of possible positions of $R$ such that $\vb{r}\times\vb{q}=\vb{p}\times\vb{q}$. \mk{2}
+\pt{(b)} With respect to the origin $O$, the position vectors of the points $A,B$ and $C$ are $\vb{a}$, $\vb{b}$ and $\vb{c}$ respectively. $C$ lies on $AB$ produced such that $AC:CB=3:2$. Given that a and $\vb{b}$ are unit vectors, the length of $OC$ is $\sqrt{7}$ units and the angle $AOB$ is $60^\circ$, find $|2\vb{a}-\vb{c}|$ by using a suitable scalar product. \mk{5}
+\end{qparts}}
+
+\defQ{2}{NYJC 2021 Common Test}{%
+\begin{qparts}
+\pt{(a)} Relative to the origin $O$, points $A$ and $B$ have position vectors $\vb{a}$ and $\vb{b}$ respectively, where $\vb{a}$ and $\vb{b}$ are non-zero vectors. The variable point $P$ has position vector $\vb{r}$ such that $\vb{r}\times\vb{b}=\vb{a}\times\vb{b}$. By expressing $\vb{r}$ in terms of $\vb{a}$ and $\vb{b}$, show that $P$ lies on a line $l$ passing through $A$ and parallel to $\vb{b}$. \mk{2}
+\begin{qparts}
+\pt{(i)} Write down, in terms of $\vb{a}$ and $\vb{b}$, the shortest distance from
+\begin{qparts}
+\ptt{(a)}{(a)(i)(a)} $O$ to line $l$, \mk{1}
+\ptt{(b)}{(a)(i)(b)} $B$ to line $l$. \mk{1}
+\end{qparts}
+\pt{(ii)} If $l$ passes through $O$, what can you say about the relationship between $\vb{a}$ and $\vb{b}$? \mk{1}
+\end{qparts}
+\pt{(b)} Relative to the origin $O$, points $C$ and $D$ have position vectors $\vb{c}$ and $\vb{d}$ respectively such that $|\vb{c}|=3$, $\vb{d}$ is a unit vector and angle $COD=60^{\mathrm{o}}$. A point $E$ has position vector $k\vb{d}$ relative to $O$ and angle $DCE=90^{\mathrm{o}}$. Determine the value of $k$. Hence find the exact area of the triangle $CDE$. \mk{4}
+\end{qparts}}
+
+\defQ{3}{SEAB 9758 Specimen Paper 1}{%
+\begin{qparts}
+\pt{(a)} The non-zero vectors $\vb{a}$, $\vb{b}$ and $\vb{c}$ are such that $\vb{a}\times\vb{b}=\vb{c}\times\vb{a}$. Given that $\vb{b}\neq-\vb{c}$, find a linear relationship between $\vb{a}$, $\vb{b}$ and $\vb{c}$. \mk{3}
+\pt{(b)} The variable position vector $\vb{v}$ satisfies the equation $\vb{v}\times(\vb{i}-3\vb{k})=2\vb{j}$.
+\begin{qparts}
+\pt{(i)} Find the set of position vectors $\vb{v}$. \mk{3}
+\pt{(ii)} Describe the set of points represented by position vectors $\vb{v}$ geometrically. \mk{2}
+\end{qparts}
+\end{qparts}}
+
+\defQ{4}{RI 2021 Prelim P2}{%
+\begin{qparts}
+\pt{(a)}\begin{qparts}
+\pt{(i)} \begin{minipage}[t]{\linewidth}\vspace{0pt}\centering\figcircle\end{minipage}\par
+Referred to the origin $O$, points $A$, $B$ and $C$ have position vectors $\vb{a}$, $\vb{b}$ and $\vb{c}$ respectively. The three points lie on a circle with centre $O$ and diameter $AB$ (see diagram).\\
+Using a suitable scalar product, show that the angle $ACB$ is $90^\circ$. \mk{4}
+\pt{(ii)} The variable vector $\vb{r}$ satisfies the equation $(\vb{r}-\vb{i})\cdot(\vb{r}-\vb{k})=0$. Describe the set of vectors $\vb{r}$ geometrically. \mk{2}
+\end{qparts}
+\pt{(b)}\begin{qparts}
+\pt{(i)} The variable vector $\vb{r}$ satisfies the equation $\vb{r}\cdot\vb{n}=\vb{m}\cdot\vb{n}$, where $\vb{m}$ and $\vb{n}$ are constant vectors. Describe the set of vectors $\vb{r}$ geometrically.\\
+Give the geometrical meaning of $\left|\vb{m}\cdot\vb{n}\right|$ if $\vb{n}$ is a unit vector. \mk{2}
+\pt{(ii)} The plane $\pi$ passes through the points with position vectors $x\vb{i},y\vb{j}$ and $z\vb{k}$ where $x$, $y$ and $z$ are non-zero constants. It is given that $d$ is the perpendicular distance from the origin to $\pi$. Show, by finding the normal of $\pi$, or otherwise, that $\dfrac{1}{x^2}+\dfrac{1}{y^2}+\dfrac{1}{z^2}=\dfrac{1}{d^2}$. \mk{4}
+\end{qparts}
+\end{qparts}}

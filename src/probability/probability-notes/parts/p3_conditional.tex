@@ -1,0 +1,159 @@
+% =====================================================================
+\clearpage
+\section{Conditional Probability}
+% =====================================================================
+New information changes probabilities. Before a die is thrown, the chance of a six is $\dfrac{1}{6}$. If a friend peeks and says ``it's even'', the six is now one of only three possible outcomes. Questions say this with the words \textbf{given that}.
+
+% ---------------------------------------------------------------------
+\subsection{Probability Given that an Event Has Happened}
+% ---------------------------------------------------------------------
+Two dice are thrown, and we are told that the sum is $8$. What is the probability that it was a double?
+
+The information ``the sum is $8$'' throws away every cell of the grid except the five hatched ones. Those five cells are still equally likely, so they are our new, \textbf{reduced sample space}. Only one of them, $(4,4)$, is a double.
+\begin{center}
+\dicegridAB[0.55]{sum}{dbl}{1/1,2/2,3/3,4/4,5/5,6/6}{s8}{2/6,3/5,4/4,5/3,6/2}
+\qquad
+\begin{minipage}[c]{7.2cm}
+Orange: $A$ = ``a double'' (6 cells).\\
+Hatched: $B$ = ``sum is $8$'' (5 cells).\\[2mm]
+Given $B$, only the $5$ hatched cells can have happened, and $1$ of them is also in $A$:
+\[
+\Pr(A\given B) = \dfrac{1}{5} = \dfrac{\ \dfrac{1}{36}\ }{\dfrac{5}{36}} = \dfrac{\Pr(A\cap B)}{\Pr(B)}.
+\]
+\end{minipage}
+\end{center}
+
+\begin{definition}{Conditional probability}
+For events $A$ and $B$ with $\Pr(B) > 0$, the probability of $A$ \textbf{given} $B$ is
+\[
+\Pr(A\given B) = \dfrac{\Pr(A\cap B)}{\Pr(B)}.
+\]
+\end{definition}
+In plain words: once we know that $B$ has happened, $B$ becomes the whole sample space, and we ask what fraction of $B$ is also in $A$. The event after the bar is the one we \textbf{know}. With equally likely outcomes this is just $\dfrac{n(A\cap B)}{n(B)}$.
+
+\begin{mistake}
+\textbf{Common mistake:} swapping the two events. Two dice are thrown.
+\begin{align*}
+\Pr(\text{sum is } 8 \given \text{double}) &= \Pr(\text{double}\given \text{sum is } 8) = \dfrac{1}{5} & &\wrong \\
+\Pr(\text{sum is } 8 \given \text{double}) &= \dfrac{\Pr(\text{double and sum } 8)}{\Pr(\text{double})} = \dfrac{\ \dfrac{1}{36}\ }{\dfrac{6}{36}} = \dfrac{1}{6} & &\cmark
+\end{align*}
+The numerators are the same cell, $(4,4)$; the denominators are different. Divide by the probability of the event \textbf{after} the bar.
+\end{mistake}
+
+\begin{question}
+Most car accidents happen within a few kilometres of the driver's home. Does that mean it is more dangerous to drive near home than far away? Which conditional probability does the statement give, and which one would you need?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Two fair dice are thrown. Find
+\begin{enumerate}[(a)]
+  \item $\Pr(\text{at least one six}\given \text{sum is at least } 10)$,
+  \item $\Pr(\text{sum is at least } 10\given \text{at least one six})$.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\dicegridAB[0.5]{sum}{six1b}{6/1,6/2,6/3,6/4,6/5,6/6,1/6,2/6,3/6,4/6,5/6}{s10b}{4/6,5/5,5/6,6/4,6/5,6/6}\\[1mm]
+{\small orange: at least one six (11)\\ hatched: sum $\ge 10$ (6)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}
+(a)\quad Given ``sum $\ge 10$'', the reduced sample space is the $6$ hatched cells. Of these, $(4,6)$, $(5,6)$, $(6,4)$, $(6,5)$, $(6,6)$ contain a six; only $(5,5)$ does not. So
+\[
+\Pr(\text{six}\given \text{sum} \ge 10) = \ans{cond1a}{\dfrac{5}{6}}.
+\]
+(b)\quad Now the reduced sample space is the $11$ orange cells, and $5$ of them are hatched:
+\[
+\Pr(\text{sum} \ge 10\given \text{six}) = \dfrac{\ \dfrac{5}{36}\ }{\dfrac{11}{36}} = \ans{cond1b}{\dfrac{5}{11}}.
+\]
+\end{minipage}
+
+\medskip
+The same $5$ cells, two different reduced sample spaces, two different answers.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+For events $A$ and $B$, \ $\Pr(A) = \dfrac{3}{5}$, \ $\Pr(B) = \dfrac{1}{2}$ and $\Pr(A\cup B) = \dfrac{7}{10}$. Find
+\begin{enumerate}[(a)]
+  \item $\Pr(A\given B)$, \qquad (b)\ \ $\Pr(B\given A)$, \qquad (c)\ \ $\Pr(A'\given B')$.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.6\textwidth}
+First, $\Pr(A\cap B) = \dfrac{3}{5} + \dfrac{1}{2} - \dfrac{7}{10} = \dfrac{2}{5}$. Fill in the Venn diagram.
+
+(a)\quad $\Pr(A\given B) = \dfrac{\Pr(A\cap B)}{\Pr(B)} = \dfrac{\ \dfrac{2}{5}\ }{\dfrac{1}{2}} = \ans{cond2a}{\dfrac{4}{5}}$.
+
+(b)\quad $\Pr(B\given A) = \dfrac{\ \dfrac{2}{5}\ }{\dfrac{3}{5}} = \ans{cond2b}{\dfrac{2}{3}}$.
+
+(c)\quad $\Pr(A'\given B') = \dfrac{\Pr(A'\cap B')}{\Pr(B')} = \dfrac{\ \dfrac{3}{10}\ }{\dfrac{1}{2}} = \ans{cond2c}{\dfrac{3}{5}}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\venn[1.05]{}{}{$\dfrac{1}{5}$}{$\dfrac{2}{5}$}{$\dfrac{1}{10}$}{$\dfrac{3}{10}$}\\[1mm]
+{\small $B'$ is everything outside $B$: $\dfrac{1}{5} + \dfrac{3}{10} = \dfrac{1}{2}$, and $A'\cap B'$ is the corner region.}
+\end{minipage}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Multiplication Rule}
+% ---------------------------------------------------------------------
+Multiply both sides of the definition by $\Pr(B)$, or swap the letters, and we get a rule for ``and''.
+
+\begin{theorem}{The multiplication rule}
+For events $A$ and $B$,
+\[
+\Pr(A\cap B) = \Pr(A)\times\Pr(B\given A) = \Pr(B)\times\Pr(A\given B).
+\]
+\end{theorem}
+In words: the probability that $A$ happens \textbf{and then} $B$ happens is ``the probability of $A$'' times ``the probability of $B$, now that $A$ has happened''. This is exactly what happens when objects are drawn \textbf{without replacement}: the second draw is made from what is left.
+
+Here is the whole thing for a small box: $3$ red counters $R_1, R_2, R_3$ and $2$ green counters $G_1, G_2$. Two are taken out, one after the other, \textbf{without} replacement. Every ordered pair is listed; the ones with \textbf{both red} are shaded.
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\diagbox[width=13mm, height=8mm]{\small 1st}{\small 2nd} & $R_1$ & $R_2$ & $R_3$ & $G_1$ & $G_2$ \\ \hline
+$R_1$ & --- & \ocy{ord20}{R1R2} & \ocy{ord20}{R1R3} & \oc{ord20}{R1G1} & \oc{ord20}{R1G2} \\ \hline
+$R_2$ & \ocy{ord20}{R2R1} & --- & \ocy{ord20}{R2R3} & \oc{ord20}{R2G1} & \oc{ord20}{R2G2} \\ \hline
+$R_3$ & \ocy{ord20}{R3R1} & \ocy{ord20}{R3R2} & --- & \oc{ord20}{R3G1} & \oc{ord20}{R3G2} \\ \hline
+$G_1$ & \oc{ord20}{G1R1} & \oc{ord20}{G1R2} & \oc{ord20}{G1R3} & --- & \oc{ord20}{G1G2} \\ \hline
+$G_2$ & \oc{ord20}{G2R1} & \oc{ord20}{G2R2} & \oc{ord20}{G2R3} & \oc{ord20}{G2G1} & --- \\ \hline
+\end{tabular}
+\end{center}
+A counter cannot be drawn twice, so the diagonal is empty: $5\times 4 = 20$ equally likely ordered pairs, and $6$ are shaded. Compare the two calculations:
+\[
+\text{listing: } \ \dfrac{6}{20} = \dfrac{3}{10}, \qquad\qquad \text{multiplication rule: } \ \Pr(R_1\text{st})\times\Pr(R_2\text{nd}\given R_1\text{st}) = \dfrac{3}{5}\times\dfrac{2}{4} = \ans{rr20}{\dfrac{3}{10}}.
+\]
+The second factor is $\dfrac{2}{4}$, not $\dfrac{3}{5}$: once a red counter is out, $2$ of the $4$ counters left are red. In each shaded \emph{row} of the table, $2$ of the $4$ cells are shaded.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A box holds $10$ light bulbs, of which $3$ are faulty. Two bulbs are taken at random, one after the other, without replacement. Find the probability that
+\begin{enumerate}[(a)]
+  \item both bulbs are faulty,
+  \item the first bulb is faulty and the second is not,
+  \item exactly one of the two bulbs is faulty.
+\end{enumerate}
+\end{example}
+\solution{
+Write $F$ for faulty and $N$ for not faulty.
+
+(a)\quad $\Pr(F_1\cap F_2) = \Pr(F_1)\times\Pr(F_2\given F_1) = \dfrac{3}{10}\times\dfrac{2}{9} = \ans{bulb1}{\dfrac{1}{15}}$.
+
+(b)\quad $\Pr(F_1\cap N_2) = \dfrac{3}{10}\times\dfrac{7}{9} = \ans{bulb2}{\dfrac{7}{30}}$.
+
+(c)\quad Exactly one faulty means $FN$ \textbf{or} $NF$. These are mutually exclusive, so add:
+\[
+\Pr(\text{exactly one}) = \dfrac{3}{10}\times\dfrac{7}{9} + \dfrac{7}{10}\times\dfrac{3}{9} = \dfrac{7}{30} + \dfrac{7}{30} = \ans{bulb3}{\dfrac{7}{15}}.
+\]
+Section \chapnum.6 draws this as a tree, which keeps track of all four possibilities $FF$, $FN$, $NF$, $NN$ at once.
+}
+
+\begin{caution}
+In (c), $\dfrac{3}{10}\times\dfrac{7}{9}$ is only the order ``faulty, then good''. ``Exactly one'' also includes ``good, then faulty''. Whenever a question does not fix the order, ask how many orders there are.
+\end{caution}

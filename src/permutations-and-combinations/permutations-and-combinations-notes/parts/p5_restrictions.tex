@@ -1,0 +1,208 @@
+% =====================================================================
+\clearpage
+\section{Arrangements with Restrictions}
+% =====================================================================
+Most questions add a condition: someone must sit at the end, two friends must stand together, the girls must be apart. The rule of thumb: \textbf{deal with the restriction first}, then arrange the rest.
+
+% ---------------------------------------------------------------------
+\subsection{Particular Positions}
+% ---------------------------------------------------------------------
+\textbf{A small case.} A, B and C stand in a row, and A must \textbf{not} be in the middle. Here is every arrangement:
+\begin{center}
+\ocy{pos}{ABC} \quad \ocy{pos}{ACB} \quad \ocx{pos}{BAC} \quad \ocy{pos}{BCA} \quad \ocx{pos}{CAB} \quad \ocy{pos}{CBA}
+\qquad $\Longrightarrow$ \ \ \ans{pos}{4} arrangements.
+\end{center}
+\begin{center}
+\begin{minipage}[t]{0.56\textwidth}
+\textbf{Fill the restricted place first.} The middle must be B or C (2 ways, filled \emph{first}); the other 2 letters then fill the ends:\\[1mm]
+\centering\slots[0.85]{2/left, 2/middle, 1/right} $= 4$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\textbf{Or use the complement.} All arrangements minus those with A in the middle:\\[2mm]
+\centering $3! - 2! = 6 - 2 = 4$
+\end{minipage}
+\end{center}
+
+\begin{caution}
+Always fill the \textbf{restricted} places first (the ends, the first or last digit, \ldots), \emph{then} the others. Otherwise the number of choices left for the restricted place depends on what you chose earlier.
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Six people, A, B, C, D, E and F, stand in a row. Find the number of arrangements in which\\[1mm]
+(a) A is at the left end, \qquad (b) A and B are at the two ends, \qquad (c) A is not at either end.
+\end{example}
+\solution{
+(a) A is fixed; arrange the other 5: \ $5! = \ans{rowA}{120}$. \qquad (b) A, B take the ends ($2!$), the other 4 the middle ($4!$): \ $2! \times 4! = \ans{rowAB}{48}$.\\[1mm]
+(c) A goes in one of the 4 middle places, then the other 5 fill the rest: \ $4 \times 5! = \ans{rowC}{480}$. \ (Check: $6! - 2 \times 5! = 480$.)
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Four-digit numbers are formed from the digits 1, 2, 3, 4, 5, 6, with no digit repeated. Find the number of such numbers that are \ (a) even, \ (b) even and greater than 4000.
+\end{example}
+\solution{
+(a) The last digit is 2, 4 or 6. Fill it first: \ \slots[0.85]{5/1st, 4/2nd, 3/3rd, 3/last} \ $= \ans{even4}{180}$.\\[2mm]
+(b) The first digit is 4, 5 or 6, and the last digit is even. The two restrictions overlap (4 and 6 are even), so use cases on the first digit:\\[1mm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Case} & \textbf{last digit} & \textbf{middle two} & \textbf{count} \\ \hline
+first digit 5 & 2, 4 or 6 & $\nPr{4}{2}$ & $3 \times 12 = 36$ \\ \hline
+first digit 4 or 6 & the other 2 even digits & $\nPr{4}{2}$ & $2 \times 2 \times 12 = 48$ \\ \hline
+\multicolumn{3}{|r|}{\textbf{Total}} & $36 + 48 = \ans{even4000}{84}$ \\ \hline
+\end{tabular}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+How many odd three-digit numbers have three different digits? (The digits are 0 to 9, and the first digit cannot be 0.)
+\end{example}
+\solution{
+Last digit first (odd: 5 ways), then the first digit (not 0, not the last digit: 8 ways), then the middle (8 left): \ \slots[0.8]{8/1st, 8/middle, 5/last} $= \ans{odd3}{320}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Objects Together: the Glue Method}
+% ---------------------------------------------------------------------
+\textbf{A small case.} A, B, C, D stand in a row, and A and B must be \textbf{next to each other}. All $4! = 24$ arrangements are listed below; the ones with A and B together are highlighted.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\ocy{abcdT}{ABCD} & \ocy{abcdT}{ABDC} & \oc{abcdT}{ACBD} & \oc{abcdT}{ACDB} & \oc{abcdT}{ADBC} & \oc{abcdT}{ADCB} \\ \hline
+\ocy{abcdT}{BACD} & \ocy{abcdT}{BADC} & \oc{abcdT}{BCAD} & \oc{abcdT}{BCDA} & \oc{abcdT}{BDAC} & \oc{abcdT}{BDCA} \\ \hline
+\ocy{abcdT}{CABD} & \oc{abcdT}{CADB} & \ocy{abcdT}{CBAD} & \oc{abcdT}{CBDA} & \ocy{abcdT}{CDAB} & \ocy{abcdT}{CDBA} \\ \hline
+\ocy{abcdT}{DABC} & \oc{abcdT}{DACB} & \ocy{abcdT}{DBAC} & \oc{abcdT}{DBCA} & \ocy{abcdT}{DCAB} & \ocy{abcdT}{DCBA} \\ \hline
+\end{tabular}
+\end{center}
+
+There are $12$ highlighted arrangements. To count them without listing, \textbf{glue} A and B into one block \fbox{AB}. Now arrange the 3 units \fbox{AB}, C, D, and then arrange A and B inside the block:
+\begin{center}
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{3 units} & \textbf{inside the block} \\ \hline
+\fbox{AB}\,C\,D & \oc{glue}{ABCD}, \ \oc{glue}{BACD} \\ \hline
+\fbox{AB}\,D\,C & \oc{glue}{ABDC}, \ \oc{glue}{BADC} \\ \hline
+C\,\fbox{AB}\,D & \oc{glue}{CABD}, \ \oc{glue}{CBAD} \\ \hline
+D\,\fbox{AB}\,C & \oc{glue}{DABC}, \ \oc{glue}{DBAC} \\ \hline
+C\,D\,\fbox{AB} & \oc{glue}{CDAB}, \ \oc{glue}{CDBA} \\ \hline
+D\,C\,\fbox{AB} & \oc{glue}{DCAB}, \ \oc{glue}{DCBA} \\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\slots{3!/arrange 3 units, 2!/inside the block}\\[3mm]
+$= 6 \times 2 = \ans{glue}{12}$\\[3mm]
+{\small $3!$ rows, each with $2!$ arrangements.}
+\end{minipage}
+\end{center}
+
+\begin{theorem}{The Glue Method (objects together)}
+To count arrangements in which certain objects are \textbf{together}:
+\begin{enumerate}
+    \item glue them into \textbf{one block} and arrange the block with the other objects;
+    \item multiply by the number of ways to arrange the objects \textbf{inside} the block.
+\end{enumerate}
+\end{theorem}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Four boys and three girls stand in a row. Find the number of arrangements in which\\[1mm]
+(a) the three girls are together, \qquad (b) the boys are together and the girls are together.
+\end{example}
+\solution{
+(a) Units: 4 boys and 1 girl-block, so 5 units: \ $5! \times 3! = 120 \times 6 = \ans{girlsTog}{720}$.\\[2mm]
+(b) Two blocks, \fbox{BBBB} and \fbox{GGG}, arranged in $2!$ ways (boys first or girls first), then inside each block: \ $2! \times 4! \times 3! = \ans{bothTog}{288}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Find the number of arrangements of the letters of the word \textsf{SINGAPORE} in which the vowels are all together.
+\end{example}
+\solution{
+The 9 letters are all different. The vowels are I, A, O, E. Glue them: 5 consonants $+$ 1 block $=$ 6 units.\\[1mm]
+\slots[0.85]{6!/arrange 6 units, 4!/inside the block} \ $= 720 \times 24 = \ans{singapore}{17\,280}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Objects Not Together: Gaps or the Complement}
+% ---------------------------------------------------------------------
+\textbf{The same small case.} A, B, C, D in a row, but now A and B must \textbf{not} be next to each other. The highlighted arrangements are the ones we want:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\oc{abcdN}{ABCD} & \oc{abcdN}{ABDC} & \ocy{abcdN}{ACBD} & \ocy{abcdN}{ACDB} & \ocy{abcdN}{ADBC} & \ocy{abcdN}{ADCB} \\ \hline
+\oc{abcdN}{BACD} & \oc{abcdN}{BADC} & \ocy{abcdN}{BCAD} & \ocy{abcdN}{BCDA} & \ocy{abcdN}{BDAC} & \ocy{abcdN}{BDCA} \\ \hline
+\oc{abcdN}{CABD} & \ocy{abcdN}{CADB} & \oc{abcdN}{CBAD} & \ocy{abcdN}{CBDA} & \oc{abcdN}{CDAB} & \oc{abcdN}{CDBA} \\ \hline
+\oc{abcdN}{DABC} & \ocy{abcdN}{DACB} & \oc{abcdN}{DBAC} & \ocy{abcdN}{DBCA} & \oc{abcdN}{DCAB} & \oc{abcdN}{DCBA} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{minipage}[t]{0.38\textwidth}
+\textbf{Method 1: complement.}\\[1mm]
+(all) $-$ (A, B together)\\[1mm]
+$= 4! - 3! \times 2! = 24 - 12 = \ans{nottog}{12}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\textwidth}
+\textbf{Method 2: slot A and B into the gaps.}\\[1mm]
+Arrange the \emph{other} letters first, then put A and B into \textbf{different} gaps ($\wedge$) between or beside them:
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\sffamily}]
+\foreach \x/\l in {0/$\wedge$, 1/C, 2/$\wedge$, 3/D, 4/$\wedge$} {\node at (\x*0.6,0) {\l};}
+\node[font=\small] at (4.2,0) {$2! \times \nPr{3}{2} = 2 \times 6 = 12$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{center}
+The 12 arrangements from Method 2, sorted by the order of C and D:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|cccccc|}
+\hline
+$\wedge$C$\wedge$D$\wedge$ & \oc{gaps}{ACBD} & \oc{gaps}{ACDB} & \oc{gaps}{BCAD} & \oc{gaps}{CADB} & \oc{gaps}{BCDA} & \oc{gaps}{CBDA} \\ \hline
+$\wedge$D$\wedge$C$\wedge$ & \oc{gaps}{ADBC} & \oc{gaps}{ADCB} & \oc{gaps}{BDAC} & \oc{gaps}{DACB} & \oc{gaps}{BDCA} & \oc{gaps}{DBCA} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{theorem}{The Gap (Slot) Method (no two objects together)}
+To arrange objects so that \textbf{no two} of a certain kind are next to each other: (1) arrange the \textbf{other} objects first; (2) put the restricted objects into \textbf{different} gaps (between the others and at the two ends).
+\end{theorem}
+
+\begin{caution}
+``The 3 girls are \textbf{not all together}'' is \textbf{not} the same as ``\textbf{no two} girls are together'' (in \textsf{GGBGBBB} they are not all together, but two are). Use the complement for ``not all together'' and gaps for ``no two together''. For just \emph{two} objects the phrases mean the same.
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Four boys and three girls stand in a row. Find the number of arrangements in which\\[1mm]
+(a) no two girls are next to each other, \qquad (b) the three girls are not all together.
+\end{example}
+\solution{
+(a) Arrange the 4 boys ($4!$), making 5 gaps \ $\wedge$B$\wedge$B$\wedge$B$\wedge$B$\wedge$; \ put the 3 girls in 3 different gaps ($\nPr{5}{3}$): \ $24 \times 60 = \ans{noTwoGirls}{1440}$.\\[1mm]
+(b) Complement: (all) $-$ (girls all together) $= 7! - 5! \times 3! = 5040 - 720 = \ans{notAllTog}{4320}$.
+}
+
+\begin{mistake}
+\textbf{Common mistake:} using ``total minus together'' for ``no two girls together''.
+\begin{align*}
+7! - 5! \times 3! &= \ans{noTwoGirlsWrong}{4320} & &\wrong \quad \text{(this still includes \textsf{GGBGBBB}, where two girls are together)} \\
+4! \times \nPr{5}{3} &= 1440 & &\cmark
+\end{align*}
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Find the number of arrangements of the letters of the word \textsf{BANANA} in which no two A's are next to each other.
+\end{example}
+\solution{
+Arrange B, N, N first: $\dfrac{3!}{2!} = 3$ ways. This gives 4 gaps: \ $\wedge$B$\wedge$N$\wedge$N$\wedge$.\\[1mm]
+The 3 A's are identical, so we only \emph{choose} 3 of the 4 gaps: $\nCr{4}{3} = 4$. \ Total: \ $3 \times 4 = \ans{bananaA}{12}$.
+}

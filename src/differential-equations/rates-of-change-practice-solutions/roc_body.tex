@@ -1,0 +1,358 @@
+%% Rates of Change Practice: 8 questions, official solutions retyped VERBATIM from the source PDFs
+%% (crops in /workspace/roc/crops). Order: 2026 first, then 2025.
+\newcommand{\hwd}{\mathrm{d}}
+\providecommand{\dd}[2]{\dfrac{\mathrm{d}#1}{\mathrm{d}#2}}
+\providecommand{\cosec}{\operatorname{cosec}}
+\providecommand{\hangitem}[1]{\hangindent=1.6em\hangafter=1\noindent\makebox[1.6em][l]{#1}}
+\providecommand{\topfig}[1]{\leavevmode\hfill\raisebox{\dimexpr-\height+0.8em\relax}{#1}\hfill\null\par}
+\providecommand{\crow}[3][0pt]{#2}\providecommand{\orrow}{}\providecommand{\hrow}[1]{}
+
+%% ===================================================================== 1
+\defQ{1}{RI/2026 Prelim/P1 Q3}{%
+\topfig{\figRIhemi}
+Water is poured at a rate of $0.5\ \text{m}^{3}$ per minute into an empty container in the form of an open hemisphere with inside radius 3 m (see diagram). At time $t$ minutes after the start, the radius of the water surface is $r$ m and the volume of the water in the hemispherical container is $\dfrac{1}{3}\pi h^{2}(9-h)$, where $h$ m is the depth of the water. When the depth of the water is 1 m,
+\begin{qparts}
+\pt{(a)} find the rate of change of the depth of water, \mk{3}
+\pt{(b)} find the rate of change of the radius of the water surface. \mk{3}
+\end{qparts}}
+\defA{1}{\begin{aparts}
+\pt{(a)} The depth of water is increasing at a rate of 0.0318 m per minute.
+\pt{(b)} The radius of water surface is increasing at a rate of 0.0285 m per minute.
+\end{aparts}}
+\defS{1}{%
+\begin{qparts}
+\pt{(a)} \crow{%
+Given $V=\dfrac{1}{3}\pi h^{2}\left(9-h\right)=\pi\left(3h^{2}-\dfrac{1}{3}h^{3}\right)$
+\[\qquad\dfrac{\hwd V}{\hwd h}=\pi(6h-h^{2})\]
+Now,\ \ $\begin{aligned}[t]\dfrac{\hwd h}{\hwd t}&=\dfrac{\hwd h}{\hwd V}\times\dfrac{\hwd V}{\hwd t}\\
+&=\dfrac{1}{\pi\left(6h-h^{2}\right)}\times0.5\end{aligned}$\par
+When $h=1$,\ \ $\dfrac{\hwd h}{\hwd t}=\dfrac{0.5}{5\pi}=\dfrac{1}{10\pi}=0.0318$ (3 sf)\par
+$\therefore$ The depth of water is increasing at a rate of\ \ 0.0318 m per minute.}{%
+\vspace*{8ex}You need to simplify and give the final answer as $\dfrac{1}{10\pi}$ (exact) or 0.0318 (3 s.f.).\par\medskip
+Note that the units in this case is metres per minute.}
+\orrow\crow{%
+\textbf{OR}\par
+Given $V=\dfrac{1}{3}\pi h^{2}\left(9-h\right)=3\pi h^{2}-\dfrac{1}{3}\pi h^{3}$\par
+Differentiate w.r.t $t$,
+\[\quad\dfrac{\hwd V}{\hwd t}=3\pi\left(2h\dfrac{\hwd h}{\hwd t}\right)-\pi h^{2}\left(\dfrac{\hwd h}{\hwd t}\right)\]
+When $h=1$,\ \ $\dfrac{\hwd V}{\hwd t}=0.5.$
+\[\quad 0.5=3\pi\left(2\dfrac{\hwd h}{\hwd t}\right)-\pi\left(\dfrac{\hwd h}{\hwd t}\right)\]
+$\therefore\dfrac{\hwd h}{\hwd t}=\dfrac{0.5}{5\pi}=\dfrac{1}{10\pi}=0.0318$ (3 sf)}{}
+\pt{(b)} \crow{%
+\begin{center}\figRIsec\end{center}
+From the diagram, by Pythagoras Theorem,
+\[r^{2}=3^{2}-\left(3-h\right)^{2}=6h-h^{2}\]
+Since $r>0$,\ $r=\sqrt{6h-h^{2}}$
+\[\dfrac{\hwd r}{\hwd h}=\dfrac{1}{2}\dfrac{1}{\sqrt{6h-h^{2}}}\left(6-2h\right)=\dfrac{3-h}{\sqrt{6h-h^{2}}}\]
+\[\begin{aligned}[t]\dfrac{\hwd r}{\hwd t}&=\dfrac{\hwd r}{\hwd h}\times\dfrac{\hwd h}{\hwd t}\\
+&=\dfrac{3-h}{\sqrt{6h-h^{2}}}\times\dfrac{1}{10\pi}\end{aligned}\]
+When $h=1$,\ \ $\dfrac{\hwd r}{\hwd t}=\dfrac{2}{10\sqrt{5}\pi}=\dfrac{1}{5\sqrt{5}\pi}=\dfrac{\sqrt{5}}{25\pi}=0.0285$ (3 s.f)\par\medskip
+$\therefore$ The radius of water surface is increasing at a rate of 0.0285 m per minute.}{%
+\vspace*{20ex}\textbf{Common mistake:}\\ Equating the volume of water to that of the volume of a hemisphere.\\
+\resizebox{\linewidth}{!}{$V=\dfrac{2}{3}\pi r^{3}=\dfrac{1}{3}\pi h^{2}\left(9-h\right)$}\\
+The shape of the lower part of the container is not a hemisphere.\par\bigskip
+Many students tried to apply similar triangles (though incorrectly) to find the relation between $r$ and $h$. See alternative for the correct version.}
+\orrow\crow{%
+\textbf{OR}\par
+From the diagram, by Pythagoras Theorem,\par
+$r^{2}=3^{2}-\left(3-h\right)^{2}$\par
+Differentiate w.r.t $t$,\par
+$2r\dfrac{\hwd r}{\hwd t}=-2\left(3-h\right)(-1)\dfrac{\hwd h}{\hwd t}$\par
+$r\dfrac{\hwd r}{\hwd t}=\left(3-h\right)\dfrac{\hwd h}{\hwd t}$\par
+When $h=1$,\ $r^{2}=5\Rightarrow r=\sqrt{5}$\ \ (since $r>0$).\par
+$\sqrt{5}\,\dfrac{\hwd r}{\hwd t}=(2)\dfrac{1}{10\pi}$\par
+$\quad\dfrac{\hwd r}{\hwd t}=\dfrac{1}{5\sqrt{5}\pi}=\dfrac{\sqrt{5}}{25\pi}=0.0285$\ \ (3 s.f)\par\bigskip
+\textbf{Alternative method} to obtain relation between $r$ and $h$ (via similar triangles):
+\begin{center}\figRIalt\end{center}
+$\Delta ABC$\ is similar to\ $\Delta BDC$. By similar triangles,\par
+$\dfrac{6-h}{r}=\dfrac{r}{h}$\par
+$r^{2}=h(6-h)=6h-h^{2}$}{}
+\end{qparts}}
+
+%% ===================================================================== 2
+\defQ{2}{JPJC/2026 Prelim/P1 Q2}{%
+Water is draining from an inverted right circular conical container with its vertex at the bottom. The container has a height of 12 cm and a base radius of 6 cm. Suppose water drains at a constant rate of $2\ \text{cm}^{3}/\text{min}$, find the rate at which the water depth $h$ is decreasing when $h=4$ cm. \mk{4}
+[It is given that the volume of a cone of base radius $r$ and height $h$ is $\dfrac{1}{3}\pi r^{2}h$.]
+\begin{center}\figJPcone\end{center}}
+\defA{2}{Rate at which the $h$ is decreasing $=\dfrac{1}{2\pi}$ cm / min}
+\defS{2}{%
+\crow{%
+\begin{minipage}[t]{0.6\linewidth}
+By similar triangles,\par
+$\dfrac{r}{h}=\dfrac{6}{12}=\dfrac{1}{2}\ \Rightarrow\ r=\dfrac{1}{2}h$\par
+$V=\dfrac{1}{3}\pi\left(\dfrac{h}{2}\right)^{2}h=\dfrac{1}{12}\pi h^{3}$
+\end{minipage}\hfill\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\figJPconesol\end{minipage}\par
+$\dfrac{\hwd V}{\hwd h}=\dfrac{1}{4}\pi h^{2}$\par
+Now,\ \ $\dfrac{\hwd V}{\hwd t}=\dfrac{\hwd V}{\hwd h}\cdot\dfrac{\hwd h}{\hwd t}$\par
+$-2=\dfrac{1}{4}\pi\left(4\right)^{2}\dfrac{\hwd h}{\hwd t}$\par
+$\dfrac{\hwd h}{\hwd t}=-\dfrac{1}{2\pi}\approx-\,0.159$\ \ cm / min\ \ \ (3 s.f.)\par
+Rate at which the $h$ is decreasing $=\dfrac{1}{2\pi}$\ cm / min}{}}
+
+%% ===================================================================== 3
+\defQ{3}{RVHS/2026 Prelim/P1 Q7}{%
+Let $a$ and $b$ be fixed positive real numbers. A variable line $C$ passing through $(a,b)$ with varying gradient $m$ has equation $y-b=m(x-a)$, where $m<0$. The line $C$ cuts the $x$-axis and $y$-axis at the points $P\left(p,0\right)$ and $Q\left(0,q\right)$ respectively.
+\begin{qparts}
+\pt{(a)} \begin{qparts}
+\pt{(i)} Show that $A$, the area of triangle $OPQ$, where $O$ is the origin, is given by\par
+\hspace*{10em}$A=\dfrac{1}{2}\left(2ab-a^{2}m-\dfrac{b^{2}}{m}\right)\ \text{units}^{2}.$ \mk{2}
+\pt{(ii)} Using differentiation, find the value of $m$ that gives the minimum $A$. \mk{3}
+\end{qparts}
+\pt{(b)} As $m$ varies, the line $C$ rotates about point $(a,b)$ causing the points $P$ and $Q$ to move along the $x$- and $y$- axes, respectively. At the instant when $m=-1$, point $P$ is moving to the right, where the rate of change of $p$ is 1 unit per second and point $Q$ is moving downwards. At this instant, find the rate of change of $q$, in units per second, leaving your answer in terms of $a$ and $b$. \mk{4}
+\end{qparts}}
+\defA{3}{\begin{aparts}
+\pt{(a)(ii)} $m=-\dfrac{b}{a}$
+\pt{(b)} $\dfrac{\hwd q}{\hwd t}=-\dfrac{a}{b}$ units per second.
+\end{aparts}}
+\defS{3}{%
+\hrow{7}\crow{Solutions [9] Applications of differentiation, Min-Max, Rates of change.}{}
+\begin{qparts}
+\pt{(a)} \begin{qparts}
+\pt{(i)} \crow{%
+\begin{tabular}[t]{@{}l@{\hspace{5em}}l@{}}
+At point $P$, & At point $Q$,\\
+$-b=m\left(x-a\right)$ & $q=b-am$
+\end{tabular}
+\[p=a-\dfrac{b}{m}\]
+\[\begin{aligned}[t]A&=\dfrac{1}{2}\left(OP\right)\left(OQ\right)\\
+&=\dfrac{1}{2}\left(a-\dfrac{b}{m}\right)\left(b-am\right)\\
+&=\dfrac{1}{2}\left(ab-a^{2}m-\dfrac{b^{2}}{m}+ab\right)\\
+&=\dfrac{1}{2}\left(2ab-a^{2}m-\dfrac{b^{2}}{m}\right)\ \text{units}^{2}.\end{aligned}\]}{%
+Mostly well done.\par\medskip
+Though some did wrong substitutions, e.g. for point $P$ ($p$,\ 0), ‘$p$’ and ‘0’ are substituted into $a$ and $b$ rather than $x$ and $y$. \sadface}
+\pt{(ii)} \crow{%
+Differentiate $A$ with respect to $m$,\par
+$\dfrac{\hwd A}{\hwd m}=-\dfrac{a^{2}}{2}+\dfrac{b^{2}}{2m^{2}}$\par\medskip
+Let $\dfrac{\hwd A}{\hwd m}=0$,\par
+$-\dfrac{a^{2}}{2}+\dfrac{b^{2}}{2m^{2}}=0$\par
+$m^{2}=\dfrac{b^{2}}{a^{2}}$\par
+$m=\pm\dfrac{b}{a}$\par
+$m=-\dfrac{b}{a}$\quad (reject $\dfrac{b}{a}$ because $m<0$,\ $\dfrac{b}{a}>0$)\par
+$\dfrac{\hwd^{2}A}{\hwd m^{2}}=-\dfrac{b^{2}}{m^{3}}>0$\ \ (as $m<0,b^{2}>0$)\par
+By second derivative test, $A$ attains a minimum at $m=-\dfrac{b}{a}$.}{%
+Majority have idea how to go about answering the question but either made mistakes in differentiation or did not use the condition given in question to identify the correct value of $m$.\par\medskip
+One serious mistake made by quite a few students is that instead of finding the value of $m$ which gives stationary $A$ value and then showing that $A$ is a minimum, the students use second derivative test to decide which is the correct value of $m$.}
+\end{qparts}
+\pt{(b)} \crow{%
+\begin{tabular}[t]{@{}l@{\hspace{3em}}l@{}}
+At $Q$ on $C$, & At $P$ on $C$,\\[0.5ex]
+$q=b-am$\quad and & $p=a-\dfrac{b}{m}$\\[2ex]
+$\dfrac{\hwd q}{\hwd m}=-a$ & $\dfrac{\hwd p}{\hwd m}=\dfrac{b}{m^{2}}$
+\end{tabular}\par\medskip
+As $\dfrac{\hwd p}{\hwd t}=1$\ and\ $m=-1$, by chain rule,\par
+$\dfrac{\hwd p}{\hwd m}\,\dfrac{\hwd m}{\hwd t}=\dfrac{\hwd p}{\hwd t}$\par
+$\left(\dfrac{b}{m^{2}}\right)\left(\dfrac{\hwd m}{\hwd t}\right)=1$\par
+$\dfrac{\hwd m}{\hwd t}=\dfrac{\left(-1\right)^{2}}{b}=\dfrac{1}{b}$\par\medskip
+$\dfrac{\hwd q}{\hwd m}\,\dfrac{\hwd m}{\hwd t}=\dfrac{\hwd q}{\hwd t}$\par
+$\dfrac{\hwd q}{\hwd t}=\left(-a\right)\left(\dfrac{1}{b}\right)=-\dfrac{a}{b}$\ \ units per second.}{%
+Badly done.\par\medskip
+There are quite a few challenges here:
+\par\hangitem{-}The need to link various results together.\par\hangitem{-}\textcolor{red}{Recognising} which of $a$, $b$ and $m$ are \textcolor{red}{constants} and which are \textcolor{red}{variables when performing differentiation}.\par\hangitem{-}Dealing with $p$ and $q$ rather than $x$ and $y$.\par}
+\orrow\crow{%
+\underline{\textbf{Alternative}}\par
+Implicitly differentiate with respect to $t$,\par
+\begin{tabular}[t]{@{}l@{\hspace{1em}}c@{\hspace{1em}}l@{}}
+$p=a-\dfrac{b}{m}$ & & $q=b-am$\\[2ex]
+$\dfrac{\hwd p}{\hwd t}=\left(\dfrac{b}{m^{2}}\right)\dfrac{\hwd m}{\hwd t}$ & and & $\dfrac{\hwd q}{\hwd t}=-a\,\dfrac{\hwd m}{\hwd t}$
+\end{tabular}\par\medskip
+As $\dfrac{\hwd p}{\hwd t}=1$\ and\ $m=-1$,\par
+$1=\left(\dfrac{b}{1^{2}}\right)\dfrac{\hwd m}{\hwd t}$\par
+$\dfrac{\hwd m}{\hwd t}=\dfrac{1}{b}$\par\medskip
+$\dfrac{\hwd q}{\hwd t}=-a\left(\dfrac{1}{b}\right)=-\dfrac{a}{b}$ units per second.}{}
+\end{qparts}}
+
+%% ===================================================================== 4
+\defQ{4}{ACJC/2026 Prelim/P1 Q12}{%
+The curve $C$ is defined by the parametric equations
+\[x=a\cosec\theta,\ y=2a\cot\theta,\ \text{for}\ \dfrac{\pi}{2}<\theta<\pi,\ \text{where}\ a\ \text{is a positive constant.}\]
+The line $D$ has equation $y=-x$ and intersects curve $C$ once.
+\begin{qparts}
+\pt{(a)} Find, in terms of $a$, the exact $x$-coordinate of the point of intersection. \mk{2}
+\pt{(b)} Show that gradient of $C$, $\dfrac{\hwd y}{\hwd x}=\dfrac{2\cosec\theta}{\cot\theta}$. \mk{2}
+\pt{(c)} The normal to $C$ at the point $P\left(a\cosec p,2a\cot p\right)$ cuts the $x$-axis at point $A$ and the $y$-axis at point $B$. The point $M$ is the midpoint of $AB$. Find a cartesian equation of the curve traced by $M$ as $p$ varies. \mk{5}
+\pt{(d)} Given that the $p$ is increasing at the rate of 0.1 unit per second, find the rate at which the area of triangle $AOB$ is changing when $p=2$ and $a=1$. \mk{3}
+\end{qparts}}
+\defA{4}{\begin{aparts}
+\pt{(a)} $\dfrac{2a}{\sqrt{3}}$
+\pt{(c)} $1+\left(\dfrac{4y}{5a}\right)^{2}=\left(\dfrac{2x}{5a}\right)^{2}$
+\pt{(d)} $0.975$ (to 3s.f.)
+\end{aparts}}
+\defS{4}{%
+\begin{qparts}
+\pt{(a)} \crow{%
+$x=a\cos ec\theta$,\ $y=2a\cot\theta$\ \ -{}-{}- (1)\par\smallskip
+$y=-x$ -{}-{}- (2)\par\smallskip
+Sub (1) into (2):\par\smallskip
+$2a\cot\theta=-a\cos ec\theta$\par
+$\cos\theta=-\dfrac{1}{2}$\par
+$\theta=\dfrac{2\pi}{3}$\par\medskip
+Sub\ $\theta=\dfrac{2\pi}{3}$\ \ into\ \ $x=a\cos ec\theta$,
+\[x=a\cos ec\left(\dfrac{2\pi}{3}\right)=\dfrac{a}{\sin\left(\dfrac{2\pi}{3}\right)}=\dfrac{a}{\sqrt{3}\big/2}=\dfrac{2a}{\sqrt{3}}\]
+The $x$-coordinate of the point of intersection is\ \ $\dfrac{2a}{\sqrt{3}}$.}{%
+Given a graph represented in parametric equations and another graph represented in cartesian equation, students need to be able to find the intersection point(s) of the 2 graphs by \textbf{substituting} the \textbf{pair of parametric} questions \textbf{into the cartesian equation} to formulate an equation \underline{in terms} \underline{of the} \underline{parameter} and then solve for the value of parameter.}
+\pt{(b)} \crow{%
+$x=a\text{cosec}\theta$,\ $y=2a\cot\theta$\par\medskip
+$\dfrac{\hwd x}{\hwd\theta}=-a\text{cosec}\theta\cot\theta,\dfrac{\hwd y}{\hwd\theta}=-2a\text{cosec}^{2}\theta$\par\medskip
+$\dfrac{\hwd y}{\hwd x}=\dfrac{-2a\text{cosec}^{2}\theta}{-a\text{cosec}\theta\cot\theta}=\dfrac{2\text{cosec}\theta}{\cot\theta}$\ \ (shown)}{%
+Students need to remember their trigo formulae. Students who do not remember how to differentiate $\text{cosec}\theta$ and $\cot\theta$, will face difficulty when trying to show the required expression.}
+\pt{(c)} \crow{%
+Equation of normal to $C$ at the point\ $P\left(a\text{cosec}p,2a\cot p\right)$, means $\theta=p$:\par\medskip
+$y-2a\cot p=-\dfrac{\cot p}{2\text{cosec}p}\left(x-a\text{cosec}p\right)$\par\medskip
+When\ $x=0,y-2a\cot p=-\dfrac{\cot p}{2\text{cosec}p}\left(-a\text{cosec}p\right)$\par\medskip
+$\Rightarrow y=\dfrac{1}{2}a\cot p+2a\cot p=\dfrac{5}{2}a\cot p$\par\medskip
+$\therefore B\left(0,\dfrac{5}{2}a\cot p\right)$\par\medskip
+When\ $y=0,-2a\cot p=-\dfrac{\cot p}{2\text{cosec}p}\left(x-a\text{cosec}p\right)$\par\medskip
+$\Rightarrow x=4a\text{cosec}p+a\text{cosec}p=5a\text{cosec}p$\par\medskip
+$\therefore A\left(5a\text{cosec}p,0\right)$\par\medskip
+$\therefore M\left(\dfrac{5}{2}a\text{cosec}p,\dfrac{5}{4}a\cot p\right)$\par\medskip
+To find the cartesian equation:\par\medskip
+$x=\dfrac{5}{2}a\text{cosec}p,y=\dfrac{5}{4}a\cot p$\par
+$1+\cot^{2}p=\text{cosec}^{2}p$\par
+$1+\left(\dfrac{4y}{5a}\right)^{2}=\left(\dfrac{2x}{5a}\right)^{2}$}{%
+This question requires a number of steps as follows
+\par\smallskip\hangitem{1)}Find equation of normal at $\theta=p$.\par\hangitem{2)}The normal cuts the axis. Sub $x=0$ to find $y$-intercept. Sub $y=0$ to find $x$-intercept.\par\hangitem{3)}Find coordinate of mid-point.\par\hangitem{4)}To find cartesian equation of curve traced by midpoint, since it involves trigo, please use \textbf{trigo identity}.\par\medskip
+Students need to revise on trigo identity as it is not provided in MF27.}
+\pt{(d)} \crow{%
+Let $w=$ Area of triangle $AOB$\par
+$=\dfrac{1}{2}\left(5a\text{cosec}p\right)\left(-\dfrac{5}{2}a\cot p\right)$\par
+$=-\dfrac{25}{4}a^{2}\text{cosec}p\cot p$\par\medskip
+When\ \ $p=2$\ \ and\ \ $a=1$,\ $\dfrac{\hwd p}{\hwd t}=0.1$,\par\medskip
+$\begin{aligned}[t]\dfrac{\hwd w}{\hwd t}&=\dfrac{\hwd p}{\hwd t}\times\dfrac{\hwd w}{\hwd p}\\
+&=\left(0.1\right)\left(\dfrac{\hwd w}{\hwd p}\Big|_{p=2}\right)\\
+&=\left(0.1\right)\left(9.7527\right)\\
+&=0.975\ \text{(to 3s.f.)}\end{aligned}$}{%
+Note that the question stated $\dfrac{\pi}{2}<\theta<\pi$, which is the second quadrant where only sine is positive, cosine and tangent are negative.\par\smallskip
+Hence when we use area of triangle\par\smallskip
+$=\dfrac{1}{2}\times\text{base}\times\text{height}$\par
+you need to make sure base and height are positive.\par\smallskip
+Please learn to use the GC to find $\dfrac{\hwd w}{\hwd p}\Big|_{p=2}$ without doing differentiation algebraically.}
+\end{qparts}}
+
+%% ===================================================================== 5
+\defQ{5}{YIJC/2026 Prelim/P1 Q8}{%
+A curve has equation $\dfrac{1}{x}-\dfrac{1}{y}=3$, where $x<\dfrac{1}{3}$.
+\begin{qparts}
+\pt{(a)} Show that $\dfrac{\hwd y}{\hwd x}=\dfrac{y^{2}}{x^{2}}$. \mk{2}
+\pt{(b)} Using calculus, find the equation of the tangent to the curve at the point where $x=-1$, giving your answer in the form $y=mx+c$. \mk{3}
+\pt{(c)} Given that $y$ increases at a constant rate of 5 units per second, find the rate of change of $x$ when $y=1$. \mk{3}
+\end{qparts}}
+\defA{5}{\begin{aparts}
+\pt{(b)} $y=\dfrac{1}{4}x-\dfrac{3}{16}$
+\pt{(c)} $\dfrac{\hwd x}{\hwd t}=\dfrac{5}{16}$ units per second
+\end{aparts}}
+\defS{5}{%
+\begin{qparts}
+\pt{(a)} \crow{%
+$\dfrac{1}{x}-\dfrac{1}{y}=3$\par
+Differentiating wrt $x$,\par
+$-\dfrac{1}{x^{2}}+\dfrac{1}{y^{2}}\dfrac{\hwd y}{\hwd x}=0$\par
+$\dfrac{1}{y^{2}}\dfrac{\hwd y}{\hwd x}=\dfrac{1}{x^{2}}$\par
+$\dfrac{\hwd y}{\hwd x}=\dfrac{y^{2}}{x^{2}}$}{%
+\vspace*{2ex}A handful of students tried to make $y$ the subject before differentiating, which was unnecessary and complicates the question.}
+\pt{(b)} \crow{%
+When $x=-1$,\par
+$\dfrac{1}{-1}-\dfrac{1}{y}=3$\par
+$\dfrac{1}{y}=-4\Rightarrow y=-\dfrac{1}{4}$\par
+$\dfrac{\hwd y}{\hwd x}=\dfrac{\left(-\dfrac{1}{4}\right)^{2}}{\left(-1\right)^{2}}=\dfrac{1}{16}$\par
+Equation of tangent :\par
+$y-\left(-\dfrac{1}{4}\right)=\dfrac{1}{16}\left(x-\left(-1\right)\right)$\par
+$y+\dfrac{1}{4}=\dfrac{1}{16}x+\dfrac{1}{16}$\par
+$y=\dfrac{1}{4}x-\dfrac{3}{16}$}{%
+\vspace*{30ex}The use of\ $y-y_{1}=m\left(x-x_{1}\right)$\ is preferred over\ $y=mx+c$\ as it makes the simplification steps easier.}
+\pt{(c)} \crow{%
+When $y=1$,\par
+$\dfrac{1}{x}-\dfrac{1}{1}=3\Rightarrow x=\dfrac{1}{4}$\par
+Given $\dfrac{\hwd y}{\hwd t}=5$,\par
+$\begin{aligned}[t]\dfrac{\hwd x}{\hwd t}&=\dfrac{\hwd x}{\hwd y}\times\dfrac{\hwd y}{\hwd t}\\
+&=\dfrac{1}{\dfrac{y^{2}}{x^{2}}}\times5\\
+&=\dfrac{5x^{2}}{y^{2}}\end{aligned}$\par
+At $x=\dfrac{1}{4}$\ \ and $y=1$,\par
+$\dfrac{\hwd x}{\hwd t}=\dfrac{5\left(\dfrac{1}{4}\right)^{2}}{1^{2}}=\dfrac{5}{16}$\ \ \ units per second}{%
+\vspace*{8ex}Some students wrongly assumed that the value of $\dfrac{\hwd y}{\hwd x}$ is the same as (b). Students have to find the value of $\tfrac{\hwd y}{\hwd x}$ again by first obtaining the value of $x$ when $y=1$, and then substituting these values into $\tfrac{\hwd y}{\hwd x}$.}
+\end{qparts}}
+
+%% ===================================================================== 6
+\defQ{6}{TMJC/2025 Prelim/P1 Q6}{%
+[It is given that the volume of a circular cone with base radius $r$ and height $h$ is $\dfrac{1}{3}\pi r^{2}h$.]\par
+A container is made in the shape of an inverted open right circular cone. The height of the container is 6 metres, and the radius is 2 metres. The container is initially empty. Water is poured into the container while, at the same time, water is leaking from a hole at the bottom of the container at a rate of $0.03\ \text{m}^{3}/\text{s}$, resulting in the depth of water in the container to be increasing at a rate of 0.1 m/s. At time $t$ seconds after the start, the depth of water in the container is $h$ metres.
+\begin{qparts}
+\pt{(a)} Find, in terms of $h$, an expression for the volume of water in the container at time $t$ seconds after the start. \mk{2}
+\pt{(b)} Find the rate at which water is being poured into the container when the depth of water in the container is 3 metres. \mk{4}
+\end{qparts}}
+\defA{6}{\begin{aparts}
+\pt{(a)} $V=\dfrac{1}{27}\pi h^{3}$
+\pt{(b)} Hence, water is pouring in at a rate of 0.344 m/s
+\end{aparts}}
+\defS{6}{%
+\hrow{6}\crow{\textbf{Application of Differentiation}}{}
+\begin{qparts}
+\pt{(a)} \crow{%
+\figTMcone\par\medskip
+By similar triangles,\par\medskip
+$\dfrac{r}{h}=\dfrac{2}{6}$\par
+$\Rightarrow r=\dfrac{1}{3}h$\par\medskip
+$V=\dfrac{1}{3}\pi r^{2}h=\dfrac{1}{3}\pi\left(\dfrac{1}{3}h\right)^{2}h=\dfrac{1}{3}\pi\left(\dfrac{1}{9}h^{2}\right)h=\dfrac{1}{27}\pi h^{3}$}{}
+\pt{(b)} \crow{%
+$\begin{aligned}[t]\dfrac{\hwd V}{\hwd t}&=\textcolor{blue}{\dfrac{\hwd V_{in}}{\hwd t}}-\textcolor{red}{\dfrac{\hwd V_{out}}{\hwd t}}\\
+&=\textcolor{blue}{\dfrac{\hwd V_{in}}{\hwd t}}\textcolor{red}{-0.03}\end{aligned}$\par
+Since\ $\dfrac{\hwd h}{\hwd t}=0.1$,\par
+$\begin{aligned}[t]\dfrac{\hwd V}{\hwd t}&=\dfrac{\hwd V}{\hwd h}\times\dfrac{\hwd h}{\hwd t}\\
+&=\dfrac{1}{9}\pi h^{2}\times0.1\\
+&=\dfrac{1}{9}\pi\left(3\right)^{2}\times0.1\\
+&=0.1\pi\end{aligned}$\par
+$\therefore\textcolor{blue}{\dfrac{\hwd V_{in}}{\hwd t}}=\dfrac{\hwd V}{\hwd t}\textcolor{red}{+0.03}=0.1\pi+0.03=0.344$\par
+Hence, water is pouring in at a rate of 0.344 m/s}{}
+\end{qparts}}
+
+%% ===================================================================== 7
+\defQ{7}{JPJC/2025 Prelim/P1 Q3}{%
+\topfig{\figJPladder}
+A ladder of length 3.12 m is sliding down a vertical wall such that the foot of the ladder is moving along the floor at a constant rate of 0.2 m/s (see diagram). Find the rate at which the top of the ladder is sliding down the wall when it is 1.2 m above the floor. \mk{4}}
+\defA{7}{Hence, the top of ladder is sliding down at a rate of 0.48 m/s.}
+\defS{7}{%
+\crow{%
+Let $h$ m be the vertical distance between the top of the ladder and the floor\par
+Let $x$ m be the horizontal distance between the foot of the ladder and the corner of the wall\par
+\underline{\textbf{Method 1}}\par
+\begin{minipage}[t]{0.55\linewidth}
+By Pythagoras’ theorem,\par\medskip
+$h^{2}+x^{2}=3.12^{2}$\par\medskip
+By implicit differentiation w.r.t. $t$,\par\medskip
+$2h\dfrac{\hwd h}{\hwd t}+2x\dfrac{\hwd x}{\hwd t}=0$\par\medskip
+When\ $h=1.2$,\ $\dfrac{\hwd x}{\hwd t}=0.2$\ \ and\par\medskip
+\hspace*{3em}$\begin{aligned}[t]x^{2}&=3.12^{2}-1.2^{2}\\ x&=2.88\qquad\text{(Since $x>0$)}\end{aligned}$
+\end{minipage}\hfill\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\adjustbox{max width=\linewidth}{\figJPladdersol}\end{minipage}}{}
+\crow{Hence,\par
+\hspace*{3em}$2\left(1.2\right)\dfrac{\hwd h}{\hwd t}+2\left(2.88\right)\left(0.2\right)=0$\par
+\hspace*{12em}$\dfrac{\hwd h}{\hwd t}=-0.48$\par\medskip
+Hence, the top of ladder is sliding down at a rate of 0.48 m/s.}{}
+\crow{\underline{\textbf{Method 2}}\par\medskip
+By Pythagoras’ theorem,\par\medskip
+$h^{2}+x^{2}=3.12^{2}$\par\medskip
+{\small By implicit differentiation w.r.t. $x$,\hfill or\hfill By implicit differentiation w.r.t. $h$}\par\medskip
+$2h\dfrac{\hwd h}{\hwd x}+2x=0\Rightarrow\dfrac{\hwd h}{\hwd x}=-\dfrac{x}{h}$}{}
+\crow{When\ $h=1.2$,\ $\dfrac{\hwd x}{\hwd t}=0.2$\ \ and\par\medskip
+$\begin{aligned}[t]x^{2}&=3.12^{2}-1.2^{2}\\ x&=2.88\qquad\text{(Since $x>0$)}\end{aligned}$\par\medskip
+Hence,\ $\begin{aligned}[t]\dfrac{\hwd h}{\hwd t}&=\dfrac{\hwd h}{\hwd x}\times\dfrac{\hwd x}{\hwd t}\\[1ex]
+&=-\dfrac{2.88}{1.2}\times0.2\\
+&=-0.48\end{aligned}$\par\medskip
+Hence, the top of ladder is sliding down at a rate of 0.48 m/s.}{}}
+
+%% ===================================================================== 8
+\defQ{8}{RI/2025 Prelim/P1 Q2}{%
+The point $P$ travels along the curve $C$ with equation $y=x\sin^{-1}x$, $-1<x<1$. Let the gradient of the curve $C$ at the point $P$ be $m$.\par
+If the $x$-coordinate of $P$ is increasing at the rate of 9 units per second when $x=\dfrac{1}{2}$, find the exact value of the rate at which $m$ is changing at this instant. \mk{4}}
+\defA{8}{Therefore, required rate is $14\sqrt{3}$.}
+\defS{8}{%
+\crow{%
+$y=x\sin^{-1}x,\ -1<x<1$\par\medskip
+Differentiate with respect to $x$:
+\[m=\dfrac{\hwd y}{\hwd x}=\sin^{-1}x+\dfrac{x}{\sqrt{1-x^{2}}}\]
+Differentiate with respect to $x$ again:
+\[\begin{aligned}[t]\dfrac{\hwd m}{\hwd x}&=\dfrac{1}{\sqrt{1-x^{2}}}+\dfrac{\sqrt{1-x^{2}}-x\left(\dfrac{1}{2\sqrt{1-x^{2}}}\right)\left(-2x\right)}{\left(1-x^{2}\right)}\\
+&=\dfrac{1}{\sqrt{1-x^{2}}}+\dfrac{\left(1-x^{2}\right)+x^{2}}{\sqrt{1-x^{2}}\left(1-x^{2}\right)}\\
+&=\dfrac{2-x^{2}}{\sqrt{\left(1-x^{2}\right)^{3}}}\end{aligned}\]
+When $x=\dfrac{1}{2}$,\ \ $\dfrac{\hwd m}{\hwd t}=\dfrac{\hwd m}{\hwd x}\cdot\dfrac{\hwd x}{\hwd t}=\dfrac{2-\dfrac{1}{4}}{\sqrt{\left(1-\dfrac{1}{4}\right)^{3}}}\times9=14\sqrt{3}$\par\medskip
+Therefore, required rate is $14\sqrt{3}$.}{%
+Most students did well but many did not simplify the answer to the lowest terms.\par\medskip
+Answer mark was not awarded to non-exact answers and unsimplified answers.\par\vspace*{24ex}
+Some students substituted $x$=$p$, assuming the parameter $x$ takes the value of $p$ at point $P$, note that $p$ will be taken as a constant in this case and we shall not differentiate with respect to $p$.}}

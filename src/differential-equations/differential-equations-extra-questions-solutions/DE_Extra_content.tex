@@ -1,0 +1,758 @@
+% =====================================================================
+% DE_Extra_content.tex : challenging prelim questions (transcribed from the
+% schools' papers, wording and marks kept), final answers (\ans) and full
+% worked solutions (soln). Used by DE_Extra.tex and DE_Extra_solutions.tex.
+% Every answer was cross-checked against the school's official solutions
+% and verified in checks/verify_all.py (E1-E12).
+% Sources (school / year / paper / question) are in the bold label of
+% each question and listed in README.md.
+% =====================================================================
+
+\qsection{Section A: Reduction by substitution}
+
+% ---------------------------------------------------------------- E1
+\begin{qn}[HCI 2025 Prelim P1 Q3]
+It is given that $\left(2xy\dydx+y^{2}\right)\cos x=\dfrac{1}{xy^{2}}$, where $0<x<\dfrac{\pi}{2}$ and $y\neq 0$.
+\begin{parts}
+\item Using the substitution $u=xy^{2}$, show that the differential equation can be reduced to $\dudx=\dfrac{\sec x}{u}$. \mk{3}
+\item Hence find the general solution to the differential equation. \mk{3}
+\end{parts}
+\ans{\textbf{(b)}~$x^{2}y^{4}=2\ln(\sec x+\tan x)+C$}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.6}
+$u=xy^{2}\ \Rightarrow\ \dudx=y^{2}+2xy\dydx$ \quad (product rule)
+
+So the differential equation becomes
+\[\dudx\cos x=\dfrac{1}{u}\ \Rightarrow\ \dudx=\dfrac{\sec x}{u}\quad\text{(shown)}\]
+\sbsnext
+Spot that the bracket on the left is exactly $\dfrac{d}{dx}\left(xy^{2}\right)$, and the right-hand side is $\dfrac{1}{u}$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+\sdstart
+\begin{align*}
+\int u\,du&=\int\sec x\dx\\
+\dfrac{1}{2}u^{2}&=\ln|\sec x+\tan x|+c\\
+x^{2}y^{4}&=2\ln(\sec x+\tan x)+C,
+\end{align*}
+where $C=2c$ is an arbitrary constant.
+\sbsnext
+MF27:\[\int\sec x\dx=\ln|\sec x+\tan x|+c\]
+For $0<x<\dfrac{\pi}{2}$, $\sec x>0$ and $\tan x>0$, so the modulus can be dropped.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E2
+\begin{qn}[DHS 2025 Prelim P1 Q1]
+It is given that $2xy\dydx=x^{2}-y^{2}$ where $x>0$, $y<0$. Using the substitution $u=\dfrac{y}{x}$, show that the differential equation can be transformed to $\dfrac{2u}{1-3u^{2}}\dudx=\dfrac{1}{x}$. Hence find the general solution of $y$ in terms of $x$. \mk{6}
+\ans{$y=-x\sqrt{\dfrac{1}{3}\left(1-\dfrac{A}{x^{3}}\right)}$}
+\begin{soln}
+\begin{spart}{}
+$u=\dfrac{y}{x}\ \Rightarrow\ y=ux$ \quad \note{($u$, $x$ and $y$ are all variables, so use the product rule)}
+\begin{align*}
+\dydx&=u+x\dudx \tag*{(1)}\\
+\dydx&=\dfrac{x^{2}-y^{2}}{2xy}=\dfrac{x^{2}-u^{2}x^{2}}{2ux^{2}}=\dfrac{1-u^{2}}{2u} \tag*{(2)}
+\end{align*}
+Equating (1) and (2):
+\begin{align*}
+x\dudx&=\dfrac{1-u^{2}}{2u}-u=\dfrac{1-3u^{2}}{2u}\\
+\dfrac{2u}{1-3u^{2}}\dudx&=\dfrac{1}{x}\quad\text{(shown)}
+\end{align*}
+\begin{sbs}{0.62}
+\begin{align*}
+-\dfrac{1}{3}\int\dfrac{-6u}{1-3u^{2}}\,du&=\int\dfrac{1}{x}\dx\\
+-\dfrac{1}{3}\ln\left|1-3u^{2}\right|&=\ln x+c \quad(x>0)\\
+\ln\left|1-3u^{2}\right|&=-3\ln x-3c\\
+1-3u^{2}&=\pm\e^{-3c}\e^{\ln x^{-3}}=\dfrac{A}{x^{3}},\quad A=\pm\e^{-3c}\\
+\left(\dfrac{y}{x}\right)^{2}&=\dfrac{1}{3}\left(1-\dfrac{A}{x^{3}}\right)\\
+y&=-x\sqrt{\dfrac{1}{3}\left(1-\dfrac{A}{x^{3}}\right)}
+\end{align*}
+\sbsnext
+\[\int\dfrac{f'(u)}{f(u)}\,du=\ln|f(u)|+c\]
+Take the negative square root because $y<0$ (with $x>0$, $\sqrt{x^{2}}=x$).
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E3
+\begin{qn}[VJC 2025 Prelim P1 Q11]
+It is given that $2\dydx+\dfrac{2}{x}-\ln x=y$.
+\begin{parts}
+\item Use the substitution $y=\ln\left(\dfrac{u}{x}\right)$ to show that the differential equation can be reduced to $\dudx=\mathrm{f}(u)$, where the function $\mathrm{f}(u)$ is to be found. \mk{3}
+\item Given that $y$ has a minimum value at $x=3$, solve the differential equation $2\dydx+\dfrac{2}{x}-\ln x=y$, to find the particular solution for $y$ in terms of $x$. \mk{5}
+\item Sketch the graph of this particular solution. \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~$\mathrm{f}(u)=\dfrac{1}{2}u\ln u$ \quad \textbf{(b)}~$y=\dfrac{2}{3}\e^{\frac{x-3}{2}}-\ln x\approx 0.149\e^{\frac{x}{2}}-\ln x$ \quad \textbf{(c)}~minimum $(3,-0.432)$, $x$-intercepts $1.34$, $4.68$, asymptote $x=0$}
+\begin{soln}
+\begin{spart}{(a)}
+\dstart
+\begin{align*}
+y&=\ln u-\ln x \tag*{(1)}\\
+\dydx&=\dfrac{1}{u}\dudx-\dfrac{1}{x} \tag*{(2)}
+\end{align*}
+
+Substituting (1) and (2) into the differential equation:
+\begin{align*}
+2\left(\dfrac{1}{u}\dudx-\dfrac{1}{x}\right)+\dfrac{2}{x}-\ln x&=\ln u-\ln x\\
+\dfrac{2}{u}\dudx&=\ln u\\
+\dudx&=\dfrac{1}{2}u\ln u, \qquad\text{so } \mathrm{f}(u)=\dfrac{1}{2}u\ln u
+\end{align*}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+\sdstart
+\begin{align*}
+\int\dfrac{1/u}{\ln u}\,du&=\int\dfrac{1}{2}\dx\\
+\ln|\ln u|&=\dfrac{x}{2}+C\\
+\ln u&=A\e^{\frac{x}{2}},\quad A=\pm\e^{C}
+\end{align*}
+From (1), $\ln u=y+\ln x$, so $y=A\e^{\frac{x}{2}}-\ln x$.
+
+$\dydx=\dfrac{A}{2}\e^{\frac{x}{2}}-\dfrac{1}{x}$. \ When $x=3$, $\dydx=0$:
+\[\dfrac{A}{2}\e^{\frac{3}{2}}=\dfrac{1}{3}\ \Rightarrow\ A=\dfrac{2}{3}\e^{-\frac{3}{2}}\ (=0.14875)\]
+\[\therefore\ y=\dfrac{2}{3}\e^{\frac{x-3}{2}}-\ln x\ \approx\ 0.149\e^{\frac{x}{2}}-\ln x\]
+\sbsnext
+$\dfrac{1/u}{\ln u}$ is of the form $\dfrac{f'(u)}{f(u)}$ with $f(u)=\ln u$.
+
+\vspace{1ex}
+Check it is a minimum: $\ddydx=\dfrac{A}{4}\e^{\frac{x}{2}}+\dfrac{1}{x^{2}}>0$.
+
+\vspace{1ex}
+Alternative: at $x=3$, $\dydx=0$, so from the DE $y=\dfrac{2}{3}-\ln 3$; substitute into $y=A\e^{\frac{x}{2}}-\ln x$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbsplain}{0.42}
+Domain $x>0$.
+
+As $x\to 0^{+}$, $y\to\infty$: the $y$-axis is a vertical asymptote.
+
+Minimum point $(3,\,-0.432)$.
+
+$x$-intercepts $1.34$ and $4.68$ (GC).
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$x$, ylabel=$y$, xmin=-0.6, xmax=7.5, ymin=-1.2, ymax=4.2, width=7.4cm, height=5.4cm]
+\addplot[dcurve, domain=0.025:7.1, samples=200] {(2/3)*exp((x-3)/2)-ln(x)};
+\node[dot] at (axis cs:3,-0.432) {};
+\node[below, font=\footnotesize] at (axis cs:3,-0.432) {$(3,\,-0.432)$};
+\node[below left, font=\footnotesize] at (axis cs:1.337,0) {$1.34$};
+\node[below right, font=\footnotesize] at (axis cs:4.678,0) {$4.68$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E4
+\begin{qn}[TJC 2025 Prelim P1 Q12]
+\begin{parts}
+\item Show, by means of the substitution $w=x^{2}y$, that the differential equation
+\[2y+x\dydx=\dfrac{x^{4}y^{2}}{\sqrt{x^{2}+1}}\]
+can be reduced to the form $\dfrac{dw}{dx}=\dfrac{w^{2}x}{\sqrt{x^{2}+1}}$. \mk{2}
+
+Hence find the general solution of the differential equation $2y+x\dydx=\dfrac{x^{4}y^{2}}{\sqrt{x^{2}+1}}$, leaving your answer in the form $y=\mathrm{f}(x)$. \mk{3}
+\item At a durian plantation, mature durians are susceptible to pests' infection. The spread of pests at the plantation resulted in durians being classified into two categories, either they are bad durians that have been infected by the pests or good durians that have not been infected. It is given that $x$ denotes the number of bad durians, in thousands, in a fixed population size $P$, in thousands, where $P>4$. The rate of spread of infection, $\ddt{x}$, where $t$ represents the time taken in days, can be modelled as being proportional to the product of the number of bad durians and good durians that have not been infected. It is given that $x=4$ and $\ddt{x}=P-4$ when $t=0$.
+\begin{rparts}
+\item Write down the differential equation involving $\ddt{x}$, $x$ and $P$. \mk{2}
+\item Solve the differential equation in part \textbf{(i)} and find $x$ in terms of $P$ and $t$. \mk{5}
+\item By using an appropriate graph, explain in context, the long-term implications if no additional measures are carried out to control the spread of the pests' infection. \mk{2}
+\end{rparts}
+\end{parts}
+\ans{\textbf{(a)}~$y=-\dfrac{1}{x^{2}\left(\sqrt{x^{2}+1}+C\right)}$ \quad \textbf{(b)(i)}~$\dfrac{dx}{dt}=\dfrac{1}{4}x(P-x)$ \quad \textbf{(ii)}~$x=\dfrac{4P}{4+(P-4)\e^{-\frac{P}{4}t}}$ \quad \textbf{(iii)}~$x\to P$: eventually all the durians become bad}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+$w=x^{2}y\ \Rightarrow$
+\begin{align*}
+\dfrac{dw}{dx}&=2xy+x^{2}\dydx=x\left(2y+x\dydx\right)\\
+&=x\cdot\dfrac{x^{4}y^{2}}{\sqrt{x^{2}+1}}=\dfrac{w^{2}x}{\sqrt{x^{2}+1}}\quad\text{(shown)}
+\end{align*}
+\begin{align*}
+\int w^{-2}\,dw&=\dfrac{1}{2}\int 2x\left(x^{2}+1\right)^{-\frac{1}{2}}\dx\\
+-\dfrac{1}{w}&=\sqrt{x^{2}+1}+C\\
+-\dfrac{1}{x^{2}y}&=\sqrt{x^{2}+1}+C\\
+y&=-\dfrac{1}{x^{2}\left(\sqrt{x^{2}+1}+C\right)}
+\end{align*}
+\sbsnext
+Multiply the given DE by $x$ to see $\dfrac{dw}{dx}$ appear on the left, and note $x^{4}y^{2}=w^{2}$.
+
+\[\begin{aligned}&\int f'(x)[f(x)]^{n}\dx\\&\quad=\dfrac{[f(x)]^{n+1}}{n+1}+c\end{aligned}\]
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(i)}
+Number of good durians $=P-x$. \quad $\ddt{x}=kx(P-x)$, where $k>0$.
+
+When $t=0$: \ $P-4=k(4)(P-4)\ \Rightarrow\ k=\dfrac{1}{4}$ \ (as $P\neq 4$). \qquad $\ddt{x}=\dfrac{1}{4}x(P-x)$
+\end{spart}
+\begin{spart}{(ii)}
+\begin{sbs}{0.6}
+$x(P-x)=\left(\dfrac{P}{2}\right)^{2}-\left(x-\dfrac{P}{2}\right)^{2}$
+\begin{align*}
+\int\dfrac{1}{\left(\frac{P}{2}\right)^{2}-\left(x-\frac{P}{2}\right)^{2}}\dx&=\int\dfrac{1}{4}\dt\\
+\dfrac{1}{P}\ln\abs{\dfrac{x}{P-x}}&=\dfrac{t}{4}+C\\
+\dfrac{x}{P-x}&=B\e^{\frac{P}{4}t},\quad B=\pm\e^{PC}
+\end{align*}
+When $t=0$, $x=4$: \ $B=\dfrac{4}{P-4}$.
+\begin{align*}
+\dfrac{P-x}{x}&=\dfrac{P-4}{4}\e^{-\frac{P}{4}t}\\
+\dfrac{P}{x}&=\dfrac{4+(P-4)\e^{-\frac{P}{4}t}}{4}\\
+x&=\dfrac{4P}{4+(P-4)\e^{-\frac{P}{4}t}}
+\end{align*}
+\sbsnext
+MF27:\mfAminus
+with $a=\dfrac{P}{2}$ and $x$ replaced by $x-\dfrac{P}{2}$:
+\[\dfrac{1}{P}\ln\abs{\dfrac{x}{P-x}}\]
+
+\vspace{0.5ex}
+(Partial fractions $\dfrac{1}{P}\left(\dfrac{1}{x}+\dfrac{1}{P-x}\right)$ give the same result.)
+\end{sbs}
+\end{spart}
+\begin{spart}{(iii)}
+\begin{sbsplain}{0.45}
+As $t\to\infty$, $\e^{-\frac{P}{4}t}\to 0$, so $x\to P$.
+
+In the long term, (almost) all the durians in the plantation will be infected and become bad durians.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$x$, xmin=0, xmax=1.6, ymin=0, ymax=24, width=6.5cm, height=4.6cm]
+\addplot[dcurve, domain=0:1.5] {80/(4+16*exp(-5*x))};
+\draw[asym] (axis cs:0,20) -- (axis cs:1.6,20) node[right] {$x=P$};
+\node[left] at (axis cs:0,4) {$4$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qsection{Section B: Problems in context}
+
+% ---------------------------------------------------------------- E5
+\begin{qn}[EJC 2025 Prelim P1 Q11]
+A cylindrical container of height $h$ metres is originally completely filled with water. The water is flowing out through an opening at the base of the container into a pipe. The rate of flow of water through the opening at time $t$ seconds is proportional to the square root of the height of the water in the container, $y$ metres. Since the container is cylindrical, the amount of water in the container is also proportional to the height of water, so the differential equation relating $y$ and $t$ can be written as
+\[\ddt{y}=-k\sqrt{y}\]
+where $k$ is a positive constant.
+\begin{parts}
+\item Solve this differential equation to find $\sqrt{y}$ in terms of $t$, $h$ and $k$. \mk{4}
+\item Hence find the time taken for the container to empty, in terms of $h$ and $k$. \mk{2}
+\end{parts}
+It is found that the water was draining too fast. To regulate the flow of water, a mechanical device is placed at the opening. This device slows the flow of water into the pipe by covering all or part of the opening, where the area covered varies with time. It is proposed to model this situation using the revised differential equation
+\[\ddt{y}=-k\left(\dfrac{1+\cos t}{2}\right)\sqrt{y},\]
+where $k$ is the same constant as before.
+\begin{parts}[resume]
+\item With reference to the possible values of $\cos t$, explain how the revised differential equation corresponds to a model with slower flow of water. \mk{1}
+\item Given again that the container is originally completely filled with water, solve the revised differential equation to find $\sqrt{y}$ in terms of $t$, $h$ and $k$. \mk{3}
+\item In the case where $h=10$ and $k=0.1$, find the ratio of the time taken in the revised model to the time taken in the original model for the container to empty. Give your answer to 3 significant figures. \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~$\sqrt{y}=\sqrt{h}-\dfrac{kt}{2}$ \quad \textbf{(b)}~$\dfrac{2\sqrt{h}}{k}$ \quad \textbf{(d)}~$\sqrt{y}=\sqrt{h}-\dfrac{k(t+\sin t)}{4}$ \quad \textbf{(e)}~$1.99$}
+\begin{soln}
+\begin{spart}{(a)}
+\dstart
+\begin{align*}
+\int y^{-\frac{1}{2}}\,dy&=\int -k\dt\\
+2\sqrt{y}&=-kt+C
+\end{align*}
+When $t=0$, $y=h$: \ $C=2\sqrt{h}$. \qquad $\therefore\ \sqrt{y}=\sqrt{h}-\dfrac{kt}{2}$
+\end{spart}
+\begin{spart}{(b)}
+Empty when $y=0$: \ $\sqrt{h}-\dfrac{kt}{2}=0\ \Rightarrow\ t=\dfrac{2\sqrt{h}}{k}$ seconds.
+\end{spart}
+\begin{spart}{(c)}
+Since $-1\leqslant\cos t\leqslant 1$, \ $0\leqslant\dfrac{1+\cos t}{2}\leqslant 1$, so for the same height $y$, $\left|\ddt{y}\right|$ in the revised model is at most $k\sqrt{y}$, the rate in the original model. Hence the flow is slower.
+\end{spart}
+\begin{spart}{(d)}
+\dstart
+\begin{align*}
+\int y^{-\frac{1}{2}}\,dy&=-\dfrac{k}{2}\int(1+\cos t)\dt\\
+2\sqrt{y}&=-\dfrac{k}{2}(t+\sin t)+D
+\end{align*}
+When $t=0$, $y=h$: \ $D=2\sqrt{h}$. \qquad $\therefore\ \sqrt{y}=\sqrt{h}-\dfrac{k(t+\sin t)}{4}$
+\end{spart}
+\begin{spart}{(e)}
+\begin{sbs}{0.62}
+Original model: \ $t=\dfrac{2\sqrt{10}}{0.1}=20\sqrt{10}=63.246$ s.
+
+Revised model:
+\[\sqrt{10}-\dfrac{0.1(t+\sin t)}{4}=0\ \Rightarrow\ t+\sin t=40\sqrt{10}\]
+From GC, $t=126.08$ s.
+\[\text{Ratio}=\dfrac{126.08}{63.246}=1.99\ \text{(3 s.f.)}\]
+\sbsnext
+$t+\sin t$ is increasing (its derivative $1+\cos t\geqslant 0$), so there is only one root. Use radian mode.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E6
+\begin{qn}[NJC 2025 Prelim P2 Q4]
+The rate of decrease of atmospheric pressure $P$ Pascals (Pa) with respect to altitude $h$ kilometres above sea level, is proportional to $\dfrac{P}{T}$, where $T$ is the temperature measured in Kelvin (K). The temperature $T$ decreases linearly by 6.5\,K for every one-kilometre increase in the altitude above sea level. It is given that the temperature is 293\,K at sea level.
+\begin{rparts}
+\item Find a differential equation for $\dfrac{dP}{dh}$ in terms of $P$ and $h$. \mk{2}
+\item Given that $P>0$, solve this model in part \textbf{(i)} to show that
+\[P=A\left|293-6.5h\right|^{b},\ \text{where $A$ and $b$ are constants.}\]
+Explain whether $b$ is positive or negative. \mk{4}
+\end{rparts}
+It is given that the atmospheric pressures are 101\,300\,Pa at sea level and 80\,000\,Pa at $h=2$.
+\begin{rparts}[resume]
+\item Find the atmospheric pressure at the top of Mount Everest with an altitude of 8848 metres. \mk{4}
+\item For $h\geqslant 0$, sketch the graph of $P$ against $h$. Explain a limitation of this model. \mk{3}
+\end{rparts}
+\ans{\textbf{(i)}~$\dfrac{dP}{dh}=-\dfrac{kP}{293-6.5h}$, $k>0$ \quad \textbf{(ii)}~$b>0$ \quad \textbf{(iii)}~32\,500\,Pa \quad \textbf{(iv)}~model fails for $h\geqslant 45.1$}
+\begin{soln}
+\begin{spart}{(i)}
+$T=293-6.5h$. \qquad $\dfrac{dP}{dh}=-k\left(\dfrac{P}{T}\right)=-\dfrac{kP}{293-6.5h}$, \ where $k>0$.
+\end{spart}
+\begin{spart}{(ii)}
+\begin{sbs}{0.62}
+\sdstart
+\begin{align*}
+\int\dfrac{1}{P}\,dP&=-k\int\dfrac{1}{293-6.5h}\,dh\\
+\ln P&=\dfrac{k}{6.5}\ln|293-6.5h|+C\quad(P>0)\\
+P&=\e^{C}\e^{\frac{k}{6.5}\ln|293-6.5h|}=A\left|293-6.5h\right|^{b},
+\end{align*}
+where $A=\e^{C}$ and $b=\dfrac{k}{6.5}$.
+
+Since $k>0$, $b=\dfrac{k}{6.5}>0$: $b$ is positive.
+\sbsnext
+\[\begin{aligned}&\int\dfrac{1}{293-6.5h}\,dh\\&\quad=-\dfrac{1}{6.5}\ln|293-6.5h|+c\end{aligned}\]
+
+\vspace{1ex}
+The minus sign in $-k$ (pressure \emph{decreases}) is what makes $b$ positive.
+\end{sbs}
+\end{spart}
+\begin{spart}{(iii)}
+\begin{sbs}{0.62}
+$h=0$, $P=101\,300$: \ $101\,300=A(293)^{b}$ \hfill (1)
+
+$h=2$, $P=80\,000$: \ $80\,000=A(280)^{b}$ \hfill (2)
+
+(1)$\div$(2): \ $\left(\dfrac{293}{280}\right)^{b}=\dfrac{101\,300}{80\,000}$
+\[b=\dfrac{\ln(101\,300/80\,000)}{\ln(293/280)}=5.2015\]
+\[A=\dfrac{101\,300}{293^{5.2015}}=1.4935\times 10^{-8}\]
+When $h=8.848$:
+\begin{align*}
+P&=1.4935\times10^{-8}\,(293-6.5\times 8.848)^{5.2015}\\
+&=32\,500\text{ Pa (3 s.f.)}
+\end{align*}
+\sbsnext
+8848\,m $=8.848$\,km.
+
+\vspace{1ex}
+Keep $b$ and $A$ to full GC accuracy for the final step; rounding $b$ early changes the answer noticeably.
+\end{sbs}
+\end{spart}
+\begin{spart}{(iv)}
+\begin{sbsplain}{0.45}
+$P=0$ when $293-6.5h=0$, i.e.\ $h=45.1$.
+
+Limitation: the model predicts that for $h>45.1$\,km the pressure \emph{increases} with altitude, which is not possible. (Equivalently, $T=293-6.5h\leqslant 0$\,K for $h\geqslant 45.1$, which is impossible since temperature in Kelvin is positive.) So the model is only valid for $0\leqslant h<45.1$.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$h$, ylabel=$P$, xmin=0, xmax=85, ymin=0, ymax=118, width=6.6cm, height=5cm]
+\addplot[dcurve, domain=0:80, samples=200] {101.3*abs(1-x/45.0769)^5.2015};
+\node[left, font=\footnotesize] at (axis cs:0,101.3) {$101\,300$};
+\node[dot] at (axis cs:45.08,0) {};
+\node[below, font=\footnotesize] at (axis cs:45.08,0) {$45.1$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E7
+\begin{qn}[RI 2025 Prelim P1 Q9]
+Decontamination is a water treatment method to remove a certain undesirable chemical from contaminated water. As the liquid agent is continuously added to the contaminated water in a large tank, the undesirable chemical in the water is removed gradually.
+
+The rate of decrease of the concentration of the undesirable chemical is proportional to the product of its current concentration and the rate at which the liquid agent flows into the tank. At time $t$ minutes after the start of the treatment process, the concentration of the undesirable chemical is $C$\,mg/L and the liquid agent flows into the tank at a rate of $\dfrac{1}{1+t^{2}}$\,L/min. It is known that the initial concentration of the undesirable chemical in the tank is 50\,mg/L and after 10 minutes, its concentration is measured to be 20\,mg/L.
+\begin{parts}
+\item By setting up and solving a differential equation relating $C$ and $t$, show that $C=50\e^{q\tan^{-1}t}$, giving the value of $q$ correct to 5 decimal places. \mk{7}
+\item Determine the value of $C$ when $t=50$. \mk{1}
+\item Sketch the graph of $C$ against $t$ and state what happens to $C$ in the tank for large values of $t$. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~$q=-0.62285$ \quad \textbf{(b)}~$19.0$ \quad \textbf{(c)}~$C$ decreases and approaches $18.8$\,mg/L}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+\sdstart
+\begin{align*}
+\ddt{C}&=-kC\left(\dfrac{1}{1+t^{2}}\right),\quad k>0\\
+\int\dfrac{1}{C}\,dC&=-k\int\dfrac{1}{1+t^{2}}\dt\\
+\ln|C|&=-k\tan^{-1}t+c
+\end{align*}
+As $C>0$, \ $C=B\e^{-k\tan^{-1}t}$, \ where $B=\e^{c}$.
+
+When $t=0$, $C=50$: \ $B=50$, so $C=50\e^{-k\tan^{-1}t}$.
+
+When $t=10$, $C=20$:
+\begin{align*}
+\e^{-k\tan^{-1}10}&=\dfrac{2}{5}\\
+k&=-\dfrac{1}{\tan^{-1}10}\ln\dfrac{2}{5}=0.62285
+\end{align*}
+$C=50\e^{q\tan^{-1}t}$, where $q=-k=-0.62285$ (5 d.p.) \ (shown)
+\sbsnext
+Writing the constant as $-k$ with $k>0$ shows the decrease clearly; then $q=-k$.
+
+\vspace{1ex}
+Use radians: $\tan^{-1}10=1.4711\ldots$, not $84.29^{\circ}$.
+
+\vspace{1ex}
+Do not use $C$ for the constant of integration, since $C$ is already a variable.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+When $t=50$: \ $C=50\e^{-0.62285\tan^{-1}50}=19.0$ (3 s.f.)
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbsplain}{0.45}
+As $t\to\infty$, $\tan^{-1}t\to\dfrac{\pi}{2}$, so
+\[C\to 50\e^{-0.62285\left(\frac{\pi}{2}\right)}=18.8\]
+$C$ decreases and approaches 18.8\,mg/L for large values of $t$.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$C$, xmin=0, xmax=24, ymin=0, ymax=60, width=6.5cm, height=4.8cm]
+\addplot[dcurve, domain=0:23, samples=150] {50*exp(-0.62285*rad(atan(x)))};
+\draw[asym] (axis cs:0,18.8) -- (axis cs:24,18.8) node[right] {$C=18.8$};
+\node[left] at (axis cs:0,50) {$50$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E8
+\begin{qn}[NYJC 2025 Prelim P1 Q12]
+Scientists are studying the growth of a newly discovered biomass that entered Earth's atmosphere together with an asteroid. A sample of 100 grams of the biomass was collected initially. It was found that on the next day, the sample grew to 110 grams. The scientists observed that the rate of growth of biomass was proportional to the amount of biomass present. The amount of biomass at time $t$ days is denoted by $B$ grams.
+\begin{parts}
+\item Write down a differential equation relating $B$ and $t$. \mk{1}
+\item Solve the differential equation obtained in part \textbf{(a)}, expressing $B$ in terms of $t$. \mk{4}
+\item Sketch the graph of $B$ against $t$, and explain what would happen if the biomass was left on its own. \mk{2}
+\end{parts}
+To limit the growth of the biomass, the scientist collected a second sample of 100 grams of the biomass and introduced a nutrient depletion serum to the sample the moment it was collected. The rate of growth of the biomass for this second sample is modelled by the differential equation
+\[\ddt{B}=\dfrac{mB}{3+2t^{2}}\]
+where $m$ is a constant.
+
+After 1 day, the second sample grew to 101 grams.
+\begin{parts}[resume]
+\item For this second sample, find $B$ in terms of $t$. \mk{5}
+\item Determine the amount of the second biomass sample after a long time, leaving your answer to 5 decimal places. \mk{1}
+\end{parts}
+\ans{\textbf{(a)}~$\dfrac{dB}{dt}=kB$ \quad \textbf{(b)}~$B=100\left(\dfrac{11}{10}\right)^{t}$ \quad \textbf{(c)}~grows without bound \quad \textbf{(d)}~$B=100\e^{0.014532\tan^{-1}\left(\sqrt{\frac{2}{3}}\,t\right)}$ \quad \textbf{(e)}~$102.30893$\,g}
+\begin{soln}
+\begin{spart}{(a)}
+$\ddt{B}=kB$, \ where $k>0$.
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\begin{align*}
+\int\dfrac{1}{B}\,dB&=\int k\dt\\
+\ln B&=kt+C\quad(B>0\text{ since it is a mass})\\
+B&=D\e^{kt},\quad D=\e^{C}
+\end{align*}
+When $t=0$, $B=100$: $D=100$. \quad When $t=1$, $B=110$: $\e^{k}=\dfrac{11}{10}$, $k=\ln\dfrac{11}{10}$.
+\[\therefore\ B=100\e^{t\ln\frac{11}{10}}=100\left(\dfrac{11}{10}\right)^{t}\]
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbsplain}{0.45}
+The biomass would grow indefinitely (without bound) if it was left on its own.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$B$, xmin=0, xmax=12, ymin=0, ymax=330, width=6cm, height=4.4cm]
+\addplot[dcurve, domain=0:11.5] {100*1.1^x};
+\node[left] at (axis cs:0,100) {$100$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.68}
+\sdstart
+\begin{align*}
+\int\dfrac{1}{B}\,dB&=\dfrac{m}{2}\int\dfrac{1}{\left(\sqrt{\frac{3}{2}}\right)^{2}+t^{2}}\dt\\
+\ln B&=\dfrac{m}{2}\sqrt{\dfrac{2}{3}}\tan^{-1}\left(\sqrt{\dfrac{2}{3}}\,t\right)+C\\
+B&=D\e^{\frac{m}{\sqrt{6}}\tan^{-1}\left(\sqrt{\frac{2}{3}}\,t\right)},\quad D=\e^{C}
+\end{align*}
+When $t=0$, $B=100$: $D=100$. \quad When $t=1$, $B=101$:
+\begin{align*}
+\dfrac{m}{\sqrt{6}}\tan^{-1}\sqrt{\dfrac{2}{3}}&=\ln\dfrac{101}{100}\\
+m&=\dfrac{\sqrt{6}\,\ln 1.01}{\tan^{-1}\sqrt{2/3}}=0.035596
+\end{align*}
+\[\therefore\ B=100\e^{0.014532\tan^{-1}\left(\sqrt{\frac{2}{3}}\,t\right)}\]
+\sbsnext
+MF27:\mfPlus
+with $a=\sqrt{\dfrac{3}{2}}$, so $\dfrac{1}{a}=\sqrt{\dfrac{2}{3}}$.
+
+\vspace{0.5ex}
+$\dfrac{m}{2}\sqrt{\dfrac{2}{3}}=\dfrac{m}{\sqrt{6}}=0.014532$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(e)}
+As $t\to\infty$, $\tan^{-1}\left(\sqrt{\dfrac{2}{3}}\,t\right)\to\dfrac{\pi}{2}$: \quad $B\to 100\e^{0.014532\left(\frac{\pi}{2}\right)}=102.30893$ grams (5 d.p.)
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E9
+\begin{qn}[CJC 2025 Prelim P1 Q9]
+A Koi pond farmer introduces a circular patch of duckweed at the center of his circular pond to enhance water purification and provide supplemental nutrition for his Koi, as shown in the figure below.
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\small]
+\draw[thick] (0,0) circle (1.75);
+\draw[thick, pattern=north east lines, pattern color=black!45] (0,0) circle (0.55);
+\fill (0,0) circle (0.04);
+\draw[->] (0,0) -- (-1.237,-1.237);
+\node at (-0.85,-0.35) {$10$};
+\draw[->] (0,0) -- (-0.39,0.39);
+\node at (-0.12,0.35) {$r$};
+\draw[->] (-1.62,0.66) -- (-3.0,1.15);
+\node[left] at (-3.0,1.2) {Circular pond};
+\draw[->] (0.15,0.25) -- (3.0,0.75);
+\node[right, align=left] at (3.0,0.75) {Circular patch\\of duckweed};
+\draw[->] (0.05,-0.03) -- (3.0,-0.95);
+\node[right, align=left] at (3.0,-1.2) {Centre of both\\pond and\\duckweed};
+\end{tikzpicture}
+\end{center}
+The duckweed grows over time $t$ days, forming a continuous circular patch on the pond's surface. It is assumed that the duckweed forms a thin, floating layer with negligible thickness. The rate of increase of the area covered by duckweed is directly proportional to the area of the pond that remains uncovered by the duckweed.
+\begin{parts}
+\item Given that the radius of the pond is 10\,m, show that the radius, $r$\,m of the circular patch of duckweed satisfies the differential equation $\ddt{r}=\dfrac{k\left(100-r^{2}\right)}{2r}$, $k>0$. \mk{2}
+\item The initial radius of the circular patch of duckweed is 1\,m. Solve the differential equation, expressing $r$ in the form $r=\sqrt{P-Q\e^{-kt}}$, where $P$ and $Q$ are constants to be determined. \mk{6}
+\item Sketch the graph of $r$ against $t$. \mk{3}
+\end{parts}
+\ans{\textbf{(b)}~$r=\sqrt{100-99\e^{-kt}}$ \ ($P=100$, $Q=99$) \quad \textbf{(c)}~increasing from $r=1$ towards $r=10$}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.7}
+Area of pond $=\pi(10^{2})=100\pi$; \ area of duckweed $A=\pi r^{2}$.
+\[\ddt{A}=k\left(100\pi-\pi r^{2}\right),\quad k>0\]
+$A=\pi r^{2}\ \Rightarrow\ \ddt{A}=2\pi r\ddt{r}$, so
+\[2\pi r\ddt{r}=k\pi\left(100-r^{2}\right)\ \Rightarrow\ \ddt{r}=\dfrac{k\left(100-r^{2}\right)}{2r}\quad\text{(shown)}\]
+\sbsnext
+The rate statement is about the \emph{area}; link it to $r$ with the chain rule:\[\dfrac{dA}{dt}=\dfrac{dA}{dr}\cdot\dfrac{dr}{dt}\]
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+\sdstart
+\begin{align*}
+\int\dfrac{r}{100-r^{2}}\,dr&=\dfrac{k}{2}\int 1\dt\\
+-\dfrac{1}{2}\ln\left|100-r^{2}\right|&=\dfrac{k}{2}t+C\\
+\ln\left|100-r^{2}\right|&=-kt-2C\\
+100-r^{2}&=Q\e^{-kt},\quad Q=\pm\e^{-2C}\\
+r&=\sqrt{100-Q\e^{-kt}}\quad(r>0)
+\end{align*}
+When $t=0$, $r=1$: \ $1=100-Q\ \Rightarrow\ Q=99$.
+\[\therefore\ r=\sqrt{100-99\e^{-kt}},\qquad P=100,\ Q=99\]
+\sbsnext
+\[\begin{aligned}&\int\dfrac{r}{100-r^{2}}\,dr\\&\quad=-\dfrac{1}{2}\int\dfrac{-2r}{100-r^{2}}\,dr\end{aligned}\]
+Take the positive root since $r$ is a radius.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbsplain}{0.45}
+At $t=0$, $r=1$. As $t\to\infty$, $\e^{-kt}\to 0$, so $r\to\sqrt{100}=10$.
+
+$r$ increases from 1\,m towards 10\,m (the radius of the pond): the duckweed eventually (almost) covers the whole pond.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$r$, xmin=0, xmax=12, ymin=0, ymax=12, width=6.3cm, height=4.6cm]
+\addplot[dcurve, domain=0:11.5, samples=150] {sqrt(100-99*exp(-0.45*x))};
+\draw[asym] (axis cs:0,10) -- (axis cs:12,10) node[right] {$r=10$};
+\node[left] at (axis cs:0,1) {$1$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E10
+\begin{qn}[ACJC 2026 Prelim P1 Q11]
+Two scientists are interested in studying the growth of a deer population after its introduction into a national park. They model the number of deer, $P$, at time $t$ years after the introduction of an initial population of 50 deer. Both $P$ and $t$ are assumed to be continuous variables. Scientist A uses the Gompertz growth model.
+\[\ddt{P}=P\left(1-0.2\ln P\right).\]
+\begin{parts}
+\item Using the substitution $y=\ln P$, show that $\ddt{y}=\left(1-0.2y\right)$. \mk{1}
+\item Solve the differential equation for $y$ in terms of $t$ and show that $y$ can be expressed as $y=5\left(1-K\e^{-0.2t}\right)$, where $K$ is a constant to be determined to 4 decimal places. \mk{4}
+\item Hence find $P$ in terms of $t$. \mk{1}
+\item Explain what will happen to the deer population in the long term. \mk{1}
+\item Sketch the graph of $P$ against $t$. \mk{2}
+\end{parts}
+Scientist B uses a model that assumes that, at any time $t$, the growth rate of the deer population is $\ddt{P}=0.2P$.
+\begin{parts}[resume]
+\item Find $P$ in terms of $t$. \mk{2}
+\item Comment on whether the model used by Scientist A or Scientist B is more appropriate. \mk{1}
+\end{parts}
+\ans{\textbf{(b)}~$K=0.2176$ \quad \textbf{(c)}~$P=\e^{5\left(1-0.2176\e^{-0.2t}\right)}$ \quad \textbf{(d)}~increases and approaches $\e^{5}\approx 148$ deer \quad \textbf{(f)}~$P=50\e^{0.2t}$ \quad \textbf{(g)}~Scientist A}
+\begin{soln}
+\begin{spart}{(a)}
+$y=\ln P\ \Rightarrow\ \ddt{y}=\dfrac{1}{P}\ddt{P}=\dfrac{1}{P}\cdot P\left(1-0.2\ln P\right)=1-0.2y$ \ (shown)
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+\sdstart
+\begin{align*}
+\int\dfrac{1}{1-0.2y}\,dy&=\int 1\dt\\
+-\dfrac{1}{0.2}\ln|1-0.2y|&=t+C\\
+\ln|1-0.2y|&=-0.2t-0.2C\\
+1-0.2y&=K\e^{-0.2t},\quad K=\pm\e^{-0.2C}\\
+y&=5\left(1-K\e^{-0.2t}\right)
+\end{align*}
+When $t=0$, $P=50$, so $y=\ln 50$:
+\[\ln 50=5(1-K)\ \Rightarrow\ K=1-\dfrac{1}{5}\ln 50=0.2176\ \text{(4 d.p.)}\]
+\sbsnext
+Keep the modulus: $1-0.2y$ is not known to be positive in advance.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+$\ln P=5\left(1-K\e^{-0.2t}\right)\ \Rightarrow\ P=\e^{5\left(1-0.2176\e^{-0.2t}\right)}$
+\end{spart}
+\begin{spart}{(d)}
+As $t\to\infty$, $\e^{-0.2t}\to 0$, so $P\to\e^{5}\approx 148$. In the long run the number of deer \textbf{increases} and \textbf{approaches} about 148 deer.
+\end{spart}
+\begin{spart}{(e)}
+\begin{sbsplain}{0.45}
+Curve starts at $(0,50)$, increases and approaches the asymptote $P=\e^{5}\approx 148$ from below; drawn for $t\geqslant 0$ only.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$P$, xmin=0, xmax=30, ymin=0, ymax=170, width=6.5cm, height=4.6cm]
+\addplot[dcurve, domain=0:29, samples=150] {exp(5*(1-0.217595*exp(-0.2*x)))};
+\draw[asym] (axis cs:0,148.4) -- (axis cs:30,148.4) node[right] {$P=148$};
+\node[left] at (axis cs:0,50) {$50$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\begin{spart}{(f)}
+$\displaystyle\int\dfrac{1}{P}\,dP=\int 0.2\dt\ \Rightarrow\ \ln P=0.2t+C\ (P>0)\ \Rightarrow\ P=B\e^{0.2t}$, \ $B=\e^{C}$.
+
+When $t=0$, $P=50$: $B=50$. \qquad $\therefore\ P=50\e^{0.2t}$
+\end{spart}
+\begin{spart}{(g)}
+Scientist A's model is more appropriate: it predicts that the population levels off (at about 148), whereas Scientist B's model predicts that the population grows without limit, which is not realistic as space and food in the park are limited.
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E11
+\begin{qn}[JPJC 2026 Prelim P1 Q12]
+The population growth of a certain species of fish in a farm is studied. The number of fish, $t$ days after the study begins, is denoted by $x$ (in thousands). It is found that the birth rate per day is twice of $x$ and the death rate per day is proportional to $x^{2}$.
+\begin{rparts}
+\item If there is no change in the population of fish when its population hits 8000, show that the differential equation relating $x$ and $t$ is given by $\ddt{x}=2x-\dfrac{x^{2}}{4}$. \mk{2}
+\item The owner of the farm decides to sell 1750 fish daily. Modify the differential equation in part \textbf{(i)} to model the new situation. Hence, show that the resulting differential equation can be written as $\ddt{x}=-\dfrac{1}{4}\left[(x-4)^{2}-a^{2}\right]$, where $a$ is a constant to be determined. \mk{2}
+\item It is known that the initial population of the fish is 15\,000. Solve the differential equation found in part \textbf{(ii)}, expressing $x$ in terms of $t$. \mk{5}
+\item Hence sketch the part of the curve which is relevant in this context. Explain what happens to the number of fish in the farm in the long run. \mk{3}
+\end{rparts}
+\ans{\textbf{(ii)}~$a=3$ \quad \textbf{(iii)}~$x=\dfrac{49-4\e^{-\frac{3}{2}t}}{7-4\e^{-\frac{3}{2}t}}$ \quad \textbf{(iv)}~decreases and approaches 7000 fish}
+\begin{soln}
+\begin{spart}{(i)}
+$\ddt{x}=2x-bx^{2}$, \ $b>0$. \quad No change when $x=8$: \ $0=16-64b\ \Rightarrow\ b=\dfrac{1}{4}$.
+\quad $\therefore\ \ddt{x}=2x-\dfrac{x^{2}}{4}$ \ (shown)
+\end{spart}
+\begin{spart}{(ii)}
+1750 fish $=1.75$ thousand fish per day:
+\begin{align*}
+\ddt{x}&=2x-\dfrac{x^{2}}{4}-1.75=-\dfrac{1}{4}\left(x^{2}-8x+7\right)\\
+&=-\dfrac{1}{4}\left[(x-4)^{2}-9\right]=-\dfrac{1}{4}\left[(x-4)^{2}-3^{2}\right],\qquad a=3
+\end{align*}
+\end{spart}
+\begin{spart}{(iii)}
+\begin{sbs}{0.66}
+\sdstart
+\begin{align*}
+\int\dfrac{1}{(x-4)^{2}-3^{2}}\dx&=-\dfrac{1}{4}\int 1\dt\\
+\dfrac{1}{2(3)}\ln\abs{\dfrac{(x-4)-3}{(x-4)+3}}&=-\dfrac{t}{4}+c\\
+\ln\abs{\dfrac{x-7}{x-1}}&=-\dfrac{3}{2}t+6c\\
+\dfrac{x-7}{x-1}&=A\e^{-\frac{3}{2}t},\quad A=\pm\e^{6c}
+\end{align*}
+When $t=0$, $x=15$: \ $A=\dfrac{8}{14}=\dfrac{4}{7}$.
+\begin{align*}
+7(x-7)&=4(x-1)\e^{-\frac{3}{2}t}\\
+x\left(7-4\e^{-\frac{3}{2}t}\right)&=49-4\e^{-\frac{3}{2}t}\\
+x&=\dfrac{49-4\e^{-\frac{3}{2}t}}{7-4\e^{-\frac{3}{2}t}}
+\end{align*}
+\sbsnext
+MF27:\mfXminus
+with $x$ replaced by $x-4$, and $a=3$.
+
+\vspace{0.5ex}
+Remember 15\,000 fish means $x=15$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(iv)}
+\begin{sbsplain}{0.45}
+As $t\to\infty$, $\e^{-\frac{3}{2}t}\to 0$, so $x\to\dfrac{49}{7}=7$.
+
+The number of fish decreases and approaches 7000 in the long run.
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel={$x$}, xmin=0, xmax=5, ymin=0, ymax=17, width=6.5cm, height=4.6cm]
+\addplot[dcurve, domain=0:4.8, samples=150] {(49-4*exp(-1.5*x))/(7-4*exp(-1.5*x))};
+\draw[asym] (axis cs:0,7) -- (axis cs:5,7) node[right] {$x=7$};
+\node[left] at (axis cs:0,15) {$15$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E12
+\begin{qn}[RI 2026 Prelim P1 Q7]
+Conservationists are investigating the effect of habitat loss on the number of deer on an island. They observe that the population of the deer on the island decreases at a rate of 2\% every year. The number of deer on the island is $P$ at a time $t$ years after conservationists begin observations.
+\begin{parts}
+\item Write down a differential equation relating $P$ and $t$. \mk{1}
+\end{parts}
+To maintain population stability, the conservationists relocate deer to the island at a constant uniform rate of $h$ deer per year.
+\begin{parts}[resume]
+\item Write down a differential equation to model the new situation. \mk{1}
+\item Without solving the differential equation, determine the value of $h$ if the conservationists would like the number of deer to settle down to 600 after many years. \mk{2}
+\item Solve the differential equation to find an expression for $P$ in terms of $t$ and $h$. Hence, state the population of the deer, in terms of $h$, in the long term. \mk{5}
+\end{parts}
+\ans{\textbf{(a)}~$\dfrac{dP}{dt}=-0.02P$ \quad \textbf{(b)}~$\dfrac{dP}{dt}=-0.02P+h$ \quad \textbf{(c)}~$h=12$ \quad \textbf{(d)}~$P=50\left(h-A\e^{-0.02t}\right)$; \ $50h$}
+\begin{soln}
+\begin{spart}{(a)}
+$\ddt{P}=-0.02P$
+\end{spart}
+\begin{spart}{(b)}
+$\ddt{P}=-0.02P+h$ \qquad (rate of change $=$ rate of increase $-$ rate of decrease)
+\end{spart}
+\begin{spart}{(c)}
+When the number of deer settles down to 600, $P=600$ and $\ddt{P}=0$:
+\quad $-0.02(600)+h=0\ \Rightarrow\ h=12$
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+\sdstart
+\begin{align*}
+\int\dfrac{1}{h-0.02P}\,dP&=\int 1\dt\\
+-\dfrac{1}{0.02}\ln|h-0.02P|&=t+c\\
+h-0.02P&=A\e^{-0.02t},\quad A=\pm\e^{-0.02c}\\
+P&=50\left(h-A\e^{-0.02t}\right)
+\end{align*}
+As $t\to\infty$, $\e^{-0.02t}\to 0$, so $P\to 50h$.
+
+The population of the deer approaches $50h$ in the long term.
+\sbsnext
+No initial condition is given, so this is the general solution (keep the arbitrary constant $A$).
+
+\vspace{1ex}
+Simplify $\dfrac{h}{0.02}$ to $50h$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}

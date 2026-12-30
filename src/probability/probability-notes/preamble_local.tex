@@ -1,0 +1,42 @@
+% =====================================================================
+% preamble_local.tex: extra packages and styles for the Probability
+% chapter ONLY. Loaded after preamble_build.tex (a verbatim copy of the
+% shared book preamble from the PnC / Vectors build, so that it can be
+% re-synced by copying it over again).
+% =====================================================================
+\usepackage{forest}
+\usepackage{array, multirow, booktabs, diagbox}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing, calc, positioning, fit, patterns}
+\input{prob_common}
+
+% tree diagrams: grow to the right, branch probabilities on the branches,
+% outcome and its probability at each leaf
+\tikzset{pl/.style={font=\footnotesize, inner sep=0.8pt, text=black}}
+\forestset{
+  prob/.style={for tree={grow'=0, parent anchor=east, child anchor=west,
+    anchor=west, l sep=13mm, s sep=2.5mm, inner sep=1.5pt,
+    font=\small\sffamily, edge={black!60}},
+    where level=0{font=\small\bfseries, inner sep=2pt}{}},
+  % branch probability: outside the edge (above the top branch, below the
+  % bottom branch), on the edge for a middle branch
+  p/.style={if n=1{edge label={node[pos=0.5, above left=0pt, pl]{$#1$}}}{%
+      if n'=1{edge label={node[pos=0.5, below left=0pt, pl]{$#1$}}}{%
+      edge label={node[pos=0.5, fill=white, pl]{$#1$}}}}},
+  leaf/.style={content/.wrap value={##1\hspace{2.5mm}#1}},
+}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+% A little air between the parts of an example.
+\setlength{\itemsep}{0.85ex}
+\setlength{\parsep}{0.35ex}
+
+% Student copy: minimum working space under each example (the rest of the
+% page is shared out by the "plus 1fill").
+\setlength\workspace{2.2cm plus 1fill}
+% page break used only in the teacher copy (to keep an example with its worked solution)
+\newcommand\teachernewpage{\ifx\conform\ShowSolutionsKey\newpage\fi}
+
+% [HOUSE 2026-11-09] notes in Times New Roman + TeX Gyre Termes Math (house_format/SPEC.md)
+\input{house_fonts}
+% unicode-math math chars in headings: give hyperref plain-text bookmark forms
+\pdfstringdefDisableCommands{\def\cap{∩}\def\cup{∪}\def\mid{|}\def\le{≤}\def\ge{≥}\def\leq{≤}\def\geq{≥}}

@@ -1,0 +1,263 @@
+% Differential Equations (Ch11) HW2: THE SUBSTITUTIONS HOMEWORK (rebuilt 2026-10-19).
+% Previous HW2 (prelim modelling questions) is backed up in hw2/old/.
+% Solutions: equations only, one equation per line, aligned at '='; 'show that' parts end with (shown).
+\providecommand{\dzdx}{\dfrac{\mathrm{d}z}{\mathrm{d}x}}
+\providecommand{\dwdx}{\dfrac{\mathrm{d}w}{\mathrm{d}x}}
+
+%% ===================================================================== 1  u = x+y+1
+\defQ{1}{ACJC/2026 DE notes/Practice Q5}{%
+Using the substitution $v=x+y+1$, solve the differential equation
+\[\dydx=(x+y+1)^{2},\]
+where $y=0$ when $x=-1$, expressing $y$ in terms of $x$. \mk{5}}
+\defA{1}{$y=\tan(x+1)-x-1$}
+\defS{1}{%
+\solsrc{pip}{ACJC 2026 DE lecture notes, Annex practice Q5 (answer only published: $y=\tan(x+1)-x-1$).}
+\begin{topalign}
+v &= x+y+1\\
+\dvdx &= 1+\dydx\\
+\dydx &= \dvdx-1\\[1ex]
+\dvdx-1 &= v^{2}\\
+\dvdx &= 1+v^{2}\\
+\int\dfrac{1}{1+v^{2}}\,\mathrm{d}v &= \int 1\,\mathrm{d}x\\
+\tan^{-1}v &= x+c\\
+\tan^{-1}(x+y+1) &= x+c
+\end{topalign}
+$x=-1$, $y=0$:
+\begin{align*}
+\tan^{-1}(0) &= -1+c\\
+c &= 1\\[1ex]
+\tan^{-1}(x+y+1) &= x+1\\
+x+y+1 &= \tan(x+1)\\
+\therefore\quad y &= \tan(x+1)-x-1
+\end{align*}}
+
+%% ===================================================================== 2  w = x+y
+\defQ{2}{MI/2024 Prelim/P2}{%
+\begin{qparts}
+\pt{(i)} Use the substitution $w=x+y$, show that the differential equation $\dydx=\dfrac{3-x-y}{1+x+y}$ can be reduced into $\dwdx=\dfrac{4}{1+w}$. Solve this differential equation and deduce that the general solution can be written as $(x+y)^{2}=2(3x-y)+A$, where $A$ is an arbitrary constant. \mk{5}
+\pt{(ii)} Find the particular solution for the above differential equation, given that the curve passes through $y$-intercept $(0,5)$. Hence or otherwise, find the coordinates of the other $y$-intercept. \mk{2}
+\end{qparts}}
+\defA{2}{\begin{aparts}
+\pt{(i)} $\dwdx=\dfrac{4}{1+w}$ (shown); $(x+y)^{2}=2(3x-y)+A$ (shown)
+\pt{(ii)} $(x+y)^{2}=2(3x-y)+35$;\ $(0,-7)$
+\end{aparts}}
+\defS{2}{%
+\solsrc{pub}{Published: MI 2024 Prelim P2 solutions, Q3.}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+w &= x+y\\
+\dwdx &= 1+\dydx\\
+\dydx &= \dwdx-1\\[1ex]
+\dydx &= \dfrac{3-(x+y)}{1+(x+y)}\\
+\dwdx-1 &= \dfrac{3-w}{1+w}\\
+\dwdx &= \dfrac{3-w}{1+w}+1\\
+&= \dfrac{3-w+1+w}{1+w}\\
+&= \dfrac{4}{1+w}\quad\text{(shown)}\\[1ex]
+\int(1+w)\,\mathrm{d}w &= \int 4\,\mathrm{d}x\\
+w+\dfrac{w^{2}}{2} &= 4x+c\\
+2w+w^{2} &= 8x+2c\\
+2(x+y)+(x+y)^{2} &= 8x+2c\\
+(x+y)^{2} &= 8x-2x-2y+2c\\
+\therefore\quad (x+y)^{2} &= 2(3x-y)+A,\quad A=2c\quad\text{(shown)}
+\end{topalign}
+\pt{(ii)} $(0,5)$:
+\begin{align*}
+(0+5)^{2} &= 2(0-5)+A\\
+25 &= -10+A\\
+A &= 35\\[1ex]
+\therefore\quad (x+y)^{2} &= 2(3x-y)+35
+\end{align*}
+$x=0$:
+\begin{align*}
+y^{2} &= -2y+35\\
+y^{2}+2y-35 &= 0\\
+(y+7)(y-5) &= 0\\
+y &= -7\quad\text{or}\quad y=5\\[1ex]
+\therefore\quad &(0,-7)
+\end{align*}
+\end{qparts}}
+
+%% ===================================================================== 3  y = zx^2 (restored to the original, 2026-10-19)
+% Restored 2026-10-19 (Maximus): word for word as in DHS 2018 Prelim P1 Q6, copied from RI 2023 DE notes Q2 (p.8,
+% labelled "DHS JC2 Prelim 9758/2018/01/Q6"). Previous adapted version (y = zx, tag NJC/2018 Midyear/Q2, 6 marks)
+% is in backup-pre-Q3restore/. Answer key (RI notes): (a) y = x^2/(x-C); (a)(ii) y = x; (b) p = 4, q = 3.
+\defQ{3}{DHS/2018 Prelim/P1}{%
+\begin{qparts}
+\pt{(a)} By using the substitution $y=zx^{2}$, find the general solution of the differential equation
+\[x^{2}\dydx=2xy-y^{2},\quad\text{where } x\neq 0.\]
+\mk{4}
+\begin{qparts}
+\pt{(i)} Sketch the solution curve that passes through $(2,-4)$, indicating any stationary points and asymptotes clearly. \mk{4}
+\pt{(ii)} State the particular solution for which $y$ has no turning point. \mk{1}
+\end{qparts}
+\pt{(b)} A differential equation is of the form $\dydx+y=px+q$, where $p$ and $q$ are constants.
+
+Its general solution is $y=4x-1+D\e^{-x}$, where $D$ is an arbitrary constant.
+
+Find the values of $p$ and $q$. \mk{2}
+\end{qparts}}
+\defA{3}{\begin{aparts}
+\pt{(a)} $y=\dfrac{x^{2}}{x-C}$
+\pt{(a)(i)} $y=\dfrac{x^{2}}{x-3}$; asymptotes $x=3$ and $y=x+3$; stationary points $(0,0)$ and $(6,12)$
+\pt{(a)(ii)} $y=x$
+\pt{(b)} $p=4$, $q=3$
+\end{aparts}}
+\defS{3}{%
+\solsrc{pub}{Published: DHS 2018 Prelim P1 Q6 (via RI 2023 DE notes, Q2): answers $y=\dfrac{x^{2}}{x-C}$, $y=x$, $p=4$, $q=3$; sketch with $(6,12)$, $x=3$, $y=x+3$. Classification of the stationary points added by Pip.}
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+y &= zx^{2}\\
+\dydx &= 2xz+x^{2}\dzdx\\[1ex]
+x^{2}\left(2xz+x^{2}\dzdx\right) &= 2x\left(zx^{2}\right)-\left(zx^{2}\right)^{2}\\
+2x^{3}z+x^{4}\dzdx &= 2x^{3}z-x^{4}z^{2}\\
+x^{4}\dzdx &= -x^{4}z^{2}\\
+\dzdx &= -z^{2}\quad(\because x\neq 0)\\[1ex]
+\int\dfrac{1}{z^{2}}\,\mathrm{d}z &= -\int 1\,\mathrm{d}x\\
+-\dfrac{1}{z} &= -x+C\\
+-\dfrac{x^{2}}{y} &= -x+C\\
+\dfrac{x^{2}}{y} &= x-C\\
+\therefore\quad y &= \dfrac{x^{2}}{x-C}
+\end{topalign}
+\pt{(a)(i)} $(2,-4)$:
+\begin{align*}
+-4 &= \dfrac{2^{2}}{2-C}\\
+-4(2-C) &= 4\\
+-8+4C &= 4\\
+C &= 3\\[1ex]
+y &= \dfrac{x^{2}}{x-3}\\
+&= \dfrac{(x-3)(x+3)+9}{x-3}\\
+&= x+3+\dfrac{9}{x-3}
+\end{align*}
+Asymptotes: $x=3$ and $y=x+3$.
+\begin{align*}
+\dydx &= 1-\dfrac{9}{(x-3)^{2}}\\[1ex]
+1-\dfrac{9}{(x-3)^{2}} &= 0\\
+(x-3)^{2} &= 9\\
+x-3 &= \pm 3\\
+x &= 0\quad\text{or}\quad x=6\\
+y &= 0\quad\text{or}\quad y=12\\[1ex]
+\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}} &= \dfrac{18}{(x-3)^{3}}\\
+x=0:\quad\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}} &= -\dfrac{2}{3}<0\quad\therefore\ (0,0)\ \text{maximum}\\
+x=6:\quad\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}} &= \dfrac{2}{3}>0\quad\therefore\ (6,12)\ \text{minimum}
+\end{align*}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[dsketch, width=7.6cm, height=7cm, xlabel=$x$, ylabel=$y$, xmin=-9, xmax=13, ymin=-16, ymax=24,
+  restrict y to domain=-16:24]
+\addplot[black!45, dashed, thin, domain=-9:13] {x+3};
+\addplot[blue!70!black, thick, smooth, samples=160, domain=-9:2.9] {x^2/(x-3)};
+\addplot[blue!70!black, thick, smooth, samples=160, domain=3.1:13] {x^2/(x-3)};
+\draw[asym] (axis cs:3,-16) -- (axis cs:3,24);
+\node[right, font=\scriptsize] at (axis cs:3,-13) {$x=3$};
+\node[above left, font=\scriptsize] at (axis cs:-6.5,-3.5) {$y=x+3$};
+\fill (axis cs:0,0) circle (1.6pt) node[above left, font=\scriptsize] {$(0,0)$};
+\fill (axis cs:6,12) circle (1.6pt) node[below right, font=\scriptsize] {$(6,12)$};
+\fill (axis cs:2,-4) circle (1.6pt) node[left, font=\scriptsize] {$(2,-4)$};
+\end{axis}
+\end{tikzpicture}
+
+{\small $y=\dfrac{x^{2}}{x-3}$}
+\end{center}
+\pt{(a)(ii)} \begin{topalign}
+y &= \dfrac{x^{2}}{x-C}\\
+&= x+C+\dfrac{C^{2}}{x-C}\\
+\dydx &= 1-\dfrac{C^{2}}{(x-C)^{2}}
+\end{topalign}
+$C\neq 0$:
+\begin{align*}
+(x-C)^{2} &= C^{2}\\
+x-C &= \pm C\\
+x &= 0\quad\text{or}\quad x=2C\quad\text{(turning points)}
+\end{align*}
+$C=0$:
+\begin{align*}
+y &= \dfrac{x^{2}}{x}=x\\
+\dydx &= 1\neq 0\\[1ex]
+\therefore\quad y &= x
+\end{align*}
+\pt{(b)} \begin{topalign}
+y &= 4x-1+D\e^{-x}\\
+\dydx &= 4-D\e^{-x}\\[1ex]
+\dydx+y &= \left(4-D\e^{-x}\right)+\left(4x-1+D\e^{-x}\right)\\
+&= 4x+3\\[1ex]
+px+q &= 4x+3\\
+\therefore\quad p &= 4,\quad q=3
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 4  z = y^2 e^{4x}
+\defQ{4}{YIJC/2025 Prelim/P1}{%
+Show that the differential equation $y\left(\dydx+2y\right)=\dfrac{x}{\e^{4x+x^{2}}}$ can be reduced by the substitution $z=y^{2}\e^{4x}$ to $\dzdx=\dfrac{2x}{\e^{x^{2}}}$. Hence, find the general solution in the form $y^{2}=\mathrm{f}(x)$. \mk{4}}
+\defA{4}{$\dzdx=\dfrac{2x}{\e^{x^{2}}}$ (shown);\quad $y^{2}=\e^{-4x}\left(c-\e^{-x^{2}}\right)$}
+\defS{4}{%
+\solsrc{pub}{Published: YIJC 2025 Prelim P1 suggested solutions, Q1.}
+\begin{topalign}
+z &= y^{2}\e^{4x}\\
+\dzdx &= 2y\e^{4x}\dydx+4y^{2}\e^{4x}\\
+&= 2\e^{4x}\,y\left(\dydx+2y\right)\\
+&= 2\e^{4x}\cdot\dfrac{x}{\e^{4x+x^{2}}}\\
+&= \dfrac{2x\e^{4x}}{\e^{4x}\e^{x^{2}}}\\
+&= \dfrac{2x}{\e^{x^{2}}}\quad\text{(shown)}\\[1ex]
+z &= \int 2x\e^{-x^{2}}\,\mathrm{d}x\\
+&= -\e^{-x^{2}}+c\\[1ex]
+y^{2}\e^{4x} &= c-\e^{-x^{2}}\\
+\therefore\quad y^{2} &= \e^{-4x}\left(c-\e^{-x^{2}}\right)
+\end{topalign}}
+
+%% ===================================================================== 5  u = x y^2
+\defQ{5}{HCI/2025 Prelim/P1}{%
+It is given that $\left(2xy\dydx+y^{2}\right)\cos x=\dfrac{1}{xy^{2}}$, where $0<x<\dfrac{\pi}{2}$ and $y\neq 0$.
+\begin{qparts}
+\pt{(a)} Using the substitution $u=xy^{2}$, show that the differential equation can be reduced to $\dudx=\dfrac{\sec x}{u}$. \mk{3}
+\pt{(b)} Hence find the general solution to the differential equation. \mk{3}
+\end{qparts}}
+\defA{5}{\begin{aparts}
+\pt{(a)} Shown.
+\pt{(b)} $x^{2}y^{4}=2\ln(\sec x+\tan x)+C$
+\end{aparts}}
+\defS{5}{%
+\solsrc{pub}{Published: HCI 2025 Prelim P1 suggested solutions, Q3.}
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+u &= xy^{2}\\
+\dudx &= y^{2}+x\left(2y\dydx\right)\\
+&= 2xy\dydx+y^{2}\\[1ex]
+\left(2xy\dydx+y^{2}\right)\cos x &= \dfrac{1}{xy^{2}}\\
+\dudx\cos x &= \dfrac{1}{u}\\
+\therefore\quad\dudx &= \dfrac{\sec x}{u}\quad\text{(shown)}
+\end{topalign}
+\pt{(b)} \begin{topalign}
+\int u\,\mathrm{d}u &= \int\sec x\,\mathrm{d}x\\
+\dfrac{u^{2}}{2} &= \ln\lvert\sec x+\tan x\rvert+c\\
+&= \ln(\sec x+\tan x)+c\\
+&\qquad(\because \sec x,\ \tan x>0 \text{ for } 0<x<\tfrac{\pi}{2})\\
+u^{2} &= 2\ln(\sec x+\tan x)+2c\\
+\therefore\quad x^{2}y^{4} &= 2\ln(\sec x+\tan x)+C,\quad C=2c
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 6  w = x^2 y
+\defQ{6}{TJC/2025 Prelim/P1}{%
+Show, by means of the substitution $w=x^{2}y$, that the differential equation
+\[2y+x\dydx=\dfrac{x^{4}y^{2}}{\sqrt{x^{2}+1}}\]
+can be reduced to the form $\dwdx=\dfrac{w^{2}x}{\sqrt{x^{2}+1}}$. \mk{2}
+
+Hence find the general solution of the differential equation $2y+x\dydx=\dfrac{x^{4}y^{2}}{\sqrt{x^{2}+1}}$, leaving your answer in the form $y=\mathrm{f}(x)$. \mk{3}}
+\defA{6}{$\dwdx=\dfrac{w^{2}x}{\sqrt{x^{2}+1}}$ (shown);\quad $y=-\dfrac{1}{x^{2}\left(\sqrt{x^{2}+1}+C\right)}$}
+\defS{6}{%
+\solsrc{pub}{Published: TJC 2025 Prelim P1 solutions, Q12(a).}
+\begin{topalign}
+w &= x^{2}y\\
+\dwdx &= 2xy+x^{2}\dydx\\
+&= x\left(2y+x\dydx\right)\\
+&= x\cdot\dfrac{x^{4}y^{2}}{\sqrt{x^{2}+1}}\\
+&= \dfrac{\left(x^{2}y\right)^{2}x}{\sqrt{x^{2}+1}}\\
+&= \dfrac{w^{2}x}{\sqrt{x^{2}+1}}\quad\text{(shown)}\\[1ex]
+\int w^{-2}\,\mathrm{d}w &= \int x\left(x^{2}+1\right)^{-\frac{1}{2}}\mathrm{d}x\\
+\int w^{-2}\,\mathrm{d}w &= \dfrac{1}{2}\int 2x\left(x^{2}+1\right)^{-\frac{1}{2}}\mathrm{d}x\\
+-\dfrac{1}{w} &= \dfrac{1}{2}\cdot\dfrac{\left(x^{2}+1\right)^{\frac{1}{2}}}{\frac{1}{2}}+C\\
+-\dfrac{1}{w} &= \sqrt{x^{2}+1}+C\\
+-\dfrac{1}{x^{2}y} &= \sqrt{x^{2}+1}+C\\
+\therefore\quad y &= -\dfrac{1}{x^{2}\left(\sqrt{x^{2}+1}+C\right)}
+\end{topalign}}
+

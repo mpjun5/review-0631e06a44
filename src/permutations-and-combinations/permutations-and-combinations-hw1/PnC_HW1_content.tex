@@ -1,0 +1,455 @@
+% =====================================================================
+% PnC_HW1_content.tex : questions, final answers (\ans) and worked
+% solutions (soln) for P&C Homework 1. Used by BOTH PnC_HW1.tex (question
+% paper) and PnC_HW1_solutions.tex (worked solutions). Edit here only.
+% Questions are taken from school tutorials (source in the [ ] option of
+% each qn, printed in small text). Every number in \av{..}{..} and
+% \fv{..}{..} is checked by checks/verify_all.py.
+% Coverage: 12.1-12.4 and the easier parts of 12.5 (positions, together).
+% =====================================================================
+
+\qsection{Section A: Counting principles and permutations (\chapnum.1--\chapnum.2)}
+
+% ---------------------------------------------------------------- Q1
+\begin{qn}[RVHS 2022 Statistics Tutorial 1, Basic Mastery Q1]
+There are two bags. The first bag contains balls numbered 1 to 40, and the second bag contains balls numbered 1 to 10.
+\begin{parts}
+\item In how many ways can one ball be chosen from the two bags? \mk{1}
+\item In how many ways can one ball be chosen from each bag? \mk{1}
+\item Consider only the first bag, with the balls numbered 1 to 40.
+  \begin{rparts}
+  \item In how many ways can all 40 balls be arranged in a straight line? \mk{1}
+  \item In how many ways can 3 balls be drawn from the bag, if each ball is returned to the bag after it is drawn, and the order matters? \mk{1}
+  \item In how many ways can 6 balls be drawn from the bag, if the balls are not replaced, and the order matters? \mk{1}
+  \item In how many ways can 10 balls be drawn from the bag such that the first and the last balls drawn are even-numbered, if the balls are not replaced and the order matters? \mk{2}
+  \end{rparts}
+\item In how many ways can 6 balls be drawn from the first bag and 1 ball be drawn from the second bag, if the balls are drawn without replacement and the order of the draw does not matter? \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-1a}{50} \quad \textbf{(b)}~\av{HW1-1b}{400} \quad \textbf{(c)(i)}~$\av{HW1-1ci}{40!}\approx 8.16\times10^{47}$ \quad \textbf{(ii)}~\av{HW1-1cii}{64\,000} \quad \textbf{(iii)}~\av{HW1-1ciii}{2\,763\,633\,600} \quad \textbf{(iv)}~$\av{HW1-1civ}{749\,279\,743\,027\,200}\approx 7.49\times10^{14}$ \quad \textbf{(d)}~\av{HW1-1d}{38\,383\,800}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+The ball comes from the first bag \textbf{or} from the second bag (two separate cases), so add:
+\[40+10=\fv{HW1-1a}{50}.\]
+\sbsnext
+\textbf{Addition principle:} ``or'' (separate cases, no overlap) means \textbf{add}.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Choose a ball from the first bag \textbf{and} then a ball from the second bag (two stages), so multiply:
+\[\slots{40/bag 1, 10/bag 2}\ =\fv{HW1-1b}{400}.\]
+\sbsnext
+\textbf{Multiplication principle:} ``and then'' (stages) means \textbf{multiply}.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)(i)}
+40 different balls in a row: $40\times39\times\cdots\times1=\fv{HW1-1ci}{40!}\approx 8.16\times10^{47}$.
+\end{spart}
+\begin{spart}{(c)(ii)}
+\begin{sbs}{0.62}
+With replacement, every draw has 40 choices:
+\[\slots{40/1st draw, 40/2nd draw, 40/3rd draw}\ =40^{3}=\fv{HW1-1cii}{64\,000}.\]
+\sbsnext
+Repetition allowed: $n^{r}$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)(iii)}
+Without replacement, the number of choices drops by one each time; the order matters, so this is a permutation:
+\[\nPr{40}{6}=40\times39\times38\times37\times36\times35=\fv{HW1-1ciii}{2\,763\,633\,600}.\]
+\end{spart}
+\begin{spart}{(c)(iv)}
+\begin{sbs}{0.62}
+Fill the \textbf{restricted} positions first. There are 20 even-numbered balls.
+
+1st draw: 20 even balls; 10th draw: 19 even balls left. The 8 draws in between are filled from the 38 balls left, in order: $\nPr{38}{8}$.
+\[20\times19\times\nPr{38}{8}=\fv{HW1-1civ}{749\,279\,743\,027\,200}\approx 7.49\times10^{14}.\]
+\sbsnext
+\slots[0.8]{20/1st, 19/10th, {}^{38}P_{8}/2nd to 9th}
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+The order does not matter, so these are selections (combinations). Choose 6 from the 40 \textbf{and} 1 from the 10:
+\[\nCr{40}{6}\times\nCr{10}{1}=3\,838\,380\times10=\fv{HW1-1d}{38\,383\,800}.\]
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q2
+\begin{qn}[RVHS 2022 Statistics Tutorial 1, Additional Practice Q1]
+\begin{parts}
+\item In how many ways can five copies of the same book be distributed among ten people if no one gets more than one copy? \mk{2}
+\item In how many ways can five different books be distributed among ten people if each person can get any number of books? \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-2a}{252} \quad \textbf{(b)}~\av{HW1-2b}{100\,000}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+The copies are identical, so all that matters is \textbf{which} 5 people get a copy:
+\[\nCr{10}{5}=\fv{HW1-2a}{252}.\]
+\sbsnext
+Identical objects to different people, at most one each: \textbf{choose the people}.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+Think from the point of view of the \textbf{books}: each book can go to any of the 10 people, whatever happened to the other books.
+\[\slots{10/book 1, 10/book 2, 10/book 3, 10/book 4, 10/book 5}\ =10^{5}=\fv{HW1-2b}{100\,000}.\]
+\xmark\ \ $5^{10}$ \ \note{counts 5 choices for each \emph{person}, but a person may get several books or none.}\\
+\cmark\ \ Always ask which objects \textbf{must} each make exactly one choice: every book goes to someone, but a person need not get a book.
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q3
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q12]
+The number 25725 can be expressed in prime factors as $3\times5^{2}\times7^{3}$. Excluding 1 and 25725, how many positive integers are factors of 25725? \mk{2}
+\ans{\av{HW1-3}{22}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.6}
+Every factor has the form $3^{a}\times5^{b}\times7^{c}$, and each choice of the powers gives a different factor:
+\[\slots{2/{$a=0,1$}, 3/{$b=0,1,2$}, 4/{$c=0,1,2,3$}}\ =24.\]
+Excluding $1$ ($a=b=c=0$) and $25725$ ($a=1$, $b=2$, $c=3$):
+\[24-2=\fv{HW1-3}{22}.\]
+\sbsnext
+For example, $245=3^{0}\times5^{1}\times7^{2}$ is the choice $(a,b,c)=(0,1,2)$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q4
+\begin{qn}[RI 2025 S1A Tutorial Q2]
+How many different three-figure numbers between 100 and 999 inclusive contain two, and only two, consecutive identical figures? \mk{3}
+\ans{\av{HW1-4}{162}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+Split into two cases that cannot overlap (a number with the 1st $=$ 2nd and 2nd $=$ 3rd would have all three figures equal, which is not allowed).
+
+\textbf{Case 1:} the first two figures are the same, e.g.\ 772.
+\[\slots{9/{1st \& 2nd}, 9/3rd}=81\]
+\textbf{Case 2:} the last two figures are the same, e.g.\ 277.
+\[\slots{9/1st, 9/{2nd \& 3rd}}=81\]
+Total $=81+81=\fv{HW1-4}{162}$.
+\sbsnext
+Case 1: the repeated figure cannot be 0 (it is the first figure): 9 ways. The 3rd figure is any of 0--9 except that figure: 9 ways.
+
+Case 2: the 1st figure is 1--9: 9 ways. The repeated figure is any of 0--9 except the 1st: 9 ways.
+
+Numbers such as 727 do not count: the two 7s are not consecutive.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q5
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q15(b)]
+How many even numbers between 3000 and 7000 can be formed using the digits 1, 3, 6 and 8 if
+\begin{parts}
+\item no digit can occur more than once, \mk{2}
+\item repetition of digits is allowed? \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-5a}{6} \quad \textbf{(b)}~\av{HW1-5b}{64}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.6}
+The number has 4 digits. Restrictions: the first digit is 3 or 6 (between 3000 and 7000); the last digit is 6 or 8 (even). The digit 6 appears in both lists, so split into cases on the first digit.
+
+\textbf{Case 1:} first digit 3. Last digit 6 or 8: 2 ways; middle two digits from the 2 digits left: $2\times1$.
+\[1\times2\times1\times2=4\]
+\textbf{Case 2:} first digit 6. Last digit must be 8: 1 way; middle: $2\times1$.
+\[1\times2\times1\times1=2\]
+Total $=4+2=\fv{HW1-5a}{6}$.
+\sbsnext
+\textbf{Fill the restricted positions first}, and split into cases when two restrictions share a digit.
+
+\xmark\ \ $2\times2\times2\times1=8$ \note{(2 first digits, 2 last digits) assumes the choices are independent, but if the first digit is 6, the last digit cannot also be 6.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+With repetition, the choices no longer interfere:
+\[\slots{2/{1st (3, 6)}, 4/2nd, 4/3rd, 2/{last (6, 8)}}=\fv{HW1-5b}{64}.\]
+\sbsnext
+Every such number lies strictly between 3000 and 7000 (the smallest is 3116, the largest 6886).
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q6
+\begin{qn}[RI 2025 S1A Additional Practice Q7]
+How many 4-digit numbers greater than 5000 can be formed from the digits 0, 1, 2, 3, 4, 5 if
+\begin{parts}
+\item no digit may be repeated, \mk{2}
+\item any digit may be repeated, \mk{2}
+\item only the digit 4 may be repeated? \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-6a}{60} \quad \textbf{(b)}~\av{HW1-6b}{215} \quad \textbf{(c)}~\av{HW1-6c}{73}}
+\begin{soln}
+\begin{spart}{(a)}
+The largest available digit is 5, so a number greater than 5000 must start with 5. The other three places are filled, in order, from the 5 digits left:
+\[\slots{1/{1st (5)}, 5/2nd, 4/3rd, 3/4th}=\fv{HW1-6a}{60}.\]
+\note{None of these is 5000 itself, as 5000 repeats the 0.}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+First digit 5; each of the other places has 6 choices: $1\times6^{3}=216$.
+
+This includes 5000, which is not \emph{greater} than 5000:
+\[216-1=\fv{HW1-6b}{215}.\]
+\sbsnext
+Watch the word ``greater'': 5000 itself must be removed.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.6}
+First digit 5 (so 5 cannot appear again). The last three places use 0, 1, 2, 3, 4, with only 4 allowed to repeat. Split by the number of 4s:
+
+\begin{tabular}{@{}lll@{}}
+no 4: & $\nPr{4}{3}$ & $=24$\\
+one 4: & $3\times\nPr{4}{2}$ & $=36$\\
+two 4s: & $3\times4$ & $=12$\\
+three 4s: & $1$ & $=1$
+\end{tabular}
+
+Total $=24+36+12+1=\fv{HW1-6c}{73}$.
+\sbsnext
+One 4: choose its place (3 ways), then fill the other two places from 0, 1, 2, 3 without repetition ($\nPr{4}{2}$).
+
+Two 4s: choose the place that is \emph{not} 4 (3 ways) and its digit (4 ways).
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qsection{Section B: Combinations (\chapnum.3)}
+
+% ---------------------------------------------------------------- Q7
+\begin{qn}[RI 2025 S1A Additional Practice Q1]
+From a group of 5 women and 7 men, one of whom is Mr Lee, find how many committees of size 4 can be formed in which
+\begin{parts}
+\item there are 2 men and 2 women, \mk{1}
+\item there is at least 1 man and at least 1 woman, \mk{2}
+\item there is at least 1 man and Mr Lee is in the committee. \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-7a}{210} \quad \textbf{(b)}~\av{HW1-7b}{455} \quad \textbf{(c)}~\av{HW1-7c}{165}}
+\begin{soln}
+\begin{spart}{(a)}
+$\nCr{7}{2}\times\nCr{5}{2}=21\times10=\fv{HW1-7a}{210}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+Complement: remove the committees that are all men or all women.
+\[\nCr{12}{4}-\nCr{7}{4}-\nCr{5}{4}=495-35-5=\fv{HW1-7b}{455}.\]
+\sbsnext
+Check by cases (1M3W, 2M2W, 3M1W):\\ $7(10)+21(10)+35(5)=455$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.6}
+If Mr Lee is in, there is already at least 1 man. Choose the other 3 members from the remaining 11 people:
+\[\nCr{11}{3}=\fv{HW1-7c}{165}.\]
+\sbsnext
+The condition ``at least 1 man'' is automatically met, so there is nothing to subtract.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q8
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q4; 9740 N2008/II/10]
+A group of diplomats is to be chosen to represent three islands, $K$, $L$ and $M$. The group is to consist of 8 diplomats and is chosen from a set of 12 diplomats consisting of 3 from $K$, 4 from $L$ and 5 from $M$. Find the number of ways in which the group can be chosen if it includes
+\begin{parts}
+\item 2 diplomats from $K$, 3 from $L$ and 3 from $M$, \mk{1}
+\item diplomats from $L$ and $M$ only, \mk{2}
+\item at least 4 diplomats from $M$, \mk{2}
+\item at least 1 diplomat from each island. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-8a}{120} \quad \textbf{(b)}~\av{HW1-8b}{9} \quad \textbf{(c)}~\av{HW1-8c}{210} \quad \textbf{(d)}~\av{HW1-8d}{485}}
+\begin{soln}
+\begin{spart}{(a)}
+$\nCr{3}{2}\times\nCr{4}{3}\times\nCr{5}{3}=3\times4\times10=\fv{HW1-8a}{120}$.
+\end{spart}
+\begin{spart}{(b)}
+All 8 come from the $4+5=9$ diplomats of $L$ and $M$: \ $\nCr{9}{8}=\fv{HW1-8b}{9}$.
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.6}
+Cases on the number from $M$ (the other diplomats come from the 7 of $K$ and $L$):
+
+4 from $M$: \ $\nCr{5}{4}\times\nCr{7}{4}=5\times35=175$\\
+5 from $M$: \ $\nCr{5}{5}\times\nCr{7}{3}=1\times35=35$
+
+Total $=175+35=\fv{HW1-8c}{210}$.
+\sbsnext
+\xmark\ \ $\nCr{5}{4}\times\nCr{8}{4}=\av{HW1-8c-wrong}{350}$\\
+\note{``Fix 4 from $M$, then choose any 4 of the other 8'' counts a group with all five of $M$ five times, e.g.\ $\{M_1,M_2,M_3,M_4\}+M_5$ and $\{M_1,M_2,M_3,M_5\}+M_4$.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.6}
+Complement. A group of 8 with no one from $K$ comes from the 9 of $L$ and $M$; with no one from $L$, from the 8 of $K$ and $M$. A group with no one from $M$ is impossible (only 7 diplomats in $K$ and $L$), and no group misses two islands.
+\[\nCr{12}{8}-\nCr{9}{8}-\nCr{8}{8}=495-9-1=\fv{HW1-8d}{485}.\]
+\sbsnext
+\xmark\ \ $\nCr{3}{1}\times\nCr{4}{1}\times\nCr{5}{1}\times\nCr{9}{5}$\\
+\note{``Fix one from each island, then choose the rest'' counts the same group several times.}
+
+\cmark\ \ Total $-$ (groups missing an island).
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q9
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q6]
+A committee of 5 people is to be chosen from 6 married couples. Find how many ways this committee can be chosen if
+\begin{parts}
+\item all are equally eligible, \mk{1}
+\item the two youngest women must be included, and at most one of the two oldest men is to be included, \mk{2}
+\item the committee must consist of at least one woman and at least one man, \mk{2}
+\item no husband and wife can serve on the same committee. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW1-9a}{792} \quad \textbf{(b)}~\av{HW1-9b}{112} \quad \textbf{(c)}~\av{HW1-9c}{780} \quad \textbf{(d)}~\av{HW1-9d}{192}}
+\begin{soln}
+\begin{spart}{(a)}
+$\nCr{12}{5}=\fv{HW1-9a}{792}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+The two youngest women are in (1 way). Cases on the two oldest men:
+
+neither: choose 3 from the other 8: \ $\nCr{8}{3}=56$\\
+exactly one: \ $\nCr{2}{1}\times\nCr{8}{2}=2\times28=56$
+
+Total $=56+56=\fv{HW1-9b}{112}$.
+\sbsnext
+The ``other 8'' are the 12 people minus the 2 youngest women and the 2 oldest men.
+
+Or by complement: $\nCr{10}{3}-\nCr{8}{1}=120-8=112$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.6}
+Complement: remove the all-male and all-female committees.
+\[\nCr{12}{5}-\nCr{6}{5}-\nCr{6}{5}=792-6-6=\fv{HW1-9c}{780}.\]
+\sbsnext
+\xmark\ \ $\nCr{6}{1}\times\nCr{6}{1}\times\nCr{10}{3}=\av{HW1-9c-wrong}{4320}$\\
+\note{overcounts: e.g.\ fixing $W_1$, $M_2$ and then choosing $W_2$ gives the same committee as fixing $W_2$, $M_2$ and then choosing $W_1$.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.6}
+No couple may have both partners on the committee, so the 5 members come from 5 \textbf{different} couples.
+
+Choose the 5 couples: \ $\nCr{6}{5}=6$\\
+From each chosen couple, pick the husband or the wife: \ $2^{5}=32$
+\[6\times2^{5}=\fv{HW1-9d}{192}.\]
+\sbsnext
+Two stages: first decide \emph{which couples} are represented, then \emph{who} represents each couple.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\solnewpage
+\qsection{Section C: Identical objects, positions and blocks (\chapnum.4--\chapnum.5)}
+
+% ---------------------------------------------------------------- Q10
+\begin{qn}[RI 2025 S1A Tutorial Q1]
+9 coloured balls are arranged in a row. Find the number of ways this can be done if
+\begin{parts}
+\item all the balls are of different colours, \mk{1}
+\item there are 4 red balls, 3 green balls and 2 yellow balls, \mk{1}
+\item there are 4 red balls, 3 green balls and 2 yellow balls, and the arrangement is symmetrical. \mk{2}
+\end{parts}
+\note{(Balls of the same colour are identical.)}
+\ans{\textbf{(a)}~\av{HW1-10a}{362\,880} \quad \textbf{(b)}~\av{HW1-10b}{1260} \quad \textbf{(c)}~\av{HW1-10c}{12}}
+\begin{soln}
+\begin{spart}{(a)}
+$9!=\fv{HW1-10a}{362\,880}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+\dstart
+\[\dfrac{9!}{4!\,3!\,2!}=\fv{HW1-10b}{1260}.\]
+\sbsnext
+Or choose the positions: $\nCr{9}{4}\times\nCr{5}{3}=126\times10=1260$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.6}
+Symmetrical: position 1 matches position 9, 2 matches 8, 3 matches 7 and 4 matches 6. The balls in positions 1--4 are copied in positions 6--9, so every colour except the middle ball's is used an \emph{even} number of times.
+
+Green (3 balls) is the only odd colour, so the \textbf{middle ball is green}. Then positions 1--4 hold 2 red, 1 green, 1 yellow (half of what is left):
+\[\dfrac{4!}{2!}=\fv{HW1-10c}{12}.\]
+\sbsnext
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\foreach \i in {1,...,9} {\draw (\i,0) rectangle (\i+0.9,0.9);}
+\node[font=\scriptsize] at (5.45,0.45) {G};
+\foreach \i/\j in {1/9,2/8,3/7,4/6} {\draw[blue!60!black, <->] (\i+0.45,1.0) to[bend left=30] (\j+0.45,1.0);}
+\node[font=\scriptsize, below] at (2.95,0) {RRGY};
+\node[font=\scriptsize, below] at (7.95,0) {mirror};
+\end{tikzpicture}
+\end{center}
+Once the left half is chosen, the right half is forced.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q11
+\solnewpage
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q8, first parts]
+Find the number of different arrangements of the letters of the word EVERMORE. \mk{1}
+
+Find also the number of these arrangements that
+\begin{parts}
+\item begin with R and end with E, \mk{2}
+\item have all three letters E consecutive, \mk{2}
+\item have all the vowels next to each other. \mk{2}
+\end{parts}
+\ans{\av{HW1-11}{3360}; \quad \textbf{(a)}~\av{HW1-11a}{360} \quad \textbf{(b)}~\av{HW1-11b}{360} \quad \textbf{(c)}~\av{HW1-11c}{240}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.6}
+EVERMORE: 8 letters, with E three times and R twice.
+\[\dfrac{8!}{3!\,2!}=\fv{HW1-11}{3360}.\]
+\sbsnext
+E, E, E, R, R, V, M, O
+\end{sbs}
+\end{spart}
+\begin{spart}{(a)}
+\begin{sbs}{0.6}
+R \ \underline{\hspace{4mm}}\ \underline{\hspace{4mm}}\ \underline{\hspace{4mm}}\ \underline{\hspace{4mm}}\ \underline{\hspace{4mm}}\ \underline{\hspace{4mm}} \ E
+
+Letters left for the 6 middle places: E, E, R, V, M, O.
+\[\dfrac{6!}{2!}=\fv{HW1-11a}{360}.\]
+\sbsnext
+\xmark\ \ $\nCr{2}{1}\times\nCr{3}{1}\times\dfrac{6!}{2!}$\\
+\note{The two Rs are identical (and so are the Es): there is only \emph{one} way to put ``an R'' first.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.6}
+Glue the three Es into one block \fbox{EEE}. Units: \fbox{EEE}, R, R, V, M, O (6 units, R twice):
+\[\dfrac{6!}{2!}\times1=\fv{HW1-11b}{360}.\]
+\sbsnext
+\xmark\ \ $\dfrac{6!}{2!}\times3!$\\
+\note{The Es are identical, so there is only 1 arrangement inside the block.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.6}
+The vowels are E, E, E, O. Glue them: \fbox{EEEO}, V, R, R, M (5 units, R twice).
+
+Arrange the units: $\dfrac{5!}{2!}=60$. \quad Inside the block: $\dfrac{4!}{3!}=4$.
+\[60\times4=\fv{HW1-11c}{240}.\]
+\sbsnext
+Inside the block the O can be in any of the 4 places: OEEE, EOEE, EEOE, EEEO.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}

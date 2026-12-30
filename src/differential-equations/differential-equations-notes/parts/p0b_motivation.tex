@@ -1,0 +1,109 @@
+% =====================================================================
+% [V3 R3] Opening motivation: what differential equations are and why we
+% use them. Graphs are made by the Python scripts in figs/; the Navier--Stokes
+% image is OpenAI's [R4]. (Code appendix removed in R5.)
+% =====================================================================
+\newcommand{\mtag}[2]{\tcbox[on line, enhanced, boxsep=0pt, left=2pt, right=2pt, top=1pt, bottom=1pt,
+  boxrule=0.5pt, arc=1.5pt, colback=#2!12, colframe=#2!65!black]{\scriptsize\sffamily\bfseries\color{#2!65!black}\strut #1}}
+\newcommand{\ODE}{\mtag{ODE}{blue}}
+\newcommand{\PDE}{\mtag{PDE}{violet}}
+\newcommand{\DISC}{\mtag{Discrete}{orange}}
+\newcommand{\mitem}[2]{\par\vspace{1.2mm}\noindent\textbf{#1}\ #2\par\nobreak}
+\newcommand{\figcap}[1]{\par\vspace{-1mm}{\scriptsize\centering #1\par}}
+
+\clearpage
+\begingroup\small
+\setlength{\abovedisplayskip}{3pt plus 1pt}\setlength{\belowdisplayskip}{3pt plus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\section*{What are Differential Equations and Why Do We Use Them?}
+\addcontentsline{toc}{section}{What are Differential Equations and Why Do We Use Them?}
+
+A \textbf{differential equation} relates an unknown function to its rate (or rates) of change. We use one when we know \emph{how something changes} rather than \emph{what it is}: the rule for the change usually comes straight from science or common sense, and solving the differential equation then gives the quantity itself.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l p{0.8\textwidth}@{}}
+\ODE & \textbf{Ordinary differential equation:} the unknown is a function of \emph{one} variable, so only ordinary derivatives such as $\ddt{P}$ appear. \\
+\PDE & \textbf{Partial differential equation:} the unknown depends on \emph{two or more} variables, so partial derivatives such as $\dfrac{\partial V}{\partial t}$ appear. \\
+\DISC & \textbf{Difference equation (recurrence relation):} time moves in whole steps $n = 0, 1, 2, \ldots$, and each value is given in terms of the one before. \\
+\end{tabular}
+\end{center}
+
+In every example, $t$ is time and $k$ is a positive constant (a different one in each model).
+
+\mitem{Gradient of a curve}{\ODE}
+The gradient of a curve at the point with $x$-coordinate $x$ is $2x$; integrating gives $y = x^2 + C$, a family of parabolas:
+\[ \dydx = 2x . \]
+\begin{minipage}[t]{0.63\textwidth}\vspace{0pt}
+\mitem{Population growth}{\ODE}
+A population grows at a rate proportional to its size $P$, so $P = P_0e^{kt}$ when $P = P_0$ at $t = 0$:
+\[ \ddt{P} = kP . \]
+\mitem{Radioactive decay}{\ODE}
+The number $N$ of undecayed nuclei falls at a rate proportional to $N$, where $\lambda$ is the decay constant:
+\[ \ddt{N} = -\lambda N . \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{2mm}
+\centering\includegraphics[width=\linewidth]{figs/fig1_population.pdf}
+\figcap{Population growth, $P = P_0e^{kt}$.}
+\end{minipage}
+
+\mitem{Newton's law of cooling}{\ODE}
+The temperature $T$ of a body changes at a rate proportional to the difference between $T$ and the surrounding temperature $T_s$:
+\[ \ddt{T} = -k\left(T - T_s\right) . \]
+\mitem{Resistor--capacitor (RC) circuit}{\ODE}
+A capacitor of capacitance $C$ is charged through a resistor of resistance $R$ by a battery of voltage $V$; $Q$ is the charge on the capacitor. Without the battery, the capacitor discharges:
+\[ R\ddt{Q} + \dfrac{Q}{C} = V, \qquad\qquad \ddt{Q} = -\dfrac{Q}{RC} \ \ \text{(discharge)} . \]
+\mitem{Mixing (brine tank)}{\ODE}
+The mass $x$ of salt in a tank changes at the rate it flows in minus the rate it flows out. For example, brine with $0.5$ kg of salt per litre flows into a $100$-litre tank at $3$ litres per minute, and the well-mixed solution flows out at $3$ litres per minute:
+\[ \ddt{x} = (\text{rate in}) - (\text{rate out}) = 0.5 \times 3 - \dfrac{x}{100}\times 3 = 1.5 - \dfrac{3x}{100} . \]
+
+\begin{minipage}[t]{0.63\textwidth}\vspace{0pt}
+\mitem{Chemical reaction rates (rate laws)}{\ODE}
+The concentration $[A]$ of a reactant falls at a rate set by the rate law. For a first-order reaction $[A] = [A]_0e^{-kt}$; a second-order reaction has $[A]^2$ instead:
+\[ \ddt{[A]} = -k[A] \ \ \text{(first order)}, \qquad \ddt{[A]} = -k[A]^2 \ \ \text{(second order)} . \]
+\mitem{Spring and mass (Hooke's law)}{\ODE}
+A mass $m$ on a spring of stiffness $k$, displaced by $x$, is pulled back with force $kx$; it moves in simple harmonic motion:
+\[ m\dfrac{d^{2}x}{dt^{2}} = -kx . \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{2mm}
+\centering\includegraphics[width=\linewidth]{figs/fig2_reaction.pdf}
+\figcap{First-order reaction, $[A] = [A]_0e^{-kt}$.}
+\end{minipage}
+
+\smallskip
+\noindent\colorbox{blue!6}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small All of these are \textbf{first order} (only the first derivative appears) except the spring, which is \textbf{second order}. First-order equations are the focus of H2 Mathematics.}}
+
+\par\medskip
+\begin{minipage}[t]{0.63\textwidth}\vspace{0pt}
+\mitem{Black--Scholes equation}{\PDE}
+The price $V(S, t)$ of an option depends on \emph{two} variables, the stock price $S$ and the time $t$, so this is a partial differential equation ($\sigma$ is the volatility of the stock and $r$ the interest rate). It is used to price options in finance:
+\[ \dfrac{\partial V}{\partial t} + \dfrac{1}{2}\sigma^2S^2\dfrac{\partial^2 V}{\partial S^2} + rS\dfrac{\partial V}{\partial S} - rV = 0 . \]
+The figure shows the solution for a call option (strike price $100$, $r = 0.05$, $\sigma = 0.2$, expiry at $t = 1$). Another famous example is the heat equation $\dfrac{\partial u}{\partial t} = \alpha\dfrac{\partial^2 u}{\partial x^2}$, for how heat spreads along a rod.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}
+\centering\includegraphics[width=\linewidth]{figs/fig3_black_scholes.pdf}
+\figcap{Call option price $V(S, t)$.}
+\end{minipage}
+
+\begin{minipage}[t]{0.63\textwidth}\vspace{0pt}
+\mitem{Navier--Stokes equations}{\PDE}
+A system of partial differential equations describing how the velocity $\mathbf{u}$ and pressure $p$ of a fluid change in space and time ($\rho$ is the density, $\nu$ the viscosity and $\mathbf{f}$ an external force). They are used for weather forecasting, aircraft design and blood flow:
+\[ \dfrac{\partial \mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u} = -\dfrac{1}{\rho}\nabla p + \nu\nabla^2\mathbf{u} + \mathbf{f}, \qquad \nabla\cdot\mathbf{u} = 0 . \]
+{\small Whether smooth solutions always exist was one of the Clay Millennium Prize Problems (posed in 2000). On 8 September 2026, OpenAI announced a proof, produced by its artificial intelligence system and formalised in the Lean proof assistant, that with a carefully chosen smooth external force an initially smooth fluid can develop a singularity (blow up) in finite time, which, OpenAI says, settles the problem as officially stated.\footnote{OpenAI, ``On the Navier--Stokes Millennium Prize Problem'', 8 September 2026, \url{https://openai.com/index/navier-stokes-solution/}.} The proof is still being independently checked, and the more natural question, with no external force, remains open.\par}
+\footnotetext[2]{\raggedright Image: OpenAI, from ``On the Navier--Stokes Millennium Prize Problem'', 8 September 2026, \url{https://images.ctfassets.net/kftzwdyauwt9/75EbpsuBOy5LbUgCppWXD1/88da8c19dcf76d6f4f8fd7485dcb6346/navier-stokes-light-master.png}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}
+% [V3 R4] OpenAI's own vortex diagram (navier-stokes-light-master.png, cropped top/bottom margins only),
+% shown at the same height as the old generated fig4 (aspect 172.8:151.2), so the layout is unchanged.
+\centering\includegraphics[height=0.875\linewidth]{figs/openai_navier_stokes_crop.png}
+\figcap{The blow-up vortex: inward spiral and axial stretching.\\ Image: OpenAI (2026).\textsuperscript{\itshape b}}
+\end{minipage}
+
+\smallskip
+\noindent\colorbox{violet!6}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small Partial differential equations are beyond H2 Mathematics, but they show how far differential equations reach.}}
+
+\mitem{Yearly population growth, compound interest and loans}{\DISC}
+If a population (or a bank balance) grows by a fixed rate $r$ each year, then $P_n = P_0(1 + r)^n$. A loan balance $B_n$ with yearly repayment $M$ follows the second equation:
+\[ P_{n+1} = (1 + r)P_n, \qquad\qquad B_{n+1} = (1 + r)B_n - M . \]
+This is the step-by-step (discrete-time) counterpart of $\ddt{P} = kP$: the change over one step, $P_{n+1} - P_n = rP_n$, is proportional to $P_n$, just as the rate of change $\ddt{P}$ is proportional to $P$.
+\endgroup

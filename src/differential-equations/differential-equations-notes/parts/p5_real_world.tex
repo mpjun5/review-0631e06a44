@@ -1,0 +1,312 @@
+% =====================================================================
+\clearpage
+\section{Real-World Problems}
+% =====================================================================
+In real-world questions, the DE may not be immediately given to you. You read a description, write down the DE, solve it, and then explain what the answer means. Real-world DEs come in many different forms; the ones in this section are just some common ones.
+
+% ---------------------------------------------------------------------
+\subsection{Writing Down a Differential Equation}\label{sec:writeDE}
+% ---------------------------------------------------------------------
+``The rate of change of $P$'' means $\ddt{P}$, where $t$ is time. If $P$ is decreasing, then $\ddt{P} < 0$.
+
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{>{\raggedright\arraybackslash}m{9.2cm}|l}
+\textbf{In words} & \textbf{DE} \ ($k > 0$ is a constant) \\ \hline
+$P$ increases at a rate proportional to $P$ & $\ddt{P} = kP$ \\
+$P$ decreases at a rate proportional to $P$ & $\ddt{P} = -kP$ \\
+$\theta$ decreases at a rate proportional to $(\theta - 25)$ & $\ddt{\theta} = -k(\theta - 25)$ \\
+$x$ increases at a constant rate $a$, and decreases at a rate proportional to $x$ & $\ddt{x} = a - kx$ \\
+$P$ increases at a rate proportional to $P$ and decreases at a rate proportional to $P^2$ & $\ddt{P} = aP - bP^2$ \ ($a, b > 0$ constants)
+\end{tabular}
+\end{center}
+
+\begin{caution}
+Take $k > 0$ and put the sign in yourself: ``decreases'' means a minus sign, $\ddt{P} = -kP$.
+\end{caution}
+
+% [V3 R2] Item 10
+\begin{info}
+A useful way to think$^{*}$: \quad \textbf{rate of change} $=$ \textbf{rate in} $-$ \textbf{rate out}.\\[1mm]
+{\footnotesize $^{*}$if two rates (in and out) are given (see Example~\ref{ex:drip}, part~(a)).}
+\end{info}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Write down a differential equation for each situation.
+\begin{enumerate}[(a)]
+    \item The volume $V$ of water in a leaking tank decreases at a rate proportional to $V$.
+    \item The temperature $\theta\,^\circ$C of a bowl of soup in a room at $25\,^\circ$C decreases at a rate proportional to the difference between $\theta$ and $25$.
+    \item Salt is added to a tank at a constant rate of $3$ g per minute, and removed at a rate proportional to the mass $x$ g of salt in the tank.
+\end{enumerate}
+\end{example}
+\solution{
+(a) $\ddt{V} = -kV$, \ $k > 0$\\[2mm]
+(b) $\ddt{\theta} = -k(\theta - 25)$, \ $k > 0$\\[2mm]
+(c) $\ddt{x} = 3 - kx$, \ $k > 0$
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Common Examples}
+% ---------------------------------------------------------------------
+Three situations come up often: cooling, population growth, and inflow with outflow. You do \textbf{not} need to memorise the form of Newton's law of cooling, the population model, and so on. The question always describes the situation in words; you form the DE from the description, exactly as in Section~\ref{sec:writeDE}, and then solve it.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A cup of tea at $80\,^\circ$C is left in a room at $30\,^\circ$C. The rate at which its temperature $\theta\,^\circ$C falls is proportional to the difference between $\theta$ and the room temperature (Newton's law of cooling). After $10$ minutes, the temperature is $60\,^\circ$C.
+\begin{enumerate}[(a)]
+    \item Find $\theta$ in terms of $t$, where $t$ is the time in minutes.
+    \item Find the time taken for the tea to cool to $40\,^\circ$C.
+    \item State what happens to $\theta$ in the long run, and sketch the graph of $\theta$ against $t$.
+\end{enumerate}
+\end{example}
+\solution{
+% [V3 R4] (a) | (b) side by side, (c) full width below
+\noindent\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+(a)\vspace{-4mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\ddt{\theta} &=& -k(\theta - 30), \quad k > 0 \\[2.4ex]
+\dfrac{1}{\theta - 30}\,\ddt{\theta} &=& -k \\[2.4ex]
+\int \dfrac{1}{\theta - 30}\,\dfrac{d\theta}{\cancel{dt}}\,\cancel{dt} &=& \int -k\,dt \\[2.4ex]
+\int \dfrac{1}{\theta - 30}\,d\theta &=& \int -k\,dt \\[2.4ex]
+\ln(\theta - 30) &=& -kt + c, \quad \theta > 30 \\[2.4ex]
+\theta - 30 &=& e^{-kt + c} \\[2.4ex]
+\theta &=& 30 + Ae^{-kt}, \quad A = e^{c} \\[2.4ex]
+t = 0,\ \theta = 80: \quad 80 &=& 30 + A \\[2.4ex]
+A &=& 50 \\[2.4ex]
+t = 10,\ \theta = 60: \quad 60 &=& 30 + 50e^{-10k} \\[2.4ex]
+e^{-10k} &=& \dfrac{3}{5} \\[2.4ex]
+k &=& \dfrac{1}{10}\ln\dfrac{5}{3} \\[2.4ex]
+\therefore\ \theta &=& 30 + 50e^{-kt}
+\end{array}
+\]
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}
+(b)\vspace{-4mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+40 &=& 30 + 50e^{-kt} \\[2.4ex]
+e^{-kt} &=& \dfrac{1}{5} \\[2.4ex]
+t &=& \dfrac{\ln 5}{k} \\[2.4ex]
+&=& \dfrac{10\ln 5}{\ln\dfrac{5}{3}} \\[2.4ex]
+&\approx& 31.5 \text{ minutes}
+\end{array}
+\]
+\end{minipage}\par
+
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{2mm}
+(c) \ $t \to \infty$: \ $e^{-kt} \to 0$, \ $\theta \to 30$\\[1mm]
+The temperature decreases and approaches $30\,^\circ$C, i.e.\ the tea cools towards room temperature.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[sketch, xlabel=$t$, ylabel=$\theta$, width=8.4cm, height=4.8cm, xmin=-4, xmax=105, ymin=-8, ymax=92]
+  \addplot[curve, domain=0:98] {30 + 50*exp(0-0.05108*x)};
+  \draw[asym] (axis cs:0,30) -- (axis cs:98,30);
+  % [V3 R8] intermediate point (31.5, 40) and its dotted guide lines removed
+  \node[pt] at (axis cs:0,80) {};
+  \node[left] at (axis cs:0,80) {$80$};
+  \node[left] at (axis cs:0,30) {$30$};
+  % [V3 R4] labels 40 and 31.5 removed
+  \node[above] at (axis cs:88,30) {$\theta = 30$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+The proportion $P$ of an island covered by a plant at time $t$ years satisfies $\ddt{P} = kP(1 - P)$, where $k$ is a positive constant. Initially, $P = 0.2$.
+\begin{enumerate}[(a)]
+    \item Show that $P = \dfrac{1}{1 + 4e^{-kt}}$.
+    \item State what happens to $P$ in the long run, and sketch the graph of $P$ against $t$.
+\end{enumerate}
+\end{example}
+\solution{
+% [V3 R4] two columns: (a) left | rest right
+\noindent\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+(a)\vspace{-4mm}
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\ddt{P} &=& kP(1 - P) \\[1.1ex]
+\dfrac{1}{P(1 - P)}\,\ddt{P} &=& k \\[1.1ex]
+\int \dfrac{1}{P(1 - P)}\,\dfrac{dP}{\cancel{dt}}\,\cancel{dt} &=& \int k\,dt \\[1.1ex]
+\int \dfrac{1}{P(1 - P)}\,dP &=& \int k\,dt \\[1.1ex]
+P(1 - P) &=& P - P^2 \\[1.1ex]
+&=& \dfrac{1}{4} - \left(P - \dfrac{1}{2}\right)^2 \\[1.1ex]
+\int \dfrac{1}{\left(\dfrac{1}{2}\right)^2 - \left(P - \dfrac{1}{2}\right)^2}\,dP &=& \int k\,dt \\[1.1ex]
+\dfrac{1}{2\left(\dfrac{1}{2}\right)}\ln\left|\dfrac{\dfrac{1}{2} + P - \dfrac{1}{2}}{\dfrac{1}{2} - P + \dfrac{1}{2}}\right| &=& kt + c \\[1.1ex]
+% [V3 R8] modulus kept: no 0 < P < 1 remark; A = \pm e^c
+\ln\left|\dfrac{P}{1 - P}\right| &=& kt + c \\[1.1ex]
+\left|\dfrac{P}{1 - P}\right| &=& e^{kt + c} \\[1.1ex]
+\dfrac{P}{1 - P} &=& \pm e^{c}e^{kt} \\[1.1ex]
+\dfrac{P}{1 - P} &=& Ae^{kt}, \quad A = \pm e^{c} \\[1.1ex]
+t = 0,\ P = 0.2: \quad \dfrac{0.2}{1 - 0.2} &=& Ae^{0} \\[1.1ex]
+A &=& \dfrac{1}{4} \\[1.1ex]
+4P &=& (1 - P)e^{kt} \\[1.1ex]
+P\left(4 + e^{kt}\right) &=& e^{kt} \\[1.1ex]
+P &=& \dfrac{e^{kt}}{4 + e^{kt}} \\[1.1ex]
+&=& \dfrac{1}{1 + 4e^{-kt}} \ \text{(shown)}
+\end{array}
+\]
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}
+\vspace{1mm}
+(b) \ $t \to \infty$: \ $e^{-kt} \to 0$, \ $P \to 1$\\[1mm]
+In the long run, the proportion of the island that the plant covers increases and approaches $1$, i.e.\ the plant eventually covers the whole island.
+
+\smallskip\centering
+\begin{tikzpicture}
+\begin{axis}[sketch, xlabel=$t$, ylabel=$P$, width=6.9cm, height=4.4cm, xmin=-0.5, xmax=10.5, ymin=-0.12, ymax=1.25]
+  \addplot[curve, domain=0:10] {1/(1 + 4*exp(0-x))};
+  \draw[asym] (axis cs:0,1) -- (axis cs:10,1);
+  \node[pt] at (axis cs:0,0.2) {};
+  \node[left] at (axis cs:0,0.2) {$0.2$};
+  \node[left] at (axis cs:0,1) {$1$};
+  \node[above] at (axis cs:8.8,1) {$P = 1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par
+}
+
+\begin{info}
+\textbf{Is the model realistic?} Questions often ask you to comment. For example, the room temperature may not stay exactly constant, and a real population is also affected by disease, migration and so on. Some models also predict that $y$ grows without bound as $t \to \infty$. This is unrealistic, since no real quantity (such as a population) can increase forever.
+\end{info}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:drip]
+A patient receives a medicine through a drip at a constant rate of $2$ mg per hour. The body removes the medicine at a rate of $0.1x$ mg per hour, where $x$ mg is the amount in the body after $t$ hours. Initially there is no medicine in the body.
+\begin{enumerate}[(a)]
+    \item Write down a differential equation, and solve it to find $x$ in terms of $t$.
+    \item Find how long it takes for the amount to reach $15$ mg.
+    \item State the amount of medicine in the body in the long run, and sketch the graph of $x$ against $t$.
+\end{enumerate}
+\end{example}
+\solution{
+% [V3 R4] two columns: (a) left | rest right
+\noindent\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+(a)\vspace{-4mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\ddt{x} &=& 2 - 0.1x \\[2.4ex]
+\dfrac{1}{2 - 0.1x}\,\ddt{x} &=& 1 \\[2.4ex]
+\int \dfrac{1}{2 - 0.1x}\,\dfrac{dx}{\cancel{dt}}\,\cancel{dt} &=& \int 1\,dt \\[2.4ex]
+\int \dfrac{1}{2 - 0.1x}\,dx &=& \int 1\,dt \\[2.4ex]
+-10\ln(2 - 0.1x) &=& t + c, \quad x < 20 \\[2.4ex]
+t = 0,\ x = 0: \quad c &=& -10\ln 2 \\[2.4ex]
+-10\ln(2 - 0.1x) + 10\ln 2 &=& t \\[2.4ex]
+\ln\dfrac{2 - 0.1x}{2} &=& -\dfrac{t}{10} \\[2.4ex]
+\dfrac{2 - 0.1x}{2} &=& e^{-t/10} \\[2.4ex]
+2 - 0.1x &=& 2e^{-t/10} \\[2.4ex]
+\therefore\ x &=& 20\left(1 - e^{-t/10}\right)
+\end{array}
+\]
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}
+(b)\vspace{-4mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+15 &=& 20\left(1 - e^{-t/10}\right) \\[2.4ex]
+e^{-t/10} &=& \dfrac{1}{4} \\[2.4ex]
+t &=& 10\ln 4 \\[2.4ex]
+&\approx& 13.9 \text{ hours}
+\end{array}
+\]
+
+\vspace{1mm}
+(c) \ $t \to \infty$: \ $e^{-t/10} \to 0$, \ $x \to 20$\\[1mm]
+The amount of medicine in the body increases and approaches $20$ mg, i.e.\ the drip and the body's removal balance out at $20$ mg.
+
+\smallskip\centering
+\begin{tikzpicture}
+\begin{axis}[sketch, xlabel=$t$, ylabel=$x$, width=6.9cm, height=4.4cm, xmin=-2, xmax=55, ymin=-2.5, ymax=25]
+  \addplot[curve, domain=0:50] {20*(1 - exp(0-x/10))};
+  \draw[asym] (axis cs:0,20) -- (axis cs:50,20);
+  % [V3 R8] point (13.9, 15), its dotted guide lines and the labels 15, 13.9 removed
+  \node[left] at (axis cs:0,20) {$20$};
+  \node[above] at (axis cs:44,20) {$x = 20$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par
+}
+
+% [V3 R3] real prelim question: HCI 2025 Prelim Paper 1 Question 10 (checked against the HCI suggested solutions and sympy)
+\begin{example}[title={Example~\thetcbcounter\ (HCI 2025 Prelim P1 Q10)}]
+\begin{enumerate}[(a)]
+    \item Express $\dfrac{1}{Q(500 - Q)}$ in partial fractions.
+    \item A group of scientists is monitoring the population of a particular species of birds on an island. At time $t$ years after the start of the monitoring, the number of birds on the island is $Q$. The scientists observe that the birth rate is proportional to the birds' population and the birds are dying at a rate proportional to the square of the birds' population. There were $1000$ birds on the island when the scientists first started monitoring the population. They discover that the population remains unchanged when there are $500$ birds.
+    \begin{enumerate}[(i)]
+        \item Show that the differential equation relating $Q$ and $t$ is given by $\ddt{Q} = kQ(500 - Q)$, where $k$ is a positive constant.
+        \item Hence, solve the differential equation, expressing $Q$ in terms of $k$ and $t$.
+    \end{enumerate}
+\end{enumerate}
+\end{example}
+\solution{
+% [R5] three columns: (a) | (b)(i) | (b)(ii), scaled to the text width; family graph removed (working unchanged)
+\par\medskip\noindent
+{\renewcommand{\arraystretch}{1.2}%
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l@{\hspace{2.5mm}}!{\vrule}@{\hspace{2.5mm}}l@{\hspace{2.5mm}}!{\vrule}@{\hspace{2.5mm}}l@{}}
+\begin{tabular}[t]{@{}l@{}}
+(a) \\[1ex]
+$\begin{array}[t]{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
+\dfrac{1}{Q(500 - Q)} &=& \dfrac{A}{Q} + \dfrac{B}{500 - Q} \\[2.4ex]
+1 &=& A(500 - Q) + BQ \\[2.4ex]
+Q = 0: \quad 1 &=& 500A \\[2.4ex]
+A &=& \dfrac{1}{500} \\[2.4ex]
+Q = 500: \quad 1 &=& 500B \\[2.4ex]
+B &=& \dfrac{1}{500} \\[2.4ex]
+\therefore\ \dfrac{1}{Q(500 - Q)} &=& \dfrac{1}{500Q} + \dfrac{1}{500(500 - Q)}
+\end{array}$
+\end{tabular}
+&
+\begin{tabular}[t]{@{}l@{}}
+(b)(i) \\[1ex]
+$\begin{array}[t]{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
+\ddt{Q} &=& aQ - bQ^2, \quad a, b > 0 \\[2.4ex]
+Q = 500: \quad \ddt{Q} &=& 0 \\[2.4ex]
+500a - 250\,000b &=& 0 \\[2.4ex]
+a &=& 500b \\[2.4ex]
+\ddt{Q} &=& 500bQ - bQ^2 \\[2.4ex]
+&=& bQ(500 - Q) \\[2.4ex]
+\therefore\ \ddt{Q} &=& kQ(500 - Q), \quad k = b > 0 \ \text{(shown)}
+\end{array}$
+\end{tabular}
+&
+\begin{tabular}[t]{@{}l@{}}
+(b)(ii) \\[1ex]
+$\begin{array}[t]{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
+\dfrac{1}{Q(500 - Q)}\,\ddt{Q} &=& k \\[2.4ex]
+\int \dfrac{1}{Q(500 - Q)}\,\dfrac{dQ}{\cancel{dt}}\,\cancel{dt} &=& \int k\,dt \\[2.4ex]
+\int \dfrac{1}{Q(500 - Q)}\,dQ &=& \int k\,dt \\[2.4ex]
+\int \left(\dfrac{1}{500Q} + \dfrac{1}{500(500 - Q)}\right) dQ &=& \int k\,dt \\[2.4ex]
+\dfrac{1}{500}\left(\ln|Q| - \ln|500 - Q|\right) &=& kt + c \\[2.4ex]
+\ln\left|\dfrac{Q}{500 - Q}\right| &=& 500kt + 500c \\[2.4ex]
+\left|\dfrac{Q}{500 - Q}\right| &=& e^{500kt + 500c} \\[2.4ex]
+\left|\dfrac{Q}{500 - Q}\right| &=& e^{500c}e^{500kt} \\[2.4ex]
+\dfrac{Q}{500 - Q} &=& He^{500kt}, \quad H = \pm e^{500c} \\[2.4ex]
+t = 0,\ Q = 1000: \quad \dfrac{1000}{500 - 1000} &=& He^{0} \\[2.4ex]
+H &=& -2 \\[2.4ex]
+\dfrac{Q}{500 - Q} &=& -2e^{500kt} \\[2.4ex]
+Q &=& -2e^{500kt}(500 - Q) \\[2.4ex]
+Q &=& -1000e^{500kt} + 2Qe^{500kt} \\[2.4ex]
+Q\left(1 - 2e^{500kt}\right) &=& -1000e^{500kt} \\[2.4ex]
+\therefore\ Q &=& \dfrac{1000e^{500kt}}{2e^{500kt} - 1}
+\end{array}$
+\end{tabular}
+\end{tabular}}}
+}
+
+% [V3 R4] old Example 11.5.6 (RI 2025 Prelim P1 Q9, decontamination) removed; source in backup-r4/removed_ex_11_5_6_RI.tex

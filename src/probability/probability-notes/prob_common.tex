@@ -1,0 +1,148 @@
+% =====================================================================
+% prob_common.tex: shared by the notes (via notes/preamble_local.tex) and
+% the slides (via slides/slides_local.tex) for the Probability chapter.
+%
+%   CHAPTER NUMBER: change the 14 below and rebuild. The notes set the
+%   chapter counter from it, and every slide frame title, Example/Quiz
+%   number and box number on the slides uses \chapnum.
+%   \pncchap is the chapter number of Permutations and Combinations,
+%   used only in cross-references ("see Chapter 12").
+% =====================================================================
+\makeatletter
+\def\chapnum{14}
+\def\pncchap{12}
+
+% ---- answers -------------------------------------------------------------
+% \ans{key}{value} just prints the value. checks/verify.py reads every
+% \ans in the notes and slides and checks it exactly (Python fractions,
+% brute-force enumeration where possible).
+\newcommand{\ans}[2]{#2}
+% P( ... ) with brackets that grow with display fractions inside
+\renewcommand{\Pr}{\mathrm{P}}
+\newcommand{\given}{\,|\,}
+
+% ---- listed outcomes (as in the P&C chapter) -------------------------------
+%   \oc{key}{text}   ordinary outcome
+%   \ocy{key}{text}  outcome that IS in the event (green highlight)
+%   \ocx{key}{text}  outcome that is NOT counted (grey, struck out in red)
+\newcommand{\ocfont}{\sffamily}
+\newcommand{\oc}[2]{\text{\ocfont #2}}
+\newcommand{\ocy}[2]{\text{\tikz[baseline=(n.base)]\node[inner sep=1.2pt, fill=green!22, rounded corners=1pt](n){\ocfont\strut #2};}}
+\newcommand{\ocx}[2]{\text{\tikz[baseline=(n.base)]{\node[inner sep=1.2pt, text=black!45](n){\ocfont\strut #2};
+  \draw[red!75!black, thick] ([xshift=-1pt]n.west) -- ([xshift=1pt]n.east);}}}
+
+% ---- the 6 x 6 grid of two dice --------------------------------------------
+% \dicegrid[cell size in cm]{mode}{key}{cells}
+%   mode: sum | diff | max | prod | pair | blank (what is written in each cell)
+%   cells: the shaded cells, as first/second, e.g. {1/6, 2/5, 3/4}
+% \dicegridAB[size]{mode}{keyA}{cellsA}{keyB}{cellsB}
+%   A shaded orange, B hatched blue with a blue frame (both = both marks).
+% Rows = first die, columns = second die. checks/verify.py reads the key
+% and the list and compares them with the event, cell by cell.
+\colorlet{evA}{orange!50}
+\colorlet{evB}{blue!65!black}
+\newcommand{\dgfont}{\footnotesize}
+\def\dg@sum{\pgfmathtruncatemacro\dgv{\r+\c}\dgv}
+\def\dg@diff{\pgfmathtruncatemacro\dgv{abs(\r-\c)}\dgv}
+\def\dg@max{\pgfmathtruncatemacro\dgv{max(\r,\c)}\dgv}
+\def\dg@prod{\pgfmathtruncatemacro\dgv{\r*\c}\dgv}
+\def\dg@pair{{\scriptsize(\r,\c)}}
+\def\dg@blank{}
+\newcommand{\dicegridcore}[4]{% size, mode, cellsA, cellsB
+  \begin{tikzpicture}[x=#1cm, y=#1cm, baseline=(current bounding box.center)]
+  \def\dgA{#3}\def\dgB{#4}%
+  \ifx\dgA\empty\else
+    \foreach \r/\c in {#3} {\fill[evA] (\c-1,-\r) rectangle ++(1,1);}
+  \fi
+  \ifx\dgB\empty\else
+    \foreach \r/\c in {#4} {\fill[pattern=north east lines, pattern color=evB!70] (\c-1,-\r) rectangle ++(1,1);
+      \draw[evB, thick] (\c-1+0.08,-\r+0.08) rectangle ++(0.84,0.84);}
+  \fi
+  \draw[step=1, black!45] (0,-6) grid (6,0);
+  \draw[thick] (0,-6) rectangle (6,0);
+  \foreach \k in {1,...,6} {
+    \node[font=\dgfont\bfseries, text=black!75] at (\k-0.5,0.32) {\k};
+    \node[font=\dgfont\bfseries, text=black!75] at (-0.32,-\k+0.5) {\k};}
+  \node[font=\scriptsize, text=black!60, anchor=south] at (3,0.55) {second die};
+  \node[font=\scriptsize, text=black!60, rotate=90, anchor=south] at (-0.6,-3) {first die};
+  \foreach \r in {1,...,6} {\foreach \c in {1,...,6} {
+    \node[font=\dgfont, inner sep=0pt] at (\c-0.5,-\r+0.5) {\csname dg@#2\endcsname};}}
+  \end{tikzpicture}}
+\newcommand{\dicegrid}[4][0.55]{\dicegridcore{#1}{#2}{#4}{}}
+\newcommand{\dicegridAB}[6][0.55]{\dicegridcore{#1}{#2}{#4}{#6}}
+
+% ---- Venn diagrams (two events) --------------------------------------------
+% \venn[scale]{key}{regions}{in A only}{in both}{in B only}{in neither}
+%   regions: the shaded pieces, a list of 10 (A only), 11 (both),
+%   01 (B only), 00 (neither); empty for no shading.
+%   The four text arguments are written in the four regions.
+% The circle labels are \vennA and \vennB (default A and B); redefine them
+% in a group to use other letters.
+\newcommand{\vennA}{A}\newcommand{\vennB}{B}\newcommand{\vennS}{S}
+\colorlet{vshade}{orange!55}
+\newcommand{\venn}[7][1]{%
+  \begin{tikzpicture}[scale=#1, baseline=(current bounding box.center)]
+  \def\vA{(-0.62,0) circle (1)}\def\vB{(0.62,0) circle (1)}%
+    \in@{,00,}{,#3,}\ifin@
+     \fill[vshade] (-2,-1.3) rectangle (2,1.3); \fill[white] \vA; \fill[white] \vB; \fi
+  \in@{,10,}{,#3,}\ifin@
+     \begin{scope}\clip \vA; \fill[vshade, even odd rule] \vA \vB; \end{scope}\fi
+  \in@{,01,}{,#3,}\ifin@
+     \begin{scope}\clip \vB; \fill[vshade, even odd rule] \vA \vB; \end{scope}\fi
+  \in@{,11,}{,#3,}\ifin@
+     \begin{scope}\clip \vA; \fill[vshade] \vB; \end{scope}\fi
+  \draw[thick] (-2,-1.3) rectangle (2,1.3);
+  \draw[thick, blue!50!black] \vA; \draw[thick, red!55!black] \vB;
+  \node[font=\small\bfseries, blue!50!black] at (-1.45,0.95) {$\vennA$};
+  \node[font=\small\bfseries, red!55!black] at (1.45,0.95) {$\vennB$};
+  \node[font=\small] at (-1.82,1.12) {$\vennS$};
+  \node[align=center, font=\small] at (-0.95,0) {#4};
+  \node[align=center, font=\small] at (0,0) {#5};
+  \node[align=center, font=\small] at (0.95,0) {#6};
+  \node[align=center, font=\small, anchor=south east] at (1.95,-1.28) {#7};
+  \end{tikzpicture}}
+% a shaded Venn diagram with a caption underneath (for the "every set
+% expression" galleries)
+\newcommand{\vennpic}[4][0.62]{\begin{tabular}{@{}c@{}}\venn[#1]{#2}{#3}{}{}{}{}\\[0.5mm] #4\end{tabular}}
+% elements listed in a Venn diagram: \vset{key}{region}{elements}
+\newcommand{\vset}[3]{#3}
+
+% ---- Venn diagram, three events, with a number in each region --------------
+% \vennthree[scale]{A}{B}{C}{a only}{b only}{c only}{ab only}{ac only}{bc only}{abc}{none}
+\newcommand{\vennthree}[1][1]{\vennthreeA{#1}}
+\newcommand{\vennthreeA}[4]{\def\vtS{#1}\def\vtA{#2}\def\vtB{#3}\def\vtC{#4}\vennthreeB}
+\newcommand{\vennthreeB}[8]{%
+  \begin{tikzpicture}[scale=\vtS, baseline=(current bounding box.center)]
+  \draw[thick] (-2.3,-2.05) rectangle (2.3,1.85);
+  \draw[thick, blue!50!black] (-0.6,0.35) circle (1.1);
+  \draw[thick, red!55!black] (0.6,0.35) circle (1.1);
+  \draw[thick, green!40!black] (0,-0.65) circle (1.1);
+  \node[font=\small\bfseries, blue!50!black] at (-1.65,1.35) {\vtA};
+  \node[font=\small\bfseries, red!55!black] at (1.65,1.35) {\vtB};
+  \node[font=\small\bfseries, green!40!black] at (1.15,-1.6) {\vtC};
+  \node[font=\small] at (-1.0,0.65) {#1};
+  \node[font=\small] at (1.0,0.65) {#2};
+  \node[font=\small] at (0,-1.2) {#3};
+  \node[font=\small] at (0,0.85) {#4};
+  \node[font=\small] at (-0.68,-0.38) {#5};
+  \node[font=\small] at (0.68,-0.38) {#6};
+  \node[font=\small] at (0,-0.08) {#7};
+  \node[font=\small, anchor=south east] at (2.25,-2.0) {#8};
+  \end{tikzpicture}}
+
+% ---- tree diagrams (forest) ------------------------------------------------
+% prob style: grows to the right. Branch probabilities with p={...};
+% the outcome and its probability at the leaf with leaf={\lf...}.
+%   \lf{key}{outcome}{product}{value}   ordinary leaf
+%   \lfy{key}{outcome}{product}{value}  leaf that is in the event (green)
+% checks/verify.py collects the leaves of each key: every outcome must be
+% there once, the product must equal the value, and the values must agree
+% with the exact model (and add up to 1).
+\newcommand{\lf}[4]{{\sffamily #2}\quad $#3 = #4$}
+\newcommand{\lfy}[4]{{\setlength{\fboxsep}{1.5pt}\colorbox{green!22}{{\sffamily #2}\quad $#3 = #4$}}}
+% nPr and nCr as in MF27 and Chapter \pncchap
+\newcommand{\nPr}[2]{{}^{#1}P_{#2}}
+\newcommand{\nCr}[2]{{}^{#1}C_{#2}}
+% two-way tables of counts
+\newcommand{\hd}[1]{\textbf{#1}}
+\makeatother

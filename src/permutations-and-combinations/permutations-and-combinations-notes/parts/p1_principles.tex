@@ -1,0 +1,198 @@
+% =====================================================================
+\clearpage
+\section{The Two Counting Principles}
+% =====================================================================
+All of counting is built on two simple rules: \textbf{multiply} for stages done one after another (``and''), and \textbf{add} for separate cases (``or'').
+
+% ---------------------------------------------------------------------
+\subsection{The Multiplication Principle}
+% ---------------------------------------------------------------------
+\begin{question}
+A restaurant has only 12 dishes on its menu, yet it advertises ``more than 100 different meals''. Could this be true? What would a ``meal'' have to mean?
+\end{question}
+
+Start small. You have \textbf{3 shirts} (Red, Blue, White) and \textbf{2 pants} (Jeans, Shorts). An outfit is one shirt \emph{and} one pair of pants. Here is \textbf{every} outfit, listed in two ways.
+
+\begin{center}
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+{\small\textbf{Grid of all outfits}}\\[2mm]
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \hd{Jeans} & \hd{Shorts} \\ \hline
+\hd{Red}   & \oc{outfitgrid}{Red + Jeans}   & \oc{outfitgrid}{Red + Shorts} \\ \hline
+\hd{Blue}  & \oc{outfitgrid}{Blue + Jeans}  & \oc{outfitgrid}{Blue + Shorts} \\ \hline
+\hd{White} & \oc{outfitgrid}{White + Jeans} & \oc{outfitgrid}{White + Shorts} \\ \hline
+\end{tabular}\\[2mm]
+{\small 3 rows $\times$ 2 columns $= 6$ cells}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+{\small\textbf{Tree diagram of all outfits}}\\[1mm]
+\begin{forest} pnc
+[Start
+  [Red [Jeans, leafout={\oc{outfittree}{Red + Jeans}}] [Shorts, leafout={\oc{outfittree}{Red + Shorts}}]]
+  [Blue [Jeans, leafout={\oc{outfittree}{Blue + Jeans}}] [Shorts, leafout={\oc{outfittree}{Blue + Shorts}}]]
+  [White [Jeans, leafout={\oc{outfittree}{White + Jeans}}] [Shorts, leafout={\oc{outfittree}{White + Shorts}}]]
+]
+\end{forest}\\[1mm]
+{\small 3 branches, each splitting into 2: \ $3 \times 2 = 6$ leaves}
+\end{minipage}
+\end{center}
+
+Each of the 3 shirts goes with each of the 2 pants, so we get 3 groups of 2. As a \textbf{slot diagram} (one box for each stage, holding the number of choices):
+\begin{center}
+\slots{3/shirt, 2/pants} \quad {\Large $=\ \ans{outfit}{6}$} \ outfits.
+\end{center}
+
+\begin{definition}{The Multiplication Principle}
+If a task is done in $k$ \textbf{stages}, one after another, and stage 1 can be done in $n_1$ ways, then (whatever was chosen) stage 2 can be done in $n_2$ ways, \ldots, stage $k$ can be done in $n_k$ ways, then the whole task can be done in
+\[
+n_1 \times n_2 \times \cdots \times n_k \ \text{ ways}.
+\]
+\end{definition}
+In words: when you need to do this \textbf{and} this \textbf{and} this, \textbf{multiply}. The number of choices at each stage must not depend on what was chosen earlier (the \emph{choices} may change, but not \emph{how many} there are).
+
+\begin{mistake}
+\textbf{Common mistake:} adding when you should multiply.
+\begin{align*}
+\text{Number of outfits} &= 3 + 2 = 5 & &\wrong \\
+\text{Number of outfits} &= 3 \times 2 = 6 & &\cmark
+\end{align*}
+``$3 + 2$'' counts the \emph{clothes}, not the \emph{outfits}. The grid above has $6$ cells, not $5$.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\newpage
+\begin{example}
+A canteen stall sells a lunch set made up of one main (\textbf{C}hicken rice, \textbf{L}aksa or \textbf{M}ee goreng), one drink (\textbf{T}ea or \textbf{J}uice) and one dessert (\textbf{I}ce cream or \textbf{F}ruit).
+\begin{enumerate}[(a)]
+    \item Draw a tree diagram listing every possible lunch set. How many are there?
+    \item The stall now also allows ``no dessert''. How many lunch sets are there now?
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+(a) There are $\ans{lunch}{12}$ lunch sets (the leaves of the tree):
+\[
+\underbrace{3}_{\text{main}} \times \underbrace{2}_{\text{drink}} \times \underbrace{2}_{\text{dessert}} = \ans{lunch}{12}.
+\]
+(b) The dessert stage now has 3 choices (I, F or none):
+\[
+3 \times 2 \times 3 = \ans{lunchb}{18}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{forest} pnc, for tree={l sep=6mm}
+[Start
+  [C [T [I, leafout={\oc{lunch}{CTI}}] [F, leafout={\oc{lunch}{CTF}}]]
+     [J [I, leafout={\oc{lunch}{CJI}}] [F, leafout={\oc{lunch}{CJF}}]]]
+  [L [T [I, leafout={\oc{lunch}{LTI}}] [F, leafout={\oc{lunch}{LTF}}]]
+     [J [I, leafout={\oc{lunch}{LJI}}] [F, leafout={\oc{lunch}{LJF}}]]]
+  [M [T [I, leafout={\oc{lunch}{MTI}}] [F, leafout={\oc{lunch}{MTF}}]]
+     [J [I, leafout={\oc{lunch}{MJI}}] [F, leafout={\oc{lunch}{MJF}}]]]
+]
+\end{forest}
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A locker code is one letter from A, B, C, D, E followed by two digits from 0 to 9, for example \textsf{C07}.
+\begin{enumerate}[(a)]
+    \item How many locker codes are possible if the digits may repeat?
+    \item How many locker codes are possible if the two digits must be different?
+\end{enumerate}
+\end{example}
+\solution{
+(a) \slots[0.85]{5/letter, 10/1st digit, 10/2nd digit} \ $= \ans{locker}{500}$. \qquad
+(b) \slots[0.85]{5/letter, 10/1st digit, 9/2nd digit} \ $= \ans{lockerb}{450}$.\\[1mm]
+In (b), whichever digit is used first, there are 9 digits left for the second place.
+}
+
+Back to the restaurant in the question at the start: with 4 starters, 4 mains and 4 desserts, a ``meal'' could be one starter, one main and one dessert, where each course may also be skipped (but not all three). That gives $5 \times 5 \times 5 - 1 = \ans{restaurant}{124}$ meals from only 12 dishes.
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Addition Principle}
+% ---------------------------------------------------------------------
+A drinks stall sells 3 \textbf{hot} drinks (Coffee, Tea, Milo) and 2 \textbf{cold} drinks (Soya, Lime). You buy \textbf{one} drink. It is \emph{either} hot \emph{or} cold, never both:
+\begin{center}
+\begin{tikzpicture}
+\node[draw=orange!70!black, fill=orange!8, rounded corners, inner sep=3mm] (h) {\begin{tabular}{c}\textbf{Hot (3 ways)}\\[1mm] \oc{drink}{Coffee} \quad \oc{drink}{Tea} \quad \oc{drink}{Milo}\end{tabular}};
+\node[draw=cyan!60!black, fill=cyan!8, rounded corners, inner sep=3mm, right=12mm of h] (c) {\begin{tabular}{c}\textbf{Cold (2 ways)}\\[1mm] \oc{drink}{Soya} \quad \oc{drink}{Lime}\end{tabular}};
+\node at ($(h.east)!0.5!(c.west)$) {\Large \textbf{or}};
+\node[right=6mm of c, align=left] {Number of ways to buy\\ one drink: \ $3 + 2 = \ans{drink}{5}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}{The Addition Principle}
+If a task can be done in one of $k$ \textbf{cases} that do not overlap (\textbf{mutually exclusive} cases), with $n_1$ ways in case 1, $n_2$ ways in case 2, \ldots, $n_k$ ways in case $k$, then the task can be done in
+\[
+n_1 + n_2 + \cdots + n_k \ \text{ ways}.
+\]
+\end{definition}
+In words: when it is this case \textbf{or} that case, \textbf{add}. Most questions use both: split into cases (add), and count each case in stages (multiply).
+
+\begin{caution}
+The cases must \textbf{not overlap} (or some outcomes are counted twice), and together they must cover \textbf{everything}. A \textbf{case table}, with one row for each case, makes this easy to check.
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+\begin{minipage}[c]{0.5\textwidth}
+To get from Home ($H$) to School ($S$), Wei Ling can take one of 2 direct buses ($b_1$, $b_2$), or walk to the MRT station ($M$) along one of 3 paths ($p$, $q$, $r$) and then take one of 2 train lines ($x$, $y$).\\[2mm]
+Find the number of different routes from $H$ to $S$, and list them all.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, scale=0.95]
+\node[circle, draw, thick, fill=blue!8, minimum size=8mm] (H) at (0,0) {$H$};
+\node[circle, draw, thick, fill=blue!8, minimum size=8mm] (M) at (3,-1.3) {$M$};
+\node[circle, draw, thick, fill=blue!8, minimum size=8mm] (S) at (6,0) {$S$};
+\draw[thick, orange!80!black] (H) to[bend left=30] node[above] {$b_1$} (S);
+\draw[thick, orange!80!black] (H) to[bend left=12] node[above] {$b_2$} (S);
+\draw[thick, green!45!black] (H) to[bend left=18] node[above right=-1pt] {$p$} (M);
+\draw[thick, green!45!black] (H) to node[above=-1pt] {$q$} (M);
+\draw[thick, green!45!black] (H) to[bend right=18] node[below left=-1pt] {$r$} (M);
+\draw[thick, blue!60!black] (M) to[bend left=12] node[above left=-1pt] {$x$} (S);
+\draw[thick, blue!60!black] (M) to[bend right=12] node[below right=-1pt] {$y$} (S);
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+\solution{\par
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Case} & \textbf{Number of routes} \\ \hline
+Direct bus & $2$ \\ \hline
+Walk to $M$, then train & $3 \times 2 = 6$ \\ \hline
+\textbf{Total} & $2 + 6 = \ans{route}{8}$ \\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\vspace{0pt}
+All $8$ routes:\\[1mm]
+Bus: \ \oc{route}{$b_1$}, \ \oc{route}{$b_2$}\\[1mm]
+Via $M$: \ \oc{route}{$px$}, \oc{route}{$py$}, \oc{route}{$qx$}, \oc{route}{$qy$}, \oc{route}{$rx$}, \oc{route}{$ry$}
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+How many positive whole numbers less than $1000$ can be written using only the digits 1, 2 and 3 (digits may repeat)?
+\end{example}
+\solution{
+A number less than $1000$ has 1, 2 or 3 digits, and these cases do not overlap. Count each case in stages (multiply), then add the cases:\\[1mm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Case} & 1 digit (e.g.\ 2) & 2 digits (e.g.\ 31) & 3 digits (e.g.\ 112) & \textbf{Total} \\ \hline
+\textbf{Count} & $3$ & $3 \times 3 = 9$ & $3 \times 3 \times 3 = 27$ & $3 + 9 + 27 = \ans{digits123}{39}$ \\ \hline
+\end{tabular}
+}

@@ -1,0 +1,599 @@
+% =====================================================================
+\clearpage
+\section{Volume of Revolution}
+% =====================================================================
+Suppose we take a region $R$ and rotate it about the $x$-axis through $2\pi$ radians ($360^\circ$, ``one complete revolution''). It sweeps out a \textbf{solid of revolution}. In this section we find the volume of such solids.
+
+% local profile used in the concept diagrams
+\def\Fr(#1){(0.6 + 0.25*(#1) + 0.25*sin(1.3*(#1)))}
+\def\Fd(#1){(0.6 + 0.25*(#1) + 0.25*sin(deg(1.3*(#1))))}
+
+% ---------------------------------------------------------------------
+\subsection{Rotating About the \texorpdfstring{$x$}{x}-axis}
+% ---------------------------------------------------------------------
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4.8cm, xmin=-0.3, xmax=4.3, ymin=-0.3, ymax=2.1]
+  \fill[blue!22] (axis cs:0.4,0) -- plot[domain=0.4:3.6, samples=50] (axis cs:\x,{\Fr(\x)}) -- (axis cs:3.6,0) -- cycle;
+  \fill[strip] (axis cs:2.0,0) rectangle (axis cs:2.16,{\Fr(2.08)});
+  \addplot[curve, domain=0.2:3.9] {\Fr(x)};
+  \draw[thin] (axis cs:0.4,0) -- (axis cs:0.4,{\Fr(0.4)});
+  \draw[thin] (axis cs:3.6,0) -- (axis cs:3.6,{\Fr(3.6)});
+  \node[below] at (axis cs:0.4,0) {$a$};
+  \node[below] at (axis cs:3.6,0) {$b$};
+  \node[below] at (axis cs:2.08,0) {$\delta x$};
+  \draw[dimarrow, red!70!black] (axis cs:2.3,0) -- (axis cs:2.3,{\Fr(2.08)}) node[midway, right] {$y$};
+  \node[above] at (axis cs:3.4,1.8) {$y = f(x)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\hspace{2mm}
+{\large$\xrightarrow{\ \text{rotate } 2\pi\ }$}
+\hspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[solid3d, x={(1.15cm,-0.15cm)}, y={(0.4cm,0.3cm)}, z={(0cm,1.15cm)}]
+  \addplot3[solidsurf, opacity=0.5, point meta=z, domain=0.4:3.6, y domain=0:360, samples=30, samples y=40]
+    ({x}, {\Fd(x)*cos(y)}, {\Fd(x)*sin(y)});
+  \addplot3[red3d, domain=2.0:2.16, y domain=0:360, samples=2, samples y=40] ({x}, {\Fd(2.08)*cos(y)}, {\Fd(2.08)*sin(y)});
+  \addplot3[red3d, domain=0:1, y domain=0:360, samples=2, samples y=40, colormap={r2}{rgb255=(240,120,120) rgb255=(240,120,120)}] ({2.16}, {x*\Fd(2.08)*cos(y)}, {x*\Fd(2.08)*sin(y)});
+  \addplot3[blue!70!black, thick, domain=0.4:3.6, samples=40, samples y=1] ({x}, {0}, {\Fd(x)});
+  \draw[ax3] (axis cs:-0.5,0,0) -- (axis cs:4.4,0,0) node[right] {$x$};
+  \draw[ax3] (axis cs:0,0,-0.3) -- (axis cs:0,0,2.1) node[above] {$y$};
+  \node[red!70!black, below] at (axis cs:2.1,0,-1.55) {disc: radius $y$, thickness $\delta x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Why the formula works} (not tested). The thin strip of width $\delta x$ sweeps out a thin cylinder, a \textbf{disc}, of radius $y$ and thickness $\delta x$, with volume $\delta V \approx \pi y^2\,\delta x$. Adding the discs from $x = a$ to $x = b$ and letting $\delta x \to 0$, exactly as with the rectangles in Section 10.1.2,
+\[
+V = \lim_{\delta x \to 0} \sum_{x = a}^{b} \pi y^2\,\delta x = \pi\int_a^b y^2\,dx .
+\]
+
+\begin{chgblock}{Formula V = pi int_a^b y^2 dx now in a theorem box (chapter theorem style) so it stands out. Wording unchanged; the limit-of-a-sum form above is unchanged.}
+\begin{theorem}{Volume of Revolution About the \texorpdfstring{$x$}{x}-axis}
+When the region bounded by $y = f(x)$, the $x$-axis and the lines $x = a$ and $x = b$ is rotated through $2\pi$ radians about the $x$-axis,
+\[
+\text{Volume} = \pi\int_a^b y^2\,dx .
+\]
+\end{theorem}
+\end{chgblock}
+``Rotated through $2\pi$ radians'', ``rotated through $360^\circ$'' and ``rotated completely'' all mean the same thing.
+
+% ---------------------------------------------------------------------
+\clearpage
+\begin{example}
+The region bounded by the curve $y = \sec x$, the axes and the line $x = \dfrac{\pi}{3}$ is rotated through $2\pi$ radians about the $x$-axis. Find the exact volume of the solid formed. \mk{3}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+\text{Volume} &= \pi\int_0^{\frac{\pi}{3}} \sec^2 x\,dx \\
+&= \pi\Big[\,\tan x\,\Big]_0^{\frac{\pi}{3}} \\
+&= \pi\left(\sqrt{3} - 0\right) \\
+&= \sqrt{3}\,\pi
+\end{align*}
+}{
+\begin{tikzpicture}[trim axis left, trim axis right] % [limitsum] centre on the axes
+\begin{axis}[sketch, width=4.8cm, height=4cm, xmin=-0.3, xmax=1.6, ymin=-0.3, ymax=2.6]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:1.0472, samples=40] (axis cs:\x,{1/cos(\x)}) -- (axis cs:1.0472,0) -- cycle;
+  \addplot[curve, domain=0:1.2] {1/cos(x)};
+  \draw[thin] (axis cs:1.0472,0) -- (axis cs:1.0472,2);
+  \node[below] at (axis cs:1.0472,0) {$\dfrac{\pi}{3}$};
+  \node[above left] at (axis cs:0,1) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:1.2,2.6) {$y = \sec x$};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\chg{Diagram moved: solid now centred directly below its region graph (centred on the axes)}{\minisolo{\solX[1.2]{1/cos(deg(x))}{0}{1.0472}{1}{2}{1.5}{2.4}{blue!70!black}}}
+}
+}
+
+\begin{example}
+The region bounded by the curve $y = \sin x + \cos x$, the axes and the line $x = \dfrac{\pi}{2}$ is rotated completely about the $x$-axis. Find the exact volume of the solid formed. \mk{4}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+\text{Volume} &= \pi\int_0^{\frac{\pi}{2}} \left(\sin x + \cos x\right)^2 dx \\
+&= \pi\int_0^{\frac{\pi}{2}} \left(1 + \sin 2x\right) dx \\
+&= \pi\Big[\,x - \dfrac{1}{2}\cos 2x\,\Big]_0^{\frac{\pi}{2}} \\
+&= \pi\left(\dfrac{\pi}{2} + \dfrac{1}{2}\right) - \pi\left(-\dfrac{1}{2}\right) \\
+&= \dfrac{\pi(\pi + 2)}{2}
+\end{align*}
+}{
+\begin{tikzpicture}[trim axis left, trim axis right] % [limitsum] centre on the axes
+\begin{axis}[sketch, width=4.8cm, height=4cm, xmin=-0.3, xmax=2.1, ymin=-0.3, ymax=1.8]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:1.5708, samples=40] (axis cs:\x,{sin(\x) + cos(\x)}) -- (axis cs:1.5708,0) -- cycle;
+  \addplot[curve, domain=0:1.8] {sin(x) + cos(x)};
+  \node[below] at (axis cs:1.5708,0) {$\dfrac{\pi}{2}$};
+  \node[above left] at (axis cs:0,1) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\chg{Diagram moved: solid now centred directly below its region graph (centred on the axes)}{\minisolo{\solX[0.9]{sin(deg(x)) + cos(deg(x))}{0}{1.5708}{1}{1}{2}{1.6}{blue!70!black}}}
+}
+}
+
+\begin{mistake}
+\textbf{Common mistakes:}
+\begin{enumerate}
+    \item Squaring a sum term by term.
+    \begin{gather*}
+    y^2 = (\sin x + \cos x)^2 = \sin^2 x + \cos^2 x = 1 \ \ \wrong \\
+    y^2 = \sin^2 x + 2\sin x\cos x + \cos^2 x = 1 + \sin 2x \ \ \cmark
+    \end{gather*}
+    \item Getting the volume from the area. The volume is a \textbf{separate integral}; it cannot be found from the answer for the area.
+    \[
+    \text{Volume} = \pi \times (\text{Area})^2 = \pi\left(\int_a^b y\,dx\right)^2 \ \ \wrong
+    \qquad\qquad
+    \text{Volume} = \pi\int_a^b y^2\,dx \ \ \cmark
+    \]
+    In general, $\pi\left(\displaystyle\int_a^b y\,dx\right)^2 \neq \pi\displaystyle\int_a^b y^2\,dx$: square \textbf{first}, then integrate.
+\end{enumerate}
+\end{mistake}
+
+\begin{example}
+The region bounded by the curve $y = \sqrt{x}\,e^{-x}$, the $x$-axis and the line $x = 1$ is rotated through $2\pi$ radians about the $x$-axis. Show that the volume of the solid formed is $\dfrac{\pi}{4}\left(1 - 3e^{-2}\right)$. \mk{5}
+\end{example}
+\solution{
+\solpair[0.6]{
+\begin{align*}
+\text{Volume} &= \pi\int_0^1 \left(\sqrt{x}\,e^{-x}\right)^2 dx = \pi\int_0^1 xe^{-2x}\,dx \\
+&= \pi\left(\Big[-\dfrac{x}{2}e^{-2x}\Big]_0^1 + \int_0^1 \dfrac{1}{2}e^{-2x}\,dx\right) \\
+&= \pi\left(-\dfrac{1}{2}e^{-2} + \Big[-\dfrac{1}{4}e^{-2x}\Big]_0^1\right) \\
+&= \pi\left(-\dfrac{1}{2}e^{-2} - \dfrac{1}{4}e^{-2} + \dfrac{1}{4}\right) \\
+&= \dfrac{\pi}{4}\left(1 - 3e^{-2}\right) \ \text{(shown)}
+\end{align*}
+}{
+\begin{tikzpicture}[trim axis left, trim axis right] % [limitsum] centre on the axes
+\begin{axis}[sketch, width=5cm, height=3.6cm, xmin=-0.2, xmax=1.7, ymin=-0.1, ymax=0.55]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:1, samples=50] (axis cs:\x,{sqrt(\x)*exp(-\x)}) -- (axis cs:1,0) -- cycle;
+  \addplot[curve, domain=0:1.5] {sqrt(x)*exp(-x)};
+  \draw[thin] (axis cs:1,0) -- (axis cs:1,{exp(-1)});
+  \node[below] at (axis cs:1,0) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+% [limitsum] axis thinned: this picture is scaled up about 4 times by \minisolo, so the
+% axis arrows are drawn thinner and lighter here to match the other figures
+{\tikzset{ax3/.style={-{Stealth[length=0.6mm]}, line width=0.25pt, black!60}}%
+\chg{Axis thinned: the axis lines in this mini 3D solid are now thinner and lighter (styling only). Also: solid now centred directly below its region graph}{\minisolo{\solX{sqrt(x)*exp(-x)}{0}{1}{0}{0.3679}{1.4}{0.6}{blue!70!black}}}}
+}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Rotating About the \texorpdfstring{$y$}{y}-axis}
+% ---------------------------------------------------------------------
+Swap the roles of $x$ and $y$. A thin horizontal strip of length $x$ and thickness $\delta y$ sweeps out a disc of radius $x$, with volume about $\pi x^2\,\delta y$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.4cm, height=4.8cm, xmin=-0.4, xmax=3, ymin=-0.4, ymax=4.8]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:2, samples=80] (axis cs:\x,{4-\x*\x}) -- (axis cs:0,0) -- cycle;
+  \fill[strip] (axis cs:0,1.9) rectangle (axis cs:{sqrt(2.1)},2.1);
+  \addplot[curve, domain=0:2.1] {4 - x^2};
+  \draw[dimarrow, red!70!black] (axis cs:0,2.4) -- (axis cs:{sqrt(2)},2.4) node[midway, above] {$x$};
+  \node[left] at (axis cs:0,2) {$\delta y$};
+  \node[left] at (axis cs:0,4) {$4$};
+  \node[below] at (axis cs:2,0) {$2$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:1.3,3.3) {$y = 4 - x^2$};
+\end{axis}
+\end{tikzpicture}
+\hspace{2mm}
+{\large$\xrightarrow{\ \text{rotate } 2\pi\ }$}
+\hspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[solid3d, width=7cm, height=7cm, x={(0.95cm,-0.1cm)}, y={(0.42cm,0.36cm)}, z={(0cm,0.95cm)}]
+  \addplot3[surf, shader=flat, draw=none, point meta=1,
+    colormap={c}{rgb255=(200,215,240) rgb255=(200,215,240)},
+    domain=0:2, y domain=0:360, samples=2, samples y=48] ({x*cos(y)}, {x*sin(y)}, {0});
+  \addplot3[solidsurf, opacity=0.5, point meta=z, domain=0:2, y domain=0:360, samples=24, samples y=48]
+    ({x*cos(y)}, {x*sin(y)}, {4 - x*x});
+  \addplot3[red3d, domain=1.88:2.12, y domain=0:360, samples=2, samples y=48]
+    ({1.4142*cos(y)}, {1.4142*sin(y)}, {x});
+  \addplot3[red3d, domain=0:1, y domain=0:360, samples=2, samples y=48,
+    colormap={r2}{rgb255=(240,120,120) rgb255=(240,120,120)}]
+    ({x*1.4142*cos(y)}, {x*1.4142*sin(y)}, {2.12});
+  \draw[blue!70!black, thick] plot[domain=0:2, samples=40] (axis cs:\x,0,{4-\x*\x});
+  \draw[ax3] (axis cs:-2.4,0,0) -- (axis cs:3,0,0) node[right] {$x$};
+  \draw[ax3] (axis cs:0,0,-0.4) -- (axis cs:0,0,5) node[above] {$y$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{chgblock}{Formula V = pi int_c^d x^2 dy now in a theorem box (chapter theorem style) so it stands out. Wording unchanged.}
+\begin{theorem}{Volume of Revolution About the \texorpdfstring{$y$}{y}-axis}
+When the region bounded by the curve, the $y$-axis and the lines $y = c$ and $y = d$ is rotated through $2\pi$ radians about the $y$-axis,
+\[
+\text{Volume} = \pi\int_c^d x^2\,dy, \qquad \text{with $x^2$ written in terms of $y$.}
+\]
+\end{theorem}
+\end{chgblock}
+
+\setlength\workspace{2.6cm plus 1fill}
+\begin{example}
+The region $R$ in the first quadrant is bounded by the curve $y = 4 - x^2$ and the two axes (shown above). Find the exact volume of the solid formed when $R$ is rotated completely about
+\begin{parts}
+    \item the $x$-axis, \mk{3}
+    \item the $y$-axis. \mk{3}
+\end{parts}
+\end{example}
+\solution{
+\solpair{
+(a)\vspace{-3mm}
+\begin{align*}
+\text{Volume} &= \pi\int_0^2 \left(4 - x^2\right)^2 dx \\
+&= \pi\int_0^2 \left(16 - 8x^2 + x^4\right) dx \\
+&= \pi\Big[\,16x - \dfrac{8x^3}{3} + \dfrac{x^5}{5}\,\Big]_0^2 \\
+&= \pi\left(32 - \dfrac{64}{3} + \dfrac{32}{5}\right) \\
+&= \dfrac{256\pi}{15}
+\end{align*}
+(b)\vspace{-3mm}
+\begin{align*}
+y = 4 - x^2 \ &\Rightarrow\ x^2 = 4 - y \\[1mm]
+\text{Volume} &= \pi\int_0^4 (4 - y)\,dy \\
+&= \pi\Big[\,4y - \dfrac{y^2}{2}\,\Big]_0^4 \\
+&= 8\pi
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=4.6cm, height=4.4cm, xmin=-0.4, xmax=2.8, ymin=-0.4, ymax=4.8]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:2, samples=60] (axis cs:\x,{4-\x*\x}) -- cycle;
+  \addplot[curve, domain=0:2.15] {4 - x^2};
+  \node[left] at (axis cs:0,4) {$4$};
+  \node[above right] at (axis cs:2,0) {$2$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:1.0,3.5) {$y = 4 - x^2$};
+\end{axis}
+\end{tikzpicture}\\[2mm]
+\minilabel{(a)}\minisolo{\solX[1.2]{4 - x*x}{0}{2}{4}{0}{2.6}{4.6}{blue!70!black}}\qquad
+\minilabel{(b)}\minisolo{\solY{sqrt(max(4 - x, 0))}{0}{4}{2}{0}{2.6}{4.8}{blue!70!black}}
+}
+}
+
+\setlength\workspace{1.6cm plus 1fill}
+\begin{example}
+The region bounded by the curve $y = \ln x$, the $y$-axis, the $x$-axis and the line $y = 2$ (Example 10.3.1) is rotated through $360^\circ$ about the $y$-axis. Find the exact volume of the solid formed. \mk{3}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+y = \ln x \ &\Rightarrow\ x = e^{y} \\[1mm]
+\text{Volume} &= \pi\int_0^2 e^{2y}\,dy \\
+&= \pi\Big[\,\dfrac{1}{2}e^{2y}\,\Big]_0^2 \\
+&= \dfrac{\pi}{2}\left(e^{4} - 1\right)
+\end{align*}
+}{
+\begin{tikzpicture}[baseline=(current bounding box.center)] % [limitsum] solid to the right, vertically centred
+\begin{axis}[sketch, width=5.2cm, height=3.6cm, xmin=-0.6, xmax=9.5, ymin=-1.4, ymax=2.8]
+  \fill[blue!22] (axis cs:0,0) -- (axis cs:1,0) -- plot[variable=\t, domain=0:2, samples=40] (axis cs:{exp(\t)},\t) -- (axis cs:0,2) -- cycle;
+  \addplot[curve, domain=0.25:9] {ln(x)};
+  \draw[thin] (axis cs:0,2) -- (axis cs:{exp(2)},2);
+  \node[left] at (axis cs:0,2) {$2$};
+  \node[below right] at (axis cs:1,0) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}\hspace{3mm}%
+\chg{Diagram moved: solid now to the right of the region graph, vertically centred (was diagonally offset at the bottom right)}{\minisolo{\solY[1.2]{exp(x)}{0}{2}{1}{7.389}{8.4}{2.6}{blue!70!black}}}
+}
+}
+
+\begin{question}
+The region bounded by $y = 4 - x^2$ and the $x$-axis (for $-2 \leq x \leq 2$) is rotated completely about the $y$-axis. Is the volume $2 \times 8\pi = 16\pi$?
+\end{question}
+
+\begin{caution}
+If a region lies on \textbf{both sides} of the axis of rotation, the two sides sweep out overlapping space. Do not add them: use the side that reaches further from the axis. For a region symmetric about the axis, ``rotated through $\pi$ radians'' already gives the whole solid.
+\end{caution}
+\setlength\workspace{3cm plus 1fill}
+
+% ---------------------------------------------------------------------
+% item 61: dx or dy for volume (his Typst p.9)
+% [limitsum] MOVED here from Section 10.5.1 (after the x-axis formula), so it
+% comes after rotation about the y-axis has been taught. Twirls removed.
+% ---------------------------------------------------------------------
+\clearpage
+\begin{chgblock}{Moved: was after p.16, now after the y-axis rotation section. Content unchanged apart from the two removed twirls; its example is now Example 10.5.6 (was 10.5.1), and Examples 10.5.2 to 10.5.6 became 10.5.1 to 10.5.5.}
+\noindent\textbf{\large Volume: the axis of rotation decides \texorpdfstring{$dx$}{dx} or \texorpdfstring{$dy$}{dy}}
+\medskip
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Rotated about the $x$-axis} & \textbf{Rotated about the $y$-axis} \\
+\hline
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.2cm, height=4.6cm, xmin=-0.3, xmax=4.3, ymin=-0.4, ymax=2.2]
+  \fill[black!15] (axis cs:0.4,0) -- plot[domain=0.4:3.6, samples=50] (axis cs:\x,{\Fr(\x)}) -- (axis cs:3.6,0) -- cycle;
+  \addplot[curve, domain=0.2:3.9] {\Fr(x)};
+  \draw[densely dashed] (axis cs:0.4,0) -- (axis cs:0.4,{\Fr(0.4)});
+  \draw[densely dashed] (axis cs:3.6,0) -- (axis cs:3.6,{\Fr(3.6)});
+  \node[below] at (axis cs:0.4,0) {$a$};
+  \node[below] at (axis cs:3.6,0) {$b$};
+  \node[above] at (axis cs:3.4,1.8) {$y = f(x)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \ifnum\reviewcopy=1 \node[below, inner sep=1pt] at (axis cs:4.05,-0.2) {\chg{Removed the red rotation twirl (curly arrow) drawn around the x-axis here}{\tiny twirl removed}};\fi
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.2cm, height=5.0cm, xmin=-0.4, xmax=2.6, ymin=-0.3, ymax=4.4]
+  \fill[black!15] (axis cs:0,0.4) -- plot[variable=\t, domain=0.4:3.6, samples=50] (axis cs:{\Fr(\t)},\t) -- (axis cs:0,3.6) -- cycle;
+  \addplot[curve, variable=t, domain=0.2:3.9] ({\Fr(t)}, {t});
+  \draw[densely dashed] (axis cs:0,0.4) -- (axis cs:{\Fr(0.4)},0.4);
+  \draw[densely dashed] (axis cs:0,3.6) -- (axis cs:{\Fr(3.6)},3.6);
+  \node[left] at (axis cs:0,0.4) {$p$};
+  \node[left] at (axis cs:0,3.6) {$q$};
+  \node[right] at (axis cs:{\Fr(3.9)},3.9) {$x = g(y)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \ifnum\reviewcopy=1 \node[left, inner sep=1pt] at (axis cs:-0.1,4.2) {\chg{Removed the red rotation twirl (curly arrow) drawn around the y-axis here}{\tiny twirl removed}};\fi
+\end{axis}
+\end{tikzpicture}
+\\
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[solid3d, width=5.6cm, height=4.4cm, x={(0.95cm,-0.12cm)}, y={(0.33cm,0.25cm)}, z={(0cm,0.95cm)}]
+  \addplot3[cap3d, domain=0:1, y domain=0:360, samples=2, samples y=40] ({0.4}, {x*\Fd(0.4)*cos(y)}, {x*\Fd(0.4)*sin(y)});
+  \addplot3[solidsurf, opacity=0.5, point meta=z, domain=0.4:3.6, y domain=0:360, samples=30, samples y=40]
+    ({x}, {\Fd(x)*cos(y)}, {\Fd(x)*sin(y)});
+  \addplot3[cap3d, domain=0:1, y domain=0:360, samples=2, samples y=40] ({3.6}, {x*\Fd(3.6)*cos(y)}, {x*\Fd(3.6)*sin(y)});
+  \addplot3[blue!70!black, thick, domain=0.4:3.6, samples=40, samples y=1] ({x}, {0}, {\Fd(x)});
+  \draw[ax3] (axis cs:-0.5,0,0) -- (axis cs:4.4,0,0) node[right] {$x$};
+  \draw[ax3] (axis cs:0,0,-0.3) -- (axis cs:0,0,2.1) node[above] {$y$};
+\end{axis}
+\end{tikzpicture}\ $\displaystyle = \pi\int_a^b y^2\,dx$
+&
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[solid3d, width=5cm, height=5cm, x={(0.75cm,-0.08cm)}, y={(0.3cm,0.25cm)}, z={(0cm,0.75cm)}]
+  \addplot3[cap3d, domain=0:1, y domain=0:360, samples=2, samples y=40] ({x*\Fd(0.4)*cos(y)}, {x*\Fd(0.4)*sin(y)}, {0.4});
+  \addplot3[solidsurf, opacity=0.5, point meta=x, domain=0.4:3.6, y domain=0:360, samples=30, samples y=40]
+    ({\Fd(x)*cos(y)}, {\Fd(x)*sin(y)}, {x});
+  \addplot3[cap3d, domain=0:1, y domain=0:360, samples=2, samples y=40] ({x*\Fd(3.6)*cos(y)}, {x*\Fd(3.6)*sin(y)}, {3.6});
+  \addplot3[blue!70!black, thick, domain=0.4:3.6, samples=40, samples y=1] ({\Fd(x)}, {0}, {x});
+  \draw[ax3] (axis cs:0,0,-0.3) -- (axis cs:0,0,4.3) node[above] {$y$};
+  \draw[ax3] (axis cs:-0.5,0,0) -- (axis cs:2.6,0,0) node[right] {$x$};
+\end{axis}
+\end{tikzpicture}\ $\displaystyle = \pi\int_p^q x^2\,dy$
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent To find the volume of a solid, we \textbf{cannot} freely choose $dx$ or $dy$, unlike for area.
+\begin{itemize}
+    \item Rotate about the $x$-axis: we \textbf{must} use $\pi\displaystyle\int y^2\,dx$.
+    \item Rotate about the $y$-axis: we \textbf{must} use $\pi\displaystyle\int x^2\,dy$.
+\end{itemize}
+The $dx$ and $dy$ solids are different solids and cannot be derived from each other (they do not add together to form a nice shape, unlike area).
+
+\end{chgblock}
+
+\clearpage
+\begin{chgblock}{Example 10.5.6 moved to start on a new page, so it stays with its solution and diagrams. (Part of the moved block: moved: was after p.16, now after the y-axis rotation section. Content unchanged apart from the two removed twirls; its example is now Example 10.5.6 (was 10.5.1), and Examples 10.5.2 to 10.5.6 became 10.5.1 to 10.5.5.)}
+\begin{example}
+The curve $C$ has equation $y = x^2 + 1$, for $0 \leq x \leq 2$. Find the exact volume of the solid formed when
+\begin{parts}
+    \item the region bounded by $C$, the axes and the line $x = 2$ is rotated through $2\pi$ radians about the $x$-axis, \mk{3}
+    \item the region bounded by $C$, the $y$-axis and the line $y = 5$ is rotated through $2\pi$ radians about the $y$-axis. \mk{3}
+\end{parts}
+Explore both solids in 3D: \url{https://www.desmos.com/3d/b6w29so7q8}
+\end{example}
+\solution{
+\solpair{
+(a)\vspace{-3mm}
+\begin{align*}
+\text{Volume} &= \pi\int_0^2 \left(x^2 + 1\right)^2 dx \\
+&= \pi\int_0^2 \left(x^4 + 2x^2 + 1\right) dx \\
+&= \pi\Big[\,\dfrac{x^5}{5} + \dfrac{2x^3}{3} + x\,\Big]_0^2 \\
+&= \pi\left(\dfrac{32}{5} + \dfrac{16}{3} + 2\right) \\
+&= \dfrac{206\pi}{15}
+\end{align*}
+(b)\vspace{-3mm}
+\begin{align*}
+y = x^2 + 1 \ &\Rightarrow\ x^2 = y - 1 \\[1mm]
+\text{Volume} &= \pi\int_1^5 (y - 1)\,dy \\
+&= \pi\Big[\,\dfrac{y^2}{2} - y\,\Big]_1^5 \\
+&= \pi\left(\dfrac{15}{2} - \left(-\dfrac{1}{2}\right)\right) \\
+&= 8\pi
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=4.2cm, height=4.4cm, xmin=-0.4, xmax=2.7, ymin=-0.5, ymax=6]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:2, samples=40] (axis cs:\x,{\x*\x + 1}) -- (axis cs:2,0) -- cycle;
+  \addplot[curve, domain=0:2.2] {x^2 + 1};
+  \draw[thin] (axis cs:2,0) -- (axis cs:2,5);
+  \node[left] at (axis cs:0,1) {$1$};
+  \node[below] at (axis cs:2,0) {$2$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:2.2,5.6) {$C$};
+\end{axis}
+\end{tikzpicture}\hspace{1mm}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=4.2cm, height=4.4cm, xmin=-0.4, xmax=2.7, ymin=-0.5, ymax=6]
+  \fill[blue!22] (axis cs:0,1) -- plot[domain=0:2, samples=40] (axis cs:\x,{\x*\x + 1}) -- (axis cs:0,5) -- cycle;
+  \addplot[curve, domain=0:2.2] {x^2 + 1};
+  \draw[thin] (axis cs:0,5) -- (axis cs:2,5);
+  \node[left] at (axis cs:0,1) {$1$};
+  \node[left] at (axis cs:0,5) {$5$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:2.2,5.6) {$C$};
+\end{axis}
+\end{tikzpicture}\\
+\hspace*{2mm}\small(a)\hspace{3.2cm}(b)\\[2mm]
+\minilabel{(a)}\minisolo{\solX[1.2]{x*x + 1}{0}{2}{1}{5}{2.8}{5.8}{blue!70!black}}\qquad
+\minilabel{(b)}\minisolo{\solY{sqrt(max(x - 1, 0))}{1}{5}{0}{2}{2.8}{5.8}{blue!70!black}}
+}
+}
+\end{chgblock}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Rotating a Region Between Two Curves}
+% ---------------------------------------------------------------------
+When the region between two curves is rotated, the solid is the solid made by the \textbf{outer} curve with the solid made by the \textbf{inner} curve removed. So we use \textbf{big volume minus small volume}. Each thin slice of the solid is a \textbf{washer} (a disc with a hole), shown in red below.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4.6cm, xmin=-0.4, xmax=4.8, ymin=-0.3, ymax=2.6]
+  \fill[blue!22] plot[domain=0:4, samples=80] (axis cs:\x,{sqrt(\x)}) -- plot[domain=4:0, samples=2] (axis cs:\x,{\x/2}) -- cycle;
+  \fill[strip] (axis cs:2.32,1.16) rectangle (axis cs:2.48,{sqrt(2.4)});
+  \addplot[curve, domain=0:4.4] {sqrt(x)};
+  \addplot[line2, domain=0:4.6] {x/2};
+  \node[pt] at (axis cs:4,2) {};
+  \node[above left] at (axis cs:4,2.05) {$(4, 2)$};
+  \node[above, blue] at (axis cs:1.2,1.2) {$y = \sqrt{x}$};
+  \node[below right, red!75!black] at (axis cs:2.6,1.2) {$y = \dfrac{x}{2}$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\hspace{2mm}
+{\large$\xrightarrow{\ \text{rotate } 2\pi\ }$}
+\hspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[solid3d, x={(1.15cm,-0.15cm)}, y={(0.4cm,0.3cm)}, z={(0cm,1.15cm)}]
+  \addplot3[orange3d, opacity=0.7, domain=0:4, y domain=0:360, samples=20, samples y=40]
+    ({x}, {x/2*cos(y)}, {x/2*sin(y)});
+  \addplot3[red3d, domain=0:360, y domain=1.2:1.549, samples=40, samples y=2] ({2.4}, {y*cos(x)}, {y*sin(x)});
+  \addplot3[solidsurf, opacity=0.4, point meta=z, domain=0:4, y domain=0:360, samples=30, samples y=40]
+    ({x}, {sqrt(x)*cos(y)}, {sqrt(x)*sin(y)});
+  \draw[ax3] (axis cs:-0.5,0,0) -- (axis cs:4.8,0,0) node[right] {$x$};
+  \node[red!70!black, below] at (axis cs:2.4,0,-2.1) {washer at $x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+If $y_{\text{outer}} \geq y_{\text{inner}} \geq 0$ for $a \leq x \leq b$, rotating the region between them through $2\pi$ radians about the $x$-axis gives
+\[
+\text{Volume} = \pi\int_a^b y_{\text{outer}}^2\,dx - \pi\int_a^b y_{\text{inner}}^2\,dx .
+\]
+About the $y$-axis, use $\pi\displaystyle\int_c^d x_{\text{outer}}^2\,dy - \pi\int_c^d x_{\text{inner}}^2\,dy$ in the same way.
+
+\begin{mistake}
+\textbf{Common mistake:} squaring the difference.
+\[
+\pi\int_0^4 \left(\sqrt{x} - \dfrac{x}{2}\right)^2 dx \ \ \wrong
+\qquad\qquad
+\pi\int_0^4 \left(\sqrt{x}\right)^2 dx - \pi\int_0^4 \left(\dfrac{x}{2}\right)^2 dx \ \ \cmark
+\]
+A big disc minus a small disc is $\pi R^2 - \pi r^2$, which is \textbf{not} $\pi(R - r)^2$.
+\end{mistake}
+
+\clearpage
+\begin{example}
+The region bounded by the curve $y = \sqrt{x}$ and the line $y = \dfrac{x}{2}$ (shown in Section 10.5.3) is rotated through $2\pi$ radians. Find the exact volume of the solid formed when the rotation is about
+\begin{parts}
+    \item the $x$-axis, \mk{3}
+    \item the $y$-axis. \mk{4}
+\end{parts}
+\end{example}
+\solution{
+\solpair{
+$\sqrt{x} = \dfrac{x}{2} \;\Rightarrow\; x = 0 \text{ or } x = 4$
+\\[2mm]
+(a)\vspace{-4mm}
+\begin{align*}
+\text{Volume} &= \pi\int_0^4 \left(\sqrt{x}\right)^2 dx - \pi\int_0^4 \left(\dfrac{x}{2}\right)^2 dx \\
+&= \pi\Big[\,\dfrac{x^2}{2}\,\Big]_0^4 - \pi\Big[\,\dfrac{x^3}{12}\,\Big]_0^4 \\
+&= 8\pi - \dfrac{16\pi}{3} \\
+&= \dfrac{8\pi}{3}
+\end{align*}
+(b) $x = y^2$, \ $x = 2y$, \ $0 \leq y \leq 2$\vspace{-2mm}
+\begin{align*}
+\text{Volume} &= \pi\int_0^2 (2y)^2\, dy - \pi\int_0^2 \left(y^2\right)^2 dy \\
+&= \pi\Big[\,\dfrac{4y^3}{3}\,\Big]_0^2 - \pi\Big[\,\dfrac{y^5}{5}\,\Big]_0^2 \\
+&= \dfrac{32\pi}{3} - \dfrac{32\pi}{5} \\
+&= \dfrac{64\pi}{15}
+\end{align*}
+}{
+\begin{tikzpicture}[trim axis left, trim axis right] % [limitsum] centre on the axes
+\begin{axis}[sketch, width=5.6cm, height=4.2cm, xmin=-0.5, xmax=5.2, ymin=-0.4, ymax=2.8]
+  \fill[blue!22] plot[domain=0:4, samples=80] (axis cs:\x,{sqrt(\x)}) -- plot[domain=4:0, samples=2] (axis cs:\x,{\x/2}) -- cycle;
+  \addplot[curve, domain=0:4.8] {sqrt(x)};
+  \addplot[line2, domain=-0.3:4.9] {x/2};
+  \node[pt] at (axis cs:4,2) {};
+  \node[anchor=south east] at (axis cs:3.9,2.05) {$(4, 2)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[blue, above] at (axis cs:1.3,1.25) {$y = \sqrt{x}$};
+  \node[red!75!black, below right] at (axis cs:2.6,1.2) {$y = \dfrac{x}{2}$};
+\end{axis}
+\end{tikzpicture}\\[3mm]
+\chg{Diagram moved: solid now centred directly below its region graph (centred on the axes)}{\minilabel{(a)}\minipair{\solX{sqrt(x)}{0}{4}{0}{2}{5}{2.7}{blue!70!black}}{\solX{x/2}{0}{4}{0}{2}{5}{2.7}{red!75!black}}}\\[3mm]
+\chg{Diagram moved: solid now centred directly below its region graph (centred on the axes)}{\minilabel{(b)}\minipair{\solY{2*x}{0}{2}{0}{4}{5}{2.9}{red!75!black}}{\solY{x*x}{0}{2}{0}{4}{5}{2.9}{blue!70!black}}}
+}
+}
+
+\begin{example}
+The region $S$ is bounded by the curve $y = e^{x}$, the line $y = 3$ and the $y$-axis. Find the exact volume of the solid formed when $S$ is rotated completely about the $x$-axis. \mk{4}
+\end{example}
+\solution{
+\solpair{
+$e^{x} = 3 \;\Rightarrow\; x = \ln 3$
+\begin{align*}
+\text{Volume} &= \pi(3)^2(\ln 3) - \pi\int_0^{\ln 3} \left(e^{x}\right)^2 dx \\
+&= 9\pi\ln 3 - \pi\Big[\,\dfrac{1}{2}e^{2x}\,\Big]_0^{\ln 3} \\
+&= 9\pi\ln 3 - \pi\left(\dfrac{9}{2} - \dfrac{1}{2}\right) \\
+&= \pi\left(9\ln 3 - 4\right)
+\end{align*}
+}{
+\begin{tikzpicture}[trim axis left, trim axis right] % [limitsum] centre on the axes
+\begin{axis}[sketch, width=5.4cm, height=4.6cm, xmin=-0.5, xmax=1.8, ymin=-0.4, ymax=4]
+  \fill[blue!22] (axis cs:0,3) -- plot[domain=0:1.0986, samples=60] (axis cs:\x,{exp(\x)}) -- cycle;
+  \addplot[line2, domain=-0.3:1.6] {3};
+  \addplot[curve, domain=-0.4:1.3] {exp(x)};
+  \node[pt] at (axis cs:1.0986,3) {};
+  \node[anchor=south east] at (axis cs:0.95,3.05) {$(\ln 3, 3)$};
+  \node[above left] at (axis cs:0,1) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[right, red!75!black] at (axis cs:1.6,3) {$y = 3$};
+  \node[right, blue] at (axis cs:1.1,1.9) {$y = e^{x}$};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\chg{Diagram moved: solid now centred directly below its region graph (centred on the axes)}{\minipair{\solX[1.2]{3}{0}{1.0986}{3}{3}{1.5}{3.7}{red!75!black}}{\solX[1.2]{exp(x)}{0}{1.0986}{1}{3}{1.5}{3.7}{blue!70!black}}}
+}
+}
+
+\begin{info}
+\textbf{Use volumes you already know.} When one boundary is a horizontal line or a straight line through $O$, its part of the solid is a cylinder ($\pi r^2 h$) or a cone ($\dfrac{1}{3}\pi r^2 h$), so you only need to integrate for the curved part. In Example 10.5.8, the outer solid is a cylinder of radius $3$ and height $\ln 3$.
+\end{info}
+
+\begin{example}
+The region $T$ in the first quadrant is bounded by the curve $y = 4 - x^2$, the line $y = 3x$ and the $y$-axis.
+\begin{parts}
+    \item Find the coordinates of the point where the curve and the line meet. \mk{2}
+    \item By using the volume of a cone, find the exact volume of the solid formed when $T$ is rotated completely about the $x$-axis. \mk{4}
+\end{parts}
+\end{example}
+\solution{
+\solpair{
+(a)\vspace{-3mm}
+\begin{align*}
+4 - x^2 = 3x \ &\Rightarrow\ (x + 4)(x - 1) = 0 \\
+x > 0 \ &\Rightarrow\ x = 1 \\
+&\therefore\ (1, 3)
+\end{align*}
+(b)\vspace{-3mm}
+\begin{align*}
+\text{Volume} &= \pi\int_0^1 \left(4 - x^2\right)^2 dx - \dfrac{1}{3}\pi(3)^2(1) \\
+&= \pi\Big[\,16x - \dfrac{8x^3}{3} + \dfrac{x^5}{5}\,\Big]_0^1 - 3\pi \\
+&= \dfrac{203\pi}{15} - 3\pi \\
+&= \dfrac{158\pi}{15}
+\end{align*}
+}{
+\begin{tikzpicture}[trim axis left, trim axis right] % [limitsum] centre on the axes
+\begin{axis}[sketch, width=5cm, height=4.8cm, xmin=-0.4, xmax=2.5, ymin=-0.4, ymax=4.7]
+  \fill[blue!22] plot[domain=0:1, samples=40] (axis cs:\x,{4 - \x*\x}) -- (axis cs:0,0) -- cycle;
+  \addplot[curve, domain=0:2.05] {4 - x^2};
+  \addplot[line2, domain=0:1.4] {3*x};
+  \node[pt] at (axis cs:1,3) {};
+  \node[right] at (axis cs:1.05,3.15) {$(1, 3)$};
+  \node[left] at (axis cs:0,4) {$4$};
+  \node[above right] at (axis cs:2,0) {$2$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[left, red!75!black] at (axis cs:1.35,4.3) {$y = 3x$};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\chg{Diagram moved: solid now centred directly below its region graph (centred on the axes)}{\minipair{\solX[1.5]{4 - x*x}{0}{1}{4}{3}{1.4}{4.6}{blue!70!black}}{\solX[1.5]{3*x}{0}{1}{0}{3}{1.4}{4.6}{red!75!black}}}
+}
+}

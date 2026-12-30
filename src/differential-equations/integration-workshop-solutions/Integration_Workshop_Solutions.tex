@@ -1,0 +1,234 @@
+\documentclass[a4paper,11pt,oneside]{book}
+\def\housemode{sol}
+\input{house}
+\housechapter{Integration Workshop}
+\ditle{Solutions}
+\usepackage{multicol}
+\newcommand{\mf}{\ \text{\small\textcolor{black!55}{(MF27)}}}
+\providecommand{\dv}{\,\mathrm{d}v}
+\providecommand{\du}{\,\mathrm{d}u}
+\providecommand{\dy}{\,\mathrm{d}y}
+\providecommand{\cosec}{\operatorname{cosec}}
+\providecommand{\e}{\mathrm{e}}
+
+\def\risoltitle{H2 Math Integration Workshop: Solutions with comments}
+\makeatletter\setlength{\ri@C}{25mm}% no comments in this workshop: narrower Comments column, wider working
+\newcommand{\iwrow}[1]{\gdef\ri@cur{#1}\ri@row{#1}}
+\newcommand{\iwtable}[1]{\gdef\ri@qid{#1}\expandafter\gdef\csname ri@hp@#1\endcsname{}}\makeatother
+\begin{document}
+\risolfront
+{\small\textcolor{black!60}{Integrals that commonly appear when solving differential equations. Leave answers with $+C$; use modulus signs in $\ln$ where needed. You may use the List of Formulae (MF27).}}\par\medskip
+\defQ{1}{}{%
+For each of the following statements, state whether it is true or false.
+\begin{tftable}
+\tfrowl{(a)}{$\displaystyle \int\dfrac{1}{2x+1}\dx=\ln|2x+1|+C$}{F}{$\displaystyle \int\dfrac{1}{2x+1}\dx=\dfrac{1}{2}\ln|2x+1|+C$}
+\tfrowl{(b)}{$\displaystyle \int\e^{3x}\dx=\dfrac{1}{3}\e^{3x}+C$}{T}{$\displaystyle \int\e^{3x}\dx=\dfrac{1}{3}\e^{3x}+C$}
+\tfrowl{(c)}{$\displaystyle \int x\left(x^2+5\right)^7\dx=\dfrac{\left(x^2+5\right)^8}{8(2)}+C$}{T}{$\displaystyle \int x\left(x^2+5\right)^7\dx=\dfrac{\left(x^2+5\right)^8}{8(2)}+C$}
+\tfrowl{(d)}{$\displaystyle \int\dfrac{1}{4-y}\dy=-\ln|4-y|+C$}{T}{$\displaystyle \int\dfrac{1}{4-y}\dy=-\ln|4-y|+C$}
+\tfrowl{(e)}{$\displaystyle \int\dfrac{x}{x^2+1}\dx=\dfrac{1}{2}\ln\left(x^2+1\right)+C$}{T}{$\displaystyle \int\dfrac{x}{x^2+1}\dx=\dfrac{1}{2}\ln\left(x^2+1\right)+C$}
+\tfrowl{(f)}{$\displaystyle \int\left(x^2+1\right)^4\dx=\dfrac{\left(x^2+1\right)^5}{5(2x)}+C$}{F}{$\displaystyle \int\left(x^2+1\right)^4\dx=\dfrac{x^9}{9}+\dfrac{4x^7}{7}+\dfrac{6x^5}{5}+\dfrac{4x^3}{3}+x+C$}
+\tfrowl{(g)}{$\displaystyle \int\dfrac{1}{1+x^2}\dx=\ln\left(1+x^2\right)+C$}{F}{$\displaystyle \int\dfrac{1}{1+x^2}\dx=\tan^{-1}x+C$}
+\tfrowl{(h)}{$\displaystyle \int\tan x\dx=\ln|\sec x|+C$}{T}{$\displaystyle \int\tan x\dx=\ln|\sec x|+C$}
+\tfrowl{(i)}{$\displaystyle \int\cos^2x\dx=\dfrac{\cos^3x}{3}+C$}{F}{$\displaystyle \int\cos^2x\dx=\dfrac{x}{2}+\dfrac{\sin 2x}{4}+C$}
+\tfrowl{(j)}{$\displaystyle \int\ln x\dx=\dfrac{1}{x}+C$}{F}{$\displaystyle \int\ln x\dx=x\ln x-x+C$}
+\tfrowl{(k)}{$\displaystyle \int\dfrac{1}{x^2}\dx=\ln\left(x^2\right)+C$}{F}{$\displaystyle \int\dfrac{1}{x^2}\dx=-\dfrac{1}{x}+C$}
+\tfrowl{(l)}{$\displaystyle \int x^2\left(x^3-2\right)^4\dx=\dfrac{\left(x^3-2\right)^5}{5(3)}+C$}{T}{$\displaystyle \int x^2\left(x^3-2\right)^4\dx=\dfrac{\left(x^3-2\right)^5}{5(3)}+C$}
+\tfrowl{(m)}{$\displaystyle \int\dfrac{1}{2x}\dx=\dfrac{1}{2}\ln|2x|+C$}{T}{$\displaystyle \int\dfrac{1}{2x}\dx=\dfrac{1}{2}\ln|2x|+C$}
+\tfrowl{(n)}{$\displaystyle \int\cos 3x\dx=3\sin 3x+C$}{F}{$\displaystyle \int\cos 3x\dx=\dfrac{1}{3}\sin 3x+C$}
+\tfrowl{(o)}{$\displaystyle \int\sin^4x\dx=\dfrac{\sin^5x}{5(\cos x)}+C$}{F}{$\displaystyle \int\sin^4x\dx=\dfrac{3x}{8}-\dfrac{\sin 2x}{4}+\dfrac{\sin 4x}{32}+C$}
+\tfrowl{(p)}{$\displaystyle \int(3x+1)^4\dx=\dfrac{(3x+1)^5}{15}+C$}{T}{$\displaystyle \int(3x+1)^4\dx=\dfrac{(3x+1)^5}{15}+C$}
+\tfrowl{(q)}{$\displaystyle \int\dfrac{1}{9-x^2}\dx=\dfrac{1}{6}\ln\left|\dfrac{3+x}{3-x}\right|+C$}{T}{$\displaystyle \int\dfrac{1}{9-x^2}\dx=\dfrac{1}{6}\ln\left|\dfrac{3+x}{3-x}\right|+C$}
+\tfrowl{(r)}{$\displaystyle \int\cos x\sin^4x\dx=\dfrac{\sin^5x}{5}+C$}{T}{$\displaystyle \int\cos x\sin^4x\dx=\dfrac{\sin^5x}{5}+C$}
+\tfrowl{(s)}{$\displaystyle \int\dfrac{1}{\sqrt{9-x^2}}\dx=\dfrac{1}{3}\sin^{-1}\left(\dfrac{x}{3}\right)+C$}{F}{$\displaystyle \int\dfrac{1}{\sqrt{9-x^2}}\dx=\sin^{-1}\left(\dfrac{x}{3}\right)+C$}
+\tfrowl{(t)}{$\displaystyle \int\dfrac{1}{4+x^2}\dx=\dfrac{1}{2}\tan^{-1}\left(\dfrac{x}{2}\right)+C$}{T}{$\displaystyle \int\dfrac{1}{4+x^2}\dx=\dfrac{1}{2}\tan^{-1}\left(\dfrac{x}{2}\right)+C$}
+\tfrowl{(u)}{$\displaystyle \int\sin^2x\dx=\dfrac{\sin^3x}{3}+C$}{F}{$\displaystyle \int\sin^2x\dx=\dfrac{x}{2}-\dfrac{\sin 2x}{4}+C$}
+\tfrowl{(v)}{$\displaystyle \int\dfrac{1}{y(2-y)}\dy=\dfrac{1}{2}\ln\left|\dfrac{y}{2-y}\right|+C$}{T}{$\displaystyle \int\dfrac{1}{y(2-y)}\dy=\dfrac{1}{2}\ln\left|\dfrac{y}{2-y}\right|+C$}
+\tfrowl{(w)}{$\displaystyle \int x\e^{x}\dx=x\e^{x}+C$}{F}{$\displaystyle \int x\e^{x}\dx=x\e^{x}-\e^{x}+C$}
+\tfrowl{(x)}{$\displaystyle \int x\left(1-x^2\right)^3\dx=\dfrac{\left(1-x^2\right)^4}{4(-2)}+C$}{T}{$\displaystyle \int x\left(1-x^2\right)^3\dx=\dfrac{\left(1-x^2\right)^4}{4(-2)}+C$}
+\tfrowl{(y)}{$\displaystyle \int\dfrac{2x}{x^2+5}\dx=\ln\left(x^2+5\right)+C$}{T}{$\displaystyle \int\dfrac{2x}{x^2+5}\dx=\ln\left(x^2+5\right)+C$}
+\tfrowl{(z)}{$\displaystyle \int\e^{-2x}\dx=-2\e^{-2x}+C$}{F}{$\displaystyle \int\e^{-2x}\dx=-\dfrac{1}{2}\e^{-2x}+C$}
+\tfrowl{(aa)}{$\displaystyle \int\left(x^3+1\right)^2\dx=\dfrac{\left(x^3+1\right)^3}{3\left(3x^2\right)}+C$}{F}{$\displaystyle \int\left(x^3+1\right)^2\dx=\dfrac{x^7}{7}+\dfrac{x^4}{2}+x+C$}
+\tfrowl{(ab)}{$\displaystyle \int\dfrac{1}{3-2x}\dx=\dfrac{1}{2}\ln|3-2x|+C$}{F}{$\displaystyle \int\dfrac{1}{3-2x}\dx=-\dfrac{1}{2}\ln|3-2x|+C$}
+\tfrowl{(ac)}{$\displaystyle \int\cos x\dx=\sin x$}{F}{$\displaystyle \int\cos x\dx=\sin x+C$}
+\tfrowl{(ad)}{$\displaystyle \int\sin x\cos^3x\dx=\dfrac{\cos^4x}{4(-1)}+C$}{T}{$\displaystyle \int\sin x\cos^3x\dx=\dfrac{\cos^4x}{4(-1)}+C$}
+\end{tftable}}
+\putTFlong{1}
+\clearpage\disection{Section A: Integrals of $\dfrac{1}{ax+b}$ and Reverse Chain Rule}
+\iwtable{S0}\begin{risol}
+\iwrow{2}Find $\int\dfrac{1}{3x+2}\dx$.
+\begin{align*}
+\int\dfrac{1}{3x+2}\dx &= \dfrac{1}{3}\int\dfrac{3}{3x+2}\dx\\
+&= \dfrac{1}{3}\ln|3x+2|+C
+\end{align*}
+\iwrow{3}Find $\int\dfrac{1}{5-2y}\dy$.
+\begin{align*}
+\int\dfrac{1}{5-2y}\dy &= -\dfrac{1}{2}\int\dfrac{-2}{5-2y}\dy\\
+&= -\dfrac{1}{2}\ln|5-2y|+C
+\end{align*}
+\iwrow{4}Find $\int\dfrac{1}{k-y}\dy$, where $k$ is a constant.
+\begin{align*}
+\int\dfrac{1}{k-y}\dy &= -\int\dfrac{-1}{k-y}\dy\\
+&= -\ln|k-y|+C
+\end{align*}
+\iwrow{5}Find $\int 2x\left(x^2+1\right)^4\dx$.
+\begin{align*}
+\int 2x\left(x^2+1\right)^4\dx &= \dfrac{\left(x^2+1\right)^5}{5}+C
+\end{align*}
+\iwrow{6}Find $\int x\e^{x^2}\dx$.
+\begin{align*}
+\int x\e^{x^2}\dx &= \dfrac{1}{2}\int 2x\e^{x^2}\dx\\
+&= \dfrac{1}{2}\e^{x^2}+C
+\end{align*}
+\iwrow{7}Find $\int\dfrac{x^2}{x^3+4}\dx$.
+\begin{align*}
+\int\dfrac{x^2}{x^3+4}\dx &= \dfrac{1}{3}\int\dfrac{3x^2}{x^3+4}\dx\\
+&= \dfrac{1}{3}\ln\left|x^3+4\right|+C
+\end{align*}
+\iwrow{8}Find $\int\dfrac{\e^{2x}}{1+\e^{2x}}\dx$.
+\begin{align*}
+\int\dfrac{\e^{2x}}{1+\e^{2x}}\dx &= \dfrac{1}{2}\int\dfrac{2\e^{2x}}{1+\e^{2x}}\dx\\
+&= \dfrac{1}{2}\ln\left(1+\e^{2x}\right)+C
+\end{align*}
+\end{risol}
+\clearpage\disection{Section B: Standard Integrals from MF27}
+\iwtable{S1}\begin{risol}
+\iwrow{9}Find $\int\tan 2x\dx$.
+\begin{align*}
+\int\tan 2x\dx &= \dfrac{1}{2}\ln|\sec 2x|+C\mf
+\end{align*}
+\iwrow{10}Find $\int\cosec 3x\dx$.
+\begin{align*}
+\int\cosec 3x\dx &= -\dfrac{1}{3}\ln|\cosec 3x+\cot 3x|+C\mf
+\end{align*}
+\iwrow{11}Find $\int\dfrac{1}{9+x^2}\dx$.
+\begin{align*}
+\int\dfrac{1}{3^2+x^2}\dx &= \dfrac{1}{3}\tan^{-1}\left(\dfrac{x}{3}\right)+C\mf
+\end{align*}
+\iwrow{12}Find $\int\dfrac{1}{\sqrt{4-x^2}}\dx$.
+\begin{align*}
+\int\dfrac{1}{\sqrt{2^2-x^2}}\dx &= \sin^{-1}\left(\dfrac{x}{2}\right)+C\mf
+\end{align*}
+\iwrow{13}Find $\int\dfrac{1}{100-v^2}\dv$.
+\begin{align*}
+\int\dfrac{1}{10^2-v^2}\dv &= \dfrac{1}{2(10)}\ln\left|\dfrac{10+v}{10-v}\right|+C\mf\\
+&= \dfrac{1}{20}\ln\left|\dfrac{10+v}{10-v}\right|+C
+\end{align*}
+\iwrow{14}Find $\int\dfrac{1}{x^2-16}\dx$.
+\begin{align*}
+\int\dfrac{1}{x^2-4^2}\dx &= \dfrac{1}{2(4)}\ln\left|\dfrac{x-4}{x+4}\right|+C\mf\\
+&= \dfrac{1}{8}\ln\left|\dfrac{x-4}{x+4}\right|+C
+\end{align*}
+\iwrow{15}Find $\int\dfrac{1}{4x^2+9}\dx$.
+\begin{align*}
+\int\dfrac{1}{4x^2+9}\dx &= \dfrac{1}{4}\int\dfrac{1}{x^2+\frac{9}{4}}\dx\\
+&= \dfrac{1}{4}\int\dfrac{1}{\left(\frac{3}{2}\right)^2+x^2}\dx\\
+&= \dfrac{1}{4}\cdot\dfrac{1}{\frac{3}{2}}\tan^{-1}\left(\dfrac{x}{\frac{3}{2}}\right)+C\mf\\
+&= \dfrac{1}{6}\tan^{-1}\left(\dfrac{2x}{3}\right)+C
+\end{align*}
+\iwrow{16}Find $\int\dfrac{1}{y(3-y)}\dy$.
+\begin{align*}
+\dfrac{1}{y(3-y)} &= \dfrac{A}{y}+\dfrac{B}{3-y}\\
+1 &= A(3-y)+By\\
+y=0:\quad 1 &= 3A\\
+A &= \dfrac{1}{3}\\
+y=3:\quad 1 &= 3B\\
+B &= \dfrac{1}{3}\\
+\int\dfrac{1}{y(3-y)}\dy &= \int\left(\dfrac{1}{3y}+\dfrac{1}{3(3-y)}\right)\dy\\
+&= \dfrac{1}{3}\ln|y|-\dfrac{1}{3}\ln|3-y|+C\\
+&= \dfrac{1}{3}\ln\left|\dfrac{y}{3-y}\right|+C
+\end{align*}
+\iwrow{17}(a) Express $-6x+1$ in the form $A(2x-2)+B$, where $A$ and $B$ are constants to be determined.\par\quad\ (b) Hence, find $\int\dfrac{-6x+1}{x^2-2x+5}\dx$.
+\begin{align*}
+\text{(a)}\quad -6x+1 &= A(2x-2)+B\\
+x:\quad -6 &= 2A\\
+\therefore\ A &= -3\\
+\text{const}:\quad 1 &= -2A+B\\
+\therefore\ B &= -5\\
+\therefore\ -6x+1 &= -3(2x-2)-5\\
+\text{(b)}\quad \int\dfrac{-6x+1}{x^2-2x+5}\dx &= \int\dfrac{-3(2x-2)-5}{x^2-2x+5}\dx\\
+&= -3\int\dfrac{2x-2}{x^2-2x+5}\dx-5\int\dfrac{1}{x^2-2x+5}\dx\\
+x^2-2x+5 &= (x-1)^2+4\\
+&= (x-1)^2+2^2\\
+\therefore\ \int\dfrac{-6x+1}{x^2-2x+5}\dx &= -3\ln\left(x^2-2x+5\right)-5\int\dfrac{1}{2^2+(x-1)^2}\dx\\
+&= -3\ln\left(x^2-2x+5\right)-5\cdot\dfrac{1}{2}\tan^{-1}\left(\dfrac{x-1}{2}\right)+C\mf\\
+&= -3\ln\left(x^2-2x+5\right)-\dfrac{5}{2}\tan^{-1}\left(\dfrac{x-1}{2}\right)+C
+\end{align*}
+\iwrow{18}(a) Express $4x+3$ in the form $A(2x+4)+B$, where $A$ and $B$ are constants to be determined.\par\quad\ (b) Hence, find $\int\dfrac{4x+3}{x^2+4x-5}\dx$.
+\begin{align*}
+\text{(a)}\quad 4x+3 &= A(2x+4)+B\\
+x:\quad 4 &= 2A\\
+\therefore\ A &= 2\\
+\text{const}:\quad 3 &= 4A+B\\
+\therefore\ B &= -5\\
+\therefore\ 4x+3 &= 2(2x+4)-5\\
+\text{(b)}\quad \int\dfrac{4x+3}{x^2+4x-5}\dx &= \int\dfrac{2(2x+4)-5}{x^2+4x-5}\dx\\
+&= 2\int\dfrac{2x+4}{x^2+4x-5}\dx-5\int\dfrac{1}{x^2+4x-5}\dx\\
+x^2+4x-5 &= (x+2)^2-9\\
+&= (x+2)^2-3^2\\
+\therefore\ \int\dfrac{4x+3}{x^2+4x-5}\dx &= 2\ln\left|x^2+4x-5\right|-5\int\dfrac{1}{(x+2)^2-3^2}\dx\\
+&= 2\ln\left|x^2+4x-5\right|-5\cdot\dfrac{1}{2(3)}\ln\left|\dfrac{(x+2)-3}{(x+2)+3}\right|+C\mf\\
+&= 2\ln\left|x^2+4x-5\right|-\dfrac{5}{6}\ln\left|\dfrac{x-1}{x+5}\right|+C
+\end{align*}
+\iwrow{19}(a) Express $x+5$ in the form $A(2-2x)+B$, where $A$ and $B$ are constants to be determined.\par\quad\ (b) Hence, find $\int\dfrac{x+5}{\sqrt{3+2x-x^2}}\dx$.
+\begin{align*}
+\text{(a)}\quad x+5 &= A(2-2x)+B\\
+x:\quad 1 &= -2A\\
+\therefore\ A &= -\dfrac{1}{2}\\
+\text{const}:\quad 5 &= 2A+B\\
+\therefore\ B &= 6\\
+\therefore\ x+5 &= -\dfrac{1}{2}(2-2x)+6\\
+\text{(b)}\quad \int\dfrac{x+5}{\sqrt{3+2x-x^2}}\dx &= \int\dfrac{-\frac{1}{2}(2-2x)+6}{\sqrt{3+2x-x^2}}\dx\\
+&= -\dfrac{1}{2}\int(2-2x)\left(3+2x-x^2\right)^{-\frac{1}{2}}\dx+6\int\dfrac{1}{\sqrt{3+2x-x^2}}\dx\\
+3+2x-x^2 &= 4-(x-1)^2\\
+&= 2^2-(x-1)^2\\
+\therefore\ \int\dfrac{x+5}{\sqrt{3+2x-x^2}}\dx &= -\dfrac{1}{2}\cdot\dfrac{\left(3+2x-x^2\right)^{\frac{1}{2}}}{\frac{1}{2}}+6\int\dfrac{1}{\sqrt{2^2-(x-1)^2}}\dx\\
+&= -\sqrt{3+2x-x^2}+6\sin^{-1}\left(\dfrac{x-1}{2}\right)+C\mf
+\end{align*}
+\end{risol}
+\clearpage\disection{Section C: Integration by Parts}
+\iwtable{S2}\begin{risol}
+\iwrow{20}Find $\int x\e^{3x}\dx$.
+\begin{align*}
+\int x\e^{3x}\dx &= x\left(\dfrac{1}{3}\e^{3x}\right)-\int\dfrac{1}{3}\e^{3x}\dx\\
+&= \dfrac{1}{3}x\e^{3x}-\dfrac{1}{9}\e^{3x}+C
+\end{align*}
+\iwrow{21}Find $\int x\sin 2x\dx$.
+\begin{align*}
+\int x\sin 2x\dx &= x\left(-\dfrac{1}{2}\cos 2x\right)-\int-\dfrac{1}{2}\cos 2x\dx\\
+&= -\dfrac{1}{2}x\cos 2x+\dfrac{1}{2}\int\cos 2x\dx\\
+&= -\dfrac{1}{2}x\cos 2x+\dfrac{1}{4}\sin 2x+C
+\end{align*}
+\iwrow{22}Find $\int x\ln x\dx$.
+\begin{align*}
+\int x\ln x\dx &= \dfrac{x^2}{2}\ln x-\int\dfrac{x^2}{2}\cdot\dfrac{1}{x}\dx\\
+&= \dfrac{x^2}{2}\ln x-\int\dfrac{x}{2}\dx\\
+&= \dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+C
+\end{align*}
+\end{risol}
+\clearpage\disection{Section D: Integration by a Given Substitution}
+\iwtable{S3}\begin{risol}
+\iwrow{23}Find $\int\dfrac{1}{1+\sqrt{x}}\dx$, using the substitution  $u=\sqrt{x}$.
+\begin{align*}
+u &= \sqrt{x}\\
+x &= u^2\\
+\dfrac{\mathrm{d}x}{\mathrm{d}u} &= 2u\\
+\int\dfrac{1}{1+\sqrt{x}}\dx &= \int\dfrac{1}{1+u}\cdot 2u\du\\
+&= \int\dfrac{2u}{1+u}\du\\
+&= \int\left(2-\dfrac{2}{1+u}\right)\du\\
+&= 2u-2\ln|1+u|+C\\
+&= 2\sqrt{x}-2\ln\left(1+\sqrt{x}\right)+C
+\end{align*}
+\iwrow{24}Find $\int x\sqrt{2x+1}\dx$, using the substitution  $u=2x+1$.
+\begin{align*}
+u &= 2x+1\\
+x &= \dfrac{u-1}{2}\\
+\dfrac{\mathrm{d}x}{\mathrm{d}u} &= \dfrac{1}{2}\\
+\int x\sqrt{2x+1}\dx &= \int\dfrac{u-1}{2}\sqrt{u}\cdot\dfrac{1}{2}\du\\
+&= \dfrac{1}{4}\int\left(u^{\frac{3}{2}}-u^{\frac{1}{2}}\right)\du\\
+&= \dfrac{1}{4}\left(\dfrac{2}{5}u^{\frac{5}{2}}-\dfrac{2}{3}u^{\frac{3}{2}}\right)+C\\
+&= \dfrac{1}{10}u^{\frac{5}{2}}-\dfrac{1}{6}u^{\frac{3}{2}}+C\\
+&= \dfrac{1}{10}(2x+1)^{\frac{5}{2}}-\dfrac{1}{6}(2x+1)^{\frac{3}{2}}+C
+\end{align*}
+\end{risol}
+\diend
+\end{document}

@@ -1,0 +1,32 @@
+% =====================================================================
+% PnC_notes.tex: MAIN FILE for the chapter Permutations and Combinations.
+% Teacher's copy (solutions shown). Build with ./build.sh
+% The chapter text lives in parts/*.tex (one file per section).
+% Shared book preamble: preamble_build.tex (copied from the DE chapter).
+% Chapter-only additions: preamble_local.tex (+ ../pnc_common.tex).
+% =====================================================================
+\documentclass[a4paper]{book}
+
+\input{preamble_build}
+\input{preamble_local}
+
+% avoid stretched gaps when a box moves to the next page (as in the DE build)
+\raggedbottom
+
+\begin{document}
+
+% CHAPTER NUMBER: set by \chapnum in ../pnc_common.tex (default 12).
+% Change it there; the notes and the slides both follow it.
+\setcounter{chapter}{\numexpr\chapnum-1\relax}
+
+\input{parts/p0_header}
+\input{parts/p1_principles}
+\input{parts/p2_permutations}
+\input{parts/p3_combinations}
+\input{parts/p4_identical}
+\input{parts/p5_restrictions}
+\input{parts/p6_circular}
+\input{parts/p7_groups_cases}
+\input{parts/p8_beyond}
+
+\end{document}

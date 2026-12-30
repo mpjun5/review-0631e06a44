@@ -1,0 +1,45 @@
+% Shared main body of Vectors_I_Additional.tex (homework sheet: questions + answers, as DI HW1)
+% and Vectors_I_Additional_solutions.tex (\def\vasol{1}: as DI HW1_solutions, RI-style tables).
+\documentclass[a4paper,11pt,oneside]{book}
+\input{di_style}
+\usepackage{etoolbox}
+\input{va_questions}
+\input{va_answers}
+% header / title block as the DI homework, with the chapter name replaced by this sheet's title
+\makeatletter
+\fancypagestyle{di}{\fancyhf{}%
+  \lhead{\small Vectors I: Additional}%
+  \rhead{\small Compiled by Maximus Pung Jun}%
+  \cfoot{\small\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+\pagestyle{di}
+\renewcommand{\dititleblock}[1][]{\thispagestyle{di}%
+  {\LARGE\scshape Vectors I: Additional}\par\smallskip
+  {Compiled by Maximus Pung Jun}\par\ifx&#1&\else\smallskip{\small\textcolor{black!60}{#1}}\par\fi\medskip}
+\makeatother
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no hyphenation in question text (as the source papers)
+\setlength{\emergencystretch}{3em}
+\ifdefined\vasol
+  \ditle{Solutions}
+  \def\prelimtitle{VECTORS I: ADDITIONAL}\def\prelimsubject{Vectors}
+  \def\prelimkeepcolour{1}
+  \input{prelim_style}
+  \def\risoltitle{H2 Math Vectors I Additional: Solutions with comments}
+  \input{ri_solstyle}
+  \input{va_solutions}
+\fi
+\begin{document}
+\ifdefined\vasol
+  \risolfront
+  \putQS{1}\putQS{2}\putQS{3}\putQS{4}
+  \diend
+\else
+  \dititleblock
+  \disection{Questions}
+  \putQ{1}\putQ{2}\putQ{3}\putQ{4}
+  \clearpage
+  \disection{Answers}
+  \putA{1}\putA{2}\putA{3}\putA{4}
+  \diend
+\fi
+\end{document}

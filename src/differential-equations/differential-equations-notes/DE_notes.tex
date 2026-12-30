@@ -1,0 +1,32 @@
+% =====================================================================
+% DE_notes.tex: MAIN FILE for the Differential Equations notes (v3).
+% Single clean copy (solutions shown; no separate student copy). Build with ./build.sh
+% The chapter text lives in parts/*.tex (one file per section).
+% =====================================================================
+\documentclass[a4paper]{book}
+
+\input{preamble_build}
+
+% Teacher's copy / student copy toggle (\solution, \workspace) now lives in
+% preamble_build.tex so the preamble is self-contained.
+
+% [BUILD COPY CHANGE 4] avoid stretched gaps when a box moves to the next page
+\raggedbottom
+
+\begin{document}
+
+% Chapter 11: Differential Equations is the last Pure Mathematics topic of
+% the 9758 syllabus. Change the value below if the book is ordered differently.
+\setcounter{chapter}{10}
+
+\input{parts/p0_header}
+\input{parts/p0b_motivation} % [V3 R3] opening motivation
+\input{parts/p1_definitions}
+\input{parts/p2_in_x}
+\input{parts/p3_separable}
+\input{parts/p4_substitution}
+\input{parts/p5_real_world}
+\input{parts/p6_beyond}
+% [R5] appendix of code for the opening figures removed (parts/p7_appendix_code.tex no longer input)
+
+\end{document}

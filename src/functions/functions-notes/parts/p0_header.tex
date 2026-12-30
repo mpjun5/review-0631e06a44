@@ -1,0 +1,88 @@
+% =====================================================================
+% Chapter \chapnum: Functions, H2 Mathematics 9758.
+% In the 2026 syllabus this is Topic 1.1 (Functions), part of
+% "Functions and graphs". Chapter 15 is a book number, not the syllabus
+% topic number; change it in ../fn_common.tex.
+% Every worked example is marked
+%   % EXAMPLE: placeholder, Maximus to review/replace
+% Blue `question' boxes = thought-provoking questions only.
+% Worked examples = `example' box (see preamble_build.tex).
+% Every final answer goes through \ans{key}{value}, and every checked
+% curve carries "% CHECK <key>", so that ../checks/verify.py can check them.
+% =====================================================================
+
+\chapter{Functions}
+
+\localtableofcontents
+
+\vspace{4mm}
+\subsection*{Why this chapter?}
+Press a button on a vending machine and one drink comes out. Press the same button again and the same drink comes out. Nobody would trust a machine that sometimes gave you tea and sometimes coffee for the same button. A \textbf{function} is a rule with exactly that kind of reliability: every allowed input gives \emph{one} output, and always the same one.
+
+The idea is older than the word. Leibniz used the Latin \emph{functio} in the 1690s for quantities that depend on a curve. Euler wrote $f(x)$ for the first time in 1734. A century later Dirichlet gave the definition we still use: any rule that assigns to each allowed $x$ exactly one value $y$, whether or not there is a neat formula for it. In this chapter we make that rule precise, learn to undo it (inverse functions), and learn to chain two rules together (composite functions).
+
+\begin{question}
+A calculator's $\sqrt{\phantom{x}}$ key gives $\sqrt{9} = 3$, never $-3$, although $(-3)^2 = 9$ as well. Why did the people who designed the calculator have to make that choice?
+\end{question}
+
+\begin{info}
+\textbf{How to read this chapter.} Almost every question in this topic is answered by a \emph{sketch}. Draw the graph over the stated domain, shade the domain on the $x$-axis (\domchip) and read the range off the $y$-axis (\ranchip). Every graph in the chapter uses these two colours.
+\end{info}
+
+\subsection*{The chapter at a glance}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\small
+\begin{tabular}{|p{4.9cm}|p{8.0cm}|c|}
+\hline
+\textbf{You are asked \ldots} & \textbf{Do this} & \textbf{Section} \\ \hline
+``is this a function?'', ``find the range'' & vertical line test; sketch over the domain, complete the square & \chapnum.1 \\ \hline
+``show that $\finv$ exists'', ``find $\finv$'' & horizontal line test; make $x$ the subject, then swap; $\Dom{\finv} = \Ran{\f}$ & \chapnum.2 \\ \hline
+``show that $\f\g$ exists'', ``find the range of $\f\g$'' & check $\Ran{\g} \subseteq \Dom{\f}$; feed $\Ran{\g}$ into the graph of $\f$ & \chapnum.3 \\ \hline
+a piecewise or periodic sketch; ``self-inverse'' & one piece at a time; copy the basic pattern every period; $\f^{2}(x) = x$ & \chapnum.4 \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Three facts that sit underneath everything else:}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{4.4cm}|p{4.4cm}|p{4.4cm}|}
+\hline
+\centering $\finv$ exists $\iff$ $\f$ is one-one &
+\centering $\Dom{\finv} = \Ran{\f}$, \ $\Ran{\finv} = \Dom{\f}$ &
+\centering\arraybackslash $\f\g$ exists $\iff$ $\Ran{\g} \subseteq \Dom{\f}$, and then $\Dom{\f\g} = \Dom{\g}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection*{The chapter in three pictures}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.4cm, height=4.6cm, xmin=-0.6, xmax=4.4, ymin=-0.6, ymax=4.4]
+  \domband{0.5}{3.5} \ranband{1}{3.5}
+  \addplot[fcurve, domain=0.5:3.5] {0.5*(x-1.5)^2+1};
+  \node[cdot] at (axis cs:0.5,1.5) {}; \node[cdot] at (axis cs:3.5,3) {};
+  \draw[proj] (axis cs:3.5,3) -- (axis cs:0,3); \draw[proj] (axis cs:1.5,1) -- (axis cs:0,1);
+  \node[font=\scriptsize, align=center] at (axis cs:2.6,4.1) {domain $\to$ range};
+\end{axis}
+\end{tikzpicture}
+\hspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.4cm, height=4.6cm, xmin=-0.6, xmax=4.4, ymin=-0.6, ymax=4.4]
+  \addplot[yeqx, domain=-0.4:4.2] {x};
+  \addplot[fcurve, domain=0:1.9] {0.4+x^2};
+  \addplot[icurve, domain=0:1.9] ({0.4+x^2},{x});
+  \node[font=\scriptsize, align=center] at (axis cs:2.5,4.1) {$\f$ and $\finv$: mirror in $y = x$};
+\end{axis}
+\end{tikzpicture}
+\hspace{2mm}
+\begin{tikzpicture}[font=\scriptsize, baseline=-1.3cm]
+  \draw[setov=blue!60!black] (0,0) ellipse (0.5 and 0.85); \node at (0,1.1) {$\Dom{\g}$};
+  \draw[setov=gray!70!black] (1.9,0) ellipse (0.6 and 0.95); \node at (1.9,1.2) {$\Dom{\f}$};
+  \draw[setov=red!70!black, fill=red!12] (1.9,0.1) ellipse (0.38 and 0.5); \node[red!60!black] at (1.9,0.1) {$\Ran{\g}$};
+  \draw[setov=orange!80!black] (3.8,0) ellipse (0.6 and 0.95); \node at (3.8,1.2) {$\Ran{\f}$};
+  \draw[setov=teal!60!black, fill=teal!14] (3.8,0.1) ellipse (0.38 and 0.5); \node[teal!50!black] at (3.8,0.1) {$\Ran{\f\g}$};
+  \draw[maparr, blue!70!black] (0.5,0.1) -- node[above] {$\g$} (1.5,0.1);
+  \draw[maparr, red!70!black] (2.3,0.1) -- node[above] {$\f$} (3.4,0.1);
+  \node[align=center] at (1.9,-1.35) {$\f\g$: \ $\Ran{\g}$ must fit inside $\Dom{\f}$};
+\end{tikzpicture}
+\end{center}

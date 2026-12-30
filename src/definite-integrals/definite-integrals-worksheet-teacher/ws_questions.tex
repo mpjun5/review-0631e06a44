@@ -1,0 +1,105 @@
+% Definite Integrals Worksheet: questions (text exactly as in Maximus's "Apps Of Int Notes .pdf",
+% Google Drive file 1zYvdABuVCvqHvbVET1ZirnBsM_UGvUW_). Tag = section of his notes.
+% Q  source (page of his notes)
+% 1  Example 1.3 (p.2)        2  Problem 1.5 (p.3)       3  Problem 3.1 (p.8)
+% 4  Practice 8, Q1 (p.25)    5  Problem 4.3 (p.11)      6  Problem 4.6 (p.15)
+% 7  Practice 8, Q6 (p.27)    8  Practice 8, Q17 (p.30)  9  Example 4.4 (p.13)
+% 10 Problem 4.5 (p.13)       11 Example 5.1 (p.16)      12 Example 6.1 (p.19)
+% 13 Example 6.2 (p.21)       14 Example 6.3 (p.22)      15 Practice 7, Q5 (p.24)
+\providecommand{\dy}{\,\mathrm{d}y}
+\providecommand{\dt}{\,\mathrm{d}t}
+\providecommand{\du}{\,\mathrm{d}u}
+
+\defQ{1}{Notes Example 1.3}{%
+Evaluate $\displaystyle\int_{0}^{1}3x(2x^2+1)^2\dx$.}
+
+\defQ{2}{Notes Problem 1.5}{%
+\textit{Use both your Graphing Calculator and an Analytical Method.}
+\begin{qparts}
+\pt{(a)} Evaluate
+\begin{qparts}[2.2em]
+\pt{(i)} $\displaystyle\int_{-\frac{\pi}{4}}^{\frac{\pi}{4}}\tan^2 x\dx$
+\pt{(ii)} $\displaystyle\int_{1}^{4}x\ln x\dx$.
+\end{qparts}
+\pt{(b)} Use the substitution $u=x^2$ to find $\displaystyle\int_{-1}^{0}\dfrac{x}{1+x^4}\dx$.
+\end{qparts}}
+
+\defQ{3}{Notes Problem 3.1}{%
+The diagram shows part of the graph of $y=x^2$, with rectangles approximating the area under the curve between $x=0$ and $x=1$. Prove that the total area of the four rectangles shown may be express as $\dfrac{1}{5^3}\displaystyle\sum_{r=1}^{4}r^2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=8cm, height=6cm, xmin=0, xmax=1.25, ymin=0, ymax=1.25]
+  \foreach \a in {1,2,3,4} {\edef\temp{\noexpand\draw[rect] (axis cs:{\a/5},0) rectangle (axis cs:{(\a+1)/5},{(\a/5)^2});}\temp}
+  \addplot[curve, domain=0:1.1] {x^2};
+  \draw[dashed, thin] (axis cs:1,0) -- (axis cs:1,1);
+  \node[below left] at (axis cs:0,0) {$O$};
+  \foreach \k in {1,2,3,4} {\edef\temp{\noexpand\node[below] at (axis cs:{\k/5},0) {$\noexpand\frac{\k}{5}$};}\temp}
+  \node[below] at (axis cs:1,0) {$1$};
+  \node[left] at (axis cs:1.05,1.15) {$y=x^2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+In general, when the $x$-axis between $x=0$ and $x=1$ is divided into $n$ equal parts, the area under curve may be approximated by the total area, A, of $(n-1)$ rectangles each of width $\dfrac{1}{n}$.
+
+Given that $\displaystyle\sum_{r=1}^{n}r^2=\dfrac{1}{6}n(n+1)(2n+1)$, show that $A=\dfrac{(n-1)(2n-1)}{6n^2}$. Explain briefly how the exact value of $\displaystyle\int_{0}^{1}x^2\dx$ may be deduced from this expression and why
+\[\int_{0}^{1}x^2\dx>\dfrac{(n-1)(2n-1)}{6n^2}.\]}
+
+\defQ{4}{Notes Practice Problems 8, Q1}{%
+\begin{qparts}
+\pt{(i)} Given that $\mathrm{f}$ is continuous function, explain, with the aid of a sketch, why the value of $\displaystyle\lim_{n\to\infty}\dfrac{1}{n}\left\{\mathrm{f}\left(\dfrac{1}{n}\right)+\mathrm{f}\left(\dfrac{2}{n}\right)+\cdots+\mathrm{f}\left(\dfrac{n}{n}\right)\right\}$ is $\displaystyle\int_{0}^{1}\mathrm{f}(x)\dx$.
+\pt{(ii)} Hence evaluate $\displaystyle\lim_{n\to\infty}\dfrac{1}{n}\left\{\dfrac{\sqrt[3]{1}+\sqrt[3]{2}+\cdots+\sqrt[3]{n}}{\sqrt[3]{n}}\right\}$
+\end{qparts}}
+
+\defQ{5}{Notes Problem 4.3}{%
+\begin{qparts}
+\pt{(i)} Find the area of the region bounded by the curve $y=x(x-1)(x-2)$ and the $x$-axis.
+\pt{(ii)} Use differentiation to find the equation of the tangent to the curve $y=x^3-x$ at $A(1,0)$ and verify that the point $B$ where the tangent cuts the curve again has coordinates $(-2,-6)$. Hence find the area of the closed region bounded by the curve and the tangent.
+\end{qparts}}
+
+\defQ{6}{Notes Problem 4.6}{%
+\begin{qparts}
+\pt{(a)} Find the exact area of the region enclosed by the curves $y=x^2$ and $y^2=x$.
+\pt{(b)} Find the exact area of the region enclosed by the curves $y=-x^2$ and $y^2=x$.
+\pt{(c)} Find the exact area of the region enclosed by the curves $y=2x^3-3x^2$ and the line $y=2x$.
+\pt{(d)} Find the exact area of the region enclosed by the curves $y^2=4x$ and the line $y=2x-4$.
+\end{qparts}}
+
+\defQ{7}{Notes Practice Problems 8, Q6}{%
+Verify that $(2,0)$ is a point of intersection of the curves $y=x(2-x)$ and $y=\dfrac{1}{x}-\dfrac{1}{2}$. Hence find the exact area bounded by these two curves between $x=1$ and $x=3$.}
+
+\defQ{8}{Notes Practice Problems 8, Q17}{%
+The curve $C$ has equation $y=f(x)$, where $f(x)=x\mathrm{e}^{-x^2}$.
+\begin{qparts}
+\pt{(i)} Sketch the curve $C$.
+\pt{(ii)} Find the exact coordinates of the turning points on the curve.
+\pt{(iii)} Use the substitution $u=x^2$ to find $\displaystyle\int_{0}^{n}f(x)\dx$, for $n>0$. Hence find the area of the region between the curve and the positive $x$-axis.
+\pt{(iv)} Find the exact value of $\displaystyle\int_{-2}^{2}\left|\,f(x)\,\right|\dx$.
+\pt{(v)} Find the volume of revolution when the region bounded by the curve, the lines $x=0$, $x=1$ and the $x$-axis is rotated completely about the $x$-axis. Give your answer correct to 3 significant figures.
+\end{qparts}}
+
+\defQ{9}{Notes Example 4.4}{%
+Find the area of the region bounded by the curve $y=\mathrm{e}^x$, the $y$-axis, and the lines $y=\mathrm{e}$ and $y=\mathrm{e}^2$.}
+
+\defQ{10}{Notes Problem 4.5}{%
+Find the exact area bounded by the curve $y=\ln(5x+1)$, the line $y=4$, and the $y$-axis.}
+
+\defQ{11}{Notes Example 5.1}{%
+The curve $C$ has the parametric equations $x=t+4$ and $y=1-t^2$. Find the area of the region enclosed by the curve and the $x$-axis.}
+
+\defQ{12}{Notes Example 6.1}{%
+Find the volume of the solid of revolution formed when the region bounded by the curve $y=x^2+1$, $x=0$, $x=2$ and the $x$-axis is rotated $2\pi$ radians about the $x$-axis.}
+
+\defQ{13}{Notes Example 6.2}{%
+Find the volume of the solid of revolution formed when the region bounded by the curve $y=x^2+1$, $y=1$, $y=5$ and the $y$-axis is rotated $2\pi$ radians about the $y$-axis.}
+
+\defQ{14}{Notes Example 6.3}{%
+Calculate the volume of the solid formed by rotating the region bounded by the curves $y=x^2$ and $y=2-x^2$ by $2\pi$ radians about the $x$-axis.}
+
+\defQ{15}{Notes Practice Problems 7, Q5}{%
+Find the exact volume of the solid generated by rotating through $360^\circ$ the region bounded by the parabola $y=1-x^2$ and the lines $y=1$ and $x=1$ about
+\begin{qparts}
+\pt{(i)} $x$-axis
+\pt{(ii)} $y$-axis
+\pt{(iii)} line $x=1$.
+\end{qparts}
+Hint: For (iii), perform a translation of the curve by 1 unit in the negative $x$-direction.}

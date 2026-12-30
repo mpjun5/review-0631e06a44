@@ -1,0 +1,445 @@
+% DE HW3 (real-world / modelling). Single source: \defQ / \defA / \defS.
+% Each question is a real exam question (source in the tag); adaptations are marked "(adapted)"
+% in the tag and listed in README-hw3.md. Solutions: equations only, checked in checks/check_hw3_realworld.py.
+\pgfplotsset{famc/.style={black!40, thin, smooth, samples=100},
+  hlc/.style={blue!70!black, line width=1.3pt, smooth, samples=120}}
+\providecommand{\dP}{\,\mathrm{d}P}
+\newcommand{\dI}{\,\mathrm{d}I}
+\newcommand{\dQ}{\,\mathrm{d}Q}
+\newcommand{\dtt}{\,\mathrm{d}t}
+\newcommand{\cond}[1]{\par\noindent$#1:$\par\nobreak}
+%% ===================================================================== 1
+\defQ{1}{9740/2010/P1/Q7 (adapted)}{%
+A bottle containing liquid is taken from a refrigerator and placed in a room where the temperature is a constant $20\,^{\circ}$C. As the liquid warms up, the rate of increase of its temperature $\theta\,^{\circ}$C after time $t$ minutes is proportional to the temperature difference $(20-\theta)\,^{\circ}$C. Initially the temperature of the liquid is $10\,^{\circ}$C and the rate of increase of the temperature is $1\,^{\circ}$C per minute.
+\begin{qparts}
+\pt{(a)} By setting up and solving a differential equation, show that $\theta=20-10\e^{-\frac{1}{10}t}$. \mk{6}
+\pt{(b)} Find the time it takes the liquid to reach a temperature of $15\,^{\circ}$C. \mk{2}
+\pt{(c)} State what happens to $\theta$ for large values of $t$. \mk{1}
+\pt{(d)} Sketch a graph of $\theta$ against $t$. \mk{2}
+\end{qparts}}
+\defA{1}{\begin{aparts}
+\pt{(b)} $10\ln 2=6.93$ minutes
+\pt{(c)} $\theta$ increases and approaches 20: the liquid warms up towards room temperature.
+\pt{(d)} Increasing curve from $(0,10)$, asymptote $\theta=20$.
+\end{aparts}}
+\defS{1}{%
+\solsrc{pip}{Worked by Pip; agrees with the RI 2023 DE notes example solution of 9740/2010/P1/Q7.}
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\ddt{\theta} &= k(20-\theta)
+\end{topalign}
+\cond{\theta=10,\ \ddt{\theta}=1}
+\begin{topalign}
+1 &= k(20-10)\\
+k &= \dfrac{1}{10}\\
+\therefore\ \ddt{\theta} &= \dfrac{1}{10}(20-\theta)\\
+\int\dfrac{1}{20-\theta}\,\mathrm{d}\theta &= \int\dfrac{1}{10}\dtt\\
+-\ln\lvert 20-\theta\rvert &= \dfrac{1}{10}t+c\\
+\ln\lvert 20-\theta\rvert &= -\dfrac{1}{10}t-c\\
+\lvert 20-\theta\rvert &= \e^{-c}\e^{-\frac{1}{10}t}\\
+20-\theta &= \pm\e^{-c}\e^{-\frac{1}{10}t}\\
+20-\theta &= A\e^{-\frac{1}{10}t},\quad A=\pm\e^{-c}
+\end{topalign}
+\cond{t=0,\ \theta=10}
+\begin{topalign}
+20-10 &= A\e^{0}\\
+A &= 10\\
+\therefore\ \theta &= 20-10\e^{-\frac{1}{10}t}\quad\text{(shown)}
+\end{topalign}
+\pt{(b)} \begin{topalign}
+15 &= 20-10\e^{-\frac{1}{10}t}\\
+\e^{-\frac{1}{10}t} &= \dfrac{1}{2}\\
+-\dfrac{1}{10}t &= \ln\dfrac{1}{2}\\
+t &= 10\ln 2\\
+&= 6.93\text{ min (3 s.f.)}
+\end{topalign}
+\pt{(c)} \begin{topalign}
+t\to\infty &\Rightarrow \e^{-\frac{1}{10}t}\to 0\\
+&\Rightarrow \theta\to 20
+\end{topalign}
+$\theta$ increases and approaches $20$, i.e.\ the liquid warms up towards room temperature ($20\,^{\circ}$C).
+\pt{(d)} \begin{sbsplain}{0.38}
+\[\theta=20-(20-\theta_0)\e^{-\frac{1}{10}t}\]
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, width=8cm, height=5.6cm, xlabel=$t$, ylabel=$\theta$, xmin=0, xmax=50, ymin=-3, ymax=38]
+\addplot[hlc, domain=0:48] {20-10*exp(-x/10)};
+\draw[asym] (axis cs:0,20) -- (axis cs:50,20) node[right] {$\theta=20$};
+\node[left] at (axis cs:0,10) {$10$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{qparts}}
+
+%% ===================================================================== 2
+\defQ{2}{RI/2026 Prelim/P1/Q7}{%
+Conservationists are investigating the effect of habitat loss on the number of deer on an island. They observe that the population of the deer on the island decreases at a rate of 2\% every year. The number of deer on the island is $P$ at a time $t$ years after conservationists begin observations.
+\begin{qparts}
+\pt{(a)} Write down a differential equation relating $P$ and $t$. \mk{1}
+\end{qparts}
+To maintain population stability, the conservationists relocate deer to the island at a constant uniform rate of $h$ deer per year.
+\begin{qparts}
+\pt{(b)} Write down a differential equation to model the new situation. \mk{1}
+\pt{(c)} Without solving the differential equation, determine the value of $h$ if the conservationists would like the number of deer to settle down to 600 after many years. \mk{2}
+\pt{(d)} Solve the differential equation to find an expression for $P$ in terms of $t$ and $h$. Hence, state the population of the deer, in terms of $h$, in the long term. \mk{5}
+\end{qparts}}
+\defA{2}{\begin{aparts}
+\pt{(a)} $\ddt{P}=-0.02P$
+\pt{(b)} $\ddt{P}=-0.02P+h$
+\pt{(c)} $h=12$
+\pt{(d)} $P=50\left(h-A\e^{-0.02t}\right)$ ($A$ arbitrary); $50h$
+\end{aparts}}
+\defS{2}{%
+\solsrc{pub}{Published: RI 2026 Prelim P1 solutions with comments, Q7 (rewritten as equations only).}
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\ddt{P} &= -0.02P
+\end{topalign}
+\pt{(b)} \begin{topalign}
+\ddt{P} &= -0.02P+h
+\end{topalign}
+\pt{(c)} \begin{topalign}
+P\to 600 &\Rightarrow \ddt{P}\to 0\\
+-0.02(600)+h &= 0\\
+\therefore\ h &= 12
+\end{topalign}
+\pt{(d)} \begin{topalign}
+\ddt{P} &= -0.02P+h\\
+\dfrac{1}{-0.02P+h}\ddt{P} &= 1\\
+\int\dfrac{1}{-0.02P+h}\dP &= \int 1\dtt\\
+\dfrac{1}{-0.02}\int\dfrac{-0.02}{-0.02P+h}\dP &= \int 1\dtt\\
+\dfrac{1}{-0.02}\ln\lvert -0.02P+h\rvert &= t+c,\quad c\in\mathbb{R}\\
+\ln\lvert -0.02P+h\rvert &= -0.02(t+c)\\
+\lvert -0.02P+h\rvert &= \e^{-0.02(t+c)}\\
+-0.02P+h &= \pm\e^{-0.02t}\cdot\e^{-0.02c}\\
+-0.02P+h &= A\e^{-0.02t},\quad A=\pm\e^{-0.02c}\\
+0.02P &= h-A\e^{-0.02t}\\
+\therefore\ P &= 50\left(h-A\e^{-0.02t}\right)
+\end{topalign}
+\begin{topalign}
+t\to\infty &\Rightarrow \e^{-0.02t}\to 0\\
+&\Rightarrow P\to 50h
+\end{topalign}
+$\therefore$ the population of the deer approaches $50h$ in the long term.
+\end{qparts}}
+
+%% ===================================================================== 3
+\defQ{3}{MI/2025 Prelim/P1/Q12}{%
+A tank initially contains 100 litres of pure water. A brine solution with a salt concentration of 0.2\,kg per litre is pumped into the tank continuously at a constant rate of 5 litres per minute. At the same time a well-stirred mixture of the tank's contents is continuously drained from the tank at the same rate of 5 litres per minute. At time $t$ minutes the mass of salt in the tank is denoted by $Q$ kilograms.
+\begin{qparts}
+\pt{(i)} Explain briefly why the volume of the mixture in the tank remains constant. \mk{1}
+\pt{(ii)} By considering the salt concentration of the brine solution show that salt enters the tank at a constant rate of 1\,kg per minute. \mk{1}
+\pt{(iii)} Hence by also considering the mass of salt leaving the tank show that the rate of change of the mass of salt in the tank can be expressed as
+\[\ddt{Q}=1-\dfrac{Q}{20}.\] \mk{2}
+\pt{(iv)} Solve the differential equation found in part (iii) to find $Q$ in terms of $t$. \mk{5}
+\pt{(v)} Determine the time taken for the salt concentration in the tank to reach 0.1\,kg per litre. \mk{2}
+\pt{(vi)} What happens to $Q$ for large values of $t$? \mk{1}
+\end{qparts}}
+\defA{3}{\begin{aparts}
+\pt{(iv)} $Q=20-20\e^{-\frac{1}{20}t}$
+\pt{(v)} $20\ln 2=13.9$ minutes
+\pt{(vi)} $Q$ increases and approaches 20.
+\end{aparts}}
+\defS{3}{%
+\solsrc{pub}{Published: MI 2025 Prelim P1 solutions, Q12 (rewritten as equations only).}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+\ddt{V} &= \text{rate in}-\text{rate out}\\
+&= 5-5\\
+&= 0\\
+\therefore\ V &= 100\text{ litres (constant)}
+\end{topalign}
+\pt{(ii)} \begin{topalign}
+\text{rate of salt in} &= 0.2\times 5\\
+&= 1\text{ kg/min (shown)}
+\end{topalign}
+\pt{(iii)} \begin{topalign}
+\text{concentration} &= \dfrac{Q}{100}\text{ kg/litre}\\
+\text{rate of salt out} &= \dfrac{Q}{100}\times 5\\
+&= \dfrac{Q}{20}\\
+\ddt{Q} &= \text{rate in}-\text{rate out}\\
+&= 1-\dfrac{Q}{20}\quad\text{(shown)}
+\end{topalign}
+\pt{(iv)} \begin{topalign}
+\ddt{Q} &= \dfrac{20-Q}{20}\\
+\int\dfrac{1}{20-Q}\dQ &= \int\dfrac{1}{20}\dtt\\
+-\ln\lvert 20-Q\rvert &= \dfrac{1}{20}t+c\\
+\ln\lvert 20-Q\rvert &= -\dfrac{1}{20}t-c\\
+\lvert 20-Q\rvert &= \e^{-c}\e^{-\frac{1}{20}t}\\
+20-Q &= \pm\e^{-c}\e^{-\frac{1}{20}t}\\
+20-Q &= A\e^{-\frac{1}{20}t},\quad A=\pm\e^{-c}
+\end{topalign}
+\cond{t=0,\ Q=0}
+\begin{topalign}
+20-0 &= A\e^{0}\\
+A &= 20\\
+20-Q &= 20\e^{-\frac{1}{20}t}\\
+\therefore\ Q &= 20-20\e^{-\frac{1}{20}t}
+\end{topalign}
+\pt{(v)} \begin{topalign}
+\dfrac{Q}{100} &= 0.1\\
+Q &= 10\\
+10 &= 20-20\e^{-\frac{1}{20}t}\\
+\e^{-\frac{1}{20}t} &= \dfrac{1}{2}\\
+-\dfrac{1}{20}t &= \ln\dfrac{1}{2}\\
+t &= 20\ln 2\\
+&= 13.9\text{ min (3 s.f.)}
+\end{topalign}
+\pt{(vi)} \begin{topalign}
+t\to\infty &\Rightarrow \e^{-\frac{1}{20}t}\to 0\\
+&\Rightarrow Q\to 20
+\end{topalign}
+$Q$ increases and approaches $20$, i.e.\ the salt concentration in the tank approaches $0.2$\,kg/litre, that of the incoming brine.
+\end{qparts}}
+
+%% ===================================================================== 4
+\defQ{4}{JPJC/2026 Prelim/P1/Q12}{%
+The population growth of a certain species of fish in a farm is studied. The number of fish, $t$ days after the study begins, is denoted by $x$ (in thousands). It is found that the birth rate per day is twice of $x$ and the death rate per day is proportional to $x^{2}$.
+\begin{qparts}
+\pt{(i)} If there is no change in the population of fish when its population hits 8000, show that the differential equation relating $x$ and $t$ is given by $\ddt{x}=2x-\dfrac{x^{2}}{4}$. \mk{2}
+\pt{(ii)} The owner of the farm decides to sell 1750 fish daily. Modify the differential equation in part (i) to model the new situation. Hence, show that the resulting differential equation can be written as $\ddt{x}=-\dfrac{1}{4}\left[(x-4)^{2}-a^{2}\right]$, where $a$ is a constant to be determined. \mk{2}
+\pt{(iii)} It is known that the initial population of the fish is 15\,000. Solve the differential equation found in part (ii), expressing $x$ in terms of $t$. \mk{5}
+\pt{(iv)} Hence sketch the part of the curve which is relevant in this context. Explain what happens to the number of fish in the farm in the long run. \mk{3}
+\end{qparts}}
+\defA{4}{\begin{aparts}
+\pt{(ii)} $\ddt{x}=2x-\dfrac{x^{2}}{4}-1.75$; $a=3$
+\pt{(iii)} $x=\dfrac{49-4\e^{-\frac{3}{2}t}}{7-4\e^{-\frac{3}{2}t}}$
+\pt{(iv)} $x$ decreases and approaches 7: the number of fish settles at 7000.
+\end{aparts}}
+\defS{4}{%
+\solsrc{pip}{Worked by Pip; to be compared with the JPJC 2026 P1 published solution (26493).}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+\ddt{x} &= 2x-kx^{2},\quad k>0
+\end{topalign}
+\cond{x=8,\ \ddt{x}=0}
+\begin{topalign}
+0 &= 2(8)-k(8)^{2}\\
+64k &= 16\\
+k &= \dfrac{1}{4}\\
+\therefore\ \ddt{x} &= 2x-\dfrac{x^{2}}{4}\quad\text{(shown)}
+\end{topalign}
+\pt{(ii)} \begin{topalign}
+1750\text{ fish} &= 1.75\text{ thousand}\\
+\ddt{x} &= 2x-\dfrac{x^{2}}{4}-1.75\\
+&= -\dfrac{1}{4}\left(x^{2}-8x+7\right)\\
+&= -\dfrac{1}{4}\left[(x-4)^{2}-16+7\right]\\
+&= -\dfrac{1}{4}\left[(x-4)^{2}-9\right]\\
+&= -\dfrac{1}{4}\left[(x-4)^{2}-3^{2}\right]\\
+\therefore\ a &= 3
+\end{topalign}
+\pt{(iii)} \begin{topalign}
+\int\dfrac{1}{(x-4)^{2}-3^{2}}\dx &= \int -\dfrac{1}{4}\dtt\\
+\dfrac{1}{2(3)}\ln\left\lvert\dfrac{(x-4)-3}{(x-4)+3}\right\rvert &= -\dfrac{1}{4}t+c\\
+\dfrac{1}{6}\ln\left\lvert\dfrac{x-7}{x-1}\right\rvert &= -\dfrac{1}{4}t+c\\
+\ln\left\lvert\dfrac{x-7}{x-1}\right\rvert &= -\dfrac{3}{2}t+6c\\
+\left\lvert\dfrac{x-7}{x-1}\right\rvert &= \e^{6c}\e^{-\frac{3}{2}t}\\
+\dfrac{x-7}{x-1} &= \pm\e^{6c}\e^{-\frac{3}{2}t}\\
+\dfrac{x-7}{x-1} &= A\e^{-\frac{3}{2}t},\quad A=\pm\e^{6c}
+\end{topalign}
+\cond{t=0,\ x=15}
+\begin{topalign}
+\dfrac{15-7}{15-1} &= A\e^{0}\\
+A &= \dfrac{4}{7}\\
+\dfrac{x-7}{x-1} &= \dfrac{4}{7}\e^{-\frac{3}{2}t}\\
+7(x-7) &= 4\e^{-\frac{3}{2}t}(x-1)\\
+7x-49 &= 4x\e^{-\frac{3}{2}t}-4\e^{-\frac{3}{2}t}\\
+7x-4x\e^{-\frac{3}{2}t} &= 49-4\e^{-\frac{3}{2}t}\\
+x\left(7-4\e^{-\frac{3}{2}t}\right) &= 49-4\e^{-\frac{3}{2}t}\\
+\therefore\ x &= \dfrac{49-4\e^{-\frac{3}{2}t}}{7-4\e^{-\frac{3}{2}t}}
+\end{topalign}
+\pt{(iv)} 
+\begin{topalign}
+t\to\infty &\Rightarrow \e^{-\frac{3}{2}t}\to 0\\
+&\Rightarrow x\to\dfrac{49}{7}=7
+\end{topalign}
+$x$ decreases and approaches $7$, i.e.\ the number of fish decreases and settles at 7000.
+\par\begin{center}
+\begin{tikzpicture}
+\begin{axis}[dsketch, width=7.4cm, height=6cm, xlabel=$t$, ylabel=$x$, xmin=0, xmax=4, ymin=0, ymax=17]
+\addplot[hlc, domain=0:3.9] {(49-4*exp(-1.5*x))/(7-4*exp(-1.5*x))};
+\draw[asym] (axis cs:0,7) -- (axis cs:4,7) node[right] {$x=7$};
+\node[left] at (axis cs:0,15) {$15$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{qparts}}
+
+%% ===================================================================== 5
+\defQ{5}{NJC/2025 Prelim/P2/Q4}{%
+The rate of decrease of atmospheric pressure $P$ Pascals (Pa) with respect to altitude $h$ kilometres above sea level, is proportional to $\dfrac{P}{T}$, where $T$ is the temperature measured in Kelvin (K). The temperature $T$ decreases linearly by 6.5\,K for every one-kilometre increase in the altitude above sea level. It is given that the temperature is 293\,K at sea level.
+\begin{qparts}
+\pt{(i)} Find a differential equation for $\dfrac{\mathrm{d}P}{\mathrm{d}h}$ in terms of $P$ and $h$. \mk{2}
+\pt{(ii)} Given that $P>0$, solve this model in part (i) to show that
+\[P=A\lvert 293-6.5h\rvert^{b},\ \text{where $A$ and $b$ are constants.}\]
+Explain whether $b$ is positive or negative. \mk{4}
+\end{qparts}
+It is given that the atmospheric pressures are 101\,300\,Pa at sea level and 80\,000\,Pa at $h=2$.
+\begin{qparts}
+\pt{(iii)} Find the atmospheric pressure at the top of Mount Everest with an altitude of 8848 metres. \mk{4}
+\pt{(iv)} For $h\geqslant 0$, sketch the graph of $P$ against $h$. Explain a limitation of this model. \mk{3}
+\end{qparts}}
+\defA{5}{\begin{aparts}
+\pt{(i)} $\dfrac{\mathrm{d}P}{\mathrm{d}h}=-\dfrac{kP}{293-6.5h}$, $k>0$
+\pt{(ii)} $b=\dfrac{k}{6.5}>0$
+\pt{(iii)} $32\,500$ Pa
+\pt{(iv)} Minimum $P=0$ at $h=45.1$; the model gives $P$ increasing for $h>45.1$ (or $T<0$), impossible.
+\end{aparts}}
+\defS{5}{%
+\solsrc{pub}{Published: NJC 2025 Prelim P2 suggested solution, Q4.}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+T &= 293-6.5h\\
+\dfrac{\mathrm{d}P}{\mathrm{d}h} &= -k\dfrac{P}{T}\\
+&= -\dfrac{kP}{293-6.5h},\quad k>0
+\end{topalign}
+\pt{(ii)} \begin{topalign}
+\int\dfrac{1}{P}\dP &= \int -\dfrac{k}{293-6.5h}\,\mathrm{d}h\\
+\ln P &= \dfrac{k}{6.5}\ln\lvert 293-6.5h\rvert+C\quad(\because P>0)\\
+P &= \e^{C}\e^{\frac{k}{6.5}\ln\lvert 293-6.5h\rvert}\\
+P &= A\lvert 293-6.5h\rvert^{\frac{k}{6.5}},\quad A=\e^{C}\\
+P &= A\lvert 293-6.5h\rvert^{b},\quad b=\dfrac{k}{6.5}\quad\text{(shown)}\\
+\because\ k>0 &\Rightarrow b>0
+\end{topalign}
+\pt{(iii)} \begin{topalign}
+h=0,\ P=101\,300:\quad 101\,300 &= A(293)^{b}\quad\cdots(1)\\
+h=2,\ P=80\,000:\quad 80\,000 &= A(280)^{b}\quad\cdots(2)\\
+\dfrac{(1)}{(2)}:\quad\dfrac{101\,300}{80\,000} &= \left(\dfrac{293}{280}\right)^{b}\\
+b &= \dfrac{\ln\left(\frac{101\,300}{80\,000}\right)}{\ln\left(\frac{293}{280}\right)}\\
+&= 5.2015\ \text{(5 s.f.)}\\
+A &= \dfrac{101\,300}{293^{5.2015}}\\
+&= 1.4935\times 10^{-8}\ \text{(5 s.f.)}\\
+P &= 1.4935\times 10^{-8}\lvert 293-6.5h\rvert^{5.2015}
+\end{topalign}
+\cond{h=8.848}
+\begin{topalign}
+P &= 1.4935\times 10^{-8}\lvert 293-6.5(8.848)\rvert^{5.2015}\\
+&= 32\,500\text{ Pa (3 s.f.)}
+\end{topalign}
+\pt{(iv)} 
+\begin{topalign}
+P=0 &\Rightarrow 293-6.5h=0\\
+h &= 45.1\text{ (3 s.f.)}
+\end{topalign}
+Limitation: for $h>45.1$, $P$ increases with $h$ (to infinity), impossible.\\
+or: $T=293-6.5h<0$ for $h>45.1$, impossible since $T>0$ in Kelvin.
+\par\begin{center}
+\begin{tikzpicture}
+\begin{axis}[dsketch, width=7.4cm, height=5.6cm, xlabel=$h$, ylabel=$P$, xmin=0, xmax=100, ymin=0, ymax=2.6]
+\addplot[hlc, domain=0:96, samples=300] {(abs(293-6.5*x)/293)^2};% qualitative shape (as the published sketch)
+\node[left] at (axis cs:0,1) {$101\,300$};
+\node[below] at (axis cs:45.08,0) {$45.1$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{qparts}}
+
+%% ===================================================================== 6
+\defQ{6}{HCI/2018 Prelim/P1/Q12}{%
+An experiment is conducted at room temperature where two substances, $A$ and $B$, react in a chemical reaction to form $X$ as shown below:
+\[A+B\rightarrow X.\]
+The initial concentrations in mol/dm$^{3}$ of substances $A$ and $B$ are $a$ and $b$ respectively. At time $t$ seconds, the concentration of $A$ and $B$ are each reduced by $x$, where $x$ denotes the concentration of $X$ at time $t$.
+\begin{qparts}
+\pt{(i)} State the concentrations of $A$ and $B$ at time $t$. \mk{1}
+\pt{(ii)} It is known that the rate of change of concentration of $X$ at time $t$ is proportional to the product of concentration of $A$ and $B$ at time $t$ with a constant of proportionality $k$. Write down a differential equation involving $x$, $a$, $b$, $t$ and $k$. \mk{1}
+\pt{(iii)} State the maximum value of $x$ if $a\leqslant b$. Justify your answer. \mk{2}
+\end{qparts}
+In the rest of the parts of the question, assume $a=b$.
+\begin{qparts}
+\pt{(iv)} The initial concentration of $X$ is zero. Solve the differential equation in part (ii), leave your answer in terms of $x$, $a$, $t$ and $k$. Express the solution in the form $x=\mathrm{f}(t)$ and sketch $x=\mathrm{f}(t)$ relevant in this context. Label the graph as $S_1$. \mk{5}
+\end{qparts}
+It is known that the rate of change of concentration of $X$ is doubled with every $10\,^{\circ}$C rise in the temperature. The experiment above is repeated but at a temperature $20\,^{\circ}$C above the room temperature. The concentration of $X$ for this 2nd experiment at time $t$ is now denoted by $x_2$. Let $S_2$ be the solution curve for the 2nd experiment.
+\begin{qparts}
+\pt{(v)} Write down a differential equation relating the rate of change of concentration of $x_2$ at time $t$. Without solving the differential equation, write down the solution to this differential equation, leave your answer in terms of $x_2$, $a$, $t$ and $k$. \mk{2}
+\pt{(vi)} On the same diagram as in part (iv), sketch the solution curve for $S_2$. Show clearly the relative positions of $S_1$ and $S_2$ and their behaviour when $t\to\infty$. \mk{2}
+\pt{(vii)} It is given that $S_1$ passes through the point $(1,\alpha)$ and $S_2$ passes through the point $(1,\beta)$. Using the concentration of $X$ for the two experiments, state the inequality relating $\alpha$ and $\beta$ in this context. \mk{1}
+\end{qparts}}
+\defA{6}{\begin{aparts}
+\pt{(i)} $(a-x)$ and $(b-x)$ mol/dm$^{3}$
+\pt{(ii)} $\ddt{x}=k(a-x)(b-x)$
+\pt{(iii)} $a$
+\pt{(iv)} $\dfrac{1}{a-x}=kt+\dfrac{1}{a}$; $x=a-\dfrac{a}{akt+1}$
+\pt{(v)} $\ddt{x_2}=4k(a-x_2)^{2}$; $x_2=a-\dfrac{a}{4akt+1}$
+\pt{(vii)} $\alpha<\beta$
+\end{aparts}}
+\defS{6}{%
+\solsrc{pub}{Published answers: HCI 2018 Prelim P1 Q12 (via RI 2023 DE notes); working by Pip.}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+[A] &= (a-x)\text{ mol/dm}^{3}\\
+[B] &= (b-x)\text{ mol/dm}^{3}
+\end{topalign}
+\pt{(ii)} \begin{topalign}
+\ddt{x} &= k(a-x)(b-x),\quad k>0
+\end{topalign}
+\pt{(iii)} \begin{topalign}
+a-x &\geqslant 0\ \text{ and }\ b-x\geqslant 0\\
+\because\ a\leqslant b &\Rightarrow x\leqslant a\\
+x\to a &\Rightarrow \ddt{x}\to 0
+\end{topalign}
+$\therefore$ maximum $x=a$, i.e.\ the reaction stops when $A$ is used up.
+\pt{(iv)} \begin{topalign}
+\ddt{x} &= k(a-x)^{2}\\
+\int (a-x)^{-2}\dx &= \int k\dtt\\
+\dfrac{(a-x)^{-1}}{(-1)(-1)} &= kt+c\\
+\dfrac{1}{a-x} &= kt+c
+\end{topalign}
+\cond{t=0,\ x=0}
+\begin{topalign}
+\dfrac{1}{a} &= c\\
+\dfrac{1}{a-x} &= kt+\dfrac{1}{a}\\
+\dfrac{1}{a-x} &= \dfrac{akt+1}{a}\\
+a-x &= \dfrac{a}{akt+1}\\
+\therefore\ x &= a-\dfrac{a}{akt+1}
+\end{topalign}
+\begin{topalign}
+t\to\infty &\Rightarrow \dfrac{a}{akt+1}\to 0\\
+&\Rightarrow x\to a
+\end{topalign}
+$x$ increases and approaches $a$, i.e.\ $A$ (and $B$) are used up.
+\par\begin{center}
+\begin{tikzpicture}
+\begin{axis}[dsketch, width=6.6cm, height=4.6cm, xlabel=$t$, ylabel=$x$, xmin=0, xmax=10, ymin=0, ymax=1.3]
+\addplot[hlc, domain=0:9.8] {1-1/(x+1)};
+\draw[asym] (axis cs:0,1) -- (axis cs:10,1) node[right] {$x=a$};
+\node[left] at (axis cs:0,1) {$a$};
+\node[blue!70!black, font=\scriptsize] at (axis cs:4,0.62) {$S_1$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\pt{(v)} \begin{topalign}
+\text{rate}\times 2\times 2 &= 4\times\text{rate}\\
+\ddt{x_2} &= 4k(a-x_2)^{2}\\
+k &\mapsto 4k\\
+\therefore\ x_2 &= a-\dfrac{a}{4akt+1}
+\end{topalign}
+\pt{(vi)} 
+\begin{topalign}
+\text{For }t>0:\ 4akt+1 &> akt+1\\
+\dfrac{a}{4akt+1} &< \dfrac{a}{akt+1}\\
+x_2 &> x
+\end{topalign}
+$\therefore$ $S_2$ above $S_1$ for $t>0$; both from $O$, both increase and approach $a$.
+\par\begin{center}
+\begin{tikzpicture}
+\begin{axis}[dsketch, width=7.4cm, height=5.4cm, xlabel=$t$, ylabel=$x$, xmin=0, xmax=10, ymin=0, ymax=1.3]
+\addplot[hlc, domain=0:9.8] {1-1/(x+1)};
+\addplot[black, semithick, smooth, samples=120, dashed, domain=0:9.8] {1-1/(4*x+1)};
+\draw[asym] (axis cs:0,1) -- (axis cs:10,1) node[right] {$x=a$};
+\node[left] at (axis cs:0,1) {$a$};
+\node[blue!70!black, font=\scriptsize] at (axis cs:4,0.62) {$S_1$};
+\node[font=\scriptsize] at (axis cs:0.45,0.9) {$S_2$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\pt{(vii)} \begin{topalign}
+x_2(1) &> x(1)\\
+\therefore\ \alpha &< \beta
+\end{topalign}
+\end{qparts}}
+

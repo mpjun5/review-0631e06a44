@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\input{prelim_fonts}
+\usepackage{tikz,xcolor,enumitem}
+\usetikzlibrary{arrows.meta,calc}
+\setlength{\parindent}{0pt}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\cv}[3]{\begin{pmatrix}#1\\#2\\#3\end{pmatrix}}
+\newcommand{\ov}[1]{\overrightarrow{#1}}
+\newcommand{\step}[1]{\textcolor{teal!55!black}{\textbf{Step #1}}\quad}
+\newcommand{\twocol}[2]{\noindent\begin{minipage}[t]{0.53\textwidth}\vspace{0pt}#1\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}#2\end{minipage}\par}
+\newcommand{\nrbox}{\fcolorbox{red!60!black}{red!6}{\parbox{0.95\linewidth}{\footnotesize\textbf{Not recommended:} easy to make sign/direction errors; use the main method.}}}
+\begin{document}
+\begin{center}{\Large\bfseries Vectors: Foot of Perpendicular}\\[2pt]
+\small Worked examples from the Vectors Summary Notes (\S4.2 and \S5.3)\end{center}
+\hrule\medskip
+
+\textbf{Question 1 (Point to Line).} Find the foot of perpendicular of the point $A(3,-2,-1)$ on the line
+\[ l_1:\ \vb r=\cv123+\lambda\cv30{-1},\ \lambda\in\mathbb R. \]
+\begin{center}\begin{tikzpicture}[scale=1]
+\draw[thick] (-0.5,0)--(5.5,0) node[right]{$l_1$};
+\draw[-{Stealth},thick,blue] (3.6,0)--(4.8,0) node[below]{$\vb d$};
+\draw[red,thick] (2,0)--(2,1.8);
+\draw (2,0.25)--(2.25,0.25)--(2.25,0);
+\fill (2,1.8) circle(1.5pt) node[above]{$A(3,-2,-1)$};
+\fill (2,0) circle(1.5pt) node[below]{$F$};
+\fill (0.3,0) circle(1.5pt) node[below]{$B(1,2,3)$};
+\end{tikzpicture}\end{center}
+\twocol{\textbf{Solution (main method)}\\[2pt]
+\step1 Since $F$ lies on $l_1$, for some $\lambda$,\[\ov{OF}=\cv123+\lambda\cv30{-1}=\cv{1+3\lambda}{2}{3-\lambda}.\]
+\step2 \[\ov{AF}=\ov{OF}-\ov{OA}=\cv{1+3\lambda}{2}{3-\lambda}-\cv3{-2}{-1}=\cv{-2+3\lambda}{4}{4-\lambda}.\]
+\step3 Since $\ov{AF}\perp l_1$, $\ov{AF}\cdot\vb d=0$:
+\[\cv{-2+3\lambda}{4}{4-\lambda}\cdot\cv30{-1}=0\]
+\[-6+9\lambda+0-4+\lambda=0\ \Rightarrow\ 10\lambda=10\ \Rightarrow\ \lambda=1.\]
+\step4 $\ov{OF}=\cv123+1\cv30{-1}=\cv422$.\\[3pt]
+$\therefore\ F(4,2,2)$.}
+{\textbf{Alternative method: projection vector}\\[2pt]
+\nrbox\\[4pt]
+\footnotesize Let $B(1,2,3)$ be the point on $l_1$ (the question's point is $A$).\\[2pt]
+$\ov{BA}=\cv3{-2}{-1}-\cv123=\cv2{-4}{-4}$\\[2pt]
+$\ov{BA}\cdot\vb d=6+0+4=10,\quad |\vb d|^2=9+0+1=10$\\[2pt]
+$\ov{BF}$ is the projection of $\ov{BA}$ onto $\vb d$:
+\[\ov{OF}=\ov{OB}+\frac{\ov{BA}\cdot\vb d}{|\vb d|^2}\,\vb d\]
+\[=\cv123+\frac{10}{10}\cv30{-1}=\cv422\]
+$\therefore\ F(4,2,2)$ (same answer).}
+
+\newpage
+\textbf{Question 2 (Point to Plane).} Find the foot of perpendicular of the point $(7,0,3)$ to the plane $p$ with equation $\vb r\cdot(\vb i+\vb j+2\vb k)=1$.
+\begin{center}\begin{tikzpicture}
+\draw[thick,fill=gray!10] (0,0)--(5,0)--(6,1.2)--(1,1.2)--cycle;
+\node at (5.3,0.3) {$p$};
+\draw[red,thick] (3,0.6)--(3,2.6);
+\draw (3,0.85)--(3.25,0.9)--(3.25,0.65);
+\fill (3,2.6) circle(1.5pt) node[above]{$P(7,0,3)$};
+\fill (3,0.6) circle(1.5pt) node[below]{$F$};
+\fill (1.4,0.5) circle(1.5pt) node[below]{$A(1,0,0)$};
+\draw[-{Stealth},thick,blue] (4.6,0.6)--(4.6,1.9) node[right]{$\vb n$};
+\end{tikzpicture}\end{center}
+Let $P(7,0,3)$ and $\vb n=\cv112$.\medskip
+
+\twocol{\textbf{Solution (main method)}\\[2pt]
+\step1 The line $PF$ passes through $P$ and is along $\vb n$:
+\[ l_{PF}:\ \vb r=\cv703+\lambda\cv112,\ \lambda\in\mathbb R.\]
+\step2 $F$ is the intersection of $l_{PF}$ and $p$:
+\[\cv{7+\lambda}{\lambda}{3+2\lambda}\cdot\cv112=1\]
+\[7+\lambda+\lambda+6+4\lambda=1\]
+\[6\lambda=-12\ \Rightarrow\ \lambda=-2.\]
+\step3 $\ov{OF}=\cv703-2\cv112=\cv5{-2}{-1}$.\\[3pt]
+$\therefore\ F(5,-2,-1)$.}
+{\textbf{Alternative method: projection vector}\\[2pt]
+\nrbox\\[4pt]
+\footnotesize Take a point on $p$: $A(1,0,0)$ (since $1+0+0=1$).\\[2pt]
+$\ov{AP}=\cv703-\cv100=\cv603$\\[2pt]
+$\ov{AP}\cdot\vb n=6+0+6=12,\quad|\vb n|^2=1+1+4=6$\\[2pt]
+$\ov{FP}$ is the projection of $\ov{AP}$ onto $\vb n$:
+\[\ov{OF}=\ov{OP}-\frac{\ov{AP}\cdot\vb n}{|\vb n|^2}\,\vb n\]
+\[=\cv703-\frac{12}{6}\cv112=\cv5{-2}{-1}\]
+$\therefore\ F(5,-2,-1)$ (same answer).}
+\end{document}

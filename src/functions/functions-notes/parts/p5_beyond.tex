@@ -1,0 +1,80 @@
+% =====================================================================
+% Out-of-syllabus section and "For your interest" at the end of the
+% chapter. Every page from here on has a grey line in the left margin
+% and "Out of syllabus" / "For your interest" in the header.
+% =====================================================================
+\clearpage
+\oosmargin
+\rhead{\textcolor{gray}{\textbf{Out of syllabus}}\quad Chapter \thechapter: \leftmark}
+\section{Beyond the Syllabus}
+% =====================================================================
+\oosnote[The 9758 syllabus excludes, by name, the use of $(\f\g)^{-1} = \ginv\finv$ and the restriction of a domain to obtain a composite function. The words injective, surjective and bijective are not used in the syllabus. Nothing in this section is examined.]
+
+% ---------------------------------------------------------------------
+\subsection{Injective, Surjective and Bijective}
+% ---------------------------------------------------------------------
+University courses name three properties of a function $\f : X \to Y$, where $Y$ is the codomain.
+\begin{itemize}
+  \item \textbf{Injective} means one-one: different inputs, different outputs.
+  \item \textbf{Surjective} (``onto'') means $\Ran{\f} = Y$: every element of the codomain is reached.
+  \item \textbf{Bijective} means both. A bijection $X \to Y$ has an inverse $Y \to X$.
+\end{itemize}
+In H2 Mathematics the codomain is never an issue, because we only ever invert $\f$ \emph{onto its range}, and every function is surjective onto its own range. That is why ``one-one'' is all you need for $\finv$ to exist.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:classify]
+Classify each function as injective, surjective, both (bijective) or neither.
+\par
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+(a)\ \ $x \maps 2x + 1$, \ from $\RR$ to $\RR$ & (b)\ \ $x \maps x^{2}$, \ from $\RR$ to $\RR$ \\[1mm]
+(c)\ \ $x \maps x^{2}$, \ from $[0, \infty)$ to $[0, \infty)$ & (d)\ \ $x \maps e^{x}$, \ from $\RR$ to $\RR$
+\end{tabular}
+\end{example}
+\solution{
+(a)\quad \ans{ex1551a}{Bijective}: a line with non-zero gradient. \quad
+(b)\quad \ans{ex1551b}{Neither}: $(-1)^{2} = 1^{2}$, and $-1$ is never reached.
+
+(c)\quad \ans{ex1551c}{Bijective}: half of the parabola, reaching every $y \geq 0$. \quad
+(d)\quad \ans{ex1551d}{Injective only}: $e^{x} > 0$, so the negative numbers and $0$ are never reached.
+}
+
+% ---------------------------------------------------------------------
+\subsection{The Inverse of a Composite, and Restricting for a Composite}
+% ---------------------------------------------------------------------
+To undo ``put on socks, then shoes'' you take off the shoes first. Undoing $\f\g$ (``$\g$, then $\f$'') means undoing $\f$ first, then $\g$:
+\[
+(\f\g)^{-1} = \ginv\finv.
+\]
+The syllabus excludes the \emph{use} of this rule. In an examination, find $(\f\g)^{-1}$ directly: write $y = \f\g(x)$ and make $x$ the subject.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:fginv]
+Let $\f(x) = 2x + 1$ and $\g(x) = e^{x}$, both with domain $\RR$.
+\begin{enumerate}[(a)]
+  \item Find $(\f\g)^{-1}(x)$ directly, and state its domain.
+  \item Check that $\ginv\finv(x)$ gives the same rule.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\f\g(x) = 2e^{x} + 1$, with range $(1, \infty)$. From $y = 2e^{x} + 1$: $x = \ln\dfrac{y - 1}{2}$. So $(\f\g)^{-1}(x) = \ans{ex1552}{\ln\left(\dfrac{x-1}{2}\right)}$, \ $\ans{ex1552d}{x \in \RR,\ x > 1}$.
+
+(b)\quad $\finv(x) = \dfrac{x-1}{2}$ and $\ginv(x) = \ln x$, so $\ginv\finv(x) = \ln\left(\dfrac{x-1}{2}\right)$, the same. (It needs $\dfrac{x-1}{2} > 0$, i.e.\ $x > 1$: the same domain.)
+}
+
+\textbf{Restricting a domain to obtain a composite} is the other excluded idea. In Example \ref{ex:sqrtcomp}, $\f\g$ did not exist because $\g(x) = x^{2} + 2$ can be $2$, which is outside $\Dom{\f} = [3, \infty)$. If we shrink $\Dom{\g}$ so that $\g(x) \geq 3$, that is $x^{2} \geq 1$, then $\f\g$ exists. The largest such domain is $\ans{ex1553}{x \in \RR,\ x \leq -1 \text{ or } x \geq 1}$, and there $\f\g(x) = \sqrt{x^{2} - 1}$.
+
+% =====================================================================
+\clearpage
+\rhead{\textcolor{gray}{\textbf{For your interest}}\quad Chapter \thechapter: \leftmark}
+\section{For Your Interest}
+% =====================================================================
+Functions outside the examination. These are illustrations, not facts to memorise.
+\begin{itemize}
+  \setlength{\itemsep}{2.4mm}
+  \item \textbf{The temperature where the scales agree.} $\f(C) = \dfrac{9}{5}C + 32$ converts Celsius to Fahrenheit. It is increasing, so its graph meets the graph of its inverse only on $y = x$: solving $\dfrac{9}{5}x + 32 = x$ gives $x = \ans{fyitemp}{-40}$. Minus forty degrees is the same in both scales.
+  \item \textbf{Secret codes.} The Caesar cipher shifts every letter three places along the alphabet (A$\,\to\,$D, B$\,\to\,$E, \ldots, Z$\,\to\,$C). It is one-one on the $26$ letters, so it has an inverse: shift back three. ROT13 shifts by $13$; doing it twice shifts by $26$, back to the start, so ROT13 is \textbf{self-inverse}, and the same program both encodes and decodes.
+  \item \textbf{Even and odd functions.} $\f$ is even if $\f(-x) = \f(x)$ (graph symmetric about the $y$-axis, like $x^{2}$ and $\cos x$) and odd if $\f(-x) = -\f(x)$ (symmetric about the origin, like $x^{3}$ and $\sin x$). An even function on a domain like $\RR$ can never be one-one, because $\f(-1) = \f(1)$.
+  \item \textbf{Functions in a computer.} In a program, \texttt{def sq(x): return x*x} is a function in exactly our sense. A routine that returns a random number is not: the same input can give different outputs.
+  \item \textbf{Iterating a function.} Press \texttt{cos} on a calculator in radian mode again and again, starting anywhere. The display settles on $0.739085\ldots$, the solution of $\cos x = x$. Repeated composition $\f^{n}(x)$ is how many calculators and computers solve equations.
+  \item \textbf{Who said ``function''?} Leibniz (1692) used the word; Euler (1734) wrote $f(x)$; Dirichlet (1837) gave the ``any rule'' definition; the words injective, surjective and bijective were introduced by the Bourbaki group in the 1950s.
+\end{itemize}

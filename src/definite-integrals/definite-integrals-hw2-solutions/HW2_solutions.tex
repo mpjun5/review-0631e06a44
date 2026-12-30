@@ -1,0 +1,368 @@
+% Definite Integrals: Homework 2 -- worked solutions, transcribed verbatim
+% from HW2_answers.pdf (Maximus Pung Jun), reordered to the numbering of the final HW2
+% (original Q1, Q4, Q8, Q7, Q11, Q9, Q10, Q12 -> 1-8). Q8 and Q10 were replaced (teacher) by
+% ACJC 2025 Prelim P1 Q4 and CJC 2025 Prelim P1 Q4; their solutions follow the grail.moe solutions. SEAB layout: one step per line,
+% aligned on "=". Diagrams redrawn in TikZ/pgfplots (hw2_figs.tex).
+% The question statements come from HW2.tex (\diquestionsonly). \defS{n} = original question n.
+\def\diquestionsonly{1}
+\input{HW2}
+\input{hw2_figs}
+\ditle{Homework 2 Solutions}
+% RI 2026 'Solutions with comments' layout (questions in the prelim format, working in the bordered table)
+\def\prelimkeepcolour{1}
+\input{prelim_style}
+\def\risoltitle{H2 Math Definite Integrals Homework 2: Solutions with comments}
+\input{ri_solstyle}
+% =====================================================================
+\defS{1}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{addedsketch}
+\solfig[xmin=0, xmax=2.5, ymin=0, ymax=4.8]{\addplot[region, domain=1:2] {x^2} \closedcycle;
+  \fill[blue!22] (axis cs:0,2.73) -- plot[domain={sqrt(2.73)}:2] ({\x},{\x^2}) -- (axis cs:0,4) -- cycle;
+  \addplot[curve, domain=0:2.15] {x^2};
+  \node[below left] at (axis cs:0,0) {$O$}; \node[below] at (axis cs:1,0) {$1$}; \node[below] at (axis cs:2,0) {$2$};
+  \node[left] at (axis cs:0,2.73) {$a$}; \node[left] at (axis cs:0,4) {$4$}; \node[anchor=west] at (axis cs:2.1,4.5) {$y=x^2$};}
+\end{addedsketch}
+The two regions have equal area, and $y=x^2$ gives $x=\sqrt{y}$ on $x\ge 0$.
+\begin{align*}
+\int_{1}^{2}y\dx &= \int_{a}^{4}x\dy\\
+\int_{1}^{2}x^2\dx &= \int_{a}^{4}\sqrt{y}\dy\\
+\left[\dfrac{x^3}{3}\right]_{1}^{2} &= \left[\dfrac{y^{3/2}}{\frac{3}{2}}\right]_{a}^{4}\\
+\dfrac{8}{3}-\dfrac{1}{3} &= \dfrac{2}{3}\left[4^{3/2}-a^{3/2}\right]\\
+\dfrac{7}{3} &= \dfrac{2}{3}\left(8-a^{3/2}\right)\\
+\dfrac{7}{2} &= 8-a^{3/2}\\
+a^{3/2} &= \dfrac{9}{2}\\
+a &= 2.73\quad\text{(3 s.f.)}.
+\end{align*}
+Alternatively, since the question does not forbid the GC, equate the area between the curve and the $x$-axis with the area between the curve and the $y$-axis,
+\[\int_{1}^{2}x^2\dx=\int_{a}^{4}\sqrt{y}\dy,\]
+and solve on the GC to obtain $a=2.73$ (3 s.f.).
+}
+
+% =====================================================================
+\defS{2}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{qparts}
+\pt{(i)} Since $\mathrm{f}(x)=\mathrm{f}(x+4)$,
+\begin{align*}
+\mathrm{f}(27)+\mathrm{f}(45) &= \mathrm{f}(23)+\mathrm{f}(41)\\
+&= \mathrm{f}(19)+\mathrm{f}(37)\\
+&\;\;\vdots\\
+&= \mathrm{f}(3)+\mathrm{f}(1)\\
+&= (2\cdot 3-1)+\left(7-1^2\right)\\
+&= 5+6\\
+&= 11.
+\end{align*}
+\pt{(ii)} \hfill\begin{tikzpicture}[baseline=(current bounding box.north)]\node{\figQtwo};\end{tikzpicture}\hfill\null
+\pt{(iii)} On $[-4,0]$ the graph is one full period, the same as on $[0,4]$, and on $[0,3]$ the parabola on $[0,2]$ appears again.
+\begin{align*}
+\int_{-4}^{3}\mathrm{f}(x)\dx &= 2\int_{0}^{2}\left(7-x^2\right)\mathrm{d}x+\int_{2}^{4}(2x-1)\dx+\int_{2}^{3}(2x-1)\dx\\
+&= 2\left[7x-\dfrac{x^3}{3}\right]_{0}^{2}+\left[x^2-x\right]_{2}^{4}+\left[x^2-x\right]_{2}^{3}\\
+&= 2\left(14-\dfrac{8}{3}\right)+(12-2)+(6-2)\\
+&= 2\left(\dfrac{34}{3}\right)+10+4\\
+&= \dfrac{110}{3}.
+\end{align*}
+Alternatively, by the area of a trapezium,
+\begin{align*}
+\int_{2}^{4}(2x-1)\dx &= \dfrac{1}{2}(2)(3+7)=10,\\
+\int_{2}^{3}(2x-1)\dx &= \dfrac{1}{2}(1)(3+5)=4.
+\end{align*}
+\end{qparts}
+}
+
+% =====================================================================
+\defS{3}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{qparts}
+\pt{(i)} From the GC, $\alpha=1.88525=1.885$ (3 d.p.).\par
+At $(\beta,-7)$,
+\begin{align*}
+\beta^6-3\beta^4-7 &= -7\\
+\beta^4\left(\beta^2-3\right) &= 0\\
+\beta &= 0,\ \sqrt{3}\ \text{or}\ -\sqrt{3}.
+\end{align*}
+From the diagram, $\beta>0$, so $\beta=\sqrt{3}$.
+\pt{(ii)} From the GC,
+\[\int_{\beta}^{\alpha}\mathrm{f}(x)\dx=-0.597\quad\text{(3 d.p.)}.\]
+\pt{(iii)} \begin{topalign}
+\int_{0}^{\sqrt{3}}\left(x^6-3x^4-7\right)\mathrm{d}x &= \left[\dfrac{1}{7}x^7-\dfrac{3}{5}x^5-7x\right]_{0}^{\sqrt{3}}\\
+&= \dfrac{1}{7}\left(\sqrt{3}\right)^7-\dfrac{3}{5}\left(\sqrt{3}\right)^5-7\sqrt{3}\\
+&= \dfrac{27\sqrt{3}}{7}-\dfrac{27\sqrt{3}}{5}-7\sqrt{3}\\
+&= \dfrac{(135-189-245)\sqrt{3}}{35}\\
+&= -\dfrac{299\sqrt{3}}{35}.
+\end{topalign}
+The curve lies below $y=-7$ on $[0,\beta]$, so the area between the curve and the line is the area between the curve and the $x$-axis, minus the rectangle of height $7$.
+\begin{align*}
+\text{Required area} &= \dfrac{299}{35}\sqrt{3}-7\sqrt{3}\\
+&= \left(\dfrac{299}{35}-\dfrac{245}{35}\right)\sqrt{3}\\
+&= \dfrac{54}{35}\sqrt{3}.
+\end{align*}
+\pt{(iv)} \topdisplay{\mathrm{f}(x)=x^6-3x^4-7=(-x)^6-3(-x)^4-7=\mathrm{f}(-x).\quad\text{(shown)}}
+Thus $f$ is symmetrical about the $y$-axis. Both $\alpha$ and $-\alpha$ are real roots of $\mathrm{f}(x)=0$. The other four roots are non-real. Since the coefficients and the constant term of $f$ are real, those four roots form two conjugate pairs.
+\end{qparts}
+}
+
+% =====================================================================
+\defS{4}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\[|2-x|=\begin{cases}x-2 & \text{if } x\ge 2\\ 2-x & \text{if } x<2.\end{cases}\]
+For $p>2$,
+\begin{align*}
+\int_{0}^{p}x|2-x|\dx &= \int_{0}^{2}x(2-x)\dx+\int_{2}^{p}x(x-2)\dx\\
+&= \left[x^2-\dfrac{x^3}{3}\right]_{0}^{2}+\left[\dfrac{x^3}{3}-x^2\right]_{2}^{p}\\
+&= \left(4-\dfrac{8}{3}\right)+\left(\dfrac{p^3}{3}-p^2\right)-\left(\dfrac{8}{3}-4\right)\\
+&= 4-\dfrac{8}{3}+\dfrac{p^3}{3}-p^2-\dfrac{8}{3}+4\\
+&= \dfrac{8}{3}+\dfrac{p^3}{3}-p^2.
+\end{align*}
+}
+
+% =====================================================================
+\defS{5}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{qparts}
+\pt{(i)} $x=\cos^2 t$ and $y=\sin^3 t$ run from $(1,0)$ at $t=0$ to $(0,1)$ at $t=\dfrac{\pi}{2}$.
+\begin{center}\figQfive\end{center}
+\pt{(ii)} $\dfrac{\mathrm{d}x}{\mathrm{d}t}=-2\sin t\cos t$. As $t$ increases from $0$ to $\dfrac{\pi}{2}$, $x$ decreases from $1$ to $0$, so
+\begin{align*}
+\text{Required area} &= \int_{0}^{1}y\dx\\
+&= \int_{\frac{\pi}{2}}^{0}\sin^3 t\left(-2\sin t\cos t\right)\mathrm{d}t\\
+&= -2\int_{\frac{\pi}{2}}^{0}\cos t\sin^4 t\,\mathrm{d}t\\
+&= 2\int_{0}^{\frac{\pi}{2}}\cos t\sin^4 t\,\mathrm{d}t.\quad\text{(shown)}
+\end{align*}
+Let $\sin t=u$. Then $\dfrac{\mathrm{d}u}{\mathrm{d}t}=\cos t$. When $t=0$, $u=0$; when $t=\dfrac{\pi}{2}$, $u=1$.
+\begin{align*}
+\text{Required area} &= 2\int_{0}^{1}u^4\,\mathrm{d}u\\
+&= 2\left[\dfrac{u^5}{5}\right]_{0}^{1}\\
+&= \dfrac{2}{5}\\
+&= 0.4\units{2}.
+\end{align*}
+\end{qparts}
+}
+
+% =====================================================================
+\defS{6}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+$\dfrac{\mathrm{d}x}{\mathrm{d}\theta}=2-2\cos 2\theta$.\par
+When $x=0$, $2\theta-\sin 2\theta=0$, so $\theta=0$. When $x=\pi$, $2\theta-\sin 2\theta=\pi$, so $\theta=\dfrac{\pi}{2}$.
+\begin{center}\figQsix\end{center}
+\begin{align*}
+\text{Area} &= \int_{0}^{\pi}y\dx\\
+&= \int_{0}^{\frac{\pi}{2}}(1-\cos 2\theta)(2-2\cos 2\theta)\,\mathrm{d}\theta\\
+&= 2\int_{0}^{\frac{\pi}{2}}(1-\cos 2\theta)^2\,\mathrm{d}\theta\\
+&= 2\int_{0}^{\frac{\pi}{2}}\left(1-2\cos 2\theta+\cos^2 2\theta\right)\mathrm{d}\theta\\
+&= 2\int_{0}^{\frac{\pi}{2}}\left(1-2\cos 2\theta+\dfrac{1+\cos 4\theta}{2}\right)\mathrm{d}\theta\\
+&= 2\int_{0}^{\frac{\pi}{2}}\left(\dfrac{3}{2}-2\cos 2\theta+\dfrac{1}{2}\cos 4\theta\right)\mathrm{d}\theta\\
+&= \int_{0}^{\frac{\pi}{2}}(3-4\cos 2\theta+\cos 4\theta)\,\mathrm{d}\theta\\
+&= \left[3\theta-2\sin 2\theta+\dfrac{1}{4}\sin 4\theta\right]_{0}^{\frac{\pi}{2}}\\
+&= \dfrac{3\pi}{2}-2\sin\pi+\dfrac{1}{4}\sin 2\pi\\
+&= \dfrac{3\pi}{2}\units{2}.
+\end{align*}
+}
+
+% =====================================================================
+\defS{7}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{addedsketch}
+\solfig[xmin=0, xmax=1.6, ymin=0, ymax=2.4]{\addplot[region, domain=0:1] {4*x/(x^2+1)} \closedcycle;
+  \addplot[curve, domain=0:1.5] {4*x/(x^2+1)}; \draw[thin] (axis cs:1,0) -- (axis cs:1,2);
+  \node[below left] at (axis cs:0,0) {$O$}; \node[below] at (axis cs:1,0) {$1$};
+  \node[anchor=west] at (axis cs:1.05,2.2) {$y=\dfrac{4x}{x^2+1}$};}
+\end{addedsketch}
+Note that $y=\dfrac{4x}{x^2+1}$ is an odd function, so the graph is symmetrical about the origin.\par
+Let $x=\tan\theta$. Then $\dfrac{\mathrm{d}x}{\mathrm{d}\theta}=\sec^2\theta$. When $x=0$, $\theta=0$; when $x=1$, $\theta=\dfrac{\pi}{4}$.
+\begin{align*}
+\text{Required volume} &= \pi\int_{0}^{1}\left(\dfrac{4x}{x^2+1}\right)^2\mathrm{d}x\\
+&= \pi\int_{0}^{\frac{\pi}{4}}\left(\dfrac{4\tan\theta}{\tan^2\theta+1}\right)^2\sec^2\theta\,\mathrm{d}\theta\\
+&= \pi\int_{0}^{\frac{\pi}{4}}\left(\dfrac{4\tan\theta}{\sec^2\theta}\right)^2\sec^2\theta\,\mathrm{d}\theta\\
+&= \pi\int_{0}^{\frac{\pi}{4}}\dfrac{16\tan^2\theta}{\sec^2\theta}\,\mathrm{d}\theta\\
+&= 16\pi\int_{0}^{\frac{\pi}{4}}\sin^2\theta\,\mathrm{d}\theta.\quad\text{(shown)}\\
+&= 16\pi\int_{0}^{\frac{\pi}{4}}\dfrac{1-\cos 2\theta}{2}\,\mathrm{d}\theta\\
+&= 8\pi\left[\theta-\dfrac{1}{2}\sin 2\theta\right]_{0}^{\frac{\pi}{4}}\\
+&= 8\pi\left(\dfrac{\pi}{4}-\dfrac{1}{2}\right)\\
+&= 2\pi(\pi-2).
+\end{align*}
+}
+
+% =====================================================================
+\defS{8}{%
+\solsrc{pub}{ACJC 2025 Prelim P1 Q4 solutions and markers report (grail.moe 18911); same method and answer.}
+\solfig[xmin=0, xmax=8.2, ymin=0, ymax=16.5, xtick={2.71828,7.38906}, xticklabels={$\mathrm{e}$,$\mathrm{e}^2$}, ytick=\empty]{%
+  \addplot[region, domain=2.71828:7.38906] {x*ln(x)} \closedcycle;
+  \addplot[curve, domain=1:7.9] {x*ln(x)};
+  \draw[thin] (axis cs:2.71828,0) -- (axis cs:2.71828,2.71828); \draw[thin] (axis cs:7.38906,0) -- (axis cs:7.38906,14.778);
+  \node[below left] at (axis cs:0,0) {$O$}; \node at (axis cs:5.6,3.5) {$R$}; \node[anchor=east] at (axis cs:7.3,15.6) {$y=x\ln x$};}
+\begin{align*}
+\text{Volume} &= \pi\int_{\mathrm{e}}^{\mathrm{e}^2}y^2\dx\\
+&= \pi\int_{\mathrm{e}}^{\mathrm{e}^2}x^2(\ln x)^2\dx
+\end{align*}
+By parts, with $u=(\ln x)^2$, $\dfrac{\mathrm{d}v}{\mathrm{d}x}=x^2$, then $u=\ln x$, $\dfrac{\mathrm{d}v}{\mathrm{d}x}=x^2$:
+\begin{align*}
+\int x^2(\ln x)^2\dx &= \dfrac{x^3}{3}(\ln x)^2-\int\dfrac{x^3}{3}\left(2\ln x\right)\left(\dfrac{1}{x}\right)\mathrm{d}x\\
+&= \dfrac{1}{3}x^3(\ln x)^2-\dfrac{2}{3}\int x^2\ln x\dx\\
+&= \dfrac{1}{3}x^3(\ln x)^2-\dfrac{2}{3}\left(\dfrac{x^3}{3}\ln x-\int\dfrac{x^3}{3}\left(\dfrac{1}{x}\right)\mathrm{d}x\right)\\
+&= \dfrac{1}{3}x^3(\ln x)^2-\dfrac{2}{3}\left(\dfrac{x^3}{3}\ln x-\dfrac{x^3}{9}\right)+c\\
+&= \dfrac{1}{27}x^3\left(9(\ln x)^2-6\ln x+2\right)+c
+\end{align*}
+\begin{align*}
+\pi\int_{\mathrm{e}}^{\mathrm{e}^2}x^2(\ln x)^2\dx &= \dfrac{\pi}{27}\left[x^3\left(9(\ln x)^2-6\ln x+2\right)\right]_{\mathrm{e}}^{\mathrm{e}^2}\\
+&= \dfrac{\pi}{27}\left(\mathrm{e}^6(36-12+2)-\mathrm{e}^3(9-6+2)\right)\\
+&= \dfrac{\pi}{27}\left(26\mathrm{e}^6-5\mathrm{e}^3\right)\\
+&= \dfrac{\pi\mathrm{e}^3}{27}\left(26\mathrm{e}^3-5\right)\units{3},\qquad a=26,\ b=-5.
+\end{align*}}
+
+% =====================================================================
+\defS{9}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{addedsketch}
+\solfig[xmin=0, xmax=1.35, ymin=0, ymax=2.2]{\addplot[region, domain=0:pi/3] {tan(x)} \closedcycle;
+  \fill[green!25] (axis cs:0,0) -- plot[domain=0:pi/3] ({\x},{tan(\x)}) -- (axis cs:0,{sqrt(3)}) -- cycle;
+  \addplot[curve, domain=0:1.1] {tan(x)}; \draw[thin, dashed] (axis cs:0,{sqrt(3)}) -- (axis cs:pi/3,{sqrt(3)}) -- (axis cs:pi/3,0);
+  \node[below left] at (axis cs:0,0) {$O$}; \node[below] at (axis cs:pi/3,0) {$\frac{\pi}{3}$}; \node[left] at (axis cs:0,{sqrt(3)}) {$\sqrt{3}$};
+  \node[pt] at (axis cs:pi/3,{sqrt(3)}) {}; \node[right] at (axis cs:pi/3,{sqrt(3)}) {$A$};
+  \node at (axis cs:0.8,0.35) {$R$}; \node at (axis cs:0.3,1.2) {$S$}; \node[anchor=west] at (axis cs:1.1,2) {$y=\tan x$};}
+\end{addedsketch}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+\text{Area of }R &= \int_{0}^{\frac{\pi}{3}}\tan x\dx\\
+&= \left[-\ln(\cos x)\right]_{0}^{\frac{\pi}{3}}\\
+&= -\ln\left(\dfrac{1}{2}\right)+\ln 1\\
+&= \ln 2\units{2}.
+\end{topalign}
+\pt{(ii)} The solid is the cylinder of radius $\sqrt{3}$ and height $\dfrac{\pi}{3}$, minus the solid formed by rotating $R$ about the $x$-axis.
+\begin{align*}
+\text{Volume} &= \pi\left(\sqrt{3}\right)^2\left(\dfrac{\pi}{3}\right)-\pi\int_{0}^{\frac{\pi}{3}}\tan^2 x\dx\\
+&= \pi^2-\pi\int_{0}^{\frac{\pi}{3}}\left(\sec^2 x-1\right)\mathrm{d}x\\
+&= \pi^2-\pi\left[\tan x-x\right]_{0}^{\frac{\pi}{3}}\\
+&= \pi^2-\pi\left(\sqrt{3}-\dfrac{\pi}{3}\right)\\
+&= \dfrac{4\pi^2}{3}-\pi\sqrt{3}\units{3}.
+\end{align*}
+\pt{(iii)} \hfill\begin{tikzpicture}[baseline=(current bounding box.north)]\node{\figQnine};\end{tikzpicture}\hfill\null
+\begin{align*}
+\int_{0}^{\sqrt{3}}\tan^{-1}y\dy &= \int_{0}^{\sqrt{3}}x\dy\\
+&= \text{area of rectangle}-\text{area of }R\\
+&= \sqrt{3}\cdot\dfrac{\pi}{3}-\ln 2\\
+&= \dfrac{\pi\sqrt{3}}{3}-\ln 2.
+\end{align*}
+Or, by integration by parts,
+\begin{align*}
+\int_{0}^{\sqrt{3}}\tan^{-1}y\dy &= \left[y\tan^{-1}y\right]_{0}^{\sqrt{3}}-\int_{0}^{\sqrt{3}}\dfrac{y}{1+y^2}\dy\\
+&= \sqrt{3}\cdot\dfrac{\pi}{3}-\dfrac{1}{2}\left[\ln\left(1+y^2\right)\right]_{0}^{\sqrt{3}}\\
+&= \dfrac{\pi\sqrt{3}}{3}-\dfrac{1}{2}\ln 4\\
+&= \dfrac{\pi\sqrt{3}}{3}-\ln 2.
+\end{align*}
+\end{qparts}
+}
+
+% =====================================================================
+\defS{10}{%
+\solsrc{pub}{CJC 2025 Prelim P1 Q4 solutions (grail.moe 24975); same method and answer.}
+\begin{qparts}
+\pt{(a)} \hfill\null
+\solfig[xmin=-3.6, xmax=13.2, ymin=-5.2, ymax=2.9, width=11cm, height=5.2cm, xtick=\empty, ytick=\empty]{%
+  \addplot[curve, domain=-pi:0, samples=60] {(x+2*pi)*sin(x)};
+  \addplot[curve, domain=0:pi] {2-2*x/pi};
+  \addplot[curve, domain=pi:2*pi, samples=60] {x*sin(x)};
+  \addplot[curve, domain=2*pi:3*pi] {2-2*(x-2*pi)/pi};
+  \addplot[curve, domain=3*pi:4*pi, samples=60] {(x-2*pi)*sin(x)};
+  \draw[thin, dashed] (axis cs:{2*pi},0) -- (axis cs:{2*pi},2);
+  \fill (axis cs:0,2) circle (1.3pt); \fill (axis cs:{2*pi},2) circle (1.3pt); \fill (axis cs:-pi,0) circle (1.3pt);
+  \draw[fill=white] (axis cs:{2*pi},0) circle (1.3pt); \draw[fill=white] (axis cs:{4*pi},0) circle (1.3pt);
+  \node[left] at (axis cs:0,2) {$(0,2)$}; \node[above] at (axis cs:{2*pi},2) {$(2\pi,2)$};
+  \node[above] at (axis cs:-pi,0) {$(-\pi,0)$}; \node[below] at (axis cs:pi,0) {$(\pi,0)$};
+  \node[above left] at (axis cs:{2*pi},0) {\tiny$(2\pi,0)$}; \node[below] at (axis cs:{3*pi},0) {$(3\pi,0)$}; \node[above] at (axis cs:{4*pi},0) {$(4\pi,0)$};
+  \node[below left] at (axis cs:0,0) {$O$}; \node[anchor=west] at (axis cs:9.5,2.4) {$y=\mathrm{f}(x)$};}
+\pt{(b)} \hfill\null
+\solfig[xmin=-0.3, xmax=5.3, ymin=-5.2, ymax=2.6, width=7cm, height=5.4cm, xtick=\empty, ytick=\empty]{%
+  \addplot[region, domain=0:pi] {2-2*x/pi} \closedcycle;
+  \addplot[region, domain=pi:3*pi/2, samples=40] {x*sin(x)} \closedcycle;
+  \addplot[curve, domain=0:pi] {2-2*x/pi}; \addplot[curve, domain=pi:5, samples=40] {x*sin(x)};
+  \draw[thin] (axis cs:{3*pi/2},0) -- (axis cs:{3*pi/2},{-3*pi/2});
+  \node[left] at (axis cs:0,2) {$2$}; \node[below left] at (axis cs:0,0) {$O$}; \node[above] at (axis cs:pi,0) {$\pi$};
+  \node[above] at (axis cs:{3*pi/2},0) {$\frac{3\pi}{2}$};}
+The region on $\left[\pi,\frac{3\pi}{2}\right]$ is below the $x$-axis.
+\begin{align*}
+\int_{\pi}^{\frac{3\pi}{2}}x\sin x\dx &= \left[-x\cos x\right]_{\pi}^{\frac{3\pi}{2}}-\int_{\pi}^{\frac{3\pi}{2}}\left(-\cos x\right)\mathrm{d}x\\
+&= \left[\left(-\dfrac{3\pi}{2}\cos\dfrac{3\pi}{2}\right)-\left(-\pi\cos\pi\right)\right]+\int_{\pi}^{\frac{3\pi}{2}}\cos x\dx\\
+&= -\pi+\left[\sin x\right]_{\pi}^{\frac{3\pi}{2}}\\
+&= -\pi+\sin\dfrac{3\pi}{2}-\sin\pi\\
+&= -\pi-1
+\end{align*}
+\begin{align*}
+\text{Area} &= \dfrac{1}{2}(\pi)(2)-\int_{\pi}^{\frac{3\pi}{2}}x\sin x\dx\\
+&= \pi-(-\pi-1)\\
+&= (2\pi+1)\units{2}
+\end{align*}
+\end{qparts}}
+
+% =====================================================================
+\defS{11}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{qparts}
+\pt{(i)} \hfill\begin{tikzpicture}[baseline=(current bounding box.north)]\node{\figQelevenA};\end{tikzpicture}\hfill\null
+\pt{(ii)} \topdisplay{y=x\mathrm{e}^{-x^2}\implies\dfrac{\mathrm{d}y}{\mathrm{d}x}=\mathrm{e}^{-x^2}+x\mathrm{e}^{-x^2}(-2x)=\mathrm{e}^{-x^2}\left(1-2x^2\right).}
+When $\dfrac{\mathrm{d}y}{\mathrm{d}x}=0$, $\mathrm{e}^{-x^2}\left(1-2x^2\right)=0$. Since $\mathrm{e}^{-x^2}>0$ for all real $x$,
+\[1-2x^2=0\implies x=\pm\dfrac{1}{\sqrt{2}}.\]
+Then $y=\pm\dfrac{1}{\sqrt{2}}\mathrm{e}^{-\frac{1}{2}}=\pm\dfrac{1}{\sqrt{2e}}$.\par
+The turning points are $\left(\dfrac{1}{\sqrt{2}},\dfrac{1}{\sqrt{2e}}\right)$ and $\left(-\dfrac{1}{\sqrt{2}},-\dfrac{1}{\sqrt{2e}}\right)$.
+\pt{(iii)} Let $u=x^2$. Then $\dfrac{\mathrm{d}u}{\mathrm{d}x}=2x$. When $x=n$, $u=n^2$; when $x=0$, $u=0$.
+\begin{align*}
+\int_{0}^{n}\mathrm{f}(x)\dx &= \int_{0}^{n}x\mathrm{e}^{-x^2}\dx\\
+&= \dfrac{1}{2}\int_{0}^{n^2}\mathrm{e}^{-u}\,\mathrm{d}u\\
+&= \dfrac{1}{2}\left[-\mathrm{e}^{-u}\right]_{0}^{n^2}\\
+&= \dfrac{1}{2}\left(1-\mathrm{e}^{-n^2}\right).
+\end{align*}
+As $n\to\infty$, $\mathrm{e}^{-n^2}\to 0$, so the area between the curve and the positive $x$-axis is $\dfrac{1}{2}$ units$^2$.
+\begin{addedsketch}
+\solfig[xmin=-0.2, xmax=3.2, ymin=-0.05, ymax=0.55]{\addplot[region, domain=0:3.1, samples=80] {x*exp(-x^2)} \closedcycle;
+  \addplot[curve, domain=-0.1:3.1] {x*exp(-x^2)};
+  \node[below left] at (axis cs:0,0) {$O$}; \node[anchor=west] at (axis cs:0.8,0.47) {$y=x\mathrm{e}^{-x^2}$};}
+\end{addedsketch}
+\pt{(iv)} \hfill\begin{tikzpicture}[baseline=(current bounding box.north)]\node{\figQelevenB};\end{tikzpicture}\hfill\null
+\begin{align*}
+\int_{-2}^{2}|\mathrm{f}(x)|\dx &= 2\int_{0}^{2}\mathrm{f}(x)\dx\\
+&= 2\cdot\dfrac{1}{2}\left(1-\mathrm{e}^{-4}\right)\\
+&= 1-\mathrm{e}^{-4}.
+\end{align*}
+\pt{(v)} \hfill\begin{tikzpicture}[baseline=(current bounding box.north)]\node{\figQelevenC};\end{tikzpicture}\hfill\null
+\[\text{Volume}=\pi\int_{0}^{1}y^2\dx=\pi\int_{0}^{1}x^2\mathrm{e}^{-2x^2}\dx=0.363\units{3}\quad\text{(3 s.f.)}.\]
+\end{qparts}
+}
+
+% =====================================================================
+\defS{12}{%
+\solsrc{his}{his worked solution (HW2\_answers.pdf).}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+3=\sqrt{x}+\dfrac{2}{\sqrt{x}} &\implies x-3\sqrt{x}+2=0\\
+&\implies\left(\sqrt{x}-2\right)\left(\sqrt{x}-1\right)=0\\
+&\implies x=1\ \text{or}\ x=4.
+\end{topalign}
+\begin{center}\figQtwelveA\end{center}
+\begin{align*}
+\text{Area} &= \int_{1}^{4}\left(3-\sqrt{x}-\dfrac{2}{\sqrt{x}}\right)\mathrm{d}x\\
+&= \left[3x-\dfrac{2}{3}x^{3/2}-4\sqrt{x}\right]_{1}^{4}\\
+&= \left(12-\dfrac{16}{3}-8\right)-\left(3-\dfrac{2}{3}-4\right)\\
+&= \dfrac{1}{3}\units{2}.
+\end{align*}
+\pt{(ii)} Replace $y$ by $y+3$:
+\[y=\sqrt{x}+\dfrac{2}{\sqrt{x}}-3.\]
+\pt{(iii)} \hfill\begin{tikzpicture}[baseline=(current bounding box.north)]\node{\figQtwelveB};\end{tikzpicture}\hfill\null
+\begin{align*}
+\text{Volume} &= \pi\int_{1}^{4}\left(\sqrt{x}+\dfrac{2}{\sqrt{x}}-3\right)^2\mathrm{d}x\\
+&= \pi\int_{1}^{4}\left(x+\dfrac{4}{x}+9+4-6\sqrt{x}-\dfrac{12}{\sqrt{x}}\right)\mathrm{d}x\\
+&= \pi\int_{1}^{4}\left(x-6\sqrt{x}+13-\dfrac{12}{\sqrt{x}}+\dfrac{4}{x}\right)\mathrm{d}x.\quad\text{(shown)}
+\end{align*}
+\pt{(iv)} \begin{topalign}
+\text{Volume} &= \pi\left[\dfrac{x^2}{2}-4x^{3/2}+13x-24\sqrt{x}+4\ln x\right]_{1}^{4}\\
+&= \pi\left[(-20+4\ln 4)-\left(-\dfrac{29}{2}\right)\right]\\
+&= \pi\left(-20+\dfrac{29}{2}+8\ln 2\right)\\
+&= \pi\left(8\ln 2-\dfrac{11}{2}\right)\units{3}.
+\end{topalign}
+\end{qparts}
+}
+
+\begin{document}
+\risolfront
+\putQS{1}\putQS{4}\putQS{8}\putQS{7}\putQS{11}\putQS{9}\putQS{10}\putQS{12}
+\diend
+\end{document}

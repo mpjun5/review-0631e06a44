@@ -1,0 +1,31 @@
+% Sec 4 E Math (4052) Prelim 2026 P1 & P2 worked solutions, in the DE HW1 solutions format
+% (de_style + prelim_style + ri_solstyle from /workspace/h2-math-notes/de-docs/common).
+\documentclass[a4paper,11pt,oneside]{book}
+\input{de_style}
+\ditle{Prelim Worked Solutions}
+\def\prelimkeepcolour{1}
+\input{prelim_style}
+\def\risoltitle{Sec 4 E Math Prelim Paper 1 \& Paper 2: Solutions with comments}
+\input{ri_solstyle}
+\makeatletter
+\renewcommand{\risolfront}{\thispagestyle{risolfirst}\global\ri@freshtrue%
+  {\noindent\bfseries\linespread{1}\selectfont \risolschool\\ O-Level Mathematics (4052)\\ 2026\par}%
+  \vspace{4ex}{\noindent\bfseries\underline{2026 \risoltitle}\par}\vspace{3ex}}
+\makeatother
+\newcommand{\PQS}[2]{\setcounter{diq}{\numexpr#1-1\relax}\putQS{#2}}
+\input{body}
+\begin{document}
+\risolfront
+\PQS{2}{a2}\PQS{3}{a3}\PQS{7}{a7}\PQS{8}{a8}\PQS{9}{a9}\PQS{12}{a12}\PQS{13}{a13}\PQS{14}{a14}
+\clearpage
+\noindent\textbf{Paper 1 Question 14: construction on the paper's diagram} (true size and same position as on the question paper; print at 100\%, A4)
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt] at ([xshift=12.7mm,yshift=-36.407mm]current page.north west){\includegraphics[width=182.033mm]{d14sol.png}};
+\end{tikzpicture}
+\par\vspace*{142mm}
+{\small (a) $T$: 6.5\,cm from $A$ on a bearing of $065^\circ$.\quad (b) Footpath: bisector of $\angle PAQ$ (arc centre $A$ cutting $AP$ and $AQ$, then equal arcs crossing on the bisector), from $A$ to the park boundary.\quad (c) Perpendicular bisector of $AP$ (equal arcs from $A$ and $P$); $X$ = its intersection with the footpath.\par
+Measured on this drawing: $\angle PAQ=69^\circ$ ($\pm1^\circ$), footpath bearing $055.7^\circ$ ($\pm1^\circ$), $AX=PX=6.0$\,cm ($\pm0.1$\,cm) $=240$\,m ($\pm4$\,m).\par}
+\PQS{17}{a17}\PQS{18}{a18}\PQS{21}{a21}\PQS{22}{a22}\PQS{25}{a25}
+\PQS{3}{b3}\PQS{4}{b4}\PQS{5}{b5}\PQS{7}{b7}\PQS{8}{b8}\PQS{9}{b9}
+\diend[END OF SOLUTIONS]
+\end{document}

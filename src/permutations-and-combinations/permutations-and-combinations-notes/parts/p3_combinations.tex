@@ -1,0 +1,164 @@
+% =====================================================================
+\clearpage
+\section{Combinations}
+% =====================================================================
+A \textbf{combination} is a \textbf{selection}: the order does \emph{not} matter. Choosing Ali and Bala for a team is the same as choosing Bala and Ali.
+
+% ---------------------------------------------------------------------
+\subsection{Selections: \texorpdfstring{$\nCr{n}{r}$}{nCr}}
+% ---------------------------------------------------------------------
+\begin{question}
+Two \emph{identical} prizes are given to two of the 4 students A, B, C, D. Is ``A then B'' different from ``B then A''? Now the prizes are a \emph{1st} prize and a \emph{2nd} prize. What changes?
+\end{question}
+
+List \textbf{every} way to choose 2 of the 4 students A, B, C, D. Next to each selection, list the ways to \textbf{arrange} the 2 chosen students (1st prize, 2nd prize):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Selection} (order does not matter) & \textbf{Arrangements} (order matters) & \textbf{How many} \\ \hline
+\oc{sel42}{\{A, B\}} & \oc{arr42}{AB} \quad \oc{arr42}{BA} & $2!$ \\ \hline
+\oc{sel42}{\{A, C\}} & \oc{arr42}{AC} \quad \oc{arr42}{CA} & $2!$ \\ \hline
+\oc{sel42}{\{A, D\}} & \oc{arr42}{AD} \quad \oc{arr42}{DA} & $2!$ \\ \hline
+\oc{sel42}{\{B, C\}} & \oc{arr42}{BC} \quad \oc{arr42}{CB} & $2!$ \\ \hline
+\oc{sel42}{\{B, D\}} & \oc{arr42}{BD} \quad \oc{arr42}{DB} & $2!$ \\ \hline
+\oc{sel42}{\{C, D\}} & \oc{arr42}{CD} \quad \oc{arr42}{DC} & $2!$ \\ \hline
+$\nCr{4}{2} = \ans{sel42}{6}$ selections & $\nPr{4}{2} = \ans{arr42}{12}$ arrangements & $12 = 6 \times 2!$ \\ \hline
+\end{tabular}
+\end{center}
+
+Every selection of 2 can be arranged in $2!$ ways, so \ $\nPr{4}{2} = \nCr{4}{2} \times 2!$, \ that is, \ $\nCr{4}{2} = \dfrac{\nPr{4}{2}}{2!} = \dfrac{12}{2} = 6$.\\[1mm]
+A smaller case: the selections of 2 from A, B, C are \oc{sel32}{\{A, B\}}, \oc{sel32}{\{A, C\}}, \oc{sel32}{\{B, C\}}, so $\nCr{3}{2} = \ans{sel32}{3}$.
+
+\begin{definition}{Combinations \texorpdfstring{$\nCr{n}{r}$}{nCr}}
+The number of ways to \textbf{select} $r$ objects from $n$ \textbf{different} objects (order does not matter) is
+\[
+\nCr{n}{r} = \dfrac{n!}{r!\,(n - r)!}, \qquad 0 \leq r \leq n .
+\]
+In MF27 this is also written $\dbinom{n}{r}$ (in the binomial expansion).
+\end{definition}
+The definition comes from \textbf{select, then arrange}: choosing $r$ objects and then arranging them is the same as arranging $r$ of the $n$ objects directly. So
+\[
+\nPr{n}{r} = \nCr{n}{r} \times r! \qquad\Longrightarrow\qquad \nCr{n}{r} = \dfrac{\nPr{n}{r}}{r!} = \dfrac{n!}{r!\,(n - r)!} .
+\]
+Two useful facts: \ $\nCr{n}{0} = \nCr{n}{n} = 1$, \ and \ $\nCr{n}{r} = \nCr{n}{n - r}$ (choosing the $r$ objects to \emph{take} is the same as choosing the $n - r$ objects to \emph{leave behind}, so $\nCr{5}{2} = \nCr{5}{3} = 10$ and $\nCr{7}{3} = \nCr{7}{4} = 35$).
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+\begin{enumerate}[(a)]
+    \item In how many ways can a team of 3 be chosen from 7 students?
+    \item A team of 2 boys and 2 girls is chosen from 5 boys and 4 girls. How many teams are possible?
+\end{enumerate}
+\end{example}
+\solution{
+(a) $\nCr{7}{3} = \dfrac{7!}{3!\,4!} = \ans{team37}{35}$. \qquad
+(b) Choose the boys \textbf{and} the girls (multiply): \ $\nCr{5}{2} \times \nCr{4}{2} = 10 \times 6 = \ans{team2b2g}{60}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+From 4 boys and 3 girls, 2 boys and 1 girl are chosen, and the 3 chosen students then stand in a row for a photo. In how many ways can this be done?
+\end{example}
+\solution{
+\textbf{Select, then arrange}: \ \slots[0.85]{\nCr{4}{2}/choose boys, \nCr{3}{1}/choose girl, 3!/arrange} \ $= 6 \times 3 \times 6 = \ans{photo}{108}$.
+}
+
+\textbf{Every selection, of every size.} Here are all the selections from A, B, C, D, sorted by size. A selection is the same as deciding, for each letter, \emph{in} or \emph{out}:
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{0 letters} & \textbf{1 letter} & \textbf{2 letters} & \textbf{3 letters} & \textbf{4 letters} \\ \hline
+\oc{subsets4}{\{ \}} & \oc{subsets4}{\{A\}} & \oc{subsets4}{\{A, B\}} \quad \oc{subsets4}{\{A, C\}} & \oc{subsets4}{\{A, B, C\}} & \oc{subsets4}{\{A, B, C, D\}} \\
+ & \oc{subsets4}{\{B\}} & \oc{subsets4}{\{A, D\}} \quad \oc{subsets4}{\{B, C\}} & \oc{subsets4}{\{A, B, D\}} & \\
+ & \oc{subsets4}{\{C\}} & \oc{subsets4}{\{B, D\}} \quad \oc{subsets4}{\{C, D\}} & \oc{subsets4}{\{A, C, D\}} & \\
+ & \oc{subsets4}{\{D\}} & & \oc{subsets4}{\{B, C, D\}} & \\ \hline
+$\nCr{4}{0} = 1$ & $\nCr{4}{1} = 4$ & $\nCr{4}{2} = 6$ & $\nCr{4}{3} = 4$ & $\nCr{4}{4} = 1$ \\ \hline
+\end{tabular}\\[2mm]
+$1 + 4 + 6 + 4 + 1 = 2^4 = \ans{subsets4}{16}$ \ \ (each of the 4 letters: in or out, $2 \times 2 \times 2 \times 2$).
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A pizza shop offers 8 different toppings.
+\begin{enumerate}[(a)]
+    \item How many different pizzas have exactly 3 toppings?
+    \item How many different pizzas have at least one topping (any number of toppings)?
+\end{enumerate}
+\end{example}
+\solution{
+(a) $\nCr{8}{3} = \ans{pizza3}{56}$.\\[1mm]
+(b) Each topping is either \textbf{on} or \textbf{off}: $2^8$ ways. Remove the plain pizza (all off): \ $2^8 - 1 = \ans{pizzaany}{255}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{``At Least'' and ``At Most''}\label{sec:atleast}
+% ---------------------------------------------------------------------
+Two of the five students \textsf{B$_1$, B$_2$} (boys) and \textsf{G$_1$, G$_2$, G$_3$} (girls) are chosen. In how many ways can we choose \textbf{at least one boy}? Here is \textbf{every} selection; the ones with no boy are crossed out.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\ocy{atleast}{B$_1$B$_2$} & \ocy{atleast}{B$_1$G$_1$} & \ocy{atleast}{B$_1$G$_2$} & \ocy{atleast}{B$_1$G$_3$} & \ocy{atleast}{B$_2$G$_1$} \\ \hline
+\ocy{atleast}{B$_2$G$_2$} & \ocy{atleast}{B$_2$G$_3$} & \ocx{atleast}{G$_1$G$_2$} & \ocx{atleast}{G$_1$G$_3$} & \ocx{atleast}{G$_2$G$_3$} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{minipage}[t]{0.47\textwidth}
+\textbf{Method 1: cases}\\[1mm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|}
+\hline
+exactly 1 boy & $\nCr{2}{1} \times \nCr{3}{1} = 6$ \\ \hline
+exactly 2 boys & $\nCr{2}{2} = 1$ \\ \hline
+\textbf{Total} & $6 + 1 = 7$ \\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\textbf{Method 2: complement} (``everything minus none'')\\[1mm]
+$\nCr{5}{2} - \nCr{3}{2} = 10 - 3 = \ans{atleast}{7}$\\[1mm]
+{\small (all selections) $-$ (selections with \textbf{no} boy)}
+\end{minipage}
+\end{center}
+
+\begin{theorem}{The Complement Method}
+Number of ways with \textbf{at least one} $=$ (total number of ways) $-$ (number of ways with \textbf{none}).
+\end{theorem}
+Use cases when there are only one or two cases; use the complement when ``at least one'' would need many cases.
+
+\begin{mistake}
+\textbf{Common mistake:} double counting in ``at least one''. \ ``Choose 1 boy first (2 ways), then anyone from the other 4 (4 ways)'':
+\[
+2 \times 4 = 8 \quad \wrong
+\]
+The 8 teams it counts are: \ \oc{atleastwrong}{B$_1$B$_2$}, \oc{atleastwrong}{B$_1$G$_1$}, \oc{atleastwrong}{B$_1$G$_2$}, \oc{atleastwrong}{B$_1$G$_3$}, \ \oc{atleastwrong}{B$_2$B$_1$}, \oc{atleastwrong}{B$_2$G$_1$}, \oc{atleastwrong}{B$_2$G$_2$}, \oc{atleastwrong}{B$_2$G$_3$}.\\[1mm]
+The team \{B$_1$, B$_2$\} appears \textbf{twice} (once with B$_1$ as ``the'' boy, once with B$_2$). Correct:
+\[
+\nCr{5}{2} - \nCr{3}{2} = 10 - 3 = 7 \quad \cmark
+\]
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A committee of 4 is chosen from 5 men and 4 women. Find the number of committees with
+\begin{enumerate}[(a)]
+    \item at least one woman,
+    \item at most one woman.
+\end{enumerate}
+\end{example}
+\solution{
+(a) Complement: \ $\nCr{9}{4} - \nCr{5}{4} = 126 - 5 = \ans{commA}{121}$ \quad (all committees minus the all-men committees).\\[2mm]
+(b) At most one woman means 0 women \textbf{or} 1 woman: \ $\nCr{5}{4} + \nCr{5}{3} \times \nCr{4}{1} = 5 + 40 = \ans{commB}{45}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A team of 3 is chosen from 6 Science students and 4 Arts students. How many teams contain at least one student from each group?
+\end{example}
+\solution{
+Remove the teams that are all Science or all Arts: \ $\nCr{10}{3} - \nCr{6}{3} - \nCr{4}{3} = 120 - 20 - 4 = \ans{sciarts}{96}$.
+}

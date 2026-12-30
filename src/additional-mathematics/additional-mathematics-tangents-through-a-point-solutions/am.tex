@@ -1,0 +1,111 @@
+\documentclass[a4paper,11pt,oneside]{book}
+\input{de_style}
+\ditle{Tangents Through a Point}
+\def\prelimkeepcolour{1}
+\input{prelim_style}
+\def\risoltitle{A Math Tangents Through a Point: Solutions with comments}
+\input{ri_solstyle}
+\makeatletter
+\renewcommand{\risolfront}{\thispagestyle{risolfirst}\global\ri@freshtrue%
+  {\noindent\bfseries\linespread{1}\selectfont \risolschool\\ O-Level Additional Mathematics (4049)\\ 2026\par}%
+  \vspace{4ex}{\noindent\bfseries\underline{2026 \risoltitle}\par}\vspace{3ex}}
+\newcommand{\cmt}[1]{\par\nointerlineskip\noindent\makebox[0pt][l]{\raisebox{3.2ex}[0pt][0pt]{}\hspace*{\dimexpr\linewidth+2\ri@pad\relax}\raisebox{6.5ex}[0pt][0pt]{\parbox[b]{\dimexpr\ri@C-2\ri@pad\relax}{\raggedright\small #1}}}\par}
+\makeatother
+\providecommand{\cond}[1]{\par\noindent$#1:$\par\nobreak}
+\defQ{1}{A Math/Tangents}{Given that $y=x^{3}+2x^{2}-1$, find the equations of all the tangents to the curve that pass through the point $(-1.6,\,0.6)$. \mk{10}}
+\defS{1}{\begin{topalign}
+\dfrac{\mathrm{d}y}{\mathrm{d}x} &= 3x^{2}+4x
+\end{topalign}
+\cond{\text{Point of contact }(a,\ a^{3}+2a^{2}-1)}
+\begin{topalign}
+m &= 3a^{2}+4a\\
+y &= \left(3a^{2}+4a\right)x+c\\
+a^{3}+2a^{2}-1 &= \left(3a^{2}+4a\right)a+c\\
+a^{3}+2a^{2}-1 &= 3a^{3}+4a^{2}+c\\
+c &= -2a^{3}-2a^{2}-1\\
+\therefore\ y &= \left(3a^{2}+4a\right)x-2a^{3}-2a^{2}-1
+\end{topalign}
+\cond{\text{Through }(-1.6,\,0.6)}
+\begin{topalign}
+0.6 &= \left(3a^{2}+4a\right)(-1.6)-2a^{3}-2a^{2}-1\\
+0.6 &= -4.8a^{2}-6.4a-2a^{3}-2a^{2}-1\\
+0.6 &= -2a^{3}-6.8a^{2}-6.4a-1\\
+2a^{3}+6.8a^{2}+6.4a+1.6 &= 0\\
+5a^{3}+17a^{2}+16a+4 &= 0\quad\left(\times\tfrac{5}{2}\right)
+\end{topalign}
+\cond{f(a)=5a^{3}+17a^{2}+16a+4}
+\begin{topalign}
+f(-2) &= 5(-8)+17(4)+16(-2)+4\\
+&= -40+68-32+4\\
+&= 0
+\end{topalign}
+$\therefore\ (a+2)$ is a factor
+\begin{topalign}
+5a^{3}+17a^{2}+16a+4 &= (a+2)\left(5a^{2}+ka+2\right)\\
+\text{coeff. of }a^{2}:\quad 17 &= k+10\\
+k &= 7\\
+5a^{3}+17a^{2}+16a+4 &= (a+2)\left(5a^{2}+7a+2\right)\\
+&= (a+2)(a+1)(5a+2)\\
+(a+2)(a+1)(5a+2) &= 0\\
+\therefore\ a=-2,\ a=-1,\ a&=-\tfrac{2}{5}
+\end{topalign}
+\cond{a=-2}
+\begin{topalign}
+y &= (-2)^{3}+2(-2)^{2}-1\\
+&= -1\\
+m &= 3(-2)^{2}+4(-2)\\
+&= 4\\
+y-(-1) &= 4(x+2)\\
+\therefore\ y &= 4x+7
+\end{topalign}
+\cond{a=-1}
+\begin{topalign}
+y &= (-1)^{3}+2(-1)^{2}-1\\
+&= 0\\
+m &= 3(-1)^{2}+4(-1)\\
+&= -1\\
+y-0 &= -1(x+1)\\
+\therefore\ y &= -x-1
+\end{topalign}
+\cond{a=-\tfrac{2}{5}}
+\begin{topalign}
+y &= \left(-\tfrac{2}{5}\right)^{3}+2\left(-\tfrac{2}{5}\right)^{2}-1\\
+&= -\tfrac{8}{125}+\tfrac{40}{125}-\tfrac{125}{125}\\
+&= -\tfrac{93}{125}\\
+m &= 3\left(\tfrac{4}{25}\right)+4\left(-\tfrac{2}{5}\right)\\
+&= \tfrac{12}{25}-\tfrac{40}{25}\\
+&= -\tfrac{28}{25}\\
+y+\tfrac{93}{125} &= -\tfrac{28}{25}\left(x+\tfrac{2}{5}\right)\\
+y &= -\tfrac{28}{25}x-\tfrac{56}{125}-\tfrac{93}{125}\\
+\therefore\ y &= -\tfrac{28}{25}x-\tfrac{149}{125}
+\end{topalign}
+\begin{tikzpicture}[scale=1.1]
+\clip (-2.6,-1.6) rectangle (1.4,1.6);
+\draw[step=0.2,black!12,very thin] (-2.6,-1.6) grid (1.4,1.6);
+\draw[step=1,black!30] (-2.6,-1.6) grid (1.4,1.6);
+\draw[->] (-2.6,0)--(1.4,0) node[below left]{$x$}; \draw[->] (0,-1.6)--(0,1.6) node[below right]{$y$};
+\draw[blue,thick,domain=-2.6:1,samples=150] plot (\x,{\x*\x*\x+2*\x*\x-1});
+\draw[red,domain=-2.4:-1.25] plot (\x,{4*\x+7});
+\draw[orange!90!black,domain=-2.6:1.4] plot (\x,{-\x-1});
+\draw[green!50!black,domain=-2.6:1.4] plot (\x,{-1.12*\x-1.192});
+\fill (-1.6,0.6) circle (1.5pt) node[above right]{\scriptsize $(-1.6,\,0.6)$};
+\foreach \p in {(-2,-1),(-1,0),(-0.4,-0.744)} \fill[blue] \p circle (1.3pt);
+\end{tikzpicture}
+\cond{\textbf{Alternative method}}
+\cond{\text{Point of contact }(a,\ a^{3}+2a^{2}-1)}
+\begin{topalign}
+\text{Gradient} &= \dfrac{\left(a^{3}+2a^{2}-1\right)-0.6}{a-(-1.6)}\\
+&= \dfrac{a^{3}+2a^{2}-1.6}{a+1.6}\\
+\dfrac{a^{3}+2a^{2}-1.6}{a+1.6} &= 3a^{2}+4a\\
+a^{3}+2a^{2}-1.6 &= \left(3a^{2}+4a\right)(a+1.6)\\
+a^{3}+2a^{2}-1.6 &= 3a^{3}+4.8a^{2}+4a^{2}+6.4a\\
+a^{3}+2a^{2}-1.6 &= 3a^{3}+8.8a^{2}+6.4a\\
+2a^{3}+6.8a^{2}+6.4a+1.6 &= 0\\
+5a^{3}+17a^{2}+16a+4 &= 0\quad\left(\times\tfrac{5}{2}\right)
+\end{topalign}
+\par\medskip\noindent$\therefore\ y=4x+7,\quad y=-x-1,\quad y=-\tfrac{28}{25}x-\tfrac{149}{125}$
+}
+\begin{document}
+\risolfront
+\putQS{1}\diend[END OF SOLUTIONS]
+\end{document}

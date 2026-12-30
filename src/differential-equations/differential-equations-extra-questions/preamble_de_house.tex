@@ -1,0 +1,33 @@
+% =====================================================================
+% preamble_de_house.tex: DE Extra (+solutions) in the HOUSE FORMAT (house_format/SPEC.md), 2026-11-09.
+% Replaces preamble_de_docs.tex (kept unchanged for reference). The content files
+% (*_content.tex) are unchanged: house_qn.tex maps qn/parts/soln/spart/sbs/\ans onto the
+% house registry layout (HW: di_style; solutions: RI "Solution | Comments" table;
+% Test: prelim cover + prelim layout).
+% A wrapper sets, BEFORE \input{../preamble_pnc_house}:
+%   \def\housemode{hw|sol|test|testsol}  \def\docshort{Homework 1}  \def\docsubtitle{..}
+% Build: TEXINPUTS=.:..:/workspace/house_format: xelatex (2+ runs) -- see build.sh
+% =====================================================================
+\input{house}
+\housechapter{Differential Equations}
+\providecommand\chapnum{11}
+\providecommand\docsubtitle{}
+\providecommand\docyear{2026}
+\ditle{\docshort}
+\input{house_qn}
+\usepackage{comment,enumitem,cancel}
+\setlist{nosep}
+\colorlet{mpblue}{blue!50!black}
+\colorlet{mpteal}{teal!55!black}
+\providecommand{\abs}[1]{\left|#1\right|}
+\providecommand{\cmark}{\textcolor{green!50!black}{\ensuremath{\checkmark}}}
+\makeatletter
+% title block: subtitle and the paper's own instructions as the grey line under the title
+\renewcommand{\qheader}[1]{\ifx\docsubtitle\@empty\def\pnc@note{#1}\else\def\pnc@note{\docsubtitle\\#1}\fi\dititleblock[\pnc@note]\disection{Questions}}
+\renewcommand{\solheader}{\risolfront\ifx\docsubtitle\@empty\else{\small\textcolor{black!60}{\docsubtitle}}\par\medskip\fi}
+\makeatother
+\def\risoltitle{H2 Math Differential Equations \docshort: Solutions with comments}
+% DE Extra additions (from preamble_de_docs.tex); the house dsketch style (house_solmacros) is kept
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\providecommand{\mfPlus}{\[\begin{aligned}&\int\dfrac{1}{x^{2}+a^{2}}\dx\\&\quad=\dfrac{1}{a}\tan^{-1}\left(\dfrac{x}{a}\right)+c\end{aligned}\]}
+\tikzset{dot/.style={circle, fill=black, inner sep=1pt}}

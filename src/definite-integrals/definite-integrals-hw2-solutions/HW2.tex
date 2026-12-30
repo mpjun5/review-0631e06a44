@@ -1,0 +1,235 @@
+% Definite Integrals: Homework 2 (question sheet), Maximus Pung Jun.
+%   HW2.tex       -> FINAL homework (HW2.pdf): Q1, Q4, Q8, Q7, Q11, Q9, Q10, Q12 of the original sheet, numbered 1, 2, 3, ...;
+%                    tags show the source only; no challenge section.
+%   HW2_full.tex  -> archive: all original questions in the original order.
+%   HW2_review.tex -> final homework with amendments shaded yellow + hover notes.
+%   HW2_solutions.tex -> worked solutions (same numbering).
+\documentclass[a4paper,11pt,oneside]{book}
+\input{di_style}
+\ditle{Homework 2}
+\newcommand{\qtextmissing}[1]{\noindent\textcolor{red!60!black}{\itshape [QUESTION TEXT NOT FOUND -- #1 Paste the original wording here; HW2\_answers.pdf has only the worked solution.]}}
+
+% Parametric-integral rule (teacher): a parametric area/volume question must GIVE the
+% formula it relies on. The given line is shaded in the REVIEW build.
+\newcommand{\paramgiven}[1]{\par\smallskip\noindent\chg{Teacher rule: parametric questions must state the integration formula. Given line added.}{#1}\par\smallskip}
+% marks not printed in the source we found (teacher's notes give the text without marks): estimated
+\newcommand{\mkest}[1]{\mk{\chg{Marks estimated: the source text found (teacher notes, Practice Problems) has no marks.}{#1}}}
+
+% ===================== QUESTIONS (transcribed from the original papers) ==============
+% Sources: Q1, Q2, Q3, Q5, Q7, Q11 -- CJC A-level topical 2007-2016 (grail.moe 20871, scanned
+% 9740 papers); Q4 -- 2021 JC1 Promo compilation (grail.moe 13830, ASRJC Q7(c));
+% Q9, Q12 -- teacher's Drive "Applications of Integration" notes, Practice Problems 16 and 12
+% (modified versions, no marks printed). Q6 -- NOT FOUND (left marked; not in the final HW2).
+% Q8, Q10 (not found) REPLACED by the teacher's choice of 2025 prelim questions:
+% Q8 -> ACJC 2025 Prelim P1 Q4 (grail.moe 18910), Q10 -> CJC 2025 Prelim P1 Q4 (grail.moe 24974).
+\defQ{1}{9740/2008/01}{%
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=7cm, height=7.4cm, xmin=0, xmax=2.5, ymin=0, ymax=5, clip=false]
+  \addplot[region, domain=1:2, samples=40] {x^2} \closedcycle;
+  \fill[blue!22] (axis cs:0,2.73) -- plot[domain={sqrt(2.73)}:2, samples=40] ({\x},{\x^2}) -- (axis cs:0,4) -- cycle;
+  \addplot[curve, domain=0:2.2] {x^2};
+  \draw[thin] (axis cs:1,0) -- (axis cs:1,1);
+  \draw[thin] (axis cs:2,0) -- (axis cs:2,4);
+  \draw[thin, dashed] (axis cs:0,2.73) -- (axis cs:{sqrt(2.73)},2.73);
+  \draw[thin, dashed] (axis cs:0,4) -- (axis cs:2,4);
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[below] at (axis cs:1,0) {$1$};
+  \node[below] at (axis cs:2,0) {$2$};
+  \node[left] at (axis cs:0,2.73) {$a$};
+  \node[left] at (axis cs:0,4) {$4$};
+  \node[font=\small, anchor=west] at (axis cs:2.12,4.6) {$y=x^2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The diagram shows the curve with equation $y=x^2$. The area of the region bounded by the curve, the lines $x=1$, $x=2$ and the $x$-axis is equal to the area of the region bounded by the curve, the lines $y=a$, $y=4$ and the $y$-axis, where $a<4$. Find the value of $a$. \mk{4}}
+
+\defQ{2}{9740/2009/01}{%
+It is given that
+\[\mathrm{f}(x)=\begin{cases}7-x^2 & \text{for } 0<x\le 2,\\ 2x-1 & \text{for } 2<x\le 4,\end{cases}\]
+and that $\mathrm{f}(x)=\mathrm{f}(x+4)$ for all real values of $x$.
+\begin{qparts}
+\pt{(i)} Evaluate $\mathrm{f}(27)+\mathrm{f}(45)$. \mk{2}
+\pt{(ii)} Sketch the graph of $y=\mathrm{f}(x)$ for $-7\le x\le 10$. \mk{3}
+\pt{(iii)} Find $\displaystyle\int_{-4}^{3}\mathrm{f}(x)\dx$. \mk{3}
+\end{qparts}}
+
+\defQ{3}{9740/2014/01}{%
+It is given that $\mathrm{f}(x)=x^6-3x^4-7$. The diagram shows the curve with equation $y=\mathrm{f}(x)$ and the line with equation $y=-7$, for $x\ge 0$. The curve crosses the positive $x$-axis at $x=\alpha$, and the curve and the line meet where $x=0$ and $x=\beta$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=8cm, height=7cm, xmin=0, xmax=2.2, ymin=-12.5, ymax=4, clip=false]
+  \addplot[curve, domain=0:1.96, samples=120] {x^6-3*x^4-7};
+  \draw[thin] (axis cs:0,-7) -- (axis cs:2.1,-7);
+  \node[pt] at (axis cs:{sqrt(3)},-7) {};
+  \node[below right] at (axis cs:{sqrt(3)},-7) {$(\beta,-7)$};
+  \node[below right] at (axis cs:1.885,0) {$\alpha$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[left] at (axis cs:0,-7) {$-7$};
+  \node[font=\small, anchor=west] at (axis cs:2.12,-7) {$y=-7$};
+  \node[font=\small, anchor=east] at (axis cs:1.88,2.8) {$y=\mathrm{f}(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{qparts}
+\pt{(i)} Find the value of $\alpha$, giving your answer correct to 3 decimal places, and find the exact value of $\beta$. \mk{2}
+\pt{(ii)} Evaluate $\displaystyle\int_{\beta}^{\alpha}\mathrm{f}(x)\dx$, giving your answer correct to 3 decimal places. \mk{2}
+\pt{(iii)} Find, in terms of $\sqrt{3}$, the area of the finite region bounded by the curve and the line, for $x\ge 0$. \mk{3}
+\pt{(iv)} Show that $\mathrm{f}(x)=\mathrm{f}(-x)$. What can be said about the six roots of the equation $\mathrm{f}(x)=0$? \mk{4}
+\end{qparts}}
+
+\defQ{4}{ASRJC Promo 9758/2021}{%
+For $p>2$, find the value of $\displaystyle\int_{0}^{p}x\left|2-x\right|\dx$ in terms of $p$. \mk{3}}
+
+\defQ{5}{9740/2007/01 (part)}{%
+A curve has parametric equations
+\[x=\cos^2 t,\quad y=\sin^3 t,\quad\text{for } 0\le t\le\tfrac{1}{2}\pi.\]
+\paramgiven{It is given that the area under a curve defined parametrically by $x=\mathrm{f}(t)$, $y=\mathrm{g}(t)$ is $\displaystyle\int y\,\dfrac{\mathrm{d}x}{\mathrm{d}t}\,\mathrm{d}t$.}
+\begin{qparts}
+\pt{(i)} Sketch the curve. \mk{2}
+\pt{\chg{Original part (ii) (tangent and triangle OQR, 6 marks) omitted, as in the teacher's version; original (iii) renumbered (ii).}{(ii)}} Show that the area under the curve for $0\le t\le\frac{1}{2}\pi$ is $\displaystyle 2\int_{0}^{\frac{1}{2}\pi}\cos t\sin^4 t\,\mathrm{d}t$, and use the substitution $\sin t=u$ to find this area. \mk{5}
+\end{qparts}}
+
+\defQ{6}{NJC Promo 9758/2021}{%
+\qtextmissing{NJC 2021 Promo Q8(a) (area under the curve $x=2\theta-\sin 2\theta$, $y=1-\cos 2\theta$ for $0\le x\le\pi$) was not found on grail.moe, studykaki, the teacher's Drive or the local Exam Papers index.}
+\paramgiven{It is given that the area under a curve defined parametrically by $x=\mathrm{f}(\theta)$, $y=\mathrm{g}(\theta)$ is $\displaystyle\int y\,\dfrac{\mathrm{d}x}{\mathrm{d}\theta}\,\mathrm{d}\theta$.}}
+
+\defQ{7}{9740/2011/02}{%
+The region bounded by the curve $y=\dfrac{4x}{x^2+1}$, the $x$-axis and the lines $x=0$ and $x=1$ is rotated through $2\pi$ radians about the $x$-axis. Use the substitution $x=\tan\theta$ to show that the volume of the solid obtained is given by $\displaystyle 16\pi\int_{0}^{\frac{1}{4}\pi}\sin^2\theta\,\mathrm{d}\theta$, and evaluate this integral exactly. \mk{6}}
+
+\defQ{8}{ACJC/2025 Prelim/P1}{%
+\begin{chgblock}{Teacher: replaces the original Q8 (RJC 2004 Prelim 9233 P2 Q4), which could not be found. Verbatim from ACJC 2025 Prelim P1 Q4, grail.moe library 18910.}
+The region $R$ is bounded by the curve with equation $y=x\ln x$, the lines $x=\mathrm{e}$, $x=\mathrm{e}^2$ and the $x$-axis. Find the exact volume of the solid formed when $R$ is rotated about the $x$-axis by $2\pi$ radians. Give your answer in the form $\dfrac{\pi\mathrm{e}^3}{27}\left(a\mathrm{e}^3+b\right)$, where $a$ and $b$ are integers to be found. \mk{6}
+\end{chgblock}}
+
+\defQ{9}{9233/2002/02 (Modified)}{%
+$O$ is the origin and $A$ is the point on the curve $y=\tan x$ where $x=\dfrac{\pi}{3}$.
+\begin{qparts}
+\pt{(i)} Calculate the area of the region $R$ enclosed by the arc $OA$, the $x$-axis, and the line $x=\dfrac{\pi}{3}$, giving your answer in an exact form. \mkest{3}
+\pt{(ii)} The region $S$ is enclosed by the arc $OA$, the $y$-axis, and the line $y=\sqrt{3}$. Find the volume of the solid of revolution formed when $S$ is rotated $360^\circ$ about the $x$-axis, giving your answer in an exact form. \mkest{4}
+\pt{(iii)} Find $\displaystyle\int_{0}^{\sqrt{3}}\tan^{-1}y\dy$, giving your answer in an exact form. \mkest{3}
+\end{qparts}}
+
+\defQ{10}{CJC/2025 Prelim/P1}{%
+\begin{chgblock}{Teacher: replaces the original Q10 (JPJC 2021 Prelim P1 Q5), which could not be found. Verbatim from CJC 2025 Prelim P1 Q4, grail.moe library 24974.}
+It is given that
+\[\mathrm{f}(x)=\begin{cases}2-\dfrac{2}{\pi}x & \text{for } 0\le x<\pi\\[1ex] x\sin x & \text{for } \pi\le x<2\pi\end{cases}\]
+and that $\mathrm{f}(x)=\mathrm{f}(x+2\pi)$ for all real values of $x$.
+\begin{qparts}
+\pt{(a)} Sketch the graph of $y=\mathrm{f}(x)$ for $-\pi\le x<4\pi$. You do not need to label the coordinates of any stationary point(s). \mk{3}
+\pt{(b)} Find the exact area bounded by the curve $y=\mathrm{f}(x)$, the $x$-axis and the lines $x=0$ and $x=\dfrac{3\pi}{2}$. \mk{4}
+\end{qparts}
+\end{chgblock}}
+
+\defQ{11}{9740/2009/01}{%
+The curve $C$ has equation $y=\mathrm{f}(x)$, where $\mathrm{f}(x)=x\mathrm{e}^{-x^2}$.
+\begin{qparts}
+\pt{(i)} Sketch the curve $C$. \mk{2}
+\pt{(ii)} Find the exact coordinates of the turning points on the curve. \mk{4}
+\pt{(iii)} Use the substitution $u=x^2$ to find $\displaystyle\int_{0}^{n}\mathrm{f}(x)\dx$, for $n>0$. Hence find the area of the region between the curve and the positive $x$-axis. \mk{4}
+\pt{(iv)} Find the exact value of $\displaystyle\int_{-2}^{2}\left|\mathrm{f}(x)\right|\mathrm{d}x$. \mk{2}
+\pt{(v)} Find the volume of revolution when the region bounded by the curve, the lines $x=0$, $x=1$ and the $x$-axis is rotated completely about the $x$-axis. Give your answer correct to 3 significant figures. \mk{2}
+\end{qparts}}
+
+\defQ{12}{9205/J1994/01 (Modified)}{%
+The diagram shows the region $R$ in the first quadrant bounded by the curve $C$ with equation
+\[y=\sqrt{x}+\dfrac{2}{\sqrt{x}},\]
+and the line $y=3$. The line and the curve intersect at the points $(1,3)$ and $(4,3)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=8.5cm, height=6cm, xmin=0, xmax=5.6, ymin=0, ymax=4.6, clip=false]
+  \addplot[region, domain=1:4, samples=60] {sqrt(x)+2/sqrt(x)} -- (axis cs:4,3) -- (axis cs:1,3) -- cycle;
+  \addplot[curve, domain=0.22:5.4, samples=120] {sqrt(x)+2/sqrt(x)};
+  \draw[thin] (axis cs:0,3) -- (axis cs:5.4,3);
+  \draw[thin, dashed] (axis cs:1,0) -- (axis cs:1,3);
+  \draw[thin, dashed] (axis cs:4,0) -- (axis cs:4,3);
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[below] at (axis cs:1,0) {$1$};
+  \node[below] at (axis cs:4,0) {$4$};
+  \node[left] at (axis cs:0,3) {$3$};
+  \node at (axis cs:2.5,2.93) {\tiny$R$};
+  \node[font=\small, anchor=west] at (axis cs:5.4,3.6) {$C$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{qparts}
+\pt{(i)} Calculate the exact area of $R$. \mkest{3}
+\pt{(ii)} Write down the equation of the curve obtained when $C$ is translated by 3 units in the negative $y$-direction. \mkest{1}
+\pt{(iii)} Hence, or otherwise, show that the volume of the solid formed when $R$ is rotated completely about the line $y=3$ is given by
+\[\pi\int_{1}^{4}\left(x-6\sqrt{x}+13-\dfrac{12}{\sqrt{x}}+\dfrac{4}{x}\right)\mathrm{d}x\]
+\chg{The notes have "... and evaluate this integral exactly" in this part; split off as (iv) to match the worked solution.}{\mkest{3}}
+\pt{\chg{Split from (iii) to match the worked solution, which evaluates the integral as part (iv).}{(iv)}} Evaluate this integral exactly. \mkest{3}
+\end{qparts}}
+
+% ===== FINAL ANSWERS: the final line(s) of each part of his worked solutions
+% ===== in HW2_answers.pdf (HW2 has no separate answer list).
+\defA{1}{$a=2.73$ (3 s.f.)}
+\defA{2}{\begin{aparts}
+\pt{(i)} $11$
+\pt{(ii)} Sketch: see worked solutions.
+\pt{(iii)} $\dfrac{110}{3}$
+\end{aparts}}
+\defA{3}{\begin{aparts}
+\pt{(i)} $\alpha=1.885$ (3 d.p.), $\beta=\sqrt{3}$
+\pt{(ii)} $-0.597$ (3 d.p.)
+\pt{(iii)} $-\dfrac{299\sqrt{3}}{35}$; Required area $=\dfrac{54}{35}\sqrt{3}$
+\pt{(iv)} $\mathrm{f}(x)=\mathrm{f}(-x)$ (shown); the other four roots are non-real and form two conjugate pairs.
+\end{aparts}}
+\defA{4}{$\dfrac{8}{3}+\dfrac{p^3}{3}-p^2$}
+\defA{5}{\begin{aparts}
+\pt{(i)} Sketch: see worked solutions.
+\pt{(ii)} Shown. $0.4\units{2}$
+\end{aparts}}
+\defA{6}{$\dfrac{3\pi}{2}\units{2}$}
+\defA{7}{Shown. $2\pi(\pi-2)$}
+\defA{8}{$\dfrac{\pi\mathrm{e}^3}{27}\left(26\mathrm{e}^3-5\right)$; $a=26$, $b=-5$}
+\defA{9}{\begin{aparts}
+\pt{(i)} $\ln 2\units{2}$
+\pt{(ii)} $\dfrac{4\pi^2}{3}-\pi\sqrt{3}\units{3}$
+\pt{(iii)} $\dfrac{\pi\sqrt{3}}{3}-\ln 2$
+\end{aparts}}
+\defA{10}{\begin{aparts}
+\pt{(a)} Sketch: see worked solutions.
+\pt{(b)} $(2\pi+1)\units{2}$
+\end{aparts}}
+\defA{11}{\begin{aparts}
+\pt{(i)} Sketch: see worked solutions.
+\pt{(ii)} $\left(\dfrac{1}{\sqrt{2}},\dfrac{1}{\sqrt{2e}}\right)$ and $\left(-\dfrac{1}{\sqrt{2}},-\dfrac{1}{\sqrt{2e}}\right)$
+\pt{(iii)} $\dfrac{1}{2}\left(1-\mathrm{e}^{-n^2}\right)$; $\dfrac{1}{2}\units{2}$
+\pt{(iv)} $1-\mathrm{e}^{-4}$
+\pt{(v)} $0.363\units{3}$ (3 s.f.)
+\end{aparts}}
+\defA{12}{\begin{aparts}
+\pt{(i)} $x=1$ or $x=4$; $\dfrac{1}{3}\units{2}$
+\pt{(ii)} $y=\sqrt{x}+\dfrac{2}{\sqrt{x}}-3$
+\pt{(iii)} Shown.
+\pt{(iv)} $\pi\left(8\ln 2-\dfrac{11}{2}\right)\units{3}$
+\end{aparts}}
+
+% A solutions file sets \def\diquestionsonly{1} and \input{HW2} to reuse the questions above.
+\ifdefined\diquestionsonly\expandafter\endinput\fi
+
+\begin{document}
+\ifshortlist
+  \dititleblock
+\else
+  \dititleblock[Archive version: all original questions in their original order.]
+\fi
+
+\disection{Questions}
+\ifshortlist
+  \putQ{1}\putQ{4}\putQ{8}\putQ{7}\putQ{11}\putQ{9}\putQ{10}\putQ{12}
+\else
+  \putQ{1}\putQ{2}\putQ{3}\putQ{4}\putQ{5}\putQ{6}\putQ{7}\putQ{8}\putQ{9}\putQ{10}\putQ{11}\putQ{12}
+\fi
+
+\clearpage
+\disection{Answers}
+{\small\textcolor{black!60}{Final results taken from the worked solutions in HW2\_answers.pdf; full working in HW2\_solutions.pdf.}}
+\ifshortlist
+  \putA{1}\putA{4}\putA{8}\putA{7}\putA{11}\putA{9}\putA{10}\putA{12}
+\else
+  \putA{1}\putA{2}\putA{3}\putA{4}\putA{5}\putA{6}\putA{7}\putA{8}\putA{9}\putA{10}\putA{11}\putA{12}
+\fi
+\diend
+\end{document}

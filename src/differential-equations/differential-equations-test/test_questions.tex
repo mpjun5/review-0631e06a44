@@ -1,0 +1,579 @@
+%% 2026-10-27: printed Q2 = 9758/2021/P1/Q10 (key 7, 12 marks), Q3 = 9758/2022/P1/Q12 (key 8, 13 marks); old printed Q3 (DHS 2025) and Q4 (RVHS 2026) removed; old Q2 (VJC) is now Q4. Total 55 -> 61.
+%% Differential Equations Test: five prelim questions (55 marks), easier to harder.
+%% 2026-10-19 (later): printed Q5 swapped to HCI 2022 P1 Q12 (cargo drone, 14 marks); total 53 -> 55.
+%% Rebuilt 2026-10-19: old Q4 (RVHS 2024 P1 Q11) removed; added VJC 2018 P1 Q12 (linear population, printed as Q2)
+%% and JPJC 2026 P1 Q12 (quadratic/logistic population, printed as Q5). Keys 1,2,3 = original Q1-Q3 (unchanged).
+%% Worked solutions follow the published solutions; the M/A/B split is Pip's (the published files give part totals only).
+
+%% ===================================================================== 1
+\defQ{1}{EJC/2024 Prelim/P1}{%
+\begin{qparts}
+\pt{(a)} \begin{qparts}
+\pt{(i)} It is given that $2xy-x^{2}\dydx=2x^{4}+y^{2}$. Using the substitution $wy=x^{2}$, show that the differential equation can be transformed to $\dfrac{\mathrm{d}w}{\mathrm{d}x}=1+2w^{2}$. \mk{3}
+\pt{(ii)} Hence, solve the differential equation $2xy-x^{2}\dydx=2x^{4}+y^{2}$. \mk{3}
+\end{qparts}
+\pt{(b)} It is given that $u$ satisfies $\dfrac{\mathrm{d}^{2}u}{\mathrm{d}x^{2}}=\e^{2x}$ and has a stationary value of $\dfrac{\e^{2}}{4}$ when $x=1$. Find $u$ in terms of $x$. \mk{3}
+\end{qparts}}
+\defA{1}{%
+\solsrc{pub}{Published: EJC 2024 Prelim P1 solutions, Q5 (main method: implicit differentiation). M/A split by Pip.}
+\begin{soln}
+\begin{spart}{(a)(i)}
+\dstart
+\begin{align*}
+y\dfrac{\mathrm{d}w}{\mathrm{d}x}+w\dydx&=2x \tagm{M1}\\
+\dydx&=\dfrac{2x-\dfrac{x^{2}}{w}\dfrac{\mathrm{d}w}{\mathrm{d}x}}{w}
+\end{align*}
+Substitute $y=\dfrac{x^{2}}{w}$ into the DE:
+\begin{align*}
+2x\left(\dfrac{x^{2}}{w}\right)-x^{2}\,\dfrac{2x-\dfrac{x^{2}}{w}\dfrac{\mathrm{d}w}{\mathrm{d}x}}{w}&=2x^{4}+\dfrac{x^{4}}{w^{2}} \tagm{M1}\\
+\dfrac{x^{4}}{w^{2}}\dfrac{\mathrm{d}w}{\mathrm{d}x}&=2x^{4}+\dfrac{x^{4}}{w^{2}}\\
+\dfrac{\mathrm{d}w}{\mathrm{d}x}&=1+2w^{2}\quad\text{(shown)} \tagm{A1}
+\end{align*}
+\end{spart}
+\begin{spart}{(a)(ii)}
+\dstart
+\begin{align*}
+\int\dfrac{1}{1+2w^{2}}\,\mathrm{d}w&=\int 1\dx \tagm{M1}\\
+\dfrac{1}{\sqrt{2}}\tan^{-1}\left(\sqrt{2}\,w\right)&=x+c \tagm{A1}\\
+\dfrac{\sqrt{2}\,x^{2}}{y}&=\tan\sqrt{2}(x+c)\\
+y&=\dfrac{\sqrt{2}\,x^{2}}{\tan\sqrt{2}(x+c)} \tagm{A1}
+\end{align*}
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\begin{align*}
+\dfrac{\mathrm{d}u}{\mathrm{d}x}&=\dfrac{\e^{2x}}{2}+c\\
+u&=\dfrac{\e^{2x}}{4}+cx+d \tagm{M1}
+\end{align*}
+When $x=1$, $\dfrac{\mathrm{d}u}{\mathrm{d}x}=0$: \ $c=-\dfrac{\e^{2}}{2}$. \award{A1}
+
+When $x=1$, $u=\dfrac{\e^{2}}{4}$: \ $\dfrac{\e^{2}}{4}=\dfrac{\e^{2}}{4}-\dfrac{\e^{2}}{2}+d$, so $d=\dfrac{\e^{2}}{2}$.
+\[u=\dfrac{\e^{2x}}{4}-\dfrac{\e^{2}}{2}x+\dfrac{\e^{2}}{2} \tagm{A1}\]
+\end{spart}
+\end{soln}}
+
+%% ===================================================================== 2
+\defQ{2}{DHS/2025 Prelim/P2}{%
+A heated metal block at $160\,^{\circ}$C is left to cool in a laboratory with an ambient temperature of $30\,^{\circ}$C. The temperature, $T$ in $^{\circ}$C, of the metal block $t$ minutes after it is left in the laboratory is model as a function $T(t)$. The rate of cooling is proportional to the difference between the object's temperature and the ambient temperature, with a positive constant of proportionality $k$.
+\begin{qparts}
+\pt{(a)} Write down a differential equation for the situation and find the expression of $T(t)$ in terms $k$. \mk{3}
+\end{qparts}
+An experiment to study the cooling of the heated metal block starts at 10:00\,am. However, a protective thermal casing is used to delay the cooling of the metal block for 5 minutes, resulting in the temperature of the metal block remaining constant at $160\,^{\circ}$C during this time. At 10:05\,am, the casing is removed and cooling begins immediately. At 10:15\,am, the temperature of the metal block is measured to be $100\,^{\circ}$C.
+\begin{qparts}
+\pt{(b)} In order to use the solution obtained in part (a) to model the cooling process now, the time $t$ needs to be replaced with $t+a$, where $a$ is a constant. State the value of $a$. \mk{1}
+\pt{(c)} Due to the protective thermal casing, the temperature of the metal block $T_{p}(t)\,^{\circ}$C, $t$ minutes after 10:00\,am can be modelled by the following piecewise function
+\[T_{p}(t)=\begin{cases}160 & \text{for } 0\le t<5,\\ T(t+a) & \text{for } t\ge 5.\end{cases}\]
+Using your answers from parts (a) and (b), show that $T(t+a)=30+177\e^{-0.0619t}$. \mk{3}
+\pt{(d)} Find the time it takes for the metal block to cool to $60\,^{\circ}$C. \mk{1}
+\pt{(e)} Sketch the graph of $T_{p}(t)$ against $t$ for $t\ge 0$. \mk{2}
+\end{qparts}}
+\defA{2}{%
+\solsrc{pub}{Published: DHS 2025 Prelim P2 suggested solutions, Q5. M/A/B split by Pip.}
+\begin{soln}
+\begin{spart}{(a)}
+\dstart
+\begin{align*}
+\ddt{T}&=-k(T-30) \tagm{B1}\\
+\int\dfrac{1}{T-30}\,\mathrm{d}T&=-k\int 1\,\mathrm{d}t\\
+\ln\abs{T-30}&=-kt+c \tagm{M1}\\
+T&=30+A\e^{-kt},\quad A=\pm\e^{c}
+\end{align*}
+When $t=0$, $T=160$: \ $A=130$.
+\[T=30+130\e^{-kt} \tagm{A1}\]
+\end{spart}
+\begin{spart}{(b)}
+The actual cooling starts 5 minutes later, so the cooling function is shifted 5 minutes to the right: replace $t$ with $t-5$, so $a=-5$. \award{B1}
+\end{spart}
+\begin{spart}{(c)}
+For $t\ge 5$,
+\begin{align*}
+T_{p}(t)&=T(t-5)\\
+&=30+130\e^{-k(t-5)}
+\end{align*}
+When $t=15$, $T_{p}=100$:
+\begin{align*}
+100&=30+130\e^{-10k} \tagm{M1}\\
+\e^{-10k}&=\dfrac{70}{130}\\
+k&=-\dfrac{1}{10}\ln\dfrac{7}{13}\\
+&=0.061904 \tagm{A1}\\
+T(t-5)&=30+130\e^{-0.061904(t-5)}\\
+&=30+177.16\e^{-0.061904t}\\
+&=30+177\e^{-0.0619t}\quad\text{(shown)} \tagm{A1}
+\end{align*}
+\end{spart}
+\begin{spart}{(d)}
+\dstart
+\begin{align*}
+60&=30+177.16\e^{-0.061904t}\\
+\e^{-0.061904t}&=\dfrac{30}{177.16}\\
+t&=28.687\\
+&=28.7\text{ min} \tagm{B1}
+\end{align*}
+\end{spart}
+\begin{spart}{(e)}
+\begin{sbsplain}{0.45}
+Horizontal segment $T_{p}=160$ for $0\le t<5$. \award{B1}
+
+Decreasing curve from $(5,160)$ approaching the labelled asymptote $T_{p}=30$. \award{B1}
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$T_{p}$, xmin=0, xmax=80, ymin=0, ymax=185, ytick=\empty, xtick=\empty]
+\addplot[dcurve, domain=0:5] {160};
+\addplot[dcurve, domain=5:78] {30+130*exp(-0.061904*(x-5))};
+\draw[asym] (axis cs:0,30) -- (axis cs:80,30) node[above left] {$T_{p}=30$};
+\draw[asym] (axis cs:5,0) -- (axis cs:5,160);
+\node[left] at (axis cs:0,160) {$160$};
+\node[below] at (axis cs:5,0) {$5$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}}
+
+%% ===================================================================== 3
+\defQ{3}{RVHS/2026 Prelim/P1}{%
+A colony of bacteria is cultivated in a tank under experimental conditions. The amount of bacteria is $y$ (in grams), at time $t$ (in days) after the start of the experiment. The total growth rate of the bacteria is determined by the following two factors.
+\begin{itemize}
+\item The bacteria reproduce naturally and grow a rate directly proportional to the amount of bacteria present.
+\item An automated feeder continuously supplies a liquid nutrient solution to the tank. This nutrient solution stimulates an additional growth rate which is directly proportional to the time taken from the start of the experiment.
+\end{itemize}
+Initially, there is 3 grams of bacteria, and the total growth rate of the bacteria is 6 grams per day. After 1 day, the additional growth rate, due to the liquid nutrient, is 3 grams per day.
+\begin{qparts}
+\pt{(a)} Show that $\ddt{y}=2y+3t$. \mk{2}
+\pt{(b)} By substituting $u=2y+3t$, show that the differential equation can be written as $\ddt{u}=2u+3$. \mk{2}
+\pt{(c)} Find $u$ in terms of $t$ and hence $y$ in terms of $t$. \mk{5}
+\end{qparts}}
+\defA{3}{%
+\solsrc{pub}{Published: RVHS 2026 Prelim P1 mark scheme, Q6. M/A split by Pip.}
+\begin{soln}
+\begin{spart}{(a)}
+Let $\ddt{y_{n}}$ be the natural growth rate and $\ddt{y_{\text{add}}}$ the additional growth rate:
+\begin{align*}
+\ddt{y_{n}}&=ay\\
+\ddt{y_{\text{add}}}&=bt,\quad a,b>0\\
+\ddt{y}&=ay+bt \tagm{M1}
+\end{align*}
+When $t=0$, $y=3$, $\ddt{y}=6$: \ $a=2$. When $t=1$, $\ddt{y_{\text{add}}}=3$: \ $b=3$.
+\[\ddt{y}=2y+3t\quad\text{(shown)} \tagm{A1}\]
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\begin{align*}
+\ddt{u}&=2\ddt{y}+3 \tagm{M1}\\
+&=2(2y+3t)+3\\
+&=2u+3\quad\text{(shown)} \tagm{A1}
+\end{align*}
+\end{spart}
+\begin{spart}{(c)}
+\dstart
+\begin{align*}
+\int\dfrac{1}{2u+3}\,\mathrm{d}u&=\int 1\,\mathrm{d}t \tagm{M1}\\
+\dfrac{1}{2}\ln\abs{2u+3}&=t+c \tagm{A1}\\
+2u+3&=A\e^{2t},\quad A=\pm\e^{2c}\\
+u&=\dfrac{1}{2}\left(A\e^{2t}-3\right)
+\end{align*}
+When $t=0$, $y=3$, so $u=6$:
+\begin{align*}
+6&=\dfrac{1}{2}\left(A-3\right) \tagm{M1}\\
+A&=15\\
+u&=\dfrac{1}{2}\left(15\e^{2t}-3\right) \tagm{A1}\\
+y&=\dfrac{1}{2}\left(\dfrac{1}{2}\left(15\e^{2t}-3\right)-3t\right)\\
+&=\dfrac{15}{4}\e^{2t}-\dfrac{3}{2}t-\dfrac{3}{4} \tagm{A1}
+\end{align*}
+\end{spart}
+\end{soln}}
+
+%% ===================================================================== 5 (printed Q2)
+\defQ{5}{VJC/2018 Prelim/P1}{%
+Environmental conditions such as acidity, temperature, oxygen levels and toxins influence the rate of growth of microorganisms. A biologist investigates the change of population of a particular type of microorganism of size $n$ thousand at time $t$ days under different conditions. In both models I and II, the initial population of the microorganism is 3000 and the population reaches 2000 after 1 day.
+\begin{qparts}
+\pt{(i)} Under model I, the biologist observes that the rate of growth of microorganism is a constant whereas the death rate is proportional to its population. He also observes that when the population of the microorganism is 1000, it remains at this constant value. By setting up and solving a differential equation, show that $n=1+2^{1-t}$. \mk{8}
+\pt{(ii)} Under model II, the biologist observes that $n$ and $t$ are related by the differential equation $\dfrac{\mathrm{d}^{2}n}{\mathrm{d}t^{2}}=4-6t$. Find the particular solution of this differential equation. \mk{3}
+\pt{(iii)} By sketching the graphs of $n$ against $t$ for both model I and II, state and explain which of the two models is more harmful for the growth of this type of microorganism. \mk{2}
+\end{qparts}}
+\defA{5}{%
+\solsrc{pub}{Published: VJC 2018 Prelim P1 Q12 solutions (as reproduced in RI 2023 Y6 Revision 12). Part totals from the paper; M/A/B split ours.}
+\begin{soln}
+\begin{spart}{(i)}
+\dstart
+\begin{align*}
+\ddt{n}&=a-bn,\quad a,b>0 \tagm{B1}
+\end{align*}
+When $n=1$, $\ddt{n}=0$:
+\begin{align*}
+0&=a-b\\
+a&=b \tagm{M1}\\
+\ddt{n}&=a(1-n)\\
+\int\dfrac{1}{1-n}\,\mathrm{d}n&=\int a\,\mathrm{d}t \tagm{M1}\\
+-\ln\abs{1-n}&=at+c \tagm{A1}\\
+\ln\abs{1-n}&=-at-c\\
+\abs{1-n}&=\e^{-at-c}\\
+1-n&=\pm\e^{-c}\e^{-at}\\
+n&=1+A\e^{-at},\quad A=\mp\e^{-c} \tagm{A1}
+\end{align*}
+When $t=0$, $n=3$:
+\begin{align*}
+3&=1+A\\
+A&=2 \tagm{M1}
+\end{align*}
+When $t=1$, $n=2$:
+\begin{align*}
+2&=1+2\e^{-a}\\
+\e^{-a}&=\dfrac{1}{2} \tagm{A1}\\
+n&=1+2\left(\e^{-a}\right)^{t}\\
+&=1+2\left(\dfrac{1}{2}\right)^{t}\\
+&=1+2^{1-t}\quad\text{(shown)} \tagm{A1}
+\end{align*}
+\end{spart}
+\begin{spart}{(ii)}
+\dstart
+\begin{align*}
+\ddt{n}&=4t-3t^{2}+C \tagm{M1}\\
+n&=2t^{2}-t^{3}+Ct+D
+\end{align*}
+When $t=0$, $n=3$:
+\begin{align*}
+D&=3 \tagm{M1}
+\end{align*}
+When $t=1$, $n=2$:
+\begin{align*}
+2&=2-1+C+3\\
+C&=-2\\
+n&=2t^{2}-t^{3}-2t+3 \tagm{A1}
+\end{align*}
+\end{spart}
+\begin{spart}{(iii)}
+\begin{sbsplain}{0.42}
+Model I: $n$ decreases and approaches 1, i.e.\ the population decreases and approaches 1000.
+
+Model II: $n=0$ at $t\approx1.81$, i.e.\ the microorganism dies out.
+
+$\therefore$ model II is more harmful. \award{B1 B1}
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$n$, xmin=0, xmax=4.5, ymin=0, ymax=3.6, width=7cm, height=5cm]
+\addplot[hl, domain=0:4.3] {1+2^(1-x)} node[pos=0.75, above, font=\scriptsize] {I};
+\addplot[hl2, domain=0:1.8105] {2*x^2-x^3-2*x+3} node[pos=0.55, left, font=\scriptsize] {II};
+\draw[asym] (axis cs:0,1) -- (axis cs:4.5,1) node[right] {$n=1$};
+\node[left] at (axis cs:0,3) {$3$};
+\node[below] at (axis cs:1.8105,0) {$1.81$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\end{soln}}
+
+%% ===================================================================== 6 (printed Q5)
+%% Swapped in 2026-10-19: HCI 2022 Prelim P1 Q12 (cargo drone, 14 marks) replaces JPJC 2026 P1 Q12 (fish farm, 12 marks).
+%% Question text verbatim from HCI_2022_H2_Math_Prelim.pdf p.6. Old JPJC block: old/pre-Q5swap/test_questions.tex.
+%% \solcmt{text}: put text in the Comments column of the solution table, top-aligned at the current line (no height).
+\makeatletter
+\providecommand{\solcmt}[1]{\leavevmode\rlap{\hspace{\dimexpr\linewidth+2\ri@pad\relax}\smash{\parbox[t]{\dimexpr\ri@C-2\ri@pad\relax}{\small\raggedright\@fleqntrue\@mathmargin=0pt #1}}}}
+\providecommand{\solcmtr}[1]{\rlap{\hspace{2\ri@pad}\smash{\parbox[t]{\dimexpr\ri@C-2\ri@pad\relax}{\small\raggedright\@fleqntrue\@mathmargin=0pt #1}}}}
+\providecommand{\cmtm}[1]{\par\vspace{0.8ex}\noindent\adjustbox{max width=\linewidth}{$\displaystyle #1$}\par}
+\makeatother
+\defQ{6}{HCI/2022 Prelim/P1 Q12}{%
+A cargo drone is used to unload First Aid kit at an accident location in a remote mountain area. The First Aid kit is unloaded vertically through air. The speed of the kit, $v$ ms$^{-1}$, is the rate of change of distance, $x$ m, of the kit measured vertically away from the drone with respect to time, $t$ seconds.
+\begin{qparts}
+\pt{(i)} Write down a differential equation relating $v$, $x$ and $t$. \mk{1}
+\end{qparts}
+The motion of the First Aid kit is modelled by the differential equation
+\[\dfrac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}+\alpha\left(\ddt{x}\right)^{2}=10,\qquad\text{(A)}\]
+where $\alpha$ is a constant.
+\begin{qparts}
+\pt{(ii)} By using the result in part \textbf{(i)}, show that the differential equation (A) can be expressed as
+\par\nobreak\vspace{0.6ex}\noindent\rlap{\makebox[\linewidth]{$\displaystyle\ddt{v}=10-\alpha v^{2}.$}}\mk{1}
+\end{qparts}
+It is given that when $t=0$, $v=0$. It is also given that $\ddt{v}=4.375$ when $v=1.5$.
+\begin{qparts}
+\pt{(iii)} Find the value of $\alpha$. By solving the differential equation in part \textbf{(ii)}, show that
+\[v=\dfrac{k-k\e^{-10t}}{m+\e^{-10t}},\]
+where $k$ and $m$ are constants to be determined. \mk{4}
+\pt{(iv)} Sketch the graph of $v$ against $t$ and describe the behaviour of $\ddt{x}$ and $\dfrac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}$ in the long run. \mk{4}
+\pt{(v)} Show that the area under the graph in part \textbf{(iv)} bounded by the lines $t=0$ and $t=T$ can be expressed as $\dfrac{2}{5}\ln\left(\dfrac{\e^{\beta T}+\e^{-\beta T}}{2}\right)$, where $\beta$ is a positive integer to be determined. \mk{3}
+\pt{(vi)} What can be said about $\dfrac{2}{5}\ln\left(\dfrac{\e^{\beta T}+\e^{-\beta T}}{2}\right)$ in the context of this question? \mk{1}
+\end{qparts}}
+\defA{6}{%
+\solsrc{pub}{Published: HCI 2022 Prelim P1 mark scheme, Q12 (answers match: $\alpha=\frac{5}{2}$, $k=2$, $m=1$, $\beta=5$); verified with sympy. Part totals from the paper; M/A/B split ours.}
+\begin{soln}
+\begin{spart}{(i)}
+\dstart
+\begin{align*}
+v&=\ddt{x} \tagm{B1}
+\end{align*}
+\end{spart}
+\begin{spart}{(ii)}
+\dstart
+\begin{align*}
+\ddt{v}&=\dfrac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}\\
+\ddt{v}+\alpha v^{2}&=10\\
+\ddt{v}&=10-\alpha v^{2}\quad\text{(shown)} \tagm{B1}
+\end{align*}
+\end{spart}
+\begin{spart}{(iii)}
+\noindent\solcmt{\vspace*{30ex}MF27:\mfAminus with $a=2$, $x=v$.}When $v=1.5$, $\ddt{v}=4.375$:
+\begin{align*}
+4.375&=10-\alpha(1.5)^{2}\\
+2.25\alpha&=5.625\\
+\alpha&=\dfrac{5}{2} \tagm{B1}\\
+\ddt{v}&=10-\dfrac{5}{2}v^{2}\\
+&=\dfrac{5}{2}\left(4-v^{2}\right)\\
+\int\dfrac{1}{2^{2}-v^{2}}\,\mathrm{d}v&=\int\dfrac{5}{2}\,\mathrm{d}t \tagm{M1}\\
+\dfrac{1}{2(2)}\ln\abs{\dfrac{2+v}{2-v}}&=\dfrac{5}{2}t+c \tagm{A1}\\
+\ln\abs{\dfrac{2+v}{2-v}}&=10t+4c\\
+\abs{\dfrac{2+v}{2-v}}&=\e^{4c}\e^{10t}\\
+\dfrac{2+v}{2-v}&=A\e^{10t},\quad A=\pm\e^{4c}
+\end{align*}
+When $t=0$, $v=0$:
+\begin{align*}
+\dfrac{2+0}{2-0}&=A\\
+A&=1\\
+\dfrac{2+v}{2-v}&=\e^{10t}\\
+2+v&=(2-v)\e^{10t}\\
+2+v&=2\e^{10t}-v\e^{10t}\\
+v+v\e^{10t}&=2\e^{10t}-2\\
+v\left(1+\e^{10t}\right)&=2\e^{10t}-2\\
+v&=\dfrac{2\e^{10t}-2}{1+\e^{10t}}\\
+&=\dfrac{\left(2\e^{10t}-2\right)\e^{-10t}}{\left(1+\e^{10t}\right)\e^{-10t}}\\
+&=\dfrac{2-2\e^{-10t}}{1+\e^{-10t}}\quad\text{(shown)} \tagm{A1}\\
+k&=2\\
+m&=1
+\end{align*}
+\end{spart}
+\begin{spart}{(iv)}
+\begin{sbsplain}{0.45}
+As $t\to\infty$, $\e^{-10t}\to0$:
+\begin{align*}
+v&\to\dfrac{2-0}{1+0}\\
+&=2\\
+\ddt{v}&\to10-\dfrac{5}{2}(2)^{2}\\
+&=0
+\end{align*}
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$v$, xmin=0, xmax=1.6, ymin=0, ymax=2.6, axis equal image, width=5.2cm, height=7.4cm]
+\addplot[dcurve, domain=0:1.5] {(2-2*exp(-10*x))/(1+exp(-10*x))};
+\draw[asym] (axis cs:0,2) -- (axis cs:1.6,2) node[above left] {$v=2$};
+\node[left] at (axis cs:0,2) {$2$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\award{B1 B1}
+\end{sbsplain}
+$\ddt{x}=v$ increases and approaches $2$ ms$^{-1}$. \award{B1}
+
+$\dfrac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}=\ddt{v}$ decreases and approaches $0$ ms$^{-2}$. \award{B1}
+\end{spart}
+\begin{spart}{(v)}
+\begin{sbsplain}{0.62}
+\dstart
+\begin{align*}
+\text{Area}&=\int_{0}^{T}\dfrac{2-2\e^{-10t}}{1+\e^{-10t}}\dt \tagm{M1}\\
+&=\int_{0}^{T}\dfrac{\left(2-2\e^{-10t}\right)\e^{5t}}{\left(1+\e^{-10t}\right)\e^{5t}}\dt\\
+&=2\int_{0}^{T}\dfrac{\e^{5t}-\e^{-5t}}{\e^{5t}+\e^{-5t}}\dt\\
+&=\dfrac{2}{5}\int_{0}^{T}\dfrac{5\e^{5t}-5\e^{-5t}}{\e^{5t}+\e^{-5t}}\dt \tagm{M1}\\
+&=\dfrac{2}{5}\Big[\ln\left(\e^{5t}+\e^{-5t}\right)\Big]_{0}^{T}\\
+&=\dfrac{2}{5}\left[\ln\left(\e^{5T}+\e^{-5T}\right)-\ln\left(\e^{0}+\e^{0}\right)\right]\\
+&=\dfrac{2}{5}\left[\ln\left(\e^{5T}+\e^{-5T}\right)-\ln 2\right]\\
+&=\dfrac{2}{5}\ln\left(\dfrac{\e^{5T}+\e^{-5T}}{2}\right)\quad\text{(shown)} \tagm{A1}\\
+\beta&=5
+\end{align*}
+\sbsnext
+\begin{tikzpicture}
+\begin{axis}[dsketch, xlabel=$t$, ylabel=$v$, xmin=0, xmax=1.3, ymin=0, ymax=2.6, axis equal image, width=4.4cm, height=7cm]
+\addplot[fill=blue!15, draw=none, domain=0:0.8, samples=80] {(2-2*exp(-10*x))/(1+exp(-10*x))} \closedcycle;
+\addplot[dcurve, domain=0:1.2] {(2-2*exp(-10*x))/(1+exp(-10*x))};
+\draw[asym] (axis cs:0,2) -- (axis cs:1.3,2) node[above left] {$v=2$};
+\draw[thin] (axis cs:0.8,0) -- (axis cs:0.8,2);
+\node[below] at (axis cs:0.8,0) {$T$};
+\node[left] at (axis cs:0,2) {$2$};
+\node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{sbsplain}
+\end{spart}
+\begin{spart}{(vi)}
+\dstart
+\begin{align*}
+\int_{0}^{T}v\dt&=\int_{0}^{T}\ddt{x}\dt\\
+&=\Big[x\Big]_{0}^{T}
+\end{align*}
+$\therefore$ $\dfrac{2}{5}\ln\left(\dfrac{\e^{5T}+\e^{-5T}}{2}\right)$ is the distance the First Aid kit has dropped from the drone in the first $T$ seconds. \award{B1}
+\end{spart}
+\end{soln}}
+
+%% ===================================================================== 7 (printed Q2)
+%% 2026-10-27: A-Level 9758/2021 P1 Q10 (bacteria, 12 marks). Question text word for word from the SEAB paper.
+%% Solution copied from the published "Suggested Solution for 2021 GCE A Level Paper 1 (9758)" (H2_Math_TYS_2021_P1_Solutions.pdf), slips kept; no M/A marks.
+\defQ{7}{9758/2021/P1/Q10}{%
+Scientists model the number of bacteria, $N$, present at a time $t$ minutes after setting up an experiment. The model assumes that, at any time $t$, the growth rate in the number of bacteria is $kN$, for some positive constant $k$. Initially there are 100 bacteria and it is found that there are 300 bacteria at time $t=2$.
+\begin{qparts}
+\pt{(a)} Write down and solve a differential equation involving $N$, $t$ and $k$. Find $k$ and the time it takes for the number of bacteria to reach 1000. \mk{4}
+\end{qparts}
+The scientists repeat the experiment, again with an initial number of 100 bacteria. The growth rate, $kN$, for the number of bacteria is the same as that found in part \textbf{(a)}. This time they add an anti-bacterial solution which they model as reducing the number of bacteria by $d$ bacteria per minute.
+\begin{qparts}
+\pt{(b)} Write down and solve a differential equation, giving $t$ in terms of $N$ and $d$. Hence find $N$ in terms of $t$ and $d$. \mk{5}
+\pt{(c)} \begin{qparts}
+\pt{(i)} Find the range of values of $d$ for which the number of bacteria will decrease. \mk{1}
+\pt{(ii)} In the case where $d=58$, find the time taken for the number of bacteria to reach zero. \mk{2}
+\end{qparts}
+\end{qparts}}
+\defA{7}{%
+\solsrc{pub}{Published: ``Suggested Solution for 2021 GCE A Level Paper 1 (9758)'' (Mac: Documents/Exam Papers/H2 Math TYS/H2\_Math\_TYS\_2021\_P1\_Solutions.pdf), Q10, copied directly with its slips. Not derived.}
+\begin{soln}
+\begin{spart}{(a)}
+\dstart
+\begin{align*}
+\dfrac{\mathrm{d}N}{\mathrm{d}t}&=kN\\
+\dfrac{1}{N}\dfrac{\mathrm{d}N}{\mathrm{d}t}&=k\\
+\int\dfrac{1}{N}\,\mathrm{d}N&=\int k\,\mathrm{d}t\\
+\ln\abs{N}&=kt+c\\
+\abs{N}&=\e^{kt+c}\\
+N&=A\e^{kt}\quad\text{where } A=\pm\e^{c}
+\end{align*}
+When $t=0$, $N=100$,
+\begin{align*}
+A&=100
+\end{align*}
+When $t=2$, $N=300$,
+\begin{align*}
+300&=100\e^{2k}\\
+\e^{2k}&=3\\
+2k&=\ln 3\\
+k&=\dfrac{1}{2}\ln 3
+\end{align*}
+\[\therefore\ N=100\e^{\frac{1}{2}t\ln 3}\]
+When $N=1000$,
+\begin{align*}
+1000&=100\e^{\frac{1}{2}t\ln 3}\\
+\e^{\frac{1}{2}t\ln 3}&=10\\
+\dfrac{1}{2}t\ln 3&=\ln 10\\
+t&=\dfrac{2\ln 10}{\ln 3}\\
+&=4.19\ \text{(to 3 s.f.)}
+\end{align*}
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\begin{align*}
+\dfrac{\mathrm{d}N}{\mathrm{d}t}&=kN-d\\
+\dfrac{1}{kN-d}\dfrac{\mathrm{d}N}{\mathrm{d}t}&=1\\
+\dfrac{1}{k}\int\dfrac{k}{kN-d}\,\mathrm{d}N&=\int 1\,\mathrm{d}t\\
+\dfrac{1}{k}\ln\abs{kN-d}&=t+C'\\
+\abs{kN-d}&=\e^{kt+C}\\
+kN-d&=B\e^{kt}\quad\text{where } B=\pm\e^{C}\\
+N&=\dfrac{1}{k}\left(B\e^{kt}+d\right)\\
+&=\dfrac{2}{\ln 3}\left(B\e^{\frac{1}{2}t\ln 3}+d\right)
+\end{align*}
+When $t=0$, $N=100$,
+\begin{align*}
+\dfrac{2}{\ln 3}\left(B+d\right)&=100\\
+B&=50\ln 3-d
+\end{align*}
+\[\therefore\ N=\dfrac{2}{\ln 3}\left[\left(50\ln 3-d\right)\e^{\frac{1}{2}t\ln 3}+d\right]\]
+\end{spart}
+\begin{spart}{(c)(i)}
+For the number of bacteria to decrease,
+\begin{align*}
+50\ln 3-d&<0\\
+d&>50\ln 3
+\end{align*}
+\end{spart}
+\begin{spart}{(c)(ii)}
+When $N=0$,
+\begin{align*}
+\dfrac{2}{\ln 3}\left[\left(50\ln 3-58\right)\e^{\frac{1}{2}t\ln 3}+58\right]&=0\\
+\left(50\ln 3-58\right)\e^{\frac{1}{2}t\ln 3}&=-58\\
+\e^{\frac{1}{2}t\ln 3}&=\dfrac{-58}{50\ln 3-58}\\
+\dfrac{1}{2}t\ln 3&=\ln\left(\dfrac{-58}{50\ln 3-58}\right)\\
+t&=\dfrac{2}{\ln 3}\ln\left(\dfrac{-58}{50\ln 3-58}\right)\\
+&=5.35\ \text{(to 3 s.f.)}
+\end{align*}
+\end{spart}
+\end{soln}}
+
+%% ===================================================================== 8 (printed Q3)
+%% 2026-10-27: A-Level 9758/2022 P1 Q12 (population, 13 marks). Question text word for word from the SEAB paper.
+%% Solution + comments copied from the published Victoria Junior College "2022 A Level Paper 1 Solutions" (H2_Math_TYS_2022_P1_Solutions.pdf), slips kept; no M/A marks.
+\defQ{8}{9758/2022/P1/Q12}{%
+Scientists are interested in the population of a particular species. They attempt to model the population $P$ at time $t$ days using a differential equation. Initially the population is observed to be 50 and after 10 days the population is 100.
+
+The first model the scientists use assumes that the rate of change of the population is proportional to the population.
+\begin{qparts}
+\pt{(a)} Write down a differential equation for this model and solve it for $P$ in terms of $t$. \mk{5}
+\end{qparts}
+To allow for constraints on population growth, the model is refined to
+\[\dfrac{\mathrm{d}P}{\mathrm{d}t}=\lambda P(500-P)\]
+where $\lambda$ is a constant.
+\begin{qparts}
+\pt{(b)} Solve this differential equation to find $P$ in terms of $t$. \mk{6}
+\pt{(c)} Using the refined model, state the population of this species in the long term. Comment on how this value suggests the refined model is an improvement on the first model. \mk{2}
+\end{qparts}}
+\defA{8}{%
+\solsrc{pub}{Published: Victoria Junior College ``2022 A Level Paper 1 Solutions'' (Mac: Documents/Exam Papers/H2 Math TYS/H2\_Math\_TYS\_2022\_P1\_Solutions.pdf), Q12, copied directly with its comments and slips. Not derived.}
+\begin{soln}
+\begin{spart}{(a)}
+\noindent\solcmt{Alternatively, we can remove the modulus as follows:
+\cmtm{\ln\abs{P}=kt+C}
+\cmtm{\abs{P}=\e^{kt+C}=A\e^{kt}\ \text{where } A=\e^{C}}
+\cmtm{P=B\e^{kt}\ \text{where } B=\pm\e^{C}\ \ldots\,(1)}}%
+\begin{align*}
+\dfrac{\mathrm{d}P}{\mathrm{d}t}&=kP\quad\text{where $k$ is a constant.}\\
+\int\dfrac{1}{P}\,\mathrm{d}P&=\int k\,\mathrm{d}t\\
+\ln\left(P\right)&=kt+C\quad\text{since } P\ge 0\\
+P&=\e^{kt+C}=B\e^{kt}
+\end{align*}
+Using (1): When $t=0$, $P=50$
+\begin{align*}
+50&=B
+\end{align*}
+When $t=10$, $P=100$
+\begin{align*}
+100&=50\e^{10k}\\
+\e^{10k}&=2\\
+k&=\dfrac{1}{10}\ln 2
+\end{align*}
+\solcmt{Need to make $P$ the subject.}Hence, $P=50\e^{\frac{1}{10}(\ln 2)t}$.\par\vspace{1.6ex}
+\end{spart}
+\begin{spart}{(b)}
+\noindent\solcmt{Alternate approach using formula in MF26:
+\cmtm{\int\dfrac{1}{P(500-P)}\,\mathrm{d}P=\int\lambda\,\mathrm{d}t}
+\cmtm{\int\dfrac{1}{-P^{2}+500P}\,\mathrm{d}P=\int\lambda\,\mathrm{d}t}
+\cmtm{\int\dfrac{1}{-(P-250)^{2}+250^{2}}\,\mathrm{d}P=\lambda t+C}
+\cmtm{\dfrac{1}{500}\ln\abs{\dfrac{P}{500-P}}=\lambda t+C}
+Note: Only substitute initial conditions after removing the modulus.}%
+\begin{align*}
+\int\dfrac{1}{P(500-P)}\,\mathrm{d}P&=\int\lambda\,\mathrm{d}t\\
+\dfrac{1}{500}\int\dfrac{1}{P}+\dfrac{1}{500-P}\,\mathrm{d}P&=\int\lambda\,\mathrm{d}t\\
+\dfrac{1}{500}\left(\ln\abs{P}-\ln\abs{500-P}\right)&=\lambda t+C\\
+\ln\abs{\dfrac{P}{500-P}}&=500\lambda t+500C\\
+\abs{\dfrac{P}{500-P}}&=A\e^{500\lambda t}\\
+\dfrac{P}{500-P}&=B\e^{500\lambda t}
+\end{align*}
+Using (1): When $t=0$, $P=50$
+\begin{align*}
+B&=\dfrac{50}{500-50}=\dfrac{1}{9}
+\end{align*}
+When $t=10$, $P=100$
+\begin{align*}
+\dfrac{100}{500-100}&=\dfrac{1}{9}\e^{500\lambda(10)}\\
+\lambda&=\dfrac{1}{5000}\ln\left(\dfrac{9}{4}\right)
+\end{align*}
+Therefore,
+\begin{align*}
+\dfrac{P}{500-P}&=\dfrac{1}{9}\e^{\frac{t}{10}\ln\left(\frac{9}{4}\right)}\\
+9P&=\left(500-P\right)\e^{\frac{t}{10}\ln\left(\frac{9}{4}\right)}\\
+9P\e^{-\frac{t}{10}\ln\left(\frac{9}{4}\right)}+P&=500\\
+P&=\dfrac{500}{1+9\e^{-\frac{t}{10}\ln\left(\frac{9}{4}\right)}}\tag*{\solcmtr{Again need to make $P$ the subject.}}
+\end{align*}
+\end{spart}
+\begin{spart}{(c)}
+\begin{align*}
+P&=\dfrac{500}{1+9\e^{-\frac{t}{10}\ln\left(\frac{9}{4}\right)}}
+\end{align*}
+As $t\to\infty$, $\e^{-\frac{t}{10}\ln\left(\frac{9}{4}\right)}\to 0$. Therefore, $P$ tends to 500 in the long term.
+
+\noindent\solcmt{Need to compare between the 2 models.}The finite value suggests that there is a limit on the population in the long term whereas in the first model, the population will grow indefinitely. Thus, the refined model is more realistic and is an improvement on the first model.
+\end{spart}
+\end{soln}}

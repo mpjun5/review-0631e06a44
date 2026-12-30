@@ -1,0 +1,92 @@
+% =====================================================================
+% house_qn.tex: compatibility layer for the "qn" content dialect used by the
+% P&C sets (pnc-docs/*_content.tex) and DE Extra (de-docs/Extra/DE_Extra_content.tex):
+%   \qsection{..}  \begin{qn}[source] .. \end{qn}  parts / rparts (\item)
+%   \mk{n}  \ans{..}  \begin{soln} \begin{spart}{(a)} .. \end{spart} \end{soln}  solnplain
+%   \qheader{note}  \solheader  \printanswers  \solnewpage  \qnnewpage  \qnneed
+% It maps them onto the house format (house.tex, modes hw / sol), so the content
+% files stay word for word. Load AFTER \input{house}. Needs: environ, needspace.
+% =====================================================================
+\RequirePackage{environ,needspace,etoolbox}
+\makeatletter
+\newif\ifsolutions
+\def\hq@solkey{sol}\def\hq@testsolkey{testsol}\def\hq@testkey{test}\edef\hq@mode{\housemode}
+\ifx\hq@mode\hq@solkey\solutionstrue\fi
+\ifx\hq@mode\hq@testsolkey\solutionstrue\fi
+\newif\ifhq@test \ifx\hq@mode\hq@testkey\hq@testtrue\fi
+\newcounter{qn}\newcounter{hqa}\newcounter{hqr}
+% ---- part lists: auto labels, built on qparts/\pt (so marks are recorded per part) ----
+\let\hq@item\item% kernel \item (the house \pt calls \item; inside parts/rparts \item numbers)
+\def\hq@localpt{\def\ri@qpt##1{\expandafter\gdef\csname ri@hp@\ri@qid\endcsname{}\hq@item[##1]}%
+  \@ifundefined{ri@solpt}{\def\pt##1{\hq@item[##1]}}{}}
+\def\hq@resume{resume}
+\let\parts\relax\let\endparts\relax
+\newenvironment{parts}[1][]{\def\hq@opt{#1}\ifx\hq@opt\hq@resume\else\setcounter{hqa}{0}\fi
+  \begin{qparts}\hq@localpt\edef\hq@d{\the\@listdepth}%
+  \def\item{\ifnum\@listdepth=\hq@d\relax\expandafter\hq@aitem\else\expandafter\hq@item\fi}}{\end{qparts}}
+\def\hq@aitem{\stepcounter{hqa}\edef\hq@l{(\alph{hqa})}\expandafter\pt\expandafter{\hq@l}}
+\let\rparts\relax\let\endrparts\relax
+\newenvironment{rparts}[1][]{\def\hq@opt{#1}\ifx\hq@opt\hq@resume\else\setcounter{hqr}{0}\fi
+  \begin{qparts}[2.2em]\hq@localpt\edef\hq@d{\the\@listdepth}%
+  \def\item{\ifnum\@listdepth=\hq@d\relax\expandafter\hq@ritem\else\expandafter\hq@item\fi}}{\end{qparts}}
+\def\hq@ritem{\stepcounter{hqr}\edef\hq@l{(\roman{hqr})}\expandafter\pt\expandafter{\hq@l}}
+% ---- section headings ----
+\def\hq@pendingsec{}
+\newcommand{\qsection}[1]{\ifsolutions\gdef\hq@pendingsec{#1}\else
+  \par\needspace{8\baselineskip}\bigskip\noindent{\Large\scshape #1}\par\medskip\fi}
+\newcommand{\hq@flushsec}{\ifx\hq@pendingsec\@empty\else
+  \noindent{\large\scshape\hq@pendingsec}\par\medskip\gdef\hq@pendingsec{}\fi}
+% ---- answers: collected for the Answers section (questions); hidden in solutions ----
+\def\hq@anslist{}
+\newcommand{\ans}[1]{\ifsolutions\else
+  \begingroup\edef\x{\endgroup\noexpand\g@addto@macro\noexpand\hq@anslist{\noexpand\hq@ansitem{\theqn}}}\x
+  \g@addto@macro\hq@anslist{{#1}}\fi}
+\newcommand{\hq@ansitem}[2]{\par\noindent\hangindent=2.4em\hangafter=1
+  \makebox[2.4em][l]{\textbf{#1}}#2\par\medskip}
+\newcommand{\printanswers}[1][Answers]{\clearpage\disection{#1}{\hq@anslist}\diend}
+% ---- questions ----
+\def\hq@src{}\newif\ifhq@srcdone
+\newcommand{\hq@tagnow}{\ifx\hq@src\@empty\else{\small\textcolor{black!60}{[\hq@src]}}\par\fi}
+\newcommand{\hq@putsrc}{\ifhq@srcdone\else\global\hq@srcdonetrue
+  \fi}% tag now printed after the number (3B)
+\ifsolutions
+  % prelim format: new page, bold number in a 2.6em column, text indented, grey [tag] after the number
+  \newenvironment{qn}[1][]{\refstepcounter{qn}\ri@newq\hq@flushsec
+    \gdef\hq@src{#1}\global\hq@srcdonefalse
+    \gdef\ri@qid{\theqn}\global\ri@depth=0 \gdef\ri@cur{}%
+    \par\leftskip=2.6em\noindent\hskip-2.6em\makebox[2.6em][l]{\textbf{\theqn}}\hq@tagnow\ignorespaces}%
+   {\hq@putsrc\par}
+  \renewenvironment{soln}[1][]{\hq@putsrc\par\leftskip=0pt\vspace{-1ex}\ri@keep{\ri@qid}\begin{risol}}{\par\end{risol}}
+  \newenvironment{solnplain}[1][]{\hq@putsrc\par\leftskip=0pt\vspace{-1ex}\ri@keep{\ri@qid}\begin{risol}%
+    \ifcsname ri@hp@\ri@qid\endcsname\ri@row{}\fi}{\par\end{risol}}
+\else\ifhq@test
+  % test paper (prelim format): bold number in a 2.6em column, grey [tag] after the number, no new page
+  \newenvironment{qn}[1][]{\refstepcounter{qn}\par\needspace{10\baselineskip}\hq@flushsec
+    \gdef\hq@src{#1}\global\hq@srcdonefalse
+    \par\leftskip=2.6em\noindent\hskip-2.6em\makebox[2.6em][l]{\textbf{\theqn}}\hq@tagnow\ignorespaces}%
+   {\hq@putsrc\par\leftskip=0pt\vspace{5ex plus 2ex minus 1ex}}
+  \RenewEnviron{soln}[1][]{}
+  \NewEnviron{solnplain}[1][]{}
+\else
+  \newenvironment{qn}[1][]{\refstepcounter{qn}\par\needspace{8\baselineskip}\Qhead{\theqn}{#1}}{\par}
+  \RenewEnviron{soln}[1][]{}
+  \NewEnviron{solnplain}[1][]{}
+\fi\fi
+% ---- solutions: sbs{w} working \sbsnext side remark -> working in the working column, the
+% side remark in the Comments column (level with the start of the working)
+\ifsolutions
+  \AtBeginDocument{\RenewEnviron{sbs}[1]{\expandafter\hq@sbs\BODY\sbsnext\@nil}}
+  \long\def\hq@sbs#1\sbsnext#2\sbsnext#3\@nil{\par
+    \setbox\z@=\vtop{\hsize=\linewidth\parskip=0.6ex\@fleqntrue\@mathmargin=0pt\raggedright
+      \noindent\ignorespaces#1\par}%
+    \setbox\tw@=\vtop{\hsize=\dimexpr\ri@C-2\ri@pad\relax\parskip=0pt\raggedright\small
+      \noindent\strut\ignorespaces#2\strut\par}%
+    \noindent\hbox to\linewidth{\copy\z@\hskip-\wd\z@\hskip\dimexpr\linewidth+2\ri@pad\relax\box\tw@\hss}\par}
+\fi
+% ---- title blocks / page-break helpers ----
+\newcommand{\qheader}[1]{\dititleblock[#1]\disection{Questions}}
+\newcommand{\solheader}{\risolfront}
+\newcommand{\solnewpage}{}
+\newcommand{\qnnewpage}{\ifsolutions\else\clearpage\fi}
+\newcommand{\qnneed}[1]{\ifsolutions\else\par\needspace{#1\baselineskip}\fi}
+\makeatother

@@ -1,0 +1,430 @@
+% =====================================================================
+% PnC_Workshop_content.tex : scaffolded questions for the P&C Workshop.
+% Used by BOTH PnC_Workshop.tex (blanks empty) and
+% PnC_Workshop_solutions.tex (blanks filled in, worked solutions).
+% \fillin{..} and \wsslots{..} print as blanks / empty boxes in the
+% question paper and filled in (teal) in the solutions.
+% Questions are taken from school tutorials (source in small text) and
+% split into small steps; warm-ups are added before harder parts.
+% Every number in \av{..}{..} / \fv{..}{..} is checked by
+% checks/verify_all.py.
+% =====================================================================
+
+% small 3 x 3 grid with a k x k square shaded at row r, column c (from the top left);
+% in the question paper only the first picture (#4 = 1) is shaded
+\providecommand{\minigrid}[4]{%
+  \begin{tikzpicture}[scale=0.32, baseline=0.6cm]
+  \ifsolutions\fill[mpteal!35] (#3,{3-#2-#1}) rectangle ++(#1,#1);
+  \else\ifnum#4=1 \fill[mpteal!35] (#3,{3-#2-#1}) rectangle ++(#1,#1);\fi\fi
+  \draw (0,0) grid (3,3);
+  \end{tikzpicture}}
+
+\qsection{Section A: Listing and the multiplication principle (\chapnum.1)}
+
+% ---------------------------------------------------------------- W1
+\begin{qn}[RVHS 2022 Statistics Tutorial 1, Additional Practice Q2(a)]
+\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}
+How many squares are there in the $3\times3$ grid shown? Count the squares of each size separately.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]\draw[thick] (0,0) grid (3,3);\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\item How many $1\times1$ squares are there? \quad \fillin{\fv{WS-1a}{9}}
+\item The $2\times2$ squares: the first one is shaded. Shade the others, one in each grid, then count them.
+\[\minigrid{2}{0}{0}{1}\quad\minigrid{2}{0}{1}{0}\quad\minigrid{2}{1}{0}{0}\quad\minigrid{2}{1}{1}{0}\qquad\text{Number of }2\times2\text{ squares}=\fillin{\fv{WS-1b}{4}}\]
+\item How many $3\times3$ squares are there? \quad \fillin{\fv{WS-1c}{1}}
+\item The sizes are separate cases, so \textbf{add}.\\ Total number of squares $=$ \fillin{9}$\,+\,$\fillin{4}$\,+\,$\fillin{1}$\,=\,$\fillin{\fv{WS-1d}{14}}
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-1a}{9} \quad \textbf{(b)}~\av{WS-1b}{4} \quad \textbf{(c)}~\av{WS-1c}{1} \quad \textbf{(d)}~\av{WS-1d}{14}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+A $2\times2$ square can start in the top 2 rows and the left 2 columns: $2\times2=4$ positions. In the same way a $1\times1$ square has $3\times3=9$ positions, and a $3\times3$ square has 1.
+
+Total $=9+4+1=14$.
+\sbsnext
+\textbf{Addition principle:} different sizes are separate cases (no square is counted twice), so add.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W2
+\begin{qn}[RVHS H2 Mathematics Remedial Programme, Basic Mastery Q1]
+There are 5 boys and 7 girls. A team of 4 is to be formed by selecting from these 12 people.
+\begin{parts}
+\item Find the number of ways in which the team consists of either 4 boys or 4 girls.
+  \begin{rparts}
+  \item Call the boys A, B, C, D, E. Complete the list of all teams of 4 boys.
+  \[\text{ABCD},\quad \text{ABCE},\quad \fillin[11mm]{ABDE},\quad \fillin[11mm]{ACDE},\quad \fillin[11mm]{BCDE}\]
+  So there are \fillin{\fv{WS-2ai}{5}} teams of 4 boys. Check: $\nCr{5}{4}=\fillin{5}$.
+  \item Too many to list! The number of teams of 4 girls is $\nCr{7}{4}=\fillin{\fv{WS-2aii}{35}}$.
+  \item 4 boys \textbf{or} 4 girls (separate cases): \ \fillin{5}$\,+\,$\fillin{35}$\,=\,$\fillin{\fv{WS-2aiii}{40}}
+  \end{rparts}
+\item Find the number of ways in which the team consists of exactly 2 boys and 2 girls.
+  \begin{rparts}
+  \item Ways to choose the 2 boys: $\nCr{5}{2}=\fillin{\fv{WS-2bi}{10}}$
+  \item Ways to choose the 2 girls: $\nCr{7}{2}=\fillin{\fv{WS-2bii}{21}}$
+  \item Choose the boys \textbf{and then} the girls (two stages): \ \fillin{10}$\,\times\,$\fillin{21}$\,=\,$\fillin{\fv{WS-2biii}{210}}
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{WS-2ai}{5} \quad \textbf{(ii)}~\av{WS-2aii}{35} \quad \textbf{(iii)}~\av{WS-2aiii}{40} \quad \textbf{(b)(i)}~\av{WS-2bi}{10} \quad \textbf{(ii)}~\av{WS-2bii}{21} \quad \textbf{(iii)}~\av{WS-2biii}{210}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+In the list, each team of 4 boys leaves out exactly one boy (E, D, C, B, A in turn), which is why there are 5 teams.
+
+(a) is ``either \dots\ or'': separate cases, so \textbf{add}.
+
+(b) is ``2 boys \textbf{and} 2 girls'': two stages, so \textbf{multiply}.
+\sbsnext
+\xmark\ \ $10+21$ in (b), or $5\times35$ in (a).\\
+\note{ask ``or'' (add) or ``and then'' (multiply)?}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W3
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q15(a)]
+Five people, of whom three are women ($W_1$, $W_2$, $W_3$) and two are men ($M_1$, $M_2$), are to form a queue. Find the number of different arrangements if no two people of the same gender are to stand next to each other.
+\begin{parts}
+\item With 3 women and 2 men, the only possible pattern is \ \fillin[6mm]{W}\,\fillin[6mm]{M}\,\fillin[6mm]{W}\,\fillin[6mm]{M}\,\fillin[6mm]{W}.
+\item The tree lists the orders of the women in the W places. Complete it.
+\begin{center}
+\begin{forest} pnc
+[{W places}
+  [$W_1$ [$W_2$ [$W_3$, leafout={$W_1W_2W_3$}]] [$W_3$ [$W_2$, leafout={$W_1W_3W_2$}]]]
+  [$W_2$ [{\fillin[6mm]{$W_1$}} [{\fillin[6mm]{$W_3$}}, leafout={\fillin[16mm]{$W_2W_1W_3$}}]] [{\fillin[6mm]{$W_3$}} [{\fillin[6mm]{$W_1$}}, leafout={\fillin[16mm]{$W_2W_3W_1$}}]]]
+  [$W_3$ [{\fillin[6mm]{$W_1$}} [{\fillin[6mm]{$W_2$}}, leafout={\fillin[16mm]{$W_3W_1W_2$}}]] [{\fillin[6mm]{$W_2$}} [{\fillin[6mm]{$W_1$}}, leafout={\fillin[16mm]{$W_3W_2W_1$}}]]]
+]
+\end{forest}
+\end{center}
+Number of orders of the women $=$ \fillin{6} $=3!$.
+\item The men can stand in the M places in \fillin{2} ways (list them: \fillin[14mm]{$M_1M_2$}, \fillin[14mm]{$M_2M_1$}).
+\item Each order of the women goes with each order of the men, so the number of arrangements is
+\[\wsslots{3/{1st W}, 2/{1st M}, 2/{2nd W}, 1/{2nd M}, 1/{3rd W}}\ =\ \fillin{\fv{WS-3}{12}}\]
+\end{parts}
+\ans{\av{WS-3}{12}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+The pattern must be W\,M\,W\,M\,W (starting with M would need 3 men).
+\[3!\times2!=6\times2=12.\]
+\sbsnext
+The tree has $3\times2\times1=6$ leaves: 3 branches, then 2, then 1. This is \textbf{why} the multiplication principle works.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W4
+\begin{qn}[RI 2025 S1A Additional Practice Q3]
+How many 6-digit numbers
+\begin{parts}
+\item are even?
+  \begin{rparts}
+  \item The first digit cannot be \fillin[8mm]{0}, so it has \fillin[8mm]{9} choices.
+  \item The last digit must be 0, 2, 4, 6 or 8: \fillin[8mm]{5} choices.
+  \item Each of the 4 middle digits has \fillin[8mm]{10} choices. Fill in the boxes:
+  \[\wsslots[0.9]{9/{1st\\(not 0)}, 10/2nd, 10/3rd, 10/4th, 10/5th, 5/{6th\\(even)}}\ =\ \fillin[20mm]{\fv{WS-4a}{450\,000}}\]
+  \end{rparts}
+\item begin and end with different digits?
+\[\wsslots[0.9]{9/{1st\\(not 0)}, 10/2nd, 10/3rd, 10/4th, 10/5th, 9/{6th\\(not the 1st)}}\ =\ \fillin[20mm]{\fv{WS-4b}{810\,000}}\]
+\hint{fill the restricted places (first and last) first.}
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-4a}{450\,000} \quad \textbf{(b)}~\av{WS-4b}{810\,000}}
+\begin{soln}
+\begin{spart}{(a)}
+$9\times10^{4}\times5=450\,000$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+The first digit: 1 to 9 (9 choices). The last digit: any of 0 to 9 except the first digit (9 choices). The middle four: $10^{4}$.
+\[9\times10^{4}\times9=810\,000.\]
+\sbsnext
+\textbf{Check (complement):} all 6-digit numbers $9\times10^{5}=900\,000$; same first and last digit $9\times10^{4}=90\,000$; $900\,000-90\,000=810\,000$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W5
+\qnneed{20}
+\begin{qn}[RI 2025 S1A Additional Practice Q10]
+A painter is given a job to paint the doors of 5 adjacent rooms. Given that he has 5 colours of paint; red (R), blue (B), green (G), yellow (Y) and purple (P), find the number of ways he could accomplish his task if no adjacent doors are to be painted the same colour and
+\begin{parts}
+\item he must use two different colours only,
+  \begin{rparts}
+  \item List all the pairs of colours he could use:
+  \[\text{RB, RG, RY, RP,}\quad\fillin[7mm]{BG}, \fillin[7mm]{BY}, \fillin[7mm]{BP},\quad\fillin[7mm]{GY}, \fillin[7mm]{GP},\quad\fillin[7mm]{YP}\]
+  Number of pairs $=\fillin{\fv{WS-5ai}{10}}$. Check: $\nCr{5}{2}=\fillin{10}$.
+  \item Using only red and blue, with no two neighbouring doors the same colour, list all the ways:
+  \[\text{R\,B\,R\,B\,R},\quad \fillin[22mm]{B\,R\,B\,R\,B}\qquad\text{so there are }\fillin{\fv{WS-5aii}{2}}\text{ ways.}\]
+  \item Every pair of colours gives the same number of ways, so the answer to (a) is \fillin{10}$\,\times\,$\fillin{2}$\,=\,$\fillin{\fv{WS-5aiii}{20}}.
+  \end{rparts}
+\item he can use some or all of the colours.
+\[\wsslots{5/{door 1}, 4/{door 2}, 4/{door 3}, 4/{door 4}, 4/{door 5}}\ =\ \fillin{\fv{WS-5b}{1280}}\]
+\hint{door 2 can be any colour except the colour of door 1.}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{WS-5ai}{10} \quad \textbf{(ii)}~\av{WS-5aii}{2} \quad \textbf{(iii)}~\av{WS-5aiii}{20} \quad \textbf{(b)}~\av{WS-5b}{1280}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Once the first door's colour is chosen, the others are forced (they must alternate). With 2 colours: 2 ways.
+\[\nCr{5}{2}\times2=20.\]
+\sbsnext
+R\,B\,R\,B\,R and B\,R\,B\,R\,B are the only two: R\,R\,\dots\ is not allowed.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Door 1: 5 colours. Each later door: any colour except the colour of the door just before it, 4 choices.
+\[5\times4^{4}=1280.\]
+\sbsnext
+\xmark\ \ $5\times4\times3\times2\times1$\\
+\note{doors 1 and 3 may have the same colour; only \emph{neighbouring} doors must differ.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qnneed{40}
+\qsection{Section B: Selections (\chapnum.3, \chapnum.7)}
+
+% ---------------------------------------------------------------- W6
+\begin{qn}[RI 2025 S1A Tutorial Q10(b)]
+The salad bar at a restaurant has 6 separate bowls containing lettuce, tomatoes, cucumber, radishes, spring onions and beetroot respectively. John decides to visit the salad bar and make a selection. At each bowl, he can choose to take some of the contents or not.
+\begin{parts}
+\item \textbf{Warm-up.} Suppose there were only 3 bowls: lettuce (L), tomatoes (T) and cucumber (C). Complete the tree (\textbf{Y} = take some, \textbf{N} = do not take any).
+\begin{center}
+\begin{forest} pnc, for tree={l sep=9mm}
+[{start}
+  [Y\,(L) [Y\,(T) [Y\,(C), leafout={L, T, C}] [N, leafout={L, T}]] [N [Y\,(C), leafout={L, C}] [N, leafout={L}]]]
+  [N [Y\,(T) [Y\,(C), leafout={\fillin[12mm]{T, C}}] [N, leafout={\fillin[12mm]{T}}]] [N [Y\,(C), leafout={\fillin[12mm]{C}}] [N, leafout={\fillin[12mm]{nothing}}]]]
+]
+\end{forest}
+\end{center}
+The tree has $2\times2\times2=\fillin{8}$ leaves. One of them is ``take nothing'', which is not a selection, so with 3 bowls there are \fillin{\fv{WS-6a}{7}} selections.
+\item Now use all 6 bowls.
+  \begin{rparts}
+  \item Each bowl is a Y/N choice. Ways to make all 6 choices: \fillin[10mm]{$2^{6}$} $=$ \fillin{\fv{WS-6bi}{64}}.
+  \item He takes some of the contents from at least one bowl: \fillin{\fv{WS-6bii}{63}} selections.
+  \end{rparts}
+\item John decides he is going to have 4 salad items, and one of them will be tomatoes. How many different selections can he make?
+
+  Tomatoes are in already, so he chooses \fillin[8mm]{3} more items from the other \fillin[8mm]{5} bowls: \fillin[12mm]{$\nCr{5}{3}$} $=$ \fillin{\fv{WS-6c}{10}}.
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-6a}{7} \quad \textbf{(b)(i)}~\av{WS-6bi}{64} \quad \textbf{(ii)}~\av{WS-6bii}{63} \quad \textbf{(c)}~\av{WS-6c}{10}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+(a) $2^{3}-1=7$. \quad (b) $2^{6}=64$; remove ``take nothing'': $64-1=63$.
+
+(c) $\nCr{5}{3}=10$.
+\sbsnext
+\textbf{Check (b)(ii):} $\nCr{6}{1}+\nCr{6}{2}+\dots+\nCr{6}{6}=6+15+20+15+6+1=63$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W7
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q1]
+A delegation of 7 people is to be selected from a group of 10 men and 8 women. Find the number of such delegations that contain at least one man.
+\begin{parts}
+\item Number of delegations with no restrictions: \fillin[12mm]{$\nCr{18}{7}$} $=$ \fillin[16mm]{\fv{WS-7a}{31\,824}}
+\item Number of delegations with \textbf{no} men (all women): \fillin[12mm]{$\nCr{8}{7}$} $=$ \fillin{\fv{WS-7b}{8}}
+\item ``At least one man'' is everything except ``no men''. So the answer is \fillin[16mm]{31\,824}$\,-\,$\fillin{8}$\,=\,$\fillin[16mm]{\fv{WS-7c}{31\,816}}.
+\item Ali says: ``Choose 1 man first (10 ways), then any 6 of the other 17 people: $10\times\nCr{17}{6}=\av{WS-7d-wrong}{123\,760}$.'' His answer is too big. Look at the delegation $\{M_1, M_2, W_1, W_2, W_3, W_4, W_5\}$.
+
+Ali counts it once when he chooses $M_1$ as ``the first man'', and again when he chooses \fillin[8mm]{$M_2$} as ``the first man''. So this delegation is counted \fillin[8mm]{2} times.
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-7a}{31\,824} \quad \textbf{(b)}~\av{WS-7b}{8} \quad \textbf{(c)}~\av{WS-7c}{31\,816} \quad \textbf{(d)}~counted twice (a delegation with $k$ men is counted $k$ times)}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+\textbf{Complement:} $\nCr{18}{7}-\nCr{8}{7}=31\,824-8=31\,816$.
+\sbsnext
+\xmark\ \ $10\times\nCr{17}{6}$ \ \note{counts a delegation with $k$ men $k$ times.}\\
+\cmark\ \ For ``at least one'', use the complement.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W8
+\begin{qn}[RVHS H2 Mathematics Remedial Programme, Basic Mastery Q4; RI 2021 Prelim P2 Q8(i)]
+This question is about arrangements of all eight letters in the word IMMUNITY.
+\begin{parts}
+\item \textbf{Warm-up.} Arrange the letters of MUM. First give the two Ms labels, $M_1$ and $M_2$, and list all $3!=6$ arrangements, in pairs that look the same once the labels are removed:
+\[\begin{array}{ccc}
+M_1\,U\,M_2 & \quad & M_2\,U\,M_1\\
+U\,M_1\,M_2 & \quad & \fillin[16mm]{$U\,M_2\,M_1$}\\
+\fillin[16mm]{$M_1\,M_2\,U$} & \quad & \fillin[16mm]{$M_2\,M_1\,U$}
+\end{array}
+\qquad\longrightarrow\qquad
+\begin{array}{c}\text{MUM}\\ \text{UMM}\\ \fillin[12mm]{MMU}\end{array}\]
+Without labels there are \fillin{\fv{WS-8a}{3}} different arrangements.
+\item Each arrangement of MUM appears \fillin[8mm]{2} times in the labelled list, because the two Ms can be swapped in $2!$ ways. So the number of arrangements is $\dfrac{3!}{\fillin[8mm]{2!}}$.
+\item IMMUNITY has 8 letters, with I appearing \fillin[8mm]{2} times and M appearing \fillin[8mm]{2} times. Show that the number of different arrangements of the eight letters is 10\,080.
+\[\dfrac{8!}{\fillin[8mm]{2!}\times\fillin[8mm]{2!}}=\fillin[16mm]{\fv{WS-8c}{10\,080}}\]
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-8a}{3} \quad \textbf{(c)}~$\dfrac{8!}{2!\,2!}=\av{WS-8c}{10\,080}$}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+Label the repeated letters: $8!$ arrangements. Removing the labels on the Is merges groups of $2!$ arrangements, and removing the labels on the Ms merges groups of $2!$:
+\[\dfrac{8!}{2!\,2!}=10\,080.\]
+\sbsnext
+\xmark\ \ $\dfrac{8!}{2!}$ \ \note{forgets that I is repeated too.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- W9
+\qnneed{16}
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q13; 9233 N2006/I/4]
+A box contains 8 balls, of which 3 are identical red balls (R) and the other 5 are different from each other (A, B, C, D, E). 3 balls are to be picked out of the box; the order in which they are picked out does not matter. Find the number of different possible selections of 3 balls.
+
+Split into cases on the number of red balls.
+\begin{parts}
+\item 3 red balls: R\,R\,R only. \quad Number $=$ \fillin{\fv{WS-9a}{1}}
+\item 2 red balls: R\,R\,A, \ R\,R\,B, \ \fillin[12mm]{R\,R\,C}, \ \fillin[12mm]{R\,R\,D}, \ \fillin[12mm]{R\,R\,E}. \quad Number $=$ \fillin{\fv{WS-9b}{5}}
+\item 1 red ball and 2 of A to E: \quad \fillin[12mm]{$\nCr{5}{2}$} $=$ \fillin{\fv{WS-9c}{10}}
+\item No red ball: \quad \fillin[12mm]{$\nCr{5}{3}$} $=$ \fillin{\fv{WS-9d}{10}}
+\item Total $=$ \fillin{\fv{WS-9e}{26}}
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-9a}{1} \quad \textbf{(b)}~\av{WS-9b}{5} \quad \textbf{(c)}~\av{WS-9c}{10} \quad \textbf{(d)}~\av{WS-9d}{10} \quad \textbf{(e)}~\av{WS-9e}{26}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+$1+5+10+10=26$.
+
+The red balls are identical, so ``which red balls'' is not a choice: only \emph{how many} red balls.
+\sbsnext
+\xmark\ \ $\nCr{8}{3}=56$ \ \note{treats the 3 red balls as different.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qnneed{26}
+\qsection{Section C: Arrangements: together, in rows and round tables (\chapnum.5--\chapnum.6)}
+
+% --------------------------------------------------------------- W10
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q14(a)]
+Four girls and three boys stand in a queue in random order. Find the number of ways where all four girls stand next to each other.
+\begin{parts}
+\item \textbf{Warm-up.} Two girls $G_1$, $G_2$ and one boy $B$ queue up with the girls together. List all the ways:
+\[G_1\,G_2\,B,\qquad G_2\,G_1\,B,\qquad \fillin[14mm]{$B\,G_1\,G_2$},\qquad \fillin[14mm]{$B\,G_2\,G_1$}\qquad\Rightarrow\ \fillin{\fv{WS-10w}{4}}\text{ ways}\]
+Think of \fbox{$G\,G$} as one unit: \fillin[8mm]{2} units can be arranged in $2!$ ways, and the girls inside the box in $2!$ ways: $2!\times2!=\fillin[8mm]{4}$.
+\item Now the real question. Glue the 4 girls into one block: \ \fbox{$G\,G\,G\,G$}\ \ $B_1$\ \ $B_2$\ \ $B_3$.
+  \begin{rparts}
+  \item Number of units $=$ \fillin[8mm]{4}, so the units can be arranged in \fillin[10mm]{4!} $=$ \fillin[10mm]{24} ways.
+  \item The girls inside the block can be arranged in \fillin[10mm]{4!} $=$ \fillin[10mm]{24} ways.
+  \item Answer: \fillin[10mm]{24}$\,\times\,$\fillin[10mm]{24}$\,=\,$\fillin{\fv{WS-10}{576}}
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-10w}{4} \quad \textbf{(b)}~$4!\times4!=\av{WS-10}{576}$}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+Units: the girls' block and 3 boys, $4!$. Inside the block: $4!$.
+\[4!\times4!=576.\]
+\sbsnext
+\xmark\ \ $4!$ only \ \note{forgets that the girls can change places inside the block.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% --------------------------------------------------------------- W11
+\qnneed{22}
+\begin{qn}[RI 2025 S1A Additional Practice Q4]
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+A rectangular table has 7 secured seats, 4 being on one side facing the window and 3 being on the opposite side. In how many ways can 7 people be seated at the table
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.55]
+\draw[thick, blue!50!black] (-0.5,2.4) -- (4.5,2.4) node[right, font=\scriptsize] {window};
+\fill[brown!25, draw=brown!60!black] (0,0) rectangle (4,1.2);
+\foreach \x in {0.5,1.5,2.5,3.5} \draw[fill=white] (\x,1.75) circle (0.3);
+\foreach \x in {1,2,3} \draw[fill=white] (\x,-0.55) circle (0.3);
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\item if 3 people, X and Y and Z must sit on the side facing the window?
+  \begin{rparts}
+  \item Seat X, Y, Z first, on the window side: \ \wsslots[0.8]{4/X, 3/Y, 2/Z}\ $=\fillin[10mm]{24}$
+  \item The other \fillin[8mm]{4} people fill the \fillin[8mm]{4} seats left: \fillin[10mm]{24} ways.
+  \item Answer: \fillin{\fv{WS-11a}{576}}
+  \end{rparts}
+\item if 2 people, P and Q must sit on opposite sides?
+  \begin{rparts}
+  \item Case 1: P on the window side, Q opposite: \ \fillin[8mm]{4}$\,\times\,$\fillin[8mm]{3}$\,=\,$\fillin[8mm]{12}
+  \item Case 2: P opposite, Q on the window side: \ \fillin[8mm]{3}$\,\times\,$\fillin[8mm]{4}$\,=\,$\fillin[8mm]{12}
+  \item The other 5 people: \fillin[10mm]{5!} $=$ \fillin[10mm]{120}. \quad Answer: $(\fillin[8mm]{12}+\fillin[8mm]{12})\times\fillin[10mm]{120}=\fillin{\fv{WS-11b}{2880}}$
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-11a}{576} \quad \textbf{(b)}~\av{WS-11b}{2880}}
+\begin{soln}
+\begin{spart}{(a)}
+$\nPr{4}{3}\times4!=24\times24=576$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+$(4\times3+3\times4)\times5!=24\times120=2880$.
+\sbsnext
+The seats are fixed (``secured''), so this is like a numbered row of 7 seats: no dividing by anything.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% --------------------------------------------------------------- W12
+\qnneed{30}
+\begin{qn}[RVHS 2022 Statistics Tutorial 1, Basic Mastery Q2; J74/P1/1]
+Four men, two women and a child sit at a round table.
+\begin{parts}
+\item \textbf{Warm-up.} Three people A, B, C sit at a round table. Only the positions \emph{relative to each other} matter, so these three tables are the \textbf{same} arrangement (each person has the same left and right neighbours):
+\[\rtable[0.62]{A,B,C}\qquad\rtable[0.62]{C,A,B}\qquad\rtable[0.62]{B,C,A}\]
+Draw the only other different arrangement: \ \ifsolutions\rtable[0.62]{A,C,B}\else\tikz[baseline=-0.6ex]{\fill[brown!25, draw=brown!60!black] (0,0) circle (0.62); \foreach \a in {90,210,330} \draw[blue!50!black, fill=white] (\a:0.62) circle (2.5mm);}\fi \ \ So there are \fillin{\fv{WS-12w}{2}} $=(3-1)!$ arrangements.
+
+\textbf{Rule:} $n$ different people round a table: $(n-1)!$ ways.
+\end{parts}
+Find the number of ways of arranging the seven people if the child is seated
+\begin{parts}[resume]
+\item between the two women.
+  \begin{rparts}
+  \item Glue \fbox{W\,C\,W}: the women can swap, so the block has \fillin[8mm]{2} orders.
+  \item Units round the table: the block and \fillin[8mm]{4} men $=$ \fillin[8mm]{5} units, arranged in \mbox{$(\fillin[8mm]{5}-1)!=\fillin[10mm]{24}$} ways.
+  \item Answer: \fillin{\fv{WS-12a}{48}}
+  \end{rparts}
+\item between two men.
+  \begin{rparts}
+  \item Choose the man on the child's left and the man on the right, in order: $\nPr{4}{2}=\fillin[10mm]{12}$.
+  \item Units: \fbox{M\,C\,M}, \fillin[8mm]{2} other men and \fillin[8mm]{2} women $=$ \fillin[8mm]{5} units: $(5-1)!=\fillin[10mm]{24}$.
+  \item Answer: \fillin{\fv{WS-12b}{288}}
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)}~\av{WS-12w}{2} \quad \textbf{(b)}~$4!\times2!=\av{WS-12a}{48}$ \quad \textbf{(c)}~$\nPr{4}{2}\times4!=\av{WS-12b}{288}$}
+\begin{soln}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+$(5-1)!\times2!=24\times2=48$.
+\sbsnext
+\rtable[0.6]{C,W,M,M,M,M,W}
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+$\nPr{4}{2}\times(5-1)!=12\times24=288$.
+\sbsnext
+\xmark\ \ $\nCr{4}{2}\times4!$ \ \note{the two men next to the child can swap sides: that is a different arrangement.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}

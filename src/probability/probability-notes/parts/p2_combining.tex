@@ -1,0 +1,208 @@
+% =====================================================================
+\clearpage
+\section{Combining Events}
+% =====================================================================
+In 1854 George Boole showed that ``and'', ``or'' and ``not'' obey an algebra of their own, and in 1880 John Venn drew that algebra as overlapping circles. Probability questions are full of these three words, so we turn each one into a shaded region.
+
+% ---------------------------------------------------------------------
+\subsection{Complement, Union and Intersection}
+% ---------------------------------------------------------------------
+\begin{definition}{{Complement, intersection and union}}
+Let $A$ and $B$ be events in a sample space $S$.
+\begin{itemize}
+  \item The \textbf{complement} $A'$ is the event ``$A$ does \textbf{not} happen'': all outcomes in $S$ that are not in $A$.
+  \item The \textbf{intersection} $A\cap B$ is the event ``$A$ \textbf{and} $B$ both happen''.
+  \item The \textbf{union} $A\cup B$ is the event ``$A$ \textbf{or} $B$ happens'', which includes ``both''.
+\end{itemize}
+\end{definition}
+In plain words: $'$ means \emph{not}, $\cap$ means \emph{and}, $\cup$ means \emph{or (at least one of)}. In a Venn diagram the rectangle is $S$, and each event is a circle inside it. Every set expression below is one shaded region.
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccc}
+\vennpic[0.66]{vA}{10,11}{$A$} & \vennpic[0.66]{vB}{11,01}{$B$} & \vennpic[0.66]{vAc}{01,00}{$A'$} & \vennpic[0.66]{vAnB}{11}{$A\cap B$} & \vennpic[0.66]{vAuB}{10,11,01}{$A\cup B$} \\[3mm]
+\vennpic[0.66]{vAnBc}{10}{$A\cap B'$\ ($A$ only)} & \vennpic[0.66]{vAcnB}{01}{$A'\cap B$\ ($B$ only)} & \vennpic[0.66]{vAcnBc}{00}{$A'\cap B'$\ (neither)} & \vennpic[0.66]{vAnBc2}{10,01,00}{$(A\cap B)'$} & \vennpic[0.66]{vxor}{10,01}{exactly one}
+\end{tabular}
+\end{center}
+Two pairs are worth looking at twice. $A'\cap B'$ (neither) is the complement of $A\cup B$: $(A\cup B)' = A'\cap B'$. And ``exactly one'' is $A\cup B$ with the middle taken out.
+
+The words in a question translate directly:
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|l|c||l|c|}
+\hline
+\textbf{Words} & \textbf{Symbols} & \textbf{Words} & \textbf{Symbols} \\ \hline
+not $A$ & $A'$ & $A$ but not $B$ ($A$ only) & $A\cap B'$ \\ \hline
+both $A$ and $B$ & $A\cap B$ & neither $A$ nor $B$ & $A'\cap B'$ \\ \hline
+$A$ or $B$ (or both); at least one of them & $A\cup B$ & exactly one of $A$, $B$ & $(A\cap B')\cup(A'\cap B)$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{theorem}{Complement rule}
+For any event $A$, \quad $\Pr(A') = 1 - \Pr(A)$.
+\end{theorem}
+Every outcome is either in $A$ or in $A'$, and not both, so the two probabilities add up to $\Pr(S) = 1$. Use this whenever ``not $A$'' is easier to count than $A$; the phrase \textbf{at least one} is the usual signal, as in Example \chapnum.1.1(c).
+
+\textbf{A small case with every outcome placed.} Throw one die. Let $A$ be ``even'' and $B$ be ``more than $3$''. Each of the six outcomes goes into exactly one of the four regions, and each shaded region above is now a list we can count.
+\begin{center}
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\venn[1.15]{die6}{}{\vset{die6}{10}{2}}{\vset{die6}{11}{4, 6}}{\vset{die6}{01}{5}}{\vset{die6}{00}{1, 3}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Event} & \textbf{Outcomes} & \textbf{Probability} \\ \hline
+$A\cap B$ & $4, 6$ & $\ans{die6a}{\dfrac{1}{3}}$ \\ \hline
+$A\cup B$ & $2, 4, 5, 6$ & $\ans{die6b}{\dfrac{2}{3}}$ \\ \hline
+$A'$ & $1, 3, 5$ & $\ans{die6c}{\dfrac{1}{2}}$ \\ \hline
+$A'\cap B'$ (neither) & $1, 3$ & $\ans{die6d}{\dfrac{1}{3}}$ \\ \hline
+\end{tabular}
+\end{minipage}
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Ten cards are numbered $1$ to $10$. One card is drawn at random. $A$ is the event ``the number is even'' and $B$ is the event ``the number is a multiple of $3$''.
+\begin{enumerate}[(a)]
+  \item Draw a Venn diagram showing every number in its region.
+  \item Find $\Pr(A\cap B)$, \ $\Pr(A\cup B)$, \ $\Pr(A')$ and $\Pr(\text{exactly one of } A, B)$.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\venn[1.15]{cards10}{}{\vset{cards10}{10}{2, 4,\\ 8, 10}}{\vset{cards10}{11}{6}}{\vset{cards10}{01}{3, 9}}{\vset{cards10}{00}{1, 5, 7}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+(a)\quad $A = \{2, 4, 6, 8, 10\}$ and $B = \{3, 6, 9\}$. Only $6$ is in both. $1$, $5$ and $7$ are in neither.
+
+(b)\quad $\Pr(A\cap B) = \ans{c10and}{\dfrac{1}{10}}$ \quad (only the card $6$).
+
+$\Pr(A\cup B) = \dfrac{4 + 1 + 2}{10} = \ans{c10or}{\dfrac{7}{10}}$.
+
+$\Pr(A') = 1 - \dfrac{5}{10} = \ans{c10not}{\dfrac{1}{2}}$.
+
+$\Pr(\text{exactly one}) = \dfrac{4 + 2}{10} = \ans{c10one}{\dfrac{3}{5}}$.
+\end{minipage}
+}
+
+\paragraph{De Morgan's laws.} Shading shows two facts that are used all the time when a question says ``neither'' or ``not both''. The complement of a union is the intersection of the complements, and the other way round:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{ccccccc}
+\vennpic[0.62]{vAuB}{10,11,01}{$A\cup B$} & \raisebox{8mm}{\Large $\xrightarrow{\ \text{complement}\ }$} & \vennpic[0.62]{dmL1}{00}{$(A\cup B)'$} & \raisebox{8mm}{\Large $=$} & \vennpic[0.62]{dmR1}{00}{$A'\cap B'$} \\[2mm]
+\vennpic[0.62]{vAnB}{11}{$A\cap B$} & \raisebox{8mm}{\Large $\xrightarrow{\ \text{complement}\ }$} & \vennpic[0.62]{dmL2}{10,01,00}{$(A\cap B)'$} & \raisebox{8mm}{\Large $=$} & \vennpic[0.62]{dmR2}{10,01,00}{$A'\cup B'$}
+\end{tabular}
+\end{center}
+To check the first law, shade $A'$ and $B'$ separately: the only region in \emph{both} is the outside region, which is exactly what is left after removing $A\cup B$.
+So ``neither $A$ nor $B$'' has probability $\Pr(A'\cap B') = 1 - \Pr(A\cup B)$, and ``not both'' has probability $\Pr\big((A\cap B)'\big) = 1 - \Pr(A\cap B)$.
+Use the first law to check your answers to Example 14.2.1(b): $\Pr(A\cup B)$ and the probability of ``neither'' must add up to $1$.
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Addition Rule and Mutually Exclusive Events}
+% ---------------------------------------------------------------------
+To find $\Pr(A\cup B)$ we would like to add $\Pr(A)$ and $\Pr(B)$. The Venn diagram shows the catch: the middle region $A\cap B$ is inside \emph{both} circles, so it is counted twice. Take it off once.
+\begin{center}
+\begin{tabular}{ccccccc}
+\vennpic[0.62]{vA}{10,11}{$\Pr(A)$} & \raisebox{8mm}{\Large $+$} & \vennpic[0.62]{vB}{11,01}{$\Pr(B)$} & \raisebox{8mm}{\Large $-$} & \vennpic[0.62]{vAnB}{11}{$\Pr(A\cap B)$} & \raisebox{8mm}{\Large $=$} & \vennpic[0.62]{vAuB}{10,11,01}{$\Pr(A\cup B)$}
+\end{tabular}
+\end{center}
+
+\begin{theorem}{The addition rule}
+For any two events $A$ and $B$,
+\[
+\Pr(A\cup B) = \Pr(A) + \Pr(B) - \Pr(A\cap B).
+\]
+\end{theorem}
+The rule connects four numbers. Given any three of them, you can find the fourth.
+
+\begin{mistake}
+\textbf{Common mistake:} adding the probabilities of events that overlap. Two dice are thrown.
+\begin{align*}
+\Pr(\text{at least one six}) &= \Pr(\text{first is } 6) + \Pr(\text{second is } 6) = \dfrac{1}{6} + \dfrac{1}{6} = \dfrac{1}{3} & &\wrong \\
+\Pr(\text{at least one six}) &= \dfrac{1}{6} + \dfrac{1}{6} - \dfrac{1}{36} = \dfrac{11}{36} & &\cmark
+\end{align*}
+The cell $(6,6)$ is in the row \emph{and} in the column (the cell with both marks below). Adding counts it twice.
+\begin{center}
+\dicegridAB[0.45]{blank}{row6}{6/1,6/2,6/3,6/4,6/5,6/6}{col6}{1/6,2/6,3/6,4/6,5/6,6/6}
+\end{center}
+\end{mistake}
+
+\begin{definition}{Mutually exclusive events}
+Events $A$ and $B$ are \textbf{mutually exclusive} if they cannot both happen: $A\cap B = \varnothing$, so $\Pr(A\cap B) = 0$. Then
+\[
+\Pr(A\cup B) = \Pr(A) + \Pr(B).
+\]
+\end{definition}
+In plain words: mutually exclusive events do not overlap. In a Venn diagram the two circles are drawn apart, and adding is correct because nothing is counted twice.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (-2,-1.1) rectangle (2,1.1);
+\fill[vshade] (-0.95,0) circle (0.75); \fill[vshade] (0.95,0) circle (0.75);
+\draw[thick, blue!50!black] (-0.95,0) circle (0.75); \draw[thick, red!55!black] (0.95,0) circle (0.75);
+\node[font=\small\bfseries, blue!50!black] at (-1.65,0.82) {$A$};
+\node[font=\small\bfseries, red!55!black] at (1.65,0.82) {$B$};
+\node[font=\small] at (-1.82,0.92) {};
+\end{tikzpicture}
+\qquad
+\begin{minipage}[c]{7.3cm}
+$A\cup B$ shaded. There is no middle region, so $\Pr(A\cup B) = \Pr(A) + \Pr(B)$.
+\end{minipage}
+\end{center}
+
+\begin{question}
+Can two events with $\Pr(A) = \dfrac{3}{5}$ and $\Pr(B) = \dfrac{1}{2}$ be mutually exclusive?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+For events $A$ and $B$, \ $\Pr(A) = \dfrac{2}{5}$, \ $\Pr(B) = \dfrac{1}{2}$ and $\Pr(A\cup B) = \dfrac{7}{10}$. Find
+\begin{enumerate}[(a)]
+  \item $\Pr(A\cap B)$, \qquad (b)\ \ $\Pr(A\cap B')$, \qquad (c)\ \ $\Pr(A'\cap B')$, \qquad (d)\ \ the probability that exactly one of $A$, $B$ happens.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.58\textwidth}
+(a)\quad $\Pr(A\cap B) = \dfrac{2}{5} + \dfrac{1}{2} - \dfrac{7}{10} = \ans{add1}{\dfrac{1}{5}}$.
+
+(b)\quad $\Pr(A\cap B') = \Pr(A) - \Pr(A\cap B) = \dfrac{2}{5} - \dfrac{1}{5} = \ans{add2}{\dfrac{1}{5}}$.
+
+(c)\quad $\Pr(A'\cap B') = 1 - \Pr(A\cup B) = \ans{add3}{\dfrac{3}{10}}$.
+
+(d)\quad $\Pr(A\cup B) - \Pr(A\cap B) = \dfrac{7}{10} - \dfrac{1}{5} = \ans{add4}{\dfrac{1}{2}}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}
+\centering
+\venn[1.1]{}{}{$\ans{add2}{\dfrac{1}{5}}$}{$\ans{add1}{\dfrac{1}{5}}$}{$\ans{add5}{\dfrac{3}{10}}$}{$\ans{add3}{\dfrac{3}{10}}$}\\[1mm]
+{\small $B$ only $= \dfrac{1}{2} - \dfrac{1}{5} = \dfrac{3}{10}$. \ The four regions add up to $1$.}
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Two fair dice are thrown. $A$ is ``the sum is $7$'', $B$ is ``a double is thrown'' and $C$ is ``the sum is $8$''.
+\begin{enumerate}[(a)]
+  \item Are $A$ and $B$ mutually exclusive? Find $\Pr(A\cup B)$.
+  \item Are $B$ and $C$ mutually exclusive? Find $\Pr(B\cup C)$.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{center}
+\begin{tabular}{cc}
+\dicegridAB[0.5]{sum}{meA}{1/6,2/5,3/4,4/3,5/2,6/1}{meB}{1/1,2/2,3/3,4/4,5/5,6/6} &
+\dicegridAB[0.5]{sum}{meC}{2/6,3/5,4/4,5/3,6/2}{meB}{1/1,2/2,3/3,4/4,5/5,6/6} \\[1mm]
+(a)\ $A$ orange, $B$ hatched: no shared cell & (b)\ $C$ orange, $B$ hatched: $(4,4)$ is shared
+\end{tabular}
+\end{center}
+(a)\quad A double has an even sum, so it can never sum to $7$. $A$ and $B$ are \textbf{mutually exclusive}, and
+\[
+\Pr(A\cup B) = \dfrac{6}{36} + \dfrac{6}{36} = \ans{meAuB}{\dfrac{1}{3}}.
+\]
+(b)\quad $(4,4)$ is a double \emph{and} sums to $8$, so $B$ and $C$ are \textbf{not} mutually exclusive:
+\[
+\Pr(B\cup C) = \dfrac{6}{36} + \dfrac{5}{36} - \dfrac{1}{36} = \dfrac{10}{36} = \ans{meBuC}{\dfrac{5}{18}}.
+\]
+Count the marked cells in the right-hand grid: $10$.
+}

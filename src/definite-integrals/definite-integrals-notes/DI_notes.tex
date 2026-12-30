@@ -1,0 +1,43 @@
+% =====================================================================
+% DI_notes.tex: MAIN FILE for Chapter 10, Definite Integrals.
+% Teacher's copy (solutions shown). Build with ./build.sh
+% The chapter text lives in parts/*.tex (one file per section).
+% Shared book preamble: preamble_build.tex (copied from the DE chapter,
+% plus the AoI changes marked [AoI item n]).
+% Chapter-only additions: preamble_local.tex and figstyles.tex.
+% =====================================================================
+\documentclass[a4paper]{book}
+
+\input{preamble_build}
+\input{preamble_local}
+
+% avoid stretched gaps when a box moves to the next page (as in the DE build)
+\raggedbottom
+
+\begin{document}
+
+% Chapter 10: Definite Integrals (syllabus 5.4 Definite integrals)
+% comes directly before Differential Equations (Chapter 11, syllabus 5.5).
+% Change the value below if the book is ordered differently.
+\setcounter{chapter}{9}
+
+\input{parts/p0_header}
+\input{parts/p1_definite}
+\IfFileExists{parts/p2_area_x_new.tex}{\input{parts/p2_area_x_new}}{}
+\IfFileExists{parts/p3_area_y_new.tex}{\input{parts/p3_area_y_new}}{}
+\IfFileExists{parts/p4_two_curves_new.tex}{\input{parts/p4_two_curves_new}}{}
+\IfFileExists{parts/p5_volume_new.tex}{\input{parts/p5_volume_new}}{}
+% [limitsum] Section 10.6 Practice (and its Answers) REMOVED. The source is kept
+% in parts/_removed/p6_practice_new.tex; to restore it, move that file back to
+% parts/ and put back the line
+%   \IfFileExists{parts/p6_practice_new.tex}{\input{parts/p6_practice_new}}{}
+% (and change "Example 10.6.2" back to "Example 10.7.2" in parts/p7_beyond_new.tex).
+\ifnum\reviewcopy=1
+  \clearpage
+  \begin{chgblock}{Removed: Section 10.6 Practice and Answers, original pp. 26-31 (10.6.1 Practice: Area, 10.6.2 Practice: Volume, 10.6.3 Answers). Beyond the Syllabus is now Section 10.6.}
+  \textbf{Removed: Section 10.6 Practice and Answers, original pp.~26--31} (10.6.1 Practice: Area, 10.6.2 Practice: Volume, 10.6.3 Answers). This placeholder appears in the review copy only.
+  \end{chgblock}
+\fi
+\IfFileExists{parts/p7_beyond_new.tex}{\input{parts/p7_beyond_new}}{}
+
+\end{document}

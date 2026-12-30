@@ -1,0 +1,89 @@
+% =====================================================================
+\clearpage
+\section{Solving Differential Equations in \texorpdfstring{$x$}{x}}
+% =====================================================================
+We start with the simplest DEs: the right-hand side contains only $x$.
+
+% ---------------------------------------------------------------------
+\subsection{The Form \texorpdfstring{$\dfrac{dy}{dx} = g(x)$}{dy/dx = g(x)}}
+% ---------------------------------------------------------------------
+To solve $\dydx = g(x)$, integrate both sides with respect to $x$:
+\[
+\dydx = g(x) \quad\Longrightarrow\quad y = \int g(x)\,dx .
+\]
+
+All the integration techniques you know can be used here: standard integrals from MF27, substitution, by parts, partial fractions.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Solve the differential equation $\dydx = 6x^2 - \dfrac{4}{x}$.
+\end{example}
+\solution{
+\begin{salign}
+y &= \int \left(6x^2 - \dfrac{4}{x}\right) dx \\
+&= 2x^3 - 4\ln|x| + C
+\end{salign}
+}
+
+\begin{mistake}
+\textbf{Common mistake:} writing $\displaystyle\int \dfrac{1}{x}\,dx = \ln x + C$ \wrong. \ Correct: $\displaystyle\int \dfrac{1}{x}\,dx = \ln|x| + C$ \cmark. Drop the modulus only if you know $x > 0$.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Solve the differential equation $\dydx = \dfrac{1}{\sqrt{2x + 5}}$, given that $y = 1$ when $x = 2$.
+\end{example}
+\solution{
+\begin{salign}
+y &= \int (2x + 5)^{-\frac{1}{2}}\,dx \\
+&= \dfrac{(2x + 5)^{\frac{1}{2}}}{\dfrac{1}{2}\times 2} + C \\
+&= \sqrt{2x + 5} + C \\
+x = 2,\ y = 1: \quad 1 &= \sqrt{9} + C \\
+C &= -2 \\
+\therefore\ y &= \sqrt{2x + 5} - 2
+\end{salign}
+}
+
+% [V3 R4] old Example 11.2.3 (dy/dx = cos 3x, y = 2 when x = 0) removed
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Form \texorpdfstring{$\dfrac{d^2y}{dx^2} = f(x)$}{d2y/dx2 = f(x)}}
+% ---------------------------------------------------------------------
+\begin{question}
+If we know the \emph{second} derivative, how many times must we integrate to get $y$? How many arbitrary constants will appear?
+\end{question}
+
+Integrate once to get $\dydx$ (first constant $C$), then integrate again to get $y$ (second constant $D$).
+
+\begin{theorem}{{Solving $\dfrac{d^2y}{dx^2} = f(x)$}}
+\[
+\dfrac{d^2y}{dx^2} = f(x) \quad\Longrightarrow\quad \dydx = \int f(x)\,dx \quad\Longrightarrow\quad y = \int \left(\dydx\right) dx .
+\]
+The general solution has \textbf{two} arbitrary constants.
+\end{theorem}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Solve $\dfrac{d^2y}{dx^2} = 12x - 2$, given that when $x = 0$, $y = 1$ and $\dydx = 0$.
+\end{example}
+\solution{
+\begin{salign}
+\dydx &= \int (12x - 2)\,dx \\
+&= 6x^2 - 2x + C \\
+x = 0,\ \dydx = 0: \quad 0 &= 6(0)^2 - 2(0) + C \\
+C &= 0 \\
+\dydx &= 6x^2 - 2x \\
+y &= \int \left(6x^2 - 2x\right) dx \\
+&= 2x^3 - x^2 + D \\
+x = 0,\ y = 1: \quad 1 &= 2(0)^3 - (0)^2 + D \\
+D &= 1 \\
+\therefore\ y &= 2x^3 - x^2 + 1
+\end{salign}
+}
+
+% [V3 R4] old Example 11.2.5 (d2y/dx2 = 6x + cos x) removed
+
+\begin{caution}
+Two constants need \textbf{two} conditions. With only one condition, you can find only one of $C$ and $D$, and the answer is still a general solution.
+\end{caution}

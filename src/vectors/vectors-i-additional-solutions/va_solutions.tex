@@ -1,0 +1,162 @@
+% Vectors I Additional: worked solutions (Solution | Comments rows). Checked by checks/verify.py.
+\providecommand{\vv}[1]{\overrightarrow{#1}}
+\makeatletter
+\newcommand{\cm}[1]{\par\nointerlineskip\vbox to 0pt{\vskip0.5ex\hbox{\hskip\dimexpr\linewidth+2\ri@pad\relax
+  \parbox[t]{\dimexpr\ri@C-2\ri@pad\relax}{\linespread{1}\small\raggedright #1}}\vss}\nointerlineskip}
+% \srow{key}{label}: a row whose marks key and printed label differ (3-level parts)
+\let\ri@labovr\@empty
+\newcommand{\srow}[2]{\gdef\ri@cur{#1}\gdef\ri@labovr{#2}\ri@row{#1}}
+\patchcmd{\ri@row}{\def\ri@lab{#1}}{\def\ri@lab{#1}\ifx\ri@labovr\@empty\else\let\ri@lab\ri@labovr\global\let\ri@labovr\@empty\fi}{}{\PatchFailed}
+\makeatother
+
+\defS{1}{%
+\begin{qparts}
+\pt{(a)}
+\cm{Bring both terms to one side; $\vb{u}\times\vb{q}=\vb{0}$ with $\vb{q}\neq\vb{0}$ means $\vb{u}\parallel\vb{q}$ (or $\vb{u}=\vb{0}$).}
+\begin{align*}
+\vb{r}\times\vb{q}-\vb{p}\times\vb{q}&=\vb{0}\\
+(\vb{r}-\vb{p})\times\vb{q}&=\vb{0}\\
+\vb{r}-\vb{p}&=\lambda\vb{q}\\
+\vb{r}&=\vb{p}+\lambda\vb{q},\quad\lambda\in\mathbb{R}
+\end{align*}
+The set of possible positions of $R$ is the line passing through $P$ and parallel to $\vb{q}$ (i.e.\ parallel to $OQ$).
+\pt{(b)}
+\cm{$C$ is on $AB$ \emph{produced} and $AC>CB$, so $B$ lies between $A$ and $C$ with $AB:BC=1:2$; then the ratio theorem.}
+$AC:CB=3:2\ \Rightarrow\ AB:BC=1:2$
+\begin{align*}
+\vb{b}&=\dfrac{2\vb{a}+\vb{c}}{3}\\
+\vb{c}&=3\vb{b}-2\vb{a}
+\end{align*}
+\cm{$|\vb{a}|=|\vb{b}|=1$, angle $AOB=60^\circ$.}
+$\vb{a}\cdot\vb{b}=|\vb{a}||\vb{b}|\cos60^\circ=\dfrac{1}{2}$
+\begin{align*}
+\vb{a}\cdot\vb{c}&=\vb{a}\cdot(3\vb{b}-2\vb{a})\\
+&=3\,\vb{a}\cdot\vb{b}-2\,\vb{a}\cdot\vb{a}\\
+&=\dfrac{3}{2}-2=-\dfrac{1}{2}
+\end{align*}
+\cm{Check: $|\vb{c}|^2=9+4-12\,\vb{a}\cdot\vb{b}=7$, consistent with $OC=\sqrt{7}$.}
+\begin{align*}
+|2\vb{a}-\vb{c}|^2&=(2\vb{a}-\vb{c})\cdot(2\vb{a}-\vb{c})\\
+&=4|\vb{a}|^2-4\,\vb{a}\cdot\vb{c}+|\vb{c}|^2\\
+&=4(1)-4\left(-\dfrac{1}{2}\right)+7\\
+&=13\\
+|2\vb{a}-\vb{c}|&=\sqrt{13}
+\end{align*}
+\end{qparts}}
+
+\defS{2}{%
+\srow{(a)}{(a)}
+\cm{Same idea as $\vb{r}\times\vb{q}=\vb{p}\times\vb{q}$: factorise, then use $\vb{b}\neq\vb{0}$.}
+\begin{align*}
+\vb{r}\times\vb{b}-\vb{a}\times\vb{b}&=\vb{0}\\
+(\vb{r}-\vb{a})\times\vb{b}&=\vb{0}\\
+\vb{r}-\vb{a}&=\lambda\vb{b}\\
+\vb{r}&=\vb{a}+\lambda\vb{b},\quad\lambda\in\mathbb{R}
+\end{align*}
+Hence $P$ lies on the line $l$ passing through $A$ and parallel to $\vb{b}$ (shown).
+\srow{(a)(i)(a)}{(a)(i)\newline(a)}
+\cm{Perpendicular distance from a point to a line $=\dfrac{|\vv{AX}\times\vb{b}|}{|\vb{b}|}$.}
+\[\text{Shortest distance from $O$ to } l=\dfrac{|\vv{AO}\times\vb{b}|}{|\vb{b}|}=\dfrac{|\vb{a}\times\vb{b}|}{|\vb{b}|}\]
+\srow{(a)(i)(b)}{(a)(i)\newline(b)}
+\cm{$OB$ is parallel to $l$, so $O$ and $B$ are the same distance from $l$.}
+\begin{align*}
+\text{Shortest distance from $B$ to } l&=\dfrac{|(\vb{b}-\vb{a})\times\vb{b}|}{|\vb{b}|}\\
+&=\dfrac{|\vb{b}\times\vb{b}-\vb{a}\times\vb{b}|}{|\vb{b}|}=\dfrac{|\vb{a}\times\vb{b}|}{|\vb{b}|}
+\end{align*}
+\srow{(a)(ii)}{(a)(ii)}
+\cm{Distance from $O$ to $l$ is $0$.}
+If $l$ passes through $O$, then $\dfrac{|\vb{a}\times\vb{b}|}{|\vb{b}|}=0$, so $\vb{a}\times\vb{b}=\vb{0}$.\par
+Since $\vb{a}$, $\vb{b}$ are non-zero, $\vb{a}$ is parallel to $\vb{b}$ ($\vb{a}=\mu\vb{b}$ for some non-zero $\mu\in\mathbb{R}$).
+\srow{(b)}{(b)}
+\cm{$|\vb{c}|=3$, $|\vb{d}|=1$, angle $COD=60^\circ$.}
+$\vb{c}\cdot\vb{d}=(3)(1)\cos60^\circ=\dfrac{3}{2}$
+\cm{Angle $DCE=90^\circ$: $\vv{CD}\cdot\vv{CE}=0$.}
+\begin{align*}
+\vv{CD}\cdot\vv{CE}&=0\\
+(\vb{d}-\vb{c})\cdot(k\vb{d}-\vb{c})&=0\\
+k\,\vb{d}\cdot\vb{d}-\vb{d}\cdot\vb{c}-k\,\vb{c}\cdot\vb{d}+\vb{c}\cdot\vb{c}&=0\\
+k-\dfrac{3}{2}-\dfrac{3}{2}k+9&=0\\
+k&=15
+\end{align*}
+\cm{Right angle at $C$, so area $=\tfrac12|\vv{CD}||\vv{CE}|$.}
+\begin{align*}
+|\vv{CD}|^2&=|\vb{d}-\vb{c}|^2=1-2\left(\tfrac{3}{2}\right)+9=7\\
+|\vv{CE}|^2&=|15\vb{d}-\vb{c}|^2=225-30\left(\tfrac{3}{2}\right)+9=189
+\end{align*}
+\cm{Alternative: $\tfrac12|\vv{DE}|\times h$, where $h=3\sin60^\circ$ is the distance from $C$ to $OD$ and $|\vv{DE}|=14$.}
+\begin{align*}
+\text{Area of triangle } CDE&=\dfrac{1}{2}\sqrt{7}\sqrt{189}\\
+&=\dfrac{1}{2}\sqrt{1323}\\
+&=\dfrac{21\sqrt{3}}{2}\ \text{units}^2
+\end{align*}}
+
+\defS{3}{%
+\begin{qparts}
+\pt{(a)}
+\cm{$\vb{c}\times\vb{a}=-\vb{a}\times\vb{c}$.}
+\begin{align*}
+\vb{a}\times\vb{b}-\vb{c}\times\vb{a}&=\vb{0}\\
+\vb{a}\times\vb{b}+\vb{a}\times\vb{c}&=\vb{0}\\
+\vb{a}\times(\vb{b}+\vb{c})&=\vb{0}
+\end{align*}
+\cm{$\vb{b}\neq-\vb{c}$ gives $\vb{b}+\vb{c}\neq\vb{0}$; with $\vb{a}\neq\vb{0}$, the two are parallel.}
+Since $\vb{a}\neq\vb{0}$ and $\vb{b}+\vb{c}\neq\vb{0}$, $\vb{b}+\vb{c}$ is parallel to $\vb{a}$:
+\[\vb{b}+\vb{c}=\lambda\vb{a},\quad\text{for some non-zero }\lambda\in\mathbb{R}\]
+\pt{(b)}\begin{qparts}
+\pt{(i)}
+\cm{Write $\vb{v}$ in components and compare.}
+Let $\vb{v}=\cv{x}{y}{z}$.
+\[\cv{x}{y}{z}\times\cv{1}{0}{-3}=\cv{-3y}{z+3x}{-y}=\cv{0}{2}{0}\]
+$y=0$ and $z=2-3x$
+\cm{Let $x=\lambda$.}
+\[\vb{v}=\cv{\lambda}{0}{2-3\lambda}=\cv{0}{0}{2}+\lambda\cv{1}{0}{-3}\]
+Set of position vectors: $\left\{\vb{v}:\vb{v}=2\vb{k}+\lambda(\vb{i}-3\vb{k}),\ \lambda\in\mathbb{R}\right\}$
+\pt{(ii)}
+The set of points is the line passing through the point $(0,0,2)$ and parallel to $\vb{i}-3\vb{k}$.
+\end{qparts}
+\end{qparts}}
+
+\defS{4}{%
+\begin{qparts}
+\pt{(a)}\begin{qparts}
+\pt{(i)}
+\cm{$O$ is the midpoint of the diameter $AB$, and every radius has the same length.}
+Since $O$ is the midpoint of $AB$, $\vb{b}=-\vb{a}$, and $|\vb{a}|=|\vb{c}|$ (radius).
+\begin{align*}
+\vv{CA}\cdot\vv{CB}&=(\vb{a}-\vb{c})\cdot(\vb{b}-\vb{c})\\
+&=(\vb{a}-\vb{c})\cdot(-\vb{a}-\vb{c})\\
+&=-\vb{a}\cdot\vb{a}-\vb{a}\cdot\vb{c}+\vb{c}\cdot\vb{a}+\vb{c}\cdot\vb{c}\\
+&=|\vb{c}|^2-|\vb{a}|^2\\
+&=0
+\end{align*}
+\cm{$C\neq A$, $C\neq B$, so $\vv{CA}$, $\vv{CB}$ are non-zero.}
+Since $\vv{CA}\cdot\vv{CB}=0$, angle $ACB=90^\circ$ (shown).
+\pt{(ii)}
+\cm{Complete the square, or use (a)(i): $R$ sees the segment joining $(1,0,0)$ and $(0,0,1)$ at a right angle.}
+\begin{align*}
+(\vb{r}-\vb{i})\cdot(\vb{r}-\vb{k})&=0\\
+|\vb{r}|^2-\vb{r}\cdot(\vb{i}+\vb{k})+\vb{i}\cdot\vb{k}&=0\\
+\left|\vb{r}-\tfrac{1}{2}(\vb{i}+\vb{k})\right|^2-\tfrac{1}{4}|\vb{i}+\vb{k}|^2&=0\\
+\left|\vb{r}-\tfrac{1}{2}(\vb{i}+\vb{k})\right|&=\dfrac{1}{\sqrt{2}}
+\end{align*}
+The set of vectors $\vb{r}$ is the set of position vectors of points on the sphere with centre $\left(\tfrac{1}{2},0,\tfrac{1}{2}\right)$ and radius $\dfrac{\sqrt{2}}{2}$ (the sphere with diameter joining $(1,0,0)$ and $(0,0,1)$).
+\end{qparts}
+\pt{(b)}\begin{qparts}
+\pt{(i)}
+\cm{$(\vb{r}-\vb{m})\cdot\vb{n}=0$.}
+$(\vb{r}-\vb{m})\cdot\vb{n}=0$: the set of vectors $\vb{r}$ is the set of position vectors of points on the plane containing the point with position vector $\vb{m}$ and perpendicular to $\vb{n}$.\par
+If $\vb{n}$ is a unit vector, $\left|\vb{m}\cdot\vb{n}\right|$ is the perpendicular distance from the origin to the plane.
+\pt{(ii)}
+\cm{Any non-zero multiple of the normal may be used.}
+Let $X$, $Y$, $Z$ have position vectors $x\vb{i}$, $y\vb{j}$, $z\vb{k}$.
+\[\vv{XY}=\cv{-x}{y}{0},\quad\vv{XZ}=\cv{-x}{0}{z}\]
+\[\vv{XY}\times\vv{XZ}=\cv{yz}{xz}{xy}=xyz\cv{1/x}{1/y}{1/z}\]
+\cm{Divide by $xyz\neq0$.}
+Normal of $\pi$: $\vb{n}=\cv{1/x}{1/y}{1/z}$, and $\vv{OX}\cdot\vb{n}=1$, so $\pi:\ \vb{r}\cdot\vb{n}=1$.
+\cm{Using (b)(i) with the unit normal.}
+\begin{align*}
+d&=\dfrac{|\vv{OX}\cdot\vb{n}|}{|\vb{n}|}=\dfrac{1}{\sqrt{\dfrac{1}{x^2}+\dfrac{1}{y^2}+\dfrac{1}{z^2}}}\\
+\dfrac{1}{d^2}&=\dfrac{1}{x^2}+\dfrac{1}{y^2}+\dfrac{1}{z^2}\ \text{(shown)}
+\end{align*}
+\end{qparts}
+\end{qparts}}

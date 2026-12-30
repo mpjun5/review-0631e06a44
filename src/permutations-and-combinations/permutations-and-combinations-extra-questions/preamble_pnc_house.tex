@@ -1,0 +1,99 @@
+% =====================================================================
+% preamble_pnc_house.tex: P&C sets in the HOUSE FORMAT (house_format/SPEC.md), 2026-11-09.
+% Replaces preamble_pnc_docs.tex (kept unchanged for reference). The content files
+% (*_content.tex) are unchanged: house_qn.tex maps qn/parts/soln/spart/sbs/\ans onto the
+% house registry layout (HW: di_style; solutions: RI "Solution | Comments" table;
+% Test: prelim cover + prelim layout).
+% A wrapper sets, BEFORE \input{../preamble_pnc_house}:
+%   \def\housemode{hw|sol|test|testsol}  \def\docshort{Homework 1}  \def\docsubtitle{..}
+% Build: TEXINPUTS=.:..:/workspace/house_format: xelatex (2+ runs) -- see build.sh
+% =====================================================================
+\input{house}
+\housechapter{Permutations and Combinations}
+\providecommand\chapnum{12}
+\providecommand\docsubtitle{}
+\providecommand\docyear{2026}
+\ditle{\docshort}
+\input{house_qn}
+\usepackage{comment,enumitem,cancel}
+\setlist{nosep}
+\colorlet{mpblue}{blue!50!black}
+\colorlet{mpteal}{teal!55!black}
+\providecommand{\abs}[1]{\left|#1\right|}
+\providecommand{\cmark}{\textcolor{green!50!black}{\ensuremath{\checkmark}}}
+\makeatletter
+% title block: subtitle and the paper's own instructions as the grey line under the title
+\renewcommand{\qheader}[1]{\ifx\docsubtitle\@empty\def\pnc@note{#1}\else\def\pnc@note{\docsubtitle\\#1}\fi\dititleblock[\pnc@note]\disection{Questions}}
+\renewcommand{\solheader}{\risolfront\ifx\docsubtitle\@empty\else{\small\textcolor{black!60}{\docsubtitle}}\par\medskip\fi}
+\makeatother
+\def\risoltitle{H2 Math Permutations and Combinations \docshort: Solutions with comments}
+% =====================================================================
+% P&C additions (macros as in ../pnc/pnc_common.tex and the notes)
+% =====================================================================
+\usepackage{forest}
+\usepackage{multirow}
+\usetikzlibrary{positioning, fit}
+% nPr and nCr as in MF27
+% never hyphenate the words being arranged
+\emergencystretch=2em
+\hyphenation{ENDANGERED INSTITUTION INSPIRATION REFRESHMENT SYSTEMATIC ELEVATED EVERMORE IMMUNITY}
+\let\nPr\relax\newcommand{\nPr}[2]{{}^{#1}P_{#2}}
+\let\nCr\relax\newcommand{\nCr}[2]{{}^{#1}C_{#2}}
+% red cross (classic wrong approach) and green tick (correct approach)
+\let\xmark\relax\newcommand{\xmark}{\textcolor{red!70!black}{\ensuremath{\boldsymbol{\times}}}}
+% checked numbers: \av in answers, \fv in worked solutions (both just print)
+\let\av\relax\newcommand{\av}[2]{#2}
+\let\fv\relax\newcommand{\fv}[2]{#2}
+% a blank for students to fill in (Workshop)
+% page breaks for one version only (to avoid a lone part spilling over)
+\let\blank\relax\newcommand{\blank}[1][14mm]{\underline{\hspace{#1}}}
+% Workshop scaffolds: one source, two looks. In the question paper a
+% \fillin is an empty blank and a \wsslots box is empty; in the solutions
+% they are filled in (teal).
+\let\fillin\relax\newcommand{\fillin}[2][14mm]{\ifsolutions\underline{\makebox[#1]{\color{mpteal}\strut #2}}\else\underline{\makebox[#1]{\strut}}\fi}
+\let\wsslots\relax\newcommand{\wsslots}[2][1.0]{\begin{tikzpicture}[baseline=-0.6ex, scale=#1]
+  \foreach \n/\l [count=\i] in {#2} {
+    \ifnum\i>1 \node at ({(\i-1)*1.7-0.85},0) {$\times$}; \fi
+    \node[draw=blue!50!black, thick, fill=white, minimum width=10mm, minimum height=7mm] at ({(\i-1)*1.7},0) {\ifsolutions\color{mpteal}$\n$\fi};
+    \node[below, font=\scriptsize, align=center, text=black!70] at ({(\i-1)*1.7},-0.38) {\l};
+  }\end{tikzpicture}}
+% a hint line in the Workshop question paper
+\let\hint\relax\newcommand{\hint}[1]{{\small\color{mpteal}\textbf{Hint:} #1}}
+% tree diagrams (forest): grow to the right, outcomes listed at the leaves
+\forestset{
+  pnc/.style={for tree={grow'=0, parent anchor=east, child anchor=west,
+    anchor=west, l sep=6mm, s sep=1mm, inner sep=1.2pt,
+    font=\small\sffamily, edge={black!60, thin}},
+    where level=0{font=\small\bfseries, inner sep=2pt}{}},
+  leafout/.style={label={[font=\small, inner sep=1pt]right:{$\to$\ #1}}},
+}
+% outcomes in "list every possibility" diagrams
+\let\oc\relax\newcommand{\oc}[1]{{\sffamily #1}}
+\let\ocy\relax\newcommand{\ocy}[1]{\tikz[baseline=(n.base)]\node[inner sep=1.2pt, fill=green!22, rounded corners=1pt](n){\sffamily\strut #1};}
+\let\ocx\relax\newcommand{\ocx}[1]{\tikz[baseline=(n.base)]{\node[inner sep=1.2pt, text=black!45](n){\sffamily\strut #1};
+  \draw[red!75!black, thick] ([xshift=-1pt]n.west) -- ([xshift=1pt]n.east);}}
+% slot (box) diagrams: \slots{3/shirt, 2/pants}; \blankslots{1st, 2nd, 3rd}
+\let\slots\relax\newcommand{\slots}[2][1.0]{\begin{tikzpicture}[baseline=-0.6ex, scale=#1]
+  \foreach \n/\l [count=\i] in {#2} {
+    \ifnum\i>1 \node at ({(\i-1)*1.7-0.85},0) {$\times$}; \fi
+    \node[draw=blue!50!black, thick, fill=blue!5, minimum width=10mm, minimum height=7mm] at ({(\i-1)*1.7},0) {$\n$};
+    \node[below, font=\scriptsize, align=center, text=black!70] at ({(\i-1)*1.7},-0.38) {\l};
+  }\end{tikzpicture}}
+\let\blankslots\relax\newcommand{\blankslots}[2][1.0]{\begin{tikzpicture}[baseline=-0.6ex, scale=#1]
+  \foreach \l [count=\i] in {#2} {
+    \ifnum\i>1 \node at ({(\i-1)*1.7-0.85},0) {$\times$}; \fi
+    \node[draw=blue!50!black, thick, fill=white, minimum width=10mm, minimum height=7mm] at ({(\i-1)*1.7},0) {};
+    \node[below, font=\scriptsize, align=center, text=black!70] at ({(\i-1)*1.7},-0.38) {\l};
+  }\end{tikzpicture}}
+% round tables: \rtable{A,B,C,D} (clockwise from the top); \rtable[r]{..}
+\let\rtnode\relax\newcommand{\rtnode}{5mm}
+\let\rtdraw\relax\newcommand{\rtdraw}[2]{%
+  \foreach \p [count=\k] in {#2} {\xdef\rtn{\k}}%
+  \fill[brown!25, draw=brown!60!black] (0,0) circle (#1);
+  \foreach \p [count=\k] in {#2} {
+    \pgfmathsetmacro{\ang}{90 - 360*(\k-1)/\rtn}
+    \node[circle, draw=blue!50!black, fill=white, inner sep=0.6pt, minimum size=\rtnode,
+      font=\scriptsize\sffamily\bfseries] at (\ang:#1) {\p};
+  }}
+\let\rtable\relax\newcommand{\rtable}[2][0.6]{\tikz[baseline=-0.6ex]{\rtdraw{#1}{#2}}}
+\makeatother

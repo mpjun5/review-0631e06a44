@@ -1,0 +1,158 @@
+% =====================================================================
+\clearpage
+\section{Area Between a Curve and the \texorpdfstring{$y$}{y}-axis}
+% =====================================================================
+Everything in Section 10.2 works ``sideways'' too: swap the roles of $x$ and $y$.
+
+% ---------------------------------------------------------------------
+\subsection{Integrating with Respect to \texorpdfstring{$y$}{y}}
+% ---------------------------------------------------------------------
+\begin{minipage}[c]{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7cm, height=5.6cm, xmin=-0.4, xmax=4.4, ymin=-0.4, ymax=4.3]
+  \fill[blue!22] (axis cs:0,1) -- plot[variable=\t, domain=1:3.4, samples=60] (axis cs:{1.2 + 0.25*\t*\t - 0.35*sin(2*\t)},\t) -- (axis cs:0,3.4) -- cycle;
+  \addplot[curve, variable=t, domain=0.6:3.9] ({1.2 + 0.25*t*t - 0.35*sin(2*t)}, {t});
+  \draw[thin] (axis cs:0,1) -- (axis cs:{1.2 + 0.25 - 0.35*sin(2)},1);
+  \draw[thin] (axis cs:0,3.4) -- (axis cs:{1.2 + 0.25*3.4*3.4 - 0.35*sin(6.8)},3.4);
+  \node[left] at (axis cs:0,1) {$c$};
+  \node[left] at (axis cs:0,3.4) {$d$};
+  \node[above] at (axis cs:4.0,4.05) {$x = g(y)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+If $x = g(y) \geq 0$ for $c \leq y \leq d$, the area of the region bounded by the curve, the $y$-axis and the lines $y = c$ and $y = d$ is
+\[
+\text{Area} = \int_c^d x\,dy .
+\]
+Write $x$ in terms of $y$ first. The limits $c$ and $d$ are \textbf{$y$-values}.
+\end{minipage}
+
+\medskip
+For an \textbf{area}, we may choose to integrate with respect to $x$ or with respect to $y$: both give the same answer, so pick whichever is easier.
+
+\begin{example}
+Find the exact area of the region bounded by the curve $y = \ln x$, the $y$-axis, the $x$-axis and the line $y = 2$. \mk{3}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+y = \ln x \ &\Rightarrow\ x = e^{y} 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= \int_0^2 e^{y}\,dy \\
+&= \Big[\,e^{y}\,\Big]_0^2 \\
+&= e^{2} - 1
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4.4cm, xmin=-0.6, xmax=9.5, ymin=-1.4, ymax=2.8]
+  \fill[blue!22] (axis cs:0,0) -- (axis cs:1,0) -- plot[variable=\t, domain=0:2, samples=40] (axis cs:{exp(\t)},\t) -- (axis cs:0,2) -- cycle;
+  \addplot[curve, domain=0.25:9] {ln(x)};
+  \draw[thin] (axis cs:0,2) -- (axis cs:{exp(2)},2);
+  \node[left] at (axis cs:0,2) {$2$};
+  \node[below right] at (axis cs:1,0) {$1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[above] at (axis cs:7.6,2.25) {$y = \ln x$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{question}
+Can you find the same area by integrating with respect to $x$ instead? (Hint: start with the rectangle with corners $(0, 0)$ and $\left(e^{2}, 2\right)$.) Which way is quicker?
+\end{question}
+\solution{
+\begin{align*}
+\int \ln x\,dx &= x\ln x - \int x\cdot\dfrac{1}{x}\,dx = x\ln x - x + C 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= 2e^{2} - \int_1^{e^{2}} \ln x\,dx \\
+&= 2e^{2} - \Big[\,x\ln x - x\,\Big]_1^{e^{2}} \\
+&= 2e^{2} - \left(\left(2e^{2} - e^{2}\right) - (0 - 1)\right) \\
+&= 2e^{2} - \left(e^{2} + 1\right) \\
+&= e^{2} - 1
+\end{align*}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Regions to the Left of the \texorpdfstring{$y$}{y}-axis}
+% ---------------------------------------------------------------------
+To the left of the $y$-axis, $x < 0$, so $\displaystyle\int_c^d x\,dy$ is negative, exactly like a region below the $x$-axis. The area is the negative of the integral, and we split the integral where the curve crosses the $y$-axis.
+
+\begin{theorem}{Regions to the Left of the \texorpdfstring{$y$}{y}-axis}
+If $x \leq 0$ for $c \leq y \leq d$, then
+\[
+\text{Area} = -\int_c^d x\,dy .
+\]
+\chg{Shortened by a few words (was: '... split the integral there and add the areas of the parts.') so the theorem takes one line fewer; meaning unchanged}{If the curve crosses the $y$-axis between $y = c$ and $y = d$, split the integral and add the parts.}
+\end{theorem}
+
+\begin{example}
+Find the area of the region bounded by the curve $x = y^2 - 4y$ and the $y$-axis. \mk{3}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+y^2 - 4y = 0 \ &\Rightarrow\ y = 0 \text{ or } y = 4 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= -\int_0^4 \left(y^2 - 4y\right) dy \\
+&= -\Big[\,\dfrac{y^3}{3} - 2y^2\,\Big]_0^4 \\
+&= -\left(\dfrac{64}{3} - 32\right) \\
+&= \dfrac{32}{3}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.6cm, height=5cm, xmin=-5, xmax=3.2, ymin=-0.9, ymax=5.2]
+  \fill[orange!35] (axis cs:0,0) -- plot[variable=\t, domain=0:4, samples=60] (axis cs:{\t*\t - 4*\t},\t) -- cycle;
+  \addplot[curve, variable=t, domain=-0.6:4.6] ({t*t - 4*t}, {t});
+  \node[above right] at (axis cs:0,4.05) {$4$};
+  \node[left] at (axis cs:-4.05,2) {$(-4, 2)$};
+  \node[pt] at (axis cs:-4,2) {};
+  \node[above right] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{example}
+Find the total area of the regions bounded by the curve $y = x^3$, the $y$-axis and the lines $y = -1$ and $y = 8$. \mk{4}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+y = x^3 \ &\Rightarrow\ x = y^{\frac{1}{3}} 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= \int_0^8 y^{\frac{1}{3}}\,dy - \int_{-1}^0 y^{\frac{1}{3}}\,dy \\
+&= \Big[\,\dfrac{3}{4}y^{\frac{4}{3}}\,\Big]_0^8 - \Big[\,\dfrac{3}{4}y^{\frac{4}{3}}\,\Big]_{-1}^0 \\
+&= 12 - \left(0 - \dfrac{3}{4}\right) \\
+&= \dfrac{51}{4}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.6cm, height=6cm, xmin=-1.6, xmax=2.8, ymin=-2.2, ymax=9.6]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:2, samples=40] (axis cs:\x,{\x^3}) -- (axis cs:0,8) -- cycle;
+  \fill[orange!35] (axis cs:-1,-1) -- plot[domain=-1:0, samples=30] (axis cs:\x,{\x^3}) -- (axis cs:0,-1) -- cycle;
+  \addplot[curve, domain=-1.25:2.12] {x^3};
+  \draw[thin] (axis cs:0,8) -- (axis cs:2,8);
+  \draw[thin] (axis cs:-1,-1) -- (axis cs:0,-1);
+  \node[left] at (axis cs:0,8) {$8$};
+  \node[right] at (axis cs:0,-1) {$-1$};
+  \node[above left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:2.12,9.3) {$y = x^3$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+The GC only integrates with respect to \gc{X}, but the letter does not matter: $\displaystyle\int_0^4 \left(y^2 - 4y\right) dy$ has the same value as \gc{fnInt(X²-4X,X,0,4)}. So type the integrand in terms of \gc{X}.

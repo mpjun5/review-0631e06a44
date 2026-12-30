@@ -1,0 +1,306 @@
+% RVHS H2 Math Vectors (Topical) Week 3 L1: Q2, 4, 5, 6, 7, 12, 21, 22, 26 with worked solutions.
+% Question text from 'RVHS H2 Math Vectors Qns.pdf' (Drive 1cBBamXgun4koOsO2PBRx35gNqWso7OK7).
+% No published worked solutions were found for these questions (the Drive file
+% 'Solutions Vectors I Topical.pdf' belongs to a different question set); all working is
+% Pip-worked and every final answer agrees with the worksheet's own answer key.
+\newcommand{\cv}[3]{\begin{pmatrix}#1\\#2\\#3\end{pmatrix}}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\makeatletter
+% comment in the Comments column, level with the next line of working
+\newcommand{\cm}[1]{\par\nointerlineskip\vbox to 0pt{\vskip0.5ex\hbox{\hskip\dimexpr\linewidth+2\ri@pad\relax
+  \parbox[t]{\dimexpr\ri@C-2\ri@pad\relax}{\linespread{1}\small\raggedright #1}}\vss}\nointerlineskip}
+% unlabelled part row carrying its own [marks]
+\newcommand{\nrow}[1]{\expandafter\gdef\csname ri@mk@\ri@qid\endcsname{#1}\ri@row{}}
+\newcommand{\noauto}[1]{\expandafter\gdef\csname ri@hp@#1\endcsname{}}
+\makeatother
+\noauto{5}\noauto{12}
+% ---- Q2 figure: roof
+\newcommand{\figroof}{\begin{tikzpicture}[x={(0.42cm,0.2cm)},y={(-0.62cm,-0.12cm)},z={(0cm,0.55cm)},line join=round]
+\coordinate (O) at (0,0,0);\coordinate (B) at (10,0,0);\coordinate (C) at (10,6,0);\coordinate (D) at (0,6,0);
+\coordinate (E) at (0,3,4);\coordinate (F) at (10,3,4);
+\draw[thin] (D)--(O)--(B);\draw[thin] (D)--(C)--(B);
+\draw[thin] (O)--(E)--(D);\draw[thin] (E)--(F)--(B);\draw[thin] (F)--(C);
+\draw[-{Stealth[length=1.4mm]},thick] (O)--(1.6,0,0) node[right,font=\small]{$\vb{i}$};
+\draw[-{Stealth[length=1.4mm]},thick] (O)--(0,1.6,0) node[below,font=\small]{$\vb{j}$};
+\draw[-{Stealth[length=1.4mm]},thick] (O)--(0,0,1.3) node[right,font=\small]{$\vb{k}$};
+\node[below right,font=\small] at (O){$O$};\node[right,font=\small] at (B){$B$};\node[above left,font=\small] at (C){$C$};
+\node[left,font=\small] at (D){$D$};\node[above left,font=\small] at (E){$E$};\node[above,font=\small] at (F){$F$};
+\end{tikzpicture}}
+% ---- Q21 figure: rhombus
+\newcommand{\figrhombus}{\begin{tikzpicture}[scale=0.55,font=\small]
+\coordinate (O) at (0,0);\coordinate (C) at (4,0);\coordinate (A) at (2,3.464);\coordinate (B) at (6,3.464);\coordinate (M) at (3,1.732);
+\draw (O)--(C)--(B)--(A)--cycle;\draw[densely dashed] (O)--(B);\draw[densely dashed] (A)--(C);
+\draw (0.8,0) arc (0:60:0.8);\node at (1.2,0.45){$60^\circ$};
+\node[below left] at (O){$O$};\node[below right] at (C){$C$};\node[above left] at (A){$A$};\node[above right] at (B){$B$};
+\fill (M) circle (1.5pt);\node[right=2pt] at (M){$M$};
+\end{tikzpicture}}
+
+% ===================================================================== Q2
+\defQ{2}{AJC/II/2}{%
+The diagram shows a roof, with horizontal rectangular base $OBCD$, where $OB=10$\,m and $BC=6$\,m. The triangular planes $ODE$ and $BCF$ are vertical and the ridge $EF$ is horizontal to the base. The planes $OBFE$ and $DCFE$ are each inclined at an angle $\theta$ to the horizontal, where $\tan\theta=\dfrac{4}{3}$.
+The point $O$ is taken as origin and vectors $\vb{i}$, $\vb{j}$, $\vb{k}$, each of length 1\,m, are taken along $OB$, $OD$ and vertically upwards from $O$ respectively.
+\begin{center}\figroof\end{center}
+\begin{qparts}
+\pt{(i)} Show that $\vv{OF}=10\vb{i}+3\vb{j}+4\vb{k}$. \mk{2}
+\pt{(ii)} Find the acute angle between the line $OF$ and the plane $BDE$, giving your answer to the nearest $0.1^\circ$. \mk{4}
+\end{qparts}}
+\defA{2}{%
+\solsrc{pip}{no published worked solution found (grail.moe, Drive, box papers). Answer agrees with the worksheet key: 50.7$^\circ$.}
+\pt{(i)}
+\cm{By symmetry ($OBFE$ and $DCFE$ equally inclined), $E$ is directly above the midpoint of $OD$.}
+Let $N$ be the midpoint of $OD$, so $ON=3$ and $E$ is vertically above $N$.\par
+$\tan\theta=\dfrac{NE}{ON}\ \Rightarrow\ NE=3\times\dfrac{4}{3}=4$\par
+$\vv{OE}=3\vb{j}+4\vb{k}$, and $\vv{EF}=\vv{OB}=10\vb{i}$ (ridge horizontal, parallel to $OB$)
+\[\vv{OF}=\vv{OE}+\vv{EF}=10\vb{i}+3\vb{j}+4\vb{k}\ \text{(shown)}\]
+\pt{(ii)}
+\cm{Any non-zero multiple of the normal may be used.}
+$\vv{BD}=\cv{0}{6}{0}-\cv{10}{0}{0}=\cv{-10}{6}{0},\quad \vv{BE}=\cv{0}{3}{4}-\cv{10}{0}{0}=\cv{-10}{3}{4}$
+\[\vv{BD}\times\vv{BE}=\cv{24}{40}{30}=2\cv{12}{20}{15}\]
+\cm{Angle between a line and a plane: use $\sin$, not $\cos$.}
+Normal of plane $BDE$: $\vb{n}=\cv{12}{20}{15}$. Let $\phi$ be the acute angle between $OF$ and the plane.
+\[\sin\phi=\dfrac{\left|\cv{10}{3}{4}\cdot\cv{12}{20}{15}\right|}{\sqrt{125}\,\sqrt{769}}=\dfrac{240}{\sqrt{125}\,\sqrt{769}}\]
+\[\phi=50.7^\circ\ \text{(to the nearest }0.1^\circ)\]}
+
+% ===================================================================== Q4
+\defQ{4}{ASRJC/Prelim/2021/II/3}{%
+Three distinct vectors $\vb{a}$, $\vb{b}$ and $\vb{c}$ are each of unit length such that $\lambda\vb{a}+\mu\vb{b}+\gamma\vb{c}=\vb{0}$, where $\lambda$, $\mu$, $\gamma$ are non-zero scalars.
+\begin{qparts}
+\pt{(i)} Show that $\mu(\vb{a}\times\vb{b})=\gamma(\vb{c}\times\vb{a})$ and $\lambda(\vb{b}\times\vb{a})=\gamma(\vb{c}\times\vb{b})$. \mk{3}
+\pt{(ii)} By considering the sines of angles between $\vb{b}$ and $\vb{c}$, $\vb{c}$ and $\vb{a}$, and $\vb{a}$ and $\vb{b}$, show that
+\[\dfrac{|\mu|}{\sin\angle COA}=\dfrac{|\lambda|}{\sin\angle BOC}=\dfrac{|\gamma|}{\sin\angle AOB}.\] \mk{4}
+\end{qparts}}
+\defA{4}{%
+\solsrc{pip}{no published worked solution found (grail.moe lists no ASRJC 2021 solutions; not on Drive or the box). "Show" question.}
+\pt{(i)}
+\cm{Cross with $\vb{a}$ to remove the $\lambda\vb{a}$ term; $\vb{a}\times\vb{a}=\vb{0}$.}
+Take the vector product of $\vb{a}$ with both sides of $\lambda\vb{a}+\mu\vb{b}+\gamma\vb{c}=\vb{0}$:
+\begin{align*}
+\vb{a}\times(\lambda\vb{a}+\mu\vb{b}+\gamma\vb{c})&=\vb{a}\times\vb{0}\\
+\lambda(\vb{a}\times\vb{a})+\mu(\vb{a}\times\vb{b})+\gamma(\vb{a}\times\vb{c})&=\vb{0}\\
+\mu(\vb{a}\times\vb{b})&=-\gamma(\vb{a}\times\vb{c})=\gamma(\vb{c}\times\vb{a})
+\end{align*}
+\cm{$\vb{a}\times\vb{c}=-\vb{c}\times\vb{a}$.}
+Similarly, with $\vb{b}$:
+\begin{align*}
+\lambda(\vb{b}\times\vb{a})+\mu(\vb{b}\times\vb{b})+\gamma(\vb{b}\times\vb{c})&=\vb{0}\\
+\lambda(\vb{b}\times\vb{a})&=-\gamma(\vb{b}\times\vb{c})=\gamma(\vb{c}\times\vb{b})\ \text{(shown)}
+\end{align*}
+\pt{(ii)}
+\cm{$|\vb{p}\times\vb{q}|=|\vb{p}||\vb{q}|\sin\theta$, and $|\vb{a}|=|\vb{b}|=|\vb{c}|=1$.}
+Taking the modulus of the first result:
+\begin{align*}
+|\mu|\,|\vb{a}||\vb{b}|\sin\angle AOB&=|\gamma|\,|\vb{c}||\vb{a}|\sin\angle COA\\
+|\mu|\sin\angle AOB&=|\gamma|\sin\angle COA\\
+\dfrac{|\mu|}{\sin\angle COA}&=\dfrac{|\gamma|}{\sin\angle AOB}
+\end{align*}
+\cm{The sines are non-zero: no two of the vectors are parallel, otherwise the third would be parallel too.}
+Taking the modulus of the second result:
+\begin{align*}
+|\lambda|\sin\angle AOB&=|\gamma|\sin\angle BOC\\
+\dfrac{|\lambda|}{\sin\angle BOC}&=\dfrac{|\gamma|}{\sin\angle AOB}
+\end{align*}
+Hence $\dfrac{|\mu|}{\sin\angle COA}=\dfrac{|\lambda|}{\sin\angle BOC}=\dfrac{|\gamma|}{\sin\angle AOB}$ (shown).}
+
+% ===================================================================== Q5
+\defQ{5}{VJC Prelim/2020/01/Q7}{%
+With reference to the origin $O$, the points $A$, $B$, $P$, $Q$ and $R$ have position vectors $\vb{a}$, $\vb{b}$, $\vb{a}-2\vb{b}$, $-2\vb{a}-3\vb{b}$ and $2\vb{a}+\vb{b}$ respectively, where $\vb{a}$ and $\vb{b}$ are non-parallel vectors and $\vb{a}\bullet\vb{b}<0$.\par
+Given that $\vb{a}$ is a unit vector and the area of triangle $PQR$ is equal to the magnitude of $\vb{b}$, show that $\sin\theta=\dfrac{1}{4}$, where $\theta$ is the angle between $\vb{a}$ and $\vb{b}$. Hence, find the value of $\theta$. \mk{5}
+$M$ lies on $PR$ such that $PM=\dfrac{1}{2}MR$. Given that $PR$ is perpendicular to $OM$, find the magnitude of $\vb{b}$, giving your answer correct to 3 decimal places. \mk{5}}
+\defA{5}{%
+\solsrc{pip}{no published worked solution found (grail.moe has VJC 2020 numerical answers only, which match). Answers agree with the worksheet key: 165.5$^\circ$, $|\vb{b}|=0.340$.}
+\nrow{5}
+$\vv{PQ}=(-2\vb{a}-3\vb{b})-(\vb{a}-2\vb{b})=-3\vb{a}-\vb{b}$\par
+$\vv{PR}=(2\vb{a}+\vb{b})-(\vb{a}-2\vb{b})=\vb{a}+3\vb{b}$
+\cm{$\vb{a}\times\vb{a}=\vb{b}\times\vb{b}=\vb{0}$, $\vb{b}\times\vb{a}=-\vb{a}\times\vb{b}$.}
+\begin{align*}
+\vv{PQ}\times\vv{PR}&=(-3\vb{a}-\vb{b})\times(\vb{a}+3\vb{b})\\
+&=-9(\vb{a}\times\vb{b})-(\vb{b}\times\vb{a})=-8(\vb{a}\times\vb{b})
+\end{align*}
+Area of triangle $PQR=\dfrac{1}{2}\left|\vv{PQ}\times\vv{PR}\right|=4|\vb{a}\times\vb{b}|=4|\vb{a}||\vb{b}|\sin\theta=4|\vb{b}|\sin\theta$
+\cm{$|\vb{b}|\neq0$, so we may divide by it.}
+\[4|\vb{b}|\sin\theta=|\vb{b}|\ \Rightarrow\ \sin\theta=\dfrac{1}{4}\ \text{(shown)}\]
+\cm{$\vb{a}\bullet\vb{b}<0$ means $\theta$ is obtuse.}
+Since $\vb{a}\bullet\vb{b}<0$, $\theta$ is obtuse: $\theta=180^\circ-\sin^{-1}\dfrac{1}{4}=165.5^\circ$ (1 d.p.)
+\nrow{5}
+\cm{Ratio theorem with $PM:MR=1:2$.}
+$PM=\dfrac{1}{2}MR\ \Rightarrow\ PM:MR=1:2$
+\[\vv{OM}=\dfrac{2(\vb{a}-2\vb{b})+(2\vb{a}+\vb{b})}{3}=\dfrac{1}{3}(4\vb{a}-3\vb{b})\]
+\cm{$\cos\theta=-\sqrt{1-\frac{1}{16}}=-\frac{\sqrt{15}}{4}$ (obtuse). Reject the negative root since $|\vb{b}|>0$.}
+$\vv{PR}\cdot\vv{OM}=0$:
+\begin{align*}
+(\vb{a}+3\vb{b})\cdot(4\vb{a}-3\vb{b})&=0\\
+4|\vb{a}|^2+9\,\vb{a}\cdot\vb{b}-9|\vb{b}|^2&=0\\
+4+9|\vb{b}|\left(-\dfrac{\sqrt{15}}{4}\right)-9|\vb{b}|^2&=0\\
+9|\vb{b}|^2+\dfrac{9\sqrt{15}}{4}|\vb{b}|-4&=0
+\end{align*}
+$|\vb{b}|=0.340$ (3 d.p.) \quad or \quad $|\vb{b}|=-1.31$ (rejected)}
+
+% ===================================================================== Q6
+\defQ{6}{CJC/2016/I/2}{%
+The vectors $\vb{a}$ and $\vb{b}$ are given by
+\[\vb{a}=4\vb{i}+6p\vb{j}-8\vb{k}\ \text{ and }\ \vb{b}=2\vb{i}-3\vb{j}+4p\vb{k},\ \text{ where } p>0.\]
+It is given that $|\vb{a}|=2|\vb{b}|$.
+\begin{qparts}
+\pt{(i)} Find $p$. \mk{2}
+\pt{(ii)} Give a geometrical interpretation of $\dfrac{1}{|\vb{b}|}|\vb{b}\cdot\vb{a}|$. \mk{1}
+\pt{(iii)} Using the value of $p$ found in part \textbf{(i)}, find the exact value of $\dfrac{1}{|\vb{b}|}|\vb{b}\cdot\vb{a}|$. \mk{2}
+\end{qparts}}
+\defA{6}{%
+\solsrc{pip}{no published worked solution found. Answers agree with the worksheet key: $p=1$, $\frac{42}{\sqrt{29}}$.}
+\pt{(i)}
+\cm{Square both sides to avoid square roots.}
+\begin{align*}
+|\vb{a}|^2&=4|\vb{b}|^2\\
+16+36p^2+64&=4(4+9+16p^2)\\
+28p^2&=28\ \Rightarrow\ p=1\ \ (p>0)
+\end{align*}
+\pt{(ii)}
+It is the length of projection of $\vb{a}$ onto $\vb{b}$.
+\pt{(iii)}
+$\vb{a}=\cv{4}{6}{-8}$, $\vb{b}=\cv{2}{-3}{4}$, $|\vb{b}|=\sqrt{29}$
+\[\dfrac{1}{|\vb{b}|}|\vb{b}\cdot\vb{a}|=\dfrac{|8-18-32|}{\sqrt{29}}=\dfrac{42}{\sqrt{29}}=\dfrac{42\sqrt{29}}{29}\]}
+
+% ===================================================================== Q7
+\defQ{7}{MJC/I/5}{%
+With respect to an origin $O$, the points $A$ and $B$ have position vectors $\vb{a}$ and $\vb{b}$ respectively, where $\vb{a}$ and $\vb{b}$ are not parallel.
+\begin{qparts}
+\pt{(i)} It is given that $B$ lies on the line segment $AC$, such that $\vv{BC}=2\vb{b}-k\vb{a}$. State the value of the constant $k$. Hence, find $\vv{OC}$ in terms of $\vb{a}$ and $\vb{b}$. \mk{2}
+\pt{(ii)} $\vv{ON}$ is the projection vector of $\vv{OB}$ onto $\vv{OA}$, where $\vv{ON}=\dfrac{3}{4}\vb{a}$ and $\vb{a}.\vb{b}=4$. Show that the length of $OA$ is $\dfrac{4\sqrt{3}}{3}$. \mk{2}
+\pt{(iii)} Given also that $\vb{b}=\cv{2}{-2}{2}$, find the angle between $\vv{OA}$ and $\vv{OB}$. \mk{2}
+\pt{(iv)} Given that $OADC$ is a parallelogram and $E$ lies on line segment $AC$ such that $AE:AC=2:3$, find $\vv{DE}$. \mk{3}
+\end{qparts}}
+\defA{7}{%
+\solsrc{pip}{no published worked solution found. Answers agree with the worksheet key: $k=2$, $\vv{OC}=3\vb{b}-2\vb{a}$, $60^\circ$, $\vv{DE}=(-2,2,-2)$.}
+\pt{(i)}
+\cm{$\vv{BC}$ is parallel to $\vv{AB}=\vb{b}-\vb{a}$; compare coefficients ($\vb{a}$, $\vb{b}$ non-parallel).}
+$B$ on $AC$, so $\vv{BC}=m\vv{AB}=m(\vb{b}-\vb{a})$. Comparing with $2\vb{b}-k\vb{a}$: $m=2$, $k=2$.
+\[\vv{OC}=\vv{OB}+\vv{BC}=\vb{b}+2\vb{b}-2\vb{a}=3\vb{b}-2\vb{a}\]
+\pt{(ii)}
+\cm{Projection vector of $\vb{b}$ onto $\vb{a}$ is $\left(\frac{\vb{a}\cdot\vb{b}}{|\vb{a}|^2}\right)\vb{a}$.}
+\[\vv{ON}=\left(\dfrac{\vb{b}\cdot\vb{a}}{|\vb{a}|^2}\right)\vb{a}=\dfrac{4}{|\vb{a}|^2}\vb{a}=\dfrac{3}{4}\vb{a}\]
+$|\vb{a}|^2=\dfrac{16}{3}\ \Rightarrow\ OA=|\vb{a}|=\dfrac{4}{\sqrt{3}}=\dfrac{4\sqrt{3}}{3}$ (shown)
+\pt{(iii)}
+$|\vb{b}|=\sqrt{4+4+4}=2\sqrt{3}$
+\[\cos\angle AOB=\dfrac{\vb{a}\cdot\vb{b}}{|\vb{a}||\vb{b}|}=\dfrac{4}{\frac{4}{\sqrt{3}}\times2\sqrt{3}}=\dfrac{1}{2}\ \Rightarrow\ \angle AOB=\dfrac{\pi}{3}\ (\text{or }60^\circ)\]
+\pt{(iv)}
+\cm{Parallelogram $OADC$ (vertices in order): $\vv{AD}=\vv{OC}$. Ratio theorem: $\vv{OE}=\frac{1}{3}\vb{a}+\frac{2}{3}\vv{OC}$.}
+$\vv{OD}=\vv{OA}+\vv{AD}=\vb{a}+(3\vb{b}-2\vb{a})=3\vb{b}-\vb{a}$\par
+$\vv{OE}=\vv{OA}+\dfrac{2}{3}\vv{AC}=\vb{a}+\dfrac{2}{3}(3\vb{b}-3\vb{a})=2\vb{b}-\vb{a}$
+\[\vv{DE}=\vv{OE}-\vv{OD}=-\vb{b}=\cv{-2}{2}{-2}\]}
+
+% ===================================================================== Q12
+\defQ{12}{MJC/2010/II/2}{%
+Three non-zero and non-parallel vectors $\vb{p}$, $\vb{q}$ and $\vb{r}$ are such that $\vb{p}\times\vb{q}=3\vb{p}\times\vb{r}$. Show that $\vb{q}-3\vb{r}=\lambda\vb{p}$, where $\lambda$ is a scalar. \mk{2}
+It is also given that $\vb{p}$ is a unit vector, $|\vb{q}|=5$, $|\vb{r}|=2$ and the angle between $\vb{q}$ and $\vb{r}$ is $\cos^{-1}\dfrac{5}{6}$. By considering $(\vb{q}-3\vb{r})\cdot(\vb{q}-3\vb{r})$, find the exact values of $\lambda$. \mk{4}}
+\defA{12}{%
+\solsrc{pip}{no published worked solution found. Answer agrees with the worksheet key: $\lambda=\pm\sqrt{11}$.}
+\nrow{2}
+\cm{$\vb{p}\times\vb{x}=\vb{0}$ with $\vb{p},\vb{x}\neq\vb{0}$ means $\vb{x}\parallel\vb{p}$.}
+\begin{align*}
+\vb{p}\times\vb{q}-3\,\vb{p}\times\vb{r}&=\vb{0}\\
+\vb{p}\times(\vb{q}-3\vb{r})&=\vb{0}
+\end{align*}
+\cm{$\vb{q}-3\vb{r}\neq\vb{0}$ since $\vb{q}$ and $\vb{r}$ are non-parallel.}
+Since $\vb{p}\neq\vb{0}$ and $\vb{q}-3\vb{r}\neq\vb{0}$, $\vb{q}-3\vb{r}$ is parallel to $\vb{p}$:\par
+$\vb{q}-3\vb{r}=\lambda\vb{p}$ for some scalar $\lambda$ (shown).
+\nrow{4}
+\cm{$\vb{x}\cdot\vb{x}=|\vb{x}|^2$; $\vb{q}\cdot\vb{r}=|\vb{q}||\vb{r}|\cos\theta$.}
+$\vb{q}\cdot\vb{r}=5\times2\times\dfrac{5}{6}=\dfrac{25}{3}$
+\begin{align*}
+(\vb{q}-3\vb{r})\cdot(\vb{q}-3\vb{r})&=(\lambda\vb{p})\cdot(\lambda\vb{p})\\
+|\vb{q}|^2-6\,\vb{q}\cdot\vb{r}+9|\vb{r}|^2&=\lambda^2|\vb{p}|^2\\
+25-6\left(\dfrac{25}{3}\right)+9(4)&=\lambda^2\\
+\lambda^2&=11\ \Rightarrow\ \lambda=\pm\sqrt{11}
+\end{align*}}
+
+% ===================================================================== Q21
+\defQ{21}{ACJC/2012/I/11}{%
+$OABC$ is a rhombus. The points $A$ and $C$ are such that $\vv{OA}=\vb{a}$ and $\vv{OC}=\vb{c}$. The point $M$ is the centre of the rhombus and angle $AOC$ is $60^\circ$.
+\begin{qparts}
+\pt{(i)} By using scalar products, show that the length of projection of $\vv{OM}$ on $\vv{OC}$ is $\dfrac{3}{4}|\vb{c}|$. \mk{4}
+\pt{(ii)} By using a vector product, show that the area of triangle $OMC$ can be written as $k|\vb{c}|^2$ where $k$ is a constant to be found. \mk{3}
+\pt{(iii)} The point $D$ lies on $OC$ produced such that $OC:CD=2:3$. Show that the shortest distance from $D$ to the line $OA$ can be written as $t|\vb{c}|$ where $t$ is a constant to be found. \mk{3}
+\end{qparts}}
+\defA{21}{%
+\solsrc{pip}{no published worked solution found. Answers agree with the worksheet key: $k=\frac{\sqrt{3}}{8}$, $t=\frac{5\sqrt{3}}{4}$.}
+\pt{(i)}
+\begin{center}\figrhombus\end{center}
+\cm{Rhombus: $|\vb{a}|=|\vb{c}|$; $M$ is the midpoint of the diagonal $OB$.}
+$\vv{OB}=\vb{a}+\vb{c}$, so $\vv{OM}=\dfrac{1}{2}(\vb{a}+\vb{c})$; $\vb{a}\cdot\vb{c}=|\vb{a}||\vb{c}|\cos60^\circ=\dfrac{1}{2}|\vb{c}|^2$
+\begin{align*}
+\text{Length of projection}&=\dfrac{\left|\vv{OM}\cdot\vb{c}\right|}{|\vb{c}|}=\dfrac{|\vb{a}\cdot\vb{c}+\vb{c}\cdot\vb{c}|}{2|\vb{c}|}\\
+&=\dfrac{\frac{1}{2}|\vb{c}|^2+|\vb{c}|^2}{2|\vb{c}|}=\dfrac{3}{4}|\vb{c}|\ \text{(shown)}
+\end{align*}
+\pt{(ii)}
+\cm{$\vb{c}\times\vb{c}=\vb{0}$.}
+\begin{align*}
+\text{Area of triangle }OMC&=\dfrac{1}{2}\left|\vv{OM}\times\vv{OC}\right|=\dfrac{1}{4}\left|(\vb{a}+\vb{c})\times\vb{c}\right|=\dfrac{1}{4}|\vb{a}\times\vb{c}|\\
+&=\dfrac{1}{4}|\vb{a}||\vb{c}|\sin60^\circ=\dfrac{\sqrt{3}}{8}|\vb{c}|^2,\quad k=\dfrac{\sqrt{3}}{8}
+\end{align*}
+\pt{(iii)}
+\cm{Distance from $D$ to line $OA$ is $\left|\vv{OD}\times\hat{\vb{a}}\right|$.}
+$OC:CD=2:3\ \Rightarrow\ OD=\dfrac{5}{2}OC$, so $\vv{OD}=\dfrac{5}{2}\vb{c}$
+\begin{align*}
+\text{Shortest distance}&=\left|\vv{OD}\times\dfrac{\vb{a}}{|\vb{a}|}\right|=\dfrac{5}{2}\cdot\dfrac{|\vb{c}\times\vb{a}|}{|\vb{a}|}\\
+&=\dfrac{5}{2}|\vb{c}|\sin60^\circ=\dfrac{5\sqrt{3}}{4}|\vb{c}|,\quad t=\dfrac{5\sqrt{3}}{4}
+\end{align*}}
+
+% ===================================================================== Q22
+\defQ{22}{RI Promo 9758/2025/Q6}{%
+\begin{qparts}
+\pt{(a)} The non-zero vectors $\vb{a}$, $\vb{b}$, and $\vb{c}$ are such that $3\vb{a}\times\vb{b}=2\vb{b}\times\vb{c}$, where $3\vb{a}\neq-2\vb{c}$. Find a linear relationship between $\vb{a}$, $\vb{b}$, and $\vb{c}$. \mk{3}
+\pt{(b)} The variable position vector $\vb{v}$ satisfies the equation
+\[\vb{v}\times(-\vb{i}+2\vb{j}+\vb{k})=a\vb{i}+\vb{j}+\vb{k},\]
+where $a$ is a non-zero constant.
+\begin{qparts}
+\pt{(i)} Show that $a=3$. \mk{1}
+\pt{(ii)} Hence, by finding the set of position vectors $\vb{v}$, describe geometrically the set of points represented by the position vectors $\vb{v}$. \mk{3}
+\end{qparts}
+\end{qparts}}
+\defA{22}{%
+\solsrc{pip}{no published worked solution found (RI 2025 Promo not on grail.moe, Drive or the box). Answers agree with the worksheet key.}
+\begin{qparts}\pt{(a)}
+\cm{$\vb{b}\times\vb{c}=-\vb{c}\times\vb{b}$.}
+\begin{align*}
+3\vb{a}\times\vb{b}+2\vb{c}\times\vb{b}&=\vb{0}\\
+(3\vb{a}+2\vb{c})\times\vb{b}&=\vb{0}
+\end{align*}
+\cm{Both vectors are non-zero, so they are parallel.}
+Since $3\vb{a}+2\vb{c}\neq\vb{0}$ and $\vb{b}\neq\vb{0}$, $\vb{b}$ is parallel to $3\vb{a}+2\vb{c}$:
+\[\vb{b}=k(3\vb{a}+2\vb{c}),\quad k\in\mathbb{R}\setminus\{0\}\]
+\pt{(b)}\begin{qparts}\pt{(i)}
+\cm{$\vb{v}\times\vb{d}$ is perpendicular to $\vb{d}$.}
+$a\vb{i}+\vb{j}+\vb{k}=\vb{v}\times\vb{d}$ is perpendicular to $\vb{d}=-\vb{i}+2\vb{j}+\vb{k}$:
+\[\cv{a}{1}{1}\cdot\cv{-1}{2}{1}=0\ \Rightarrow\ -a+2+1=0\ \Rightarrow\ a=3\ \text{(shown)}\]
+\pt{(ii)}
+Let $\vb{v}=\cv{x}{y}{z}$.
+\[\cv{x}{y}{z}\times\cv{-1}{2}{1}=\cv{y-2z}{-z-x}{2x+y}=\cv{3}{1}{1}\]
+\cm{Only two of the three equations are independent: let $z=\lambda$.}
+$y-2z=3$, $x+z=-1$, $2x+y=1$. Let $z=\lambda$: $x=-1-\lambda$, $y=3+2\lambda$.
+\[\vb{v}=\cv{-1}{3}{0}+\lambda\cv{-1}{2}{1},\quad\lambda\in\mathbb{R}\]
+The set of points is the straight line passing through $(-1,3,0)$ and parallel to $\cv{-1}{2}{1}$.\end{qparts}\end{qparts}}
+
+% ===================================================================== Q26
+\defQ{26}{CJC/2013/I/9}{%
+Referred to the origin $O$, the points $A$ and $B$ have position vectors given respectively by $\vv{OA}=\vb{a}$ and $\vv{OB}=\vb{b}$. $R$ is the point that divides $AB$ internally in the ratio $\lambda:\mu$. It is given that $\vv{OR}=\vb{r}$ and
+\[\dfrac{\vb{r}\cdot\vb{a}}{\vb{r}\cdot\vb{b}}=\dfrac{\mu|\vb{a}|^2+\lambda\,\vb{a}\cdot\vb{b}}{\lambda|\vb{b}|^2+\mu\,\vb{a}\cdot\vb{b}}.\]
+Deduce that, when $\lambda:\mu=|\vb{a}|:|\vb{b}|$, $\dfrac{\vb{r}\cdot\vb{a}}{\vb{r}\cdot\vb{b}}=\dfrac{|\vb{a}|}{|\vb{b}|}$.\par
+Hence, show that the line $OR$ bisects the angle $AOB$.}
+\defA{26}{%
+\solsrc{pip}{no published worked solution found. "Show" question (no key answer).}
+\cm{Put $\lambda=|\vb{a}|$, $\mu=|\vb{b}|$ (only the ratio matters).}
+With $\lambda=|\vb{a}|$ and $\mu=|\vb{b}|$:
+\begin{align*}
+\dfrac{\vb{r}\cdot\vb{a}}{\vb{r}\cdot\vb{b}}&=\dfrac{|\vb{b}||\vb{a}|^2+|\vb{a}|\,\vb{a}\cdot\vb{b}}{|\vb{a}||\vb{b}|^2+|\vb{b}|\,\vb{a}\cdot\vb{b}}=\dfrac{|\vb{a}|\left(|\vb{a}||\vb{b}|+\vb{a}\cdot\vb{b}\right)}{|\vb{b}|\left(|\vb{a}||\vb{b}|+\vb{a}\cdot\vb{b}\right)}\\
+&=\dfrac{|\vb{a}|}{|\vb{b}|}\ \text{(deduced)}
+\end{align*}
+\cm{$|\vb{a}||\vb{b}|+\vb{a}\cdot\vb{b}\neq0$ as angle $AOB\neq180^\circ$ (else $R=O$).}
+Let $\alpha=\angle AOR$ and $\beta=\angle BOR$. Then
+\begin{align*}
+\dfrac{\vb{r}\cdot\vb{a}}{|\vb{a}|}&=\dfrac{\vb{r}\cdot\vb{b}}{|\vb{b}|}\\
+\dfrac{|\vb{r}||\vb{a}|\cos\alpha}{|\vb{a}|}&=\dfrac{|\vb{r}||\vb{b}|\cos\beta}{|\vb{b}|}\\
+\cos\alpha&=\cos\beta
+\end{align*}
+\cm{$\cos$ is one-one on $[0,\pi]$.}
+Since $0\le\alpha,\beta\le\pi$, $\alpha=\beta$, so $\angle AOR=\angle BOR$ and the line $OR$ bisects the angle $AOB$ (shown).}

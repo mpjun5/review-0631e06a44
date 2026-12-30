@@ -1,0 +1,508 @@
+%% 2025 GCE A-Level H2 Mathematics 9758/02. Questions retyped from the printed paper;
+%% solutions copied from the Achevas suggested solutions (content unchanged).
+\providecommand{\hwd}{\mathrm{d}}
+\providecommand{\defAns}[2]{\expandafter\long\expandafter\gdef\csname diAns@#1\endcsname{#2}}
+\newcommand{\cv}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\Rset}{\mathbb{R}}
+\newcommand{\Zset}{\mathbb{Z}}
+\newcommand{\Nd}{\mathrm{N}}
+\newcommand{\Bd}{\mathrm{B}}
+\renewcommand{\Pr}{\mathrm{P}}
+\newcommand{\nCr}[2]{{}^{#1}C_{#2}}
+
+%% ===================================================================== 1
+\defQ{1}{}{%
+In a game, players have to collect tokens in the form of cars, trains and boats. A car is worth $c$ points, a train $t$ points and a boat $b$ points. At the end of a game the total score of each player is worked out and the player with the highest score wins.\par
+Pritti, Quentin, Ria and Sam played a game. At the end of the game:
+\begin{itemize}\setlength\itemsep{0pt}
+\item Pritti had 8 cars, 11 trains and 5 boats and scored 114 points.
+\item Quentin had 5 cars, 14 trains and 7 boats and scored 112 points.
+\item Ria had 9 cars, 9 trains and 4 boats and scored 110 points.
+\item Each player scored a different number of points.
+\item Sam came second.
+\end{itemize}
+\begin{qparts}
+\pt{(a)} Find the values of $c$, $t$ and $b$. \mk{3}
+\end{qparts}
+At the end of the game, Sam had at least 6 of each type of token, different numbers of each type of token, and more boats than trains.
+\begin{qparts}
+\pt{(b)} Determine how many of each type of token Sam had at the end of the game. [You are given that there is only one solution.] \mk{3}
+\end{qparts}}
+\defAns{1}{(a) $c=7$, $t=3$, $b=5$\quad (b) 6 cars, 7 trains, 10 boats}
+\defS{1}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+8c+11t+5b&=114\\
+5c+14t+7b&=112\\
+9c+9t+4b&=110
+\end{topalign}
+Solving, $c=7,t=3,b=5$
+\pt{(b)} Sam score is 113 since he came in second.\par
+Let the number of cars, trains and boats be $x+6$, $y+6$ and $z+6$ respectively, where $x\in\Zset_{0}^{+}$, $y\in\Zset_{0}^{+}$, $z\in\Zset_{0}^{+}$, $x\neq y\neq z$ and $y<z$.
+\begin{topalign}
+7(x+6)+3(y+6)+5(z+6)&=113\\
+7x+3y+5z&=23
+\end{topalign}
+By observation, $x=0$, $y=1$ and $z=4$.\par
+Sam has 6 cars, 7 trains, and 10 boats.
+\end{qparts}}
+
+%% ===================================================================== 2
+\defQ{2}{}{%
+The points $P$, $Q$ and $R$ are collinear. $P$ and $Q$ have position vectors $\cv{-2\\3\\0}$ and $\cv{1\\6\\6}$ respectively. The point $R$ is such that $3\vv{QR}=4\vv{PQ}$.
+\begin{qparts}
+\pt{(a)} Find the position vector of $R$. \mk{3}
+\end{qparts}
+The point $S$ has position vector $\cv{-1\\-2\\c}$, where $c$ is a constant and $\vv{SQ}$ is perpendicular to $\vv{PQ}$.
+\begin{qparts}
+\pt{(b)} Find the value of $c$. \mk{2}
+\pt{(c)} Use a scalar product to find the angle between $\vv{PS}$ and $\vv{PQ}$. \mk{3}
+\end{qparts}}
+\defAns{2}{(a) $\cv{5\\10\\14}$\quad (b) $c=11$\quad (c) $52.7^{\circ}$}
+\defS{2}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+3\vv{QR}=4\vv{PQ}&\Rightarrow3\left(\vv{OR}-\vv{OQ}\right)=4\left(\vv{OQ}-\vv{OP}\right)\\
+3\left[\vv{OR}-\cv{1\\6\\6}\right]&=4\left[\cv{1\\6\\6}-\cv{-2\\3\\0}\right]\\
+3\vv{OR}-\cv{3\\18\\18}&=4\cv{3\\3\\6}\\
+3\vv{OR}=\cv{15\\30\\42}&\Rightarrow\vv{OR}=\cv{5\\10\\14}
+\end{topalign}
+\pt{(b)} \begin{topalign}
+\vv{SQ}\cdot\vv{PQ}&=0\\
+\left(\vv{OQ}-\vv{OS}\right)\cdot\left(\vv{OQ}-\vv{OP}\right)&=0\\
+\left[\cv{1\\6\\6}-\cv{-1\\-2\\c}\right]\cdot\left[\cv{1\\6\\6}-\cv{-2\\3\\0}\right]&=0\\
+\cv{2\\8\\6-c}\cdot\cv{3\\3\\6}&=0\\
+6+24+36-6c=0&\Rightarrow c=11
+\end{topalign}
+\pt{(c)} Let the required angle be $\theta$.
+\begin{topalign}
+\cos\theta&=\dfrac{\vv{PS}\cdot\vv{PQ}}{\left\lvert\vv{PS}\right\rvert\left\lvert\vv{PQ}\right\rvert}\\
+\vv{PS}&=\cv{-1\\-2\\11}-\cv{-2\\3\\0}=\cv{1\\-5\\11}\\
+\cos\theta&=\dfrac{\cv{1\\-5\\11}\cdot\cv{3\\3\\6}}{\sqrt{1^{2}+5^{2}+11^{2}}\sqrt{3^{2}+3^{2}+6^{2}}}=\dfrac{54}{\sqrt{147}\sqrt{54}}\\
+\therefore\theta&=52.7^{\circ}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 3
+\defQ{3}{}{%
+The function $y=\mathrm{f}(x)$ is such that $\dfrac{\hwd y}{\hwd x}=y^{2}\sin3x$, and $y=1$ when $x=\pi$.
+\begin{qparts}
+\pt{(a)} Show that $\mathrm{f}(x)=\dfrac{A}{B+\cos3x}$, where $A$ and $B$ are constants to be determined. \mk{4}
+\pt{(b)} \begin{qparts}
+\pt{(i)} Sketch the graph of $y=\mathrm{f}(x)$ for $0\leqslant x\leqslant2\pi$. State the values of $c$ for which the line $y=c$ is a tangent to the curve. \mk{3}
+\pt{(ii)} State the equations of the axes of symmetry of $y=\mathrm{f}(x)$. \mk{2}
+\pt{(iii)} Find an expression for $\mathrm{f}(x+\pi)$, giving your answer in terms of $\cos3x$. \mk{1}
+\end{qparts}
+\pt{(c)} Show that $\dfrac{\hwd^{2}y}{\hwd x^{2}}=\mathrm{P}y^{2}+\mathrm{Q}y^{3}$, where P and Q are functions of $x$ to be determined. \mk{3}
+\end{qparts}}
+\defAns{3}{(a) show, $A=3$, $B=4$\quad (b)(i) sketch, $c=\dfrac{3}{5}$, $c=1$\quad (ii) $x=\dfrac{k\pi}{3}$, $k\in\Zset$\quad (iii) $\mathrm{f}(x+\pi)=\dfrac{3}{4-\cos3x}$\quad (c) show, $P=3\cos3x$, $Q=2\sin^{2}3x$}
+\defS{3}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\dfrac{\hwd y}{\hwd x}&=y^{2}\sin3x\\
+\int\dfrac{1}{y^{2}}\,\hwd y&=\int\sin3x\,\hwd x\\
+-\dfrac{1}{y}&=-\dfrac{1}{3}\cos3x+C
+\end{topalign}
+When $x=\pi$, $y=1$,
+\begin{topalign}
+-1=-\dfrac{1}{3}(-1)+C\Rightarrow C=-\dfrac{4}{3}
+\end{topalign}
+\begin{topalign}
+-\dfrac{1}{y}&=-\dfrac{1}{3}\cos3x-\dfrac{4}{3}\\
+\dfrac{1}{y}&=\dfrac{1}{3}\cos3x+\dfrac{4}{3}\\
+\therefore y&=\dfrac{3}{4+\cos3x},\ A=3,B=4
+\end{topalign}
+\pt{(b)} \begin{qparts}
+\pt{(i)} \begin{center}
+\begin{tikzpicture}[x=0.85cm,y=4.2cm,font=\small]
+\draw[-{Stealth[length=1.6mm]}] (-0.2,0)--(6.9,0) node[right]{$x$};
+\draw[-{Stealth[length=1.6mm]}] (0,-0.05)--(0,1.15) node[above]{$y$};
+\node[below left] at (0,0) {$O$};
+\foreach \k/\l in {1/\frac{\pi}{3},2/\frac{2\pi}{3},3/\pi,4/\frac{4\pi}{3},5/\frac{5\pi}{3},6/2\pi}
+  {\draw (\k*1.0472,0)--(\k*1.0472,-0.02) node[below]{$\l$};}
+\foreach \k in {1,3,5} \draw[dashed] (\k*1.0472,0)--(\k*1.0472,1);
+\foreach \k in {2,4} \draw[dashed] (\k*1.0472,0)--(\k*1.0472,0.6);
+\draw[semithick,domain=0:6.2832,samples=200] plot (\x,{3/(4+cos(3*\x r))});
+\fill (0,0.6) circle (1.5pt); \fill (6.2832,0.6) circle (1.5pt);
+\node[left] at (0,1) {$1$}; \node[left] at (0,0.6) {$\frac{3}{5}$};
+\node[right] at (5.5,1.03) {$y=\mathrm{f}(x)$};
+\end{tikzpicture}
+\end{center}
+From the graph if $y=c$ is a tangent to the curve, then $c=\dfrac{3}{5}$ or $c=1$.
+\pt{(ii)} When considering $y=\mathrm{f}(x)$, we are taking $x\in\Rset$ as the domain. The axis of symmetry will be at $\ldots,-\dfrac{3\pi}{3},-\dfrac{2\pi}{3},-\dfrac{\pi}{3},0,\dfrac{\pi}{3},\dfrac{2\pi}{3},\dfrac{3\pi}{3},\ldots\Rightarrow x=\dfrac{k\pi}{3},k\in\Zset$.
+\pt{(iii)} \begin{topalign}
+\mathrm{f}(x+\pi)&=\dfrac{3}{4+\cos\big[3(x+\pi)\big]}\\
+&=\dfrac{3}{4+\cos(3x+3\pi)}\\
+&=\dfrac{3}{4+\cos3x\cos3\pi-\sin3x\sin3\pi}\\
+&=\dfrac{3}{4-\cos3x}
+\end{topalign}
+\end{qparts}
+\pt{(c)} \begin{topalign}
+\dfrac{\hwd^{2}y}{\hwd x^{2}}&=y^{2}(3\cos3x)+\sin3x\left(2y\dfrac{\hwd y}{\hwd x}\right)\\
+\dfrac{\hwd^{2}y}{\hwd x^{2}}&=(3\cos3x)y^{2}+\sin3x\big[2y\left(y^{2}\sin3x\right)\big]\\
+\dfrac{\hwd^{2}y}{\hwd x^{2}}&=(3\cos3x)y^{2}+\left(2\sin^{2}3x\right)y^{3},\ \text{where }P=3\cos3x,\ Q=2\sin^{2}3x
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 4
+\defQ{4}{}{%
+\begin{center}
+\begin{tikzpicture}[x=2.4mm,y=2.4mm,font=\small]
+% hemisphere radius 15, ellipse ratio 0.18; water depth h = 6 (illustrative)
+\def\rr{0.18}
+\draw[dashed,black!70] (0,4)--(0,-18);
+\draw[semithick] (15,0) arc (0:-180:15);
+\draw[semithick] (0,0) ellipse (15 and 15*\rr);
+\pgfmathsetmacro{\wr}{sqrt(225-81)}
+\draw[semithick] (\wr,-9) arc (0:-180:{\wr} and {\wr*\rr});
+\draw[dashed] (\wr,-9) arc (0:180:{\wr} and {\wr*\rr});
+\draw[densely dashed] (0,0)--(21,0);
+\draw[densely dashed] (0,-9)--(\wr,-9);
+\draw[densely dashed] (0,-15)--(21,-15);
+\draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (20,0)--(20,-15) node[midway,right]{15};
+\draw[densely dashed] (\wr,-9)--(\wr+0.0,-15);
+\draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (\wr,-9)--(\wr,-15) node[midway,right]{$h$};
+\end{tikzpicture}
+\end{center}
+The diagram shows a hemispherical bowl, of inside radius 15\,cm, fixed so its circular rim is horizontal. When the depth of water in the bowl is $h$\,cm, the volume, $V$\,cm$^{3}$, of water in the bowl is given by $V=\frac{1}{3}\pi h^{2}(45-h)$.\par
+The bowl is initially empty, and water is poured into the bowl at the constant rate of $10\pi$\,cm$^{3}$ per second.
+\begin{qparts}
+\pt{(a)} Find the time taken to fill the bowl. \mk{2}
+\pt{(b)} Find the exact rate at which the depth of water is increasing when the depth of water is 12\,cm. \mk{4}
+\end{qparts}
+The bowl is emptied, and water is poured into the bowl at the variable rate of $10\pi t$\,cm$^{3}$ per second, where $t$ seconds is the time from when pouring started.
+\begin{qparts}
+\pt{(c)} Find the time taken to pour $972\pi$\,cm$^{3}$ of water into the bowl. \mk{3}
+\pt{(d)} Find the rate at which the depth of water is increasing when the volume of water in the bowl is $972\pi$\,cm$^{3}$. \mk{4}
+\end{qparts}}
+\defAns{4}{(a) 225\,s\quad (b) $\dfrac{5}{108}$\,cm/s\quad (c) 13.9\,s\quad (d) 0.738\,cm/s}
+\defS{4}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\text{Volume}&=\dfrac{1}{3}\pi\left(15^{2}\right)(45-15)=2250\pi\\
+\text{Time taken}&=\dfrac{2250\pi}{10\pi}=225
+\end{topalign}
+\pt{(b)} \begin{topalign}
+V&=\dfrac{1}{3}\pi h^{2}(45-h)=\dfrac{1}{3}\pi\left(45h^{2}-h^{3}\right)\\
+\dfrac{\hwd V}{\hwd t}&=\dfrac{1}{3}\pi\left(90h-3h^{2}\right)\dfrac{\hwd h}{\hwd t}\\
+\dfrac{\hwd V}{\hwd t}&=\pi\left(30h-h^{2}\right)\dfrac{\hwd h}{\hwd t}\\
+10\pi&=\pi\Big[30(12)-12^{2}\Big]\dfrac{\hwd h}{\hwd t}\\
+\dfrac{\hwd h}{\hwd t}&=\dfrac{5}{108}
+\end{topalign}
+\pt{(c)} \begin{topalign}
+\dfrac{\hwd V}{\hwd t}&=10\pi t\\
+V&=5\pi t^{2}+C
+\end{topalign}
+When $t=0,V=0\Rightarrow C=0$
+\begin{topalign}
+\Rightarrow V=5\pi t^{2}
+\end{topalign}
+When $V=972\pi$,
+\begin{topalign}
+972\pi&=5\pi t^{2}\\
+t&=13.943\approx13.9
+\end{topalign}
+\pt{(d)} \begin{topalign}
+\dfrac{\hwd V}{\hwd t}&=\pi\left(30h-h^{2}\right)\dfrac{\hwd h}{\hwd t}\ \text{(from Part (b))}\\
+10\pi t&=\pi\left(30h-h^{2}\right)\dfrac{\hwd h}{\hwd t}\\
+\dfrac{\hwd h}{\hwd t}&=\dfrac{10t}{30h-h^{2}}
+\end{topalign}
+When $V=972\pi$,
+\begin{topalign}
+&\dfrac{1}{3}\pi h^{2}(45-h)=972\pi\\
+&\text{From GC, }h=9\text{ or }h=-7.46\text{ (NA) or }h=43.5\text{ (NA)}
+\end{topalign}
+\begin{topalign}
+\therefore\dfrac{\hwd h}{\hwd t}=\dfrac{10(13.943)}{30(9)-(9)^{2}}=0.738
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 5
+\defQ{5}{}{%
+Anya and Ben each have a bag containing 3 red counters, 5 blue counters and 7 yellow counters.
+\begin{qparts}
+\pt{(a)} Anya takes 2 counters at random from her bag without replacement. Find the probability that the 2 counters are of different colours. \mk{3}
+\pt{(b)} Ben takes counters at random from his bag one at a time without replacement. The probability that his first red counter is the $n$th counter he takes is $\frac{36}{455}$. Find the value of $n$. \mk{2}
+\end{qparts}}
+\defAns{5}{(a) $\dfrac{71}{105}$\quad (b) 6}
+\defS{5}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\text{Probability}=\dfrac{\nCr{3}{1}\nCr{5}{1}+\nCr{3}{1}\nCr{7}{1}+\nCr{5}{1}\nCr{7}{1}}{\nCr{15}{2}}=\dfrac{71}{105}
+\end{topalign}
+\pt{(b)} Probability that his first red counter is the $n^{th}$ counter
+\begin{topalign}
+=\dfrac{36}{455}=\dfrac{\nCr{12}{n-1}}{\nCr{15}{n-1}}\,\dfrac{3}{15-(n-1)}
+\end{topalign}
+From GC,\par
+{\small\begin{tabular}{|c|c|}\hline $X$ & $Y_{1}$\\\hline 4 & $\frac{11}{91}$\\ 5 & $\frac{9}{91}$\\ 6 & $\frac{36}{455}$\\ 7 & $\frac{4}{65}$\\\hline\multicolumn{2}{|l|}{$X=6$}\\\hline\end{tabular}}\par
+$\therefore n=6$
+\end{qparts}}
+
+%% ===================================================================== 6
+\defQ{6}{}{%
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=2.6cm,font=\small]
+\def\m{0}
+\fill[black!15] (-1.645,0) -- plot[domain=-1.645:0,samples=60] (\x,{exp(-\x*\x/2)}) -- (0,0) -- cycle;
+\draw[semithick,domain=-3.4:3.4,samples=150] plot (\x,{exp(-\x*\x/2)});
+\draw (-3.8,0)--(3.8,0);
+\draw (-1.645,0)--(-1.645,{exp(-1.645*1.645/2)}); \draw (0,0)--(0,1);
+\node[below] at (-1.645,0) {$7$}; \node[below] at (0,0) {$\mu$};
+\end{tikzpicture}
+\end{center}
+The random variable $X$ is normally distributed with mean $\mu$, as shown in the diagram. The shaded region between 7 and $\mu$ represents 45\% of the distribution.
+\begin{qparts}
+\pt{(a)} Find $\Pr(X<7)$. \mk{1}
+\end{qparts}
+The standard deviation of $X$ is 1.8.
+\begin{qparts}
+\pt{(b)} Find the value of $\mu$. \mk{2}
+\end{qparts}
+The random variable $Y$ has the distribution $\Nd(\lambda,2.8^{2})$. The random variables $X$ and $Y$ are independent, and $\Pr((X>7)\cap(Y>7))=0.38$.
+\begin{qparts}
+\pt{(c)} Find the value of $\lambda$. \mk{3}
+\pt{(d)} Given that $\Pr(Y>a)=2\Pr(Y>7)$, find the value of $a$. \mk{2}
+\end{qparts}}
+\defAns{6}{(a) 0.05\quad (b) 9.96\quad (c) 6.29\quad (d) 3.93}
+\defS{6}{%
+\begin{qparts}
+\pt{(a)} $\Pr(X<7)=0.5-0.45=0.05$
+\pt{(b)} \begin{topalign}
+&X\sim\Nd\left(\mu,1.8^{2}\right)\\
+&\Pr(X<7)=0.05\\
+&\Pr\left(Z<\dfrac{7-\mu}{1.8}\right)=0.05\\
+&\dfrac{7-\mu}{1.8}=-1.6449\\
+&\mu=9.96
+\end{topalign}
+\pt{(c)} $Y\sim\Nd\left(\lambda,2.8^{2}\right)$\par
+Since $X$ and $Y$ are independent,
+\begin{topalign}
+&\Pr(X>7)\Pr(Y>7)=0.38\\
+&(1-0.05)\Pr(Y>7)=0.38\\
+&\Pr(Y>7)=0.4\\
+&\Pr\left(Z>\dfrac{7-\lambda}{2.8}\right)=0.4\\
+&\dfrac{7-\lambda}{2.8}=0.25335\\
+&\lambda=6.2906\approx6.29
+\end{topalign}
+\pt{(d)} $Y\sim\Nd\left(6.2906,2.8^{2}\right)$
+\begin{topalign}
+&\Pr(Y>a)=2\Pr(Y>7)\\
+&\Pr(Y>a)=2(0.4)=0.8
+\end{topalign}
+From GC, $a=3.93$
+\end{qparts}}
+
+%% ===================================================================== 7
+\defQ{7}{}{%
+Fred has 8 cards with the following digits on them.
+\[2\qquad3\qquad3\qquad4\qquad5\qquad7\qquad7\qquad8\]
+Fred places the 8 cards in a row.
+\begin{qparts}
+\pt{(a)} Find the number of different arrangements that can be made. \mk{2}
+\pt{(b)} Find the number of different arrangements that can be made which start and end with an even digit and have no two even digits next to each other. \mk{3}
+\pt{(c)} Find the number of different arrangements that can be made in which the even digits are all together. \mk{2}
+\pt{(d)} Given that the even digits are all together, find the probability that the odd digits are also all together. \mk{1}
+\end{qparts}}
+\defAns{7}{(a) 10080\quad (b) 720\quad (c) 1080\quad (d) $\dfrac{1}{3}$}
+\defS{7}{%
+\begin{qparts}
+\pt{(a)} No. of ways $=\dfrac{8!}{2!2!}=10080$
+\pt{(b)} No. of ways $=\nCr{3}{2}\,2!\,\nCr{4}{1}\dfrac{5!}{2!2!}=720$
+\pt{(c)} No. of ways $=\dfrac{6!}{2!2!}3!=1080$
+\pt{(d)} \begin{topalign}
+\text{Probabilty}&=\Pr(\text{odd digits together}\mid\text{even digits together})\\
+&=\dfrac{\Pr(\text{odd digits together and even digits together})}{\Pr(\text{even digits together})}\\
+&=\dfrac{\left(\dfrac{2!\frac{5!}{2!2!}3!}{10080}\right)}{\left(\dfrac{1080}{10080}\right)}=\dfrac{1}{3}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 8
+\defQ{8}{}{%
+\begin{qparts}
+\pt{(a)} Dilip is investigating how athletes perform in related events. He collects data about the best performances of 10 randomly chosen athletes in high jump and long jump. The results, in metres, are shown in the scatter diagram. The correlation coefficient is 0.39.
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=0.5cm,font=\small]
+\foreach \yy in {1,...,9} \draw[densely dotted,black!70] (0,\yy)--(2.5,\yy);
+\foreach \xx in {0.5,1.0,1.5,2.0,2.5} \draw[densely dotted,black!70] (\xx,0)--(\xx,9);
+\draw[-{Stealth[length=1.8mm]}] (0,0)--(2.65,0);
+\draw[-{Stealth[length=1.8mm]}] (0,0)--(0,9.8);
+\foreach \yy in {0,...,9} \node[left] at (0,\yy) {\yy.0};
+\foreach \xx in {0.0,0.5,1.0,1.5,2.0,2.5} \node[below] at (\xx,0) {\xx};
+\foreach \p in {(1.6,6.6),(1.6,5.6),(1.7,7.9),(1.8,6.3),(1.8,5.5),(1.9,6.8),(1.9,5.7),(2.0,8.0),(2.1,7.6),(2.1,6.8)}
+  \node[scale=1.5,inner sep=0pt] at \p {$\times$};
+\node[below] at (1.25,-0.9) {High jump (m)};
+\node[align=center] at (-0.5,4.5) {Long\\jump\\(m)};
+\end{tikzpicture}
+\end{center}
+What do the scatter diagram and correlation coefficient suggest about the relationship between best performance in high jump and long jump amongst athletes taking part in both events? Justify your answer. \mk{2}
+\pt{(b)} Each evening, after work, Dilip goes for a run. The table below shows the distance he runs, $x$\,km, and the time he takes, $t$ minutes, for a random sample of 8 runs.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+$x$ & 2.1 & 3.9 & 6.2 & 7.8 & 10 & 12.5 & 13.8 & 15\\\hline
+$t$ & 11 & 26 & 53 & 75 & 119 & 165 & 246 & 300\\\hline
+\end{tabular}
+\end{center}
+\begin{qparts}
+\pt{(i)} Sketch a scatter diagram of the data. State what the scatter diagram suggests about the relationship between $x$ and $t$. \mk{2}
+\pt{(ii)} \begin{qparts}
+\pt{(A)} Determine which of the following models is the better fit to the data where $a$, $b$, $c$ and $d$ are constants.
+\par\hspace*{\fill}$t=ax+b$\qquad\qquad$t=cx^{2}+d$\hspace*{\fill}\mk{2}
+\pt{(B)} Find the regression equation for the model identified in part \textbf{(ii)(A)}. \mk{2}
+\end{qparts}
+\pt{(iii)} \begin{qparts}
+\pt{(A)} Use the regression equation found in part \textbf{(ii)(B)} to estimate the time Dilip would take for a run of 11\,km. \mk{1}
+\pt{(B)} Give two reasons why your estimate is reliable. \mk{2}
+\end{qparts}
+\end{qparts}
+\end{qparts}}
+\defAns{8}{(a) justify\quad (b)(i) sketch; state\quad (ii)(A) $t=cx^{2}+d$\quad (ii)(B) $t=1.25x^{2}+0.876$\quad (iii)(A) 152 mins\quad (iii)(B) explain}
+\defS{8}{%
+\expandafter\gdef\csname ri@mk@8(b)(ii)(A)\endcsname{2}\expandafter\gdef\csname ri@mk@8(b)(ii)(B)\endcsname{2}\expandafter\gdef\csname ri@mk@8(b)(iii)(A)\endcsname{1}\expandafter\gdef\csname ri@mk@8(b)(iii)(B)\endcsname{2}
+\begin{qparts}
+\pt{(a)} Since $r=0.39$, it suggests a weak positive linear correlation between the best performances of high jumpers and long jumpers. Also the scattar diagram only shows some form of positive correlation but with only little linear correlation between the two.
+\pt{(b)} \begin{qparts}
+\pt{(i)} \begin{center}
+\begin{tikzpicture}[x=0.36cm,y=0.016cm,font=\small]
+\draw[-{Stealth[length=1.6mm]}] (0,0)--(17,0) node[right]{$x$};
+\draw[-{Stealth[length=1.6mm]}] (0,0)--(0,330) node[above]{$t$};
+\foreach \p in {(2.1,11),(3.9,26),(6.2,53),(7.8,75),(10,119),(12.5,165),(13.8,246),(15,300)}
+  \draw[blue,thick] \p ++(-0.18,-4.5) rectangle ++(0.36,9);
+\node[above] at (2.1,22) {$(2.1,11)$};
+\node[above] at (15,309) {$(15,300)$};
+\end{tikzpicture}
+\end{center}
+The scattar diagram exhibit a positive non-linear correlation between $x$ and $t$. As $x$ increases, $t$ increases at an increasing rate.
+\pt{(ii)(A)} By using GC, for the model $t=ax+b$, the value of $r=0.958$. For the model $t=cx^{2}+d$, $r=0.990$. Since the value of $\lvert r\rvert$ for the model $t=cx^{2}+d$ is closer to $1$, it will be a better fit.\par
+\pt{(ii)(B)} From GC, $t=1.2497x^{2}+0.87580\Rightarrow t=1.25x^{2}+0.876$
+\pt{(iii)(A)} When $x=11$,
+\begin{topalign}
+&t=1.2497(11)^{2}+0.87580\\
+&\therefore t=152
+\end{topalign}
+\pt{(iii)(B)}
+\begin{itemize}\setlength\itemsep{0pt}
+\item The value of $\lvert r\rvert$ between $x^{2}$ and $t$ is 0.990 which is close to 1 which implies a strong positive linear correlation.
+\item The value of $x=11$ which is used for the estimation falls within the data range of $2.1\leqslant x\leqslant15$. Therefore the estimation is reliable.
+\end{itemize}
+\end{qparts}
+\end{qparts}}
+
+%% ===================================================================== 9
+\defQ{9}{}{%
+A company produces a variety of domestic appliances. One of Alan's jobs is to test a fixed number of randomly chosen refrigerators each day to see if any are faulty. The number found to be faulty each day is denoted by $X$.
+\begin{qparts}
+\pt{(a)} State, in context, two assumptions needed for $X$ to be well-modelled by a binomial distribution. \mk{2}
+\end{qparts}
+Assume now that $X$ has the distribution $\Bd(90,0.02)$.
+\begin{qparts}
+\pt{(b)} Find the probability that, on a randomly chosen day, Alan finds more than one faulty refrigerator. \mk{2}
+\pt{(c)} Find the probability that, in a randomly chosen 5-day working week, Alan finds more than one faulty refrigerator on fewer than two days. \mk{2}
+\pt{(d)} Find the probability that, in a randomly chosen 5-day working week, Alan finds fewer than 10 faulty refrigerators in total. \mk{2}
+\end{qparts}
+The company also makes washing machines. Alan also tests a fixed number of randomly chosen washing machines each day. The number of washing machines found to be faulty each day is denoted by $Y$. The distribution of $Y$ is $\Bd(60,0.03)$. The random variables $X$ and $Y$ are independent.
+\begin{qparts}
+\pt{(e)} Find the probability that, on a randomly chosen day, the total number of refrigerators and washing machines Alan finds to be faulty is exactly two. \mk{3}
+\end{qparts}}
+\defAns{9}{(a) state\quad (b) 0.540\quad (c) 0.142\quad (d) 0.587\quad (e) 0.177}
+\defS{9}{%
+\begin{qparts}
+\pt{(a)} The probability that a refrigerator is faulty is constant for every refrigerator.\par
+The event that a refrigerator is faulty or not faulty is independent from each other.
+\pt{(b)} $X\sim\Bd(90,0.02)$
+\begin{topalign}
+\Pr(X>1)&=1-\Pr(X\leqslant1)\\
+&=0.53957\\
+&\approx0.540
+\end{topalign}
+\pt{(c)} Let $W$ be the number of days with more than 1 faulty refrigerator out of 5 days.\par
+$W\sim\Bd(5,0.53957)$
+\begin{topalign}
+\Pr(W<2)&=\Pr(W\leqslant1)\\
+&=0.14194\\
+&\approx0.142
+\end{topalign}
+\pt{(d)} Let $T$ be the number of faulty refrigerators out of 450 days.\par
+$T\sim\Bd(450,0.02)$
+\begin{topalign}
+\Pr(T<10)&=\Pr(T\leqslant9)\\
+&=0.58741\\
+&\approx0.587
+\end{topalign}
+\pt{(e)} $Y\sim\Bd(60,0.03)$
+\begin{topalign}
+\Pr(\text{required})&=\Pr(X=2,Y=0)+\Pr(X=0,Y=2)+\Pr(X=1,Y=1)\\
+&=\Pr(X=2)\Pr(Y=0)+\Pr(X=0)\Pr(Y=2)+\Pr(X=1)\Pr(Y=2)\\
+&=0.177
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 10
+\defQ{10}{}{%
+In a food processing plant, two different machines are used to produce packets of flour. Over a long period of time it has been established that the masses, in kg, of packets produced by Machine $P$ follow the distribution $\Nd(2.2,0.1^{2})$ and the masses, in kg, of packets produced by Machine $Q$ follow the distribution $\Nd(2.1,0.05^{2})$. It is assumed that these two distributions are independent.
+\begin{qparts}
+\pt{(a)} Explain why, in the context of the question, it is reasonable to assume that the two distributions are independent. \mk{1}
+\pt{(b)} Find the probability that a randomly chosen packet produced by Machine $P$ has a greater mass than a randomly chosen packet produced by Machine $Q$. \mk{3}
+\pt{(c)} Find the probability that 3 randomly chosen packets produced by Machine $P$ and 5 randomly chosen packets produced by Machine $Q$ have a total mass greater than 17\,kg. \mk{3}
+\end{qparts}
+Following an adjustment to Machine $P$, the production manager wishes to test if the mean mass of packets produced by that machine now differs from 2.2\,kg.
+\begin{qparts}
+\pt{(d)} State hypotheses for the production manager's test, defining any parameter that you use. \mk{2}
+\end{qparts}
+The production manager finds the masses of a random sample of 30 packets produced by Machine $P$. The masses, $x$\,kg, are summarised below.
+\[\textstyle\sum(x-2)=4.5\qquad\quad\sum(x-2)^{2}=1.11\]
+\begin{qparts}
+\pt{(e)} Calculate unbiased estimates of the population mean and variance of the masses of packets after Machine $P$ has been adjusted. \mk{2}
+\pt{(f)} Carry out the production manager's test at the 5\% level of significance. Show the values you use to carry out the test and give your conclusion in the context of the question. \mk{4}
+\pt{(g)} Explain why the production manager would have less confidence in the conclusion of the hypothesis test if a sample of fewer than 30 packets had been used. \mk{1}
+\pt{(h)} Explain why the production manager would have less confidence in the conclusion of the hypothesis test if the sample had not been chosen randomly. \mk{1}
+\end{qparts}}
+\defAns{10}{(a) explain\quad (b) 0.814\quad (c) 0.686\quad (d) state\quad (e) $\bar{x}=2.15$, $s^{2}=0.015$\quad (f) $p=0.0253$, Reject $H_{0}$\quad (g) explain\quad (h) explain}
+\defS{10}{%
+\begin{qparts}
+\pt{(a)} The production of the packets of flour are from 2 different machines $P$ and $Q$ which are not related to each other. So it is reasonable to assume that the 2 distributions are independent of each other.
+\pt{(b)} Let $P$ and $Q$ be the mass of a packet of flour produced by machine $P$ and machine $Q$ respectively.
+\begin{topalign}
+&P\sim\Nd\left(2.2,0.1^{2}\right);\ Q\sim\Nd\left(2.1,0.05^{2}\right)\\
+&P-Q\sim\Nd\left(2.2-2.1,0.1^{2}+0.05^{2}\right)\Rightarrow P-Q\sim\Nd(0.1,0.0125)
+\end{topalign}
+\begin{topalign}
+\Pr(P>Q)&=\Pr(P-Q>0)\\
+&=0.81445\approx0.814
+\end{topalign}
+\pt{(c)} Let $T$ be the total mass of 3 randomly packets from $P$ and 5 randomly packets from $Q$.
+\begin{topalign}
+&T=P_{1}+P_{2}+P_{3}+Q_{1}+Q_{2}+Q_{3}+Q_{4}+Q_{5}\\
+&T\sim\Nd\left(3(2.2)+5(2.1),3(0.1)^{2}+5(0.05)^{2}\right)\Rightarrow T\sim\Nd(17.1,0.0425)
+\end{topalign}
+\begin{topalign}
+\Pr(T>17)=0.68619\approx0.686
+\end{topalign}
+\pt{(d)} Let $\mu$ be the population mean mass of the packets of flour produced by machine $P$ after the adjustment.
+\begin{topalign}
+H_{0}&:\mu=2.2\\
+H_{1}&:\mu\neq2.2
+\end{topalign}
+\pt{(e)} \begin{topalign}
+\bar{x}&=\dfrac{\sum(x-2)}{30}+2\\
+&=\dfrac{4.5}{30}+2\\
+&=2.15
+\end{topalign}
+\begin{topalign}
+s^{2}&=\dfrac{1}{n-1}\left[\sum(x-2)^{2}-\dfrac{\big[\sum(x-2)\big]^{2}}{30}\right]\\
+&=\dfrac{1}{29}\left[1.11-\dfrac{4.5^{2}}{30}\right]\\
+&=0.015
+\end{topalign}
+\pt{(f)} Under $H_{0}$ and since $n=30$ is large, by Central Limit Theorem
+\begin{topalign}
+\bar{X}\sim\Nd\left(2.2,\dfrac{0.015}{30}\right)\ \text{approximately.}
+\end{topalign}
+\begin{topalign}
+\text{Test statistics: }Z=\dfrac{\bar{x}-2.2}{\sqrt{\dfrac{0.015}{30}}}\sim\Nd(0,1)
+\end{topalign}
+Using GC, $p$-value $=0.025347\approx0.0253<0.05$\par
+We reject $H_{0}$ at 5\% level of significance. There is sufficient evidence to conclude that the population mean mass of packets of flour produced by machine $P$ differs from 2.2\,kg after the adjustment.
+\pt{(g)} The manager would have less confidence if fewer than 30 packets of flour had been used as $\bar{X}$ may not be a good approximation to a normal distribution as the criteria for Central Limt Theorem is only applicable when $n\geqslant30$.
+\pt{(h)} In order to use Central Limit Theorem, one of the criteria is that the sample chosen must be random. If the sample is not random then the application of Central Limit Theorem will no longer be accurate as the sample will not be a good representation of the population of the packets of flour produced by machine $P$ after the ajustment.
+\end{qparts}}

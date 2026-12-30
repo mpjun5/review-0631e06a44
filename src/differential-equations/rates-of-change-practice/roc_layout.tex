@@ -1,0 +1,16 @@
+%% Rates of Change Practice: header/title text (layout of de_core unchanged)
+\makeatletter
+\fancypagestyle{di}{\fancyhf{}%
+  \lhead{\small Rates of Change Practice\ifx\di@title\@empty\else: \di@title\fi}%
+  \rhead{\small Compiled by Maximus Pung Jun}%
+  \cfoot{\small\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+\pagestyle{di}
+\renewcommand{\dititleblock}[1][]{\thispagestyle{di}%
+  {\LARGE\scshape Rates of Change Practice}\par\smallskip
+  {H2 Mathematics (9758)}\par
+  {Compiled by Maximus Pung Jun}\par\ifx&#1&\else\smallskip{\small\textcolor{black!60}{#1}}\par\fi\medskip}
+\newcommand{\sadface}{\tikz[baseline=-0.6ex]{\fill[yellow!80!orange] (0,0) circle[radius=0.62em];\draw[thin,orange!60!black] (0,0) circle[radius=0.62em];
+  \fill (-0.22em,0.18em) circle[radius=0.07em];\fill (0.22em,0.18em) circle[radius=0.07em];
+  \draw[thin] (-0.28em,-0.32em) arc[start angle=150,end angle=30,radius=0.32em];}}
+\makeatother

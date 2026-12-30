@@ -1,0 +1,552 @@
+% =====================================================================
+\clearpage
+\section{Inverse Functions}\label{sec:inverse}
+% =====================================================================
+A function turns inputs into outputs. Very often we want to go back: a thermometer reads $77^{\circ}\mathrm{F}$, so what was the temperature in Celsius? The conversion $F = \dfrac{9}{5}C + 32$ is a function; going back, $C = \dfrac{5}{9}(F - 32)$, is its \textbf{inverse}. An inverse undoes the function. It can only exist if no information was lost on the way in: if two inputs went to the same output, there is no way to know which one to go back to.
+
+% ---------------------------------------------------------------------
+\subsection{One-One Functions and the Horizontal Line Test}
+% ---------------------------------------------------------------------
+\begin{definition}{One-one function}
+A function $\f$ is \textbf{one-one} if different inputs always give different outputs:
+\[
+\f(x_1) = \f(x_2) \ \Longrightarrow\ x_1 = x_2 \qquad \text{for all } x_1, x_2 \in \Dom{\f}.
+\]
+\end{definition}
+In words: no output is shared. Each element of the range is the image of exactly one element of the domain. A many-one function, like $x \maps x^{2}$ on $\RR$, is not one-one because $\f(-2) = \f(2) = 4$.
+
+\begin{definition}{Horizontal line test}
+A function $\f$ is one-one if and only if \textbf{every horizontal line} $y = k$, with $k \in \Ran{\f}$, cuts the graph of $y = \f(x)$ at \textbf{exactly one} point.
+\end{definition}
+In words: slide a horizontal ruler up the range; if it ever touches the graph twice, two inputs share an output.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=4.0cm, xmin=-1.6, xmax=3.6, ymin=-1.8, ymax=3.6]
+  \addplot[fcurve, domain=-1.1:3.1] {x^2-2*x}; % CHECK f1521
+  \draw[hline, red!70!black] (axis cs:-1.5,0) -- (axis cs:3.5,0);
+  \node[cdot, label=below left:{$O$}] at (axis cs:0,0) {}; \onpt{f1521}{0}{0}
+  \node[cdot, label=below right:{$(2, 0)$}] at (axis cs:2,0) {}; \onpt{f1521}{2}{0}
+  \node[right] at (axis cs:3.15,3.1) {$y = x^{2} - 2x$};
+  \node[red!70!black, left] at (axis cs:3.5,-1.25) {$y = 0$ cuts twice};
+\end{axis}
+\end{tikzpicture}
+\pairgap
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=4.0cm, xmin=-1.6, xmax=3.6, ymin=-1.8, ymax=3.6]
+  \domband{1}{3.2} \ranband{-1}{3.4}
+  \addplot[fcurve, domain=1:3.1] {x^2-2*x}; % CHECK f1521
+  \addplot[fcurve, densely dotted, thin, domain=-1.1:1] {x^2-2*x};
+  \draw[hline] (axis cs:-1.5,1.5) -- (axis cs:3.5,1.5);
+  \node[cdot] at (axis cs:2.581,1.5) {};
+  \node[cdot, label=below:{$(1, -1)$}] at (axis cs:1,-1) {}; \onpt{f1521}{1}{-1}
+  \node[right] at (axis cs:3.15,3.1) {$x \geq 1$ only};
+  \node[orange!80!black, right] at (axis cs:3.5,1.5) {cuts once};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Left: on $\RR$, $y = 0$ cuts $y = x^{2} - 2x$ at $x = 0$ and $x = 2$: not one-one. Right: keep only $x \geq 1$; now every line $y = k$, $k \geq -1$, cuts once.
+
+\begin{caution}
+To show that $\f$ is \textbf{not} one-one, give a counter-example: ``$\f(0) = \f(2) = 0$, so $\f$ is not one-one''. If you use a line instead, name it (``the line $y = 0$ cuts the graph twice''). ``It fails the horizontal line test'' with no line is not enough.
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:oneone]
+Determine whether each function is one-one, justifying your answer.
+\par
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+(a)\ \ $\f(x) = x^{2} - 2x,\ x \in \RR$ & (b)\ \ $\f(x) = x^{2} - 2x,\ x \in \RR,\ x \geq 1$ \\[1mm]
+(c)\ \ $\g(x) = e^{x} - 3,\ x \in \RR$ & (d)\ \ $\h(x) = x^{3} - 3x,\ x \in \RR$
+\end{tabular}
+\end{example}
+\solution{
+(a)\quad $\f(0) = 0 = \f(2)$ and $0 \neq 2$. \ \ans{ex1521a}{Not one-one}.
+
+(b)\quad $\f(x) = (x-1)^{2} - 1$ is increasing for $x \geq 1$ (graph above, right). Every horizontal line $y = k$, $k \geq -1$, cuts the graph exactly once, so $\f$ is \ans{ex1521b}{one-one}.
+
+(c)\quad $e^{x}$ is increasing, so $\g$ is increasing. Every horizontal line $y = k$, $k > -3$, cuts $y = \g(x)$ exactly once: \ans{ex1521c}{one-one}.
+
+(d)\quad $\h(0) = 0$ and $\h(\sqrt{3}) = 3\sqrt{3} - 3\sqrt{3} = 0$. \ \ans{ex1521d}{Not one-one}. (On the graph in Example \ref{ex:vlt}(b), the line $y = 0$ cuts the cubic three times.)
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Inverse Function and How to Find It}
+% ---------------------------------------------------------------------
+If $\f$ is one-one, each $y$ in the range came from exactly one $x$. So we can define a rule that goes back.
+
+\begin{definition}{Inverse function}
+Let $\f$ be a \textbf{one-one} function. The \textbf{inverse function} $\finv$ is defined by
+\[
+\finv(y) = x \iff \f(x) = y, \qquad \text{for } y \in \Ran{\f}.
+\]
+Its domain and range are those of $\f$, swapped: \quad $\Dom{\finv} = \Ran{\f}$ \quad and \quad $\Ran{\finv} = \Dom{\f}$.
+\end{definition}
+In words: $\finv$ reverses every arrow of $\f$. The inputs of $\finv$ are the outputs of $\f$, which is why the domain of $\finv$ is the range of $\f$. The inverse \textbf{exists if and only if $\f$ is one-one}: a many-one function would need to send one output back to two inputs, which is not a function.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[setov=blue!60!black] (0,0) ellipse (0.85 and 1.35);
+  \draw[setov=orange!80!black] (4,0) ellipse (0.85 and 1.35);
+  \node at (0,1.7) {$\Dom{\f} = \Ran{\finv}$}; \node at (4,1.7) {$\Ran{\f} = \Dom{\finv}$};
+  \foreach \i/\t in {1/0.75,2/0,3/-0.75} {\node (a\i) at (0,\t) {$\i$};}
+  \foreach \i/\t/\v in {1/0.75/5,2/0/7,3/-0.75/9} {\node (b\i) at (4,\t) {$\v$};}
+  \foreach \i in {1,2,3} {\draw[maparr, blue!70!black] (a\i.north east) to[bend left=12] (b\i.north west);
+                          \draw[maparr, red!70!black] (b\i.south west) to[bend left=12] (a\i.south east);}
+  \node[blue!70!black] at (2,1.05) {$\f : x \maps 2x + 3$};
+  \node[red!70!black] at (2,-1.15) {$\finv : x \maps \dfrac{x - 3}{2}$};
+  \begin{scope}[xshift=7.8cm]
+    \draw[setov=blue!60!black] (0,0) ellipse (0.85 and 1.35);
+    \draw[setov=orange!80!black] (3.4,0) ellipse (0.85 and 1.35);
+    \foreach \i/\t/\v in {1/0.75/-2,2/0/0,3/-0.75/2} {\node (c\i) at (0,\t) {$\v$};}
+    \foreach \i/\t/\v in {1/0.4/4,2/-0.4/0} {\node (d\i) at (3.4,\t) {$\v$};}
+    \draw[maparr] (c1) -- (d1); \draw[maparr] (c3) -- (d1); \draw[maparr] (c2) -- (d2);
+    \node[align=center] at (1.7,-1.95) {$x \maps x^{2}$: going back from $4$\\ needs \textcolor{red!70!black}{two} arrows. No inverse.};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Finding $\finv$: four steps.}
+\begin{enumerate}
+  \item Check (or show) that $\f$ is one-one, and find $\Ran{\f}$ from a sketch.
+  \item Write $y = \f(x)$ and make $x$ the subject. If there is a choice of sign (a square root), use $\Dom{\f}$ to choose.
+  \item Swap the letters: the result is $\finv(x)$.
+  \item State the domain: $\Dom{\finv} = \Ran{\f}$. Write $\finv$ ``in a similar form'' to the question.
+\end{enumerate}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:ratinv]
+The function $\f$ is defined by $\f : x \maps \dfrac{2x + 1}{x - 3},\ x \in \RR,\ x \neq 3$.
+\begin{enumerate}[(a)]
+  \item Sketch the graph of $y = \f(x)$ and explain why $\finv$ exists.
+  \item Find $\finv$ in a similar form.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+(a)\quad $\f(x) = 2 + \dfrac{7}{x - 3}$, so the graph has asymptotes $x = 3$ and $y = 2$, and $\Ran{\f} = \RR \setminus \{2\}$. Every horizontal line $y = k$, $k \neq 2$, cuts the graph exactly once, so $\f$ is one-one and $\finv$ exists.
+
+(b)\quad Let $y = \dfrac{2x+1}{x-3}$. Then
+\begin{align*}
+y(x - 3) &= 2x + 1 \\
+xy - 2x &= 3y + 1 \\
+x &= \dfrac{3y + 1}{y - 2}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=5.6cm, xmin=-4.5, xmax=9.5, ymin=-5.5, ymax=9.5]
+  \addplot[fcurve, domain=-4.3:2.04] {(2*x+1)/(x-3)}; % CHECK f1522
+  \addplot[fcurve, domain=3.96:9.3] {(2*x+1)/(x-3)}; % CHECK f1522
+  \draw[asym] (axis cs:3,-5.4) -- (axis cs:3,9.4) node[above] {$x = 3$};
+  \draw[asym] (axis cs:-4.4,2) -- (axis cs:9.4,2) node[above left] {$y = 2$};
+  \node[cdot, label=below left:{$\left(0, -\dfrac{1}{3}\right)$}] at (axis cs:0,-0.333) {}; \onpt{f1522}{0}{-1/3}
+  \node[cdot, label=above left:{$\left(-\dfrac{1}{2}, 0\right)$}] at (axis cs:-0.5,0) {}; \onpt{f1522}{-1/2}{0}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\smallskip
+So $\finv : x \maps \ans{ex1522}{\dfrac{3x+1}{x-2}},\ \ \ans{ex1522d}{x \in \RR,\ x \neq 2}$. \quad (The domain of $\finv$ is $\Ran{\f} = \RR \setminus \{2\}$.)
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:expinv]
+The function $\g$ is defined by $\g(x) = e^{2x} + 1,\ x \in \RR$. Find $\ginv(x)$ and state the domain of $\ginv$.
+\end{example}
+\solution{
+$e^{2x} > 0$ takes every positive value, so $\Ran{\g} = (1, \infty)$, and $\g$ is increasing, hence one-one.
+
+Let $y = e^{2x} + 1$. Then $e^{2x} = y - 1$, so $2x = \ln(y - 1)$ and $x = \dfrac{1}{2}\ln(y - 1)$.
+
+$\ginv(x) = \ans{ex1523}{\dfrac{1}{2}\ln(x-1)}$, \quad $\ans{ex1523d}{x \in \RR,\ x > 1}$.
+
+Check: $\g\!\left(\ginv(x)\right) = e^{\ln(x-1)} + 1 = x$. \ (The graphs are in Example \ref{ex:graphexp}.)
+}
+
+\begin{mistake}
+\textbf{Common mistake:} forgetting to state the domain of the inverse, or copying the domain of $\g$. In Example \ref{ex:expinv}:
+\begin{align*}
+\ginv(x) &= \dfrac{1}{2}\ln(x - 1) & &\wrong \quad \text{(no domain: the function is not fully defined)} \\
+\ginv(x) &= \dfrac{1}{2}\ln(x - 1),\ x \in \RR & &\wrong\,\wrong \quad \text{(that is } \Dom{\g}\text{; and } \ln(0 - 1) \text{ is undefined)} \\
+\ginv(x) &= \dfrac{1}{2}\ln(x - 1),\ x \in \RR,\ x > 1 & &\cmark \quad (\Dom{\ginv} = \Ran{\g})
+\end{align*}
+\end{mistake}
+
+\begin{mistake}
+\textbf{Common mistake:} confusing $\finv(x)$ with $\dfrac{1}{\f(x)}$. In Example \ref{ex:ratinv}:
+\begin{align*}
+\finv(x) &= \dfrac{1}{\f(x)} = \dfrac{x - 3}{2x + 1} & &\wrong \quad \text{(the reciprocal, not the inverse)} \\
+\finv(x) &= \dfrac{3x + 1}{x - 2} & &\cmark \quad \text{check: } \f(4) = 9 \text{ and } \finv(9) = \dfrac{28}{7} = 4
+\end{align*}
+The $-1$ in $\finv$ is a label meaning ``undo $\f$'', not a power. (For numbers, $3^{-1} = \dfrac{1}{3}$; for functions, it is not.)
+\end{mistake}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Inverses of Restricted Quadratics}
+% ---------------------------------------------------------------------
+A quadratic on all of $\RR$ is never one-one: the line through its vertex is an axis of symmetry, so mirror-image inputs share an output. On \emph{half} of the parabola it is one-one, and it has an inverse. Making $x$ the subject then produces a $\pm$ sign, and \textbf{the domain of $\f$ decides the sign}.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=5.4cm, xmin=-0.6, xmax=5.6, ymin=-0.6, ymax=7.8]
+  \domband{2}{4.4} \ranband{3}{7.6}
+  \addplot[fcurve, domain=2:4.14] {x^2-4*x+7}; % CHECK f1524
+  \addplot[fcurve, densely dotted, thin, domain=-0.14:2] {x^2-4*x+7};
+  \node[cdot, label=below:{$(2, 3)$}] at (axis cs:2,3) {}; \onpt{f1524}{2}{3}
+  \node[right] at (axis cs:3.7,7.4) {$x \geq 2$};
+  \node at (axis cs:4,1.2) {$\f(x) = (x-2)^{2} + 3$};
+\end{axis}
+\end{tikzpicture}
+\pairgap
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=5.4cm, xmin=-4.6, xmax=2.2, ymin=-5.4, ymax=2.8]
+  \domband{-4.2}{-1} \ranband{-4}{2.6}
+  \addplot[fcurve, domain=-3.55:-1] {x^2+2*x-3}; % CHECK h1525
+  \addplot[fcurve, densely dotted, thin, domain=-1:1.6] {x^2+2*x-3};
+  \node[cdot, label=below left:{$(-1, -4)$}] at (axis cs:-1,-4) {}; \onpt{h1525}{-1}{-4}
+  \node[cdot, label=above left:{$(-3, 0)$}] at (axis cs:-3,0) {}; \onpt{h1525}{-3}{0}
+  \node[left] at (axis cs:-3.7,2.4) {$x \leq -1$};
+  \node[align=center] at (axis cs:1.0,-3.9) {$\h(x) =$\\ $(x+1)^{2} - 4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Left, the right half of a parabola: $x - 2 \geq 0$, so we will take the \textbf{positive} square root. Right, the left half: $x + 1 \leq 0$, so we will take the \textbf{negative} square root.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:posroot]
+The function $\f$ is defined by $\f : x \maps x^{2} - 4x + 7,\ x \in \RR,\ x \geq 2$. Find $\finv$ in a similar form.
+\end{example}
+\solution{
+$\f(x) = (x - 2)^{2} + 3$. For $x \geq 2$ this is increasing (graph above, left), so $\f$ is one-one and $\Ran{\f} = [3, \infty)$.
+
+Let $y = (x - 2)^{2} + 3$. Then $(x-2)^{2} = y - 3$, so $x - 2 = \pm\sqrt{y - 3}$. Since $x \geq 2$, $x - 2 \geq 0$: take the positive root, $x = 2 + \sqrt{y - 3}$.
+
+$\finv : x \maps \ans{ex1524}{2 + \sqrt{x - 3}},\ \ \ans{ex1524d}{x \in \RR,\ x \geq 3}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:negroot]
+The function $\h$ is defined by $\h : x \maps x^{2} + 2x - 3,\ x \in \RR,\ x \leq -1$. Find $\hinv$ in a similar form, and check your answer at one point.
+\end{example}
+\solution{
+$\h(x) = (x+1)^{2} - 4$. For $x \leq -1$ it is decreasing (graph above, right), so $\h$ is one-one, and $\Ran{\h} = [-4, \infty)$.
+
+Let $y = (x + 1)^{2} - 4$. Then $x + 1 = \pm\sqrt{y + 4}$. Since $x \leq -1$, $x + 1 \leq 0$: take the \textbf{negative} root, $x = -1 - \sqrt{y + 4}$.
+
+$\hinv : x \maps \ans{ex1525}{-1 - \sqrt{x + 4}},\ \ \ans{ex1525d}{x \in \RR,\ x \geq -4}$.
+
+Check: $\h(-3) = 9 - 6 - 3 = 0$, and $\hinv(0) = -1 - \sqrt{4} = -3$. \cmark
+}
+
+\begin{mistake}
+\textbf{Common mistake:} taking the positive root by habit. In Example \ref{ex:negroot}:
+\begin{align*}
+\hinv(x) &= -1 + \sqrt{x + 4} & &\wrong \quad \text{then } \hinv(0) = 1, \text{ but } 1 \notin \Dom{\h} \\
+\hinv(x) &= -1 - \sqrt{x + 4} & &\cmark \quad \text{values } \leq -1, \text{ matching } \Ran{\hinv} = \Dom{\h}
+\end{align*}
+Quick test: the outputs of $\hinv$ must lie in $\Dom{\h}$. Substitute one value.
+\end{mistake}
+
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Restricting the Domain so that the Inverse Exists}
+% ---------------------------------------------------------------------
+When $\f$ is not one-one, we can often \emph{make} it one-one by throwing away part of its domain. A question usually says how: ``the largest domain of the form $x \geq k$'', or ``the largest domain containing the point $x = 1$''. The cut is always made at a \textbf{turning point}, because that is where the graph turns back and a horizontal line starts to cut it twice.
+
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=7.8cm, height=6.4cm, xmin=-0.8, xmax=6.8, ymin=-5.2, ymax=6.8]
+  \domband{-0.7}{3}
+  \addplot[fcurve, domain=-0.25:3] {x^2-6*x+5}; % CHECK f1515
+  \addplot[fcurve, densely dotted, thin, domain=3:6.25] {x^2-6*x+5};
+  \draw[hline, red!70!black] (axis cs:-0.7,0) -- (axis cs:6.7,0);
+  \node[cdot, label={[yshift=1mm, xshift=1mm]above right:{$(1, 0)$}}] at (axis cs:1,0) {}; \onpt{f1515}{1}{0}
+  \node[odot, label={[yshift=1mm]above right:{$(5, 0)$}}] at (axis cs:5,0) {}; \onpt{f1515}{5}{0}
+  \node[cdot, label=below:{$(3, -4)$}] at (axis cs:3,-4) {}; \onpt{f1515}{3}{-4}
+  \draw[asym, teal!60!black, thick] (axis cs:3,-5) -- (axis cs:3,6.5) node[above] {$x = 3$};
+  \node[right, align=left, font=\scriptsize] at (axis cs:3.15,2.6) {cut here:\\ keep $x \leq 3$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{2mm}
+On $\RR$, $\f(x) = x^{2} - 6x + 5$ has $\f(1) = \f(5) = 0$. The vertex $x = 3$ splits the parabola into two one-one halves. The half that contains $x = 1$ is $x \leq 3$, and it is the largest such domain: any domain containing $1$ and some $x > 3$ contains a mirror pair $3 - t$ and $3 + t$.
+
+The red line $y = 0$ shows the problem: it cuts the full parabola at $x = 1$ and $x = 5$. After the cut, only $(1, 0)$ is left on the solid curve.
+\end{minipage}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:restrict]
+The function $\f$ is defined by $\f(x) = x^{2} - 6x + 5,\ x \in \RR$.
+\begin{enumerate}[(a)]
+  \item Explain why $\finv$ does not exist.
+  \item State the largest domain containing $x = 1$ for which $\finv$ exists.
+  \item With $\f$ restricted to this domain, find $\finv(x)$ and state the domain of $\finv$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\f(1) = 0 = \f(5)$, so $\f$ is not one-one and $\finv$ does not exist.
+
+(b)\quad $\f(x) = (x - 3)^{2} - 4$ has its turning point at $x = 3$. The largest domain containing $1$ is $\ans{ex1526a}{x \in \RR,\ x \leq 3}$.
+
+(c)\quad On $x \leq 3$, $\Ran{\f} = [-4, \infty)$. Let $y = (x-3)^{2} - 4$, so $x - 3 = \pm\sqrt{y + 4}$. Since $x \leq 3$, take the negative root:
+\[
+\finv(x) = \ans{ex1526}{3 - \sqrt{x + 4}}, \qquad \ans{ex1526d}{x \in \RR,\ x \geq -4}.
+\]
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:cubic]
+The function $\g$ is defined by $\g(x) = x^{3} - 3x,\ x \in \RR$.
+\begin{enumerate}[(a)]
+  \item Find the least value of $k$ such that $\g$, restricted to $x \geq k$, has an inverse. State the range of $\g$ on this domain.
+  \item Find the largest domain containing $x = 0$ on which $\g$ has an inverse, and the corresponding range.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+On the GC (CALC menu, \texttt{maximum} and \texttt{minimum}): maximum point $(-1, 2)$ and minimum point $(1, -2)$. (After differentiation: $\g'(x) = 3x^{2} - 3 = 0$ at $x = \pm 1$.)
+
+(a)\quad To the right of $x = 1$ the curve only rises, and any domain reaching left of $1$ contains points on both sides of the minimum. So $k = \ans{ex1527k}{1}$, and on $x \geq 1$ the range is $\ans{ex1527r}{[-2, \infty)}$.
+
+(b)\quad Between the two turning points the curve falls all the way: $\ans{ex1527b}{x \in \RR,\ -1 \leq x \leq 1}$, with range $\ans{ex1527br}{[-2, 2]}$.
+
+We are not asked for a formula for $\ginv$: making $x$ the subject of a cubic is not expected. The inverse exists because $\g$ is one-one there.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=6.4cm, xmin=-2.5, xmax=2.7, ymin=-3.2, ymax=3.6]
+  \addplot[fcurve, densely dotted, thin, domain=-2.1:2.15] {x^3-3*x};
+  \addplot[fcurve, domain=-1:1] {x^3-3*x}; % CHECK c1513b
+  \addplot[hcurve, domain=1:2.15] {x^3-3*x}; % CHECK c1513b
+  \node[cdot, label=above:{$(-1, 2)$}] at (axis cs:-1,2) {}; \onpt{c1513b}{-1}{2}
+  \node[cdot, label=below:{$(1, -2)$}] at (axis cs:1,-2) {}; \onpt{c1513b}{1}{-2}
+  \node[teal!60!black, right] at (axis cs:2.2,3.4) {(a) $x \geq 1$};
+  \node[blue!75!black, left] at (axis cs:-0.5,-1.2) {(b) $-1 \leq x \leq 1$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Graphs of f and its Inverse}
+% ---------------------------------------------------------------------
+If $(a, b)$ is on the graph of $\f$, then $\f(a) = b$, so $\finv(b) = a$ and $(b, a)$ is on the graph of $\finv$. Swapping the coordinates of a point is exactly a reflection in the line $y = x$.
+
+\begin{theorem}{Graph of the inverse}
+The graph of $y = \finv(x)$ is the reflection of the graph of $y = \f(x)$ in the line $y = x$. Intercepts swap axes, and asymptotes swap too: $y = c$ for $\f$ becomes $x = c$ for $\finv$.
+\end{theorem}
+In words: fold the page along $y = x$. Every feature of $\f$ lands on the matching feature of $\finv$. For the picture to look right the two axes must have the \textbf{same scale}.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=7cm, height=7cm, xmin=-2.6, xmax=4.6, ymin=-2.6, ymax=4.6, axis equal image]
+  \addplot[yeqx, domain=-2.4:4.4] {x};
+  \addplot[fcurve, domain=-2.4:0.62] {exp(2*x)+1}; % CHECK g1523
+  \addplot[icurve, domain=-2.4:0.62] ({exp(2*x)+1}, {x}); % CHECK gi1523
+  \draw[asym, blue!70!black] (axis cs:-2.5,1) -- (axis cs:4.5,1);
+  \draw[asym, red!70!black] (axis cs:1,-2.5) -- (axis cs:1,4.5);
+  \node[cdot, label=left:{$(0, 2)$}] at (axis cs:0,2) {}; \onpt{g1523}{0}{2}
+  \node[cdot, label=below:{$(2, 0)$}] at (axis cs:2,0) {}; \onpt{gi1523}{2}{0}
+  \draw[proj, <->] (axis cs:0.1,1.95) -- (axis cs:1.95,0.1);
+  \node[blue!75!black, left] at (axis cs:-0.1,3.6) {$y = \g(x)$};
+  \node[red!75!black, below] at (axis cs:3.4,-0.7) {$y = \ginv(x)$};
+  \node[black!60, right] at (axis cs:4.4,4.4) {$y = x$};
+  \node[blue!70!black, above] at (axis cs:-1.9,1) {$y = 1$};
+  \node[red!70!black, right] at (axis cs:1.05,-2.3) {$x = 1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:graphexp]
+For $\g(x) = e^{2x} + 1,\ x \in \RR$ from Example \ref{ex:expinv}, sketch $y = \g(x)$ and $y = \ginv(x)$ on one diagram, showing the line $y = x$, the asymptotes and the intercepts.
+\end{example}
+\solution{
+The diagram above. $y = \g(x)$ crosses the $y$-axis at $(0, 2)$ and has asymptote $y = 1$. Reflecting in $y = x$: $y = \ginv(x) = \dfrac{1}{2}\ln(x - 1)$ crosses the $x$-axis at $\ans{ex1528a}{(2, 0)}$ and has asymptote $\ans{ex1528b}{x = 1}$. The two curves do not meet: $e^{2x} + 1 > x$ for every $x$, so $y = \g(x)$ lies above $y = x$ everywhere. Every feature swaps:
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|l|c|c|}
+\hline
+ & $y = \g(x) = e^{2x} + 1$ & $y = \ginv(x) = \dfrac{1}{2}\ln(x - 1)$ \\ \hline
+domain & $x \in \RR$ & $x \in \RR,\ x > 1$ \\ \hline
+range & $(1, \infty)$ & $\RR$ \\ \hline
+intercept & $(0, 2)$ on the $y$-axis & $(2, 0)$ on the $x$-axis \\ \hline
+asymptote & $y = 1$ (horizontal) & $x = 1$ (vertical) \\ \hline
+\end{tabular}
+\end{center}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{mistake}
+\textbf{Common mistake:} reflecting the points but not the asymptotes. In Example \ref{ex:graphexp}:
+\begin{align*}
+&y = \ginv(x) \text{ drawn with asymptote } y = 1 \ (\text{copied from } \g) & &\wrong \\
+&y = \ginv(x) \text{ drawn with asymptote } x = 1 \ (\text{the reflection of } y = 1) & &\cmark
+\end{align*}
+Reflect \emph{everything} in $y = x$: points, asymptotes, end points ($\bullet$ stays $\bullet$, $\circ$ stays $\circ$), and domain and range.
+\end{mistake}
+
+\begin{info}
+\textbf{Checking an inverse on the GC.} \tikey{y=}: \texttt{Y1} $= \f(x)$ with its domain, \texttt{Y2} $=$ your $\finv(x)$, \texttt{Y3} $= $ \texttt{X}. Use \tikey{zoom} \texttt{5:ZSquare} so that the scales are equal. Then \tikey{2nd}\,\tikey{prgm} (DRAW) \texttt{8:DrawInv Y1} draws the true reflection: it should sit exactly on top of \texttt{Y2}. A table (\tikey{2nd}\,\tikey{graph}) of \texttt{Y2(Y1(X))} should show \texttt{X} again.
+\end{info}
+
+\begin{example}[label=ex:fgraph]
+The function $\f$ is defined by $\f(x) = x^{2} - 2x + 2,\ x \in \RR,\ x \geq 1$.
+\begin{enumerate}[(a)]
+  \item Find $\finv(x)$ and state the domain of $\finv$.
+  \item Sketch $y = \f(x)$, $y = \finv(x)$ and $y = x$ on one diagram.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.52\textwidth}
+\vspace{0pt}
+(a)\quad $\f(x) = (x - 1)^{2} + 1$, increasing for $x \geq 1$, so $\Ran{\f} = [1, \infty)$. From $y = (x-1)^{2} + 1$ and $x - 1 \geq 0$: $x = 1 + \sqrt{y - 1}$.
+\[
+\finv(x) = \ans{ex1529}{1 + \sqrt{x - 1}}, \quad \ans{ex1529d}{x \in \RR,\ x \geq 1}.
+\]
+(b)\quad The vertex $(1, 1)$ is on $y = x$, so it is on both graphs. The point $(2, 2)$ is also on both: $\f(2) = 2$. The two curves are mirror images in $y = x$ and meet only on that line (Section \ref{sub:ffinv}).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=6.6cm, xmin=-0.4, xmax=4.6, ymin=-0.4, ymax=4.6, axis equal image]
+  \addplot[yeqx, domain=0:4.4] {x};
+  \addplot[fcurve, domain=1:2.85] {x^2-2*x+2}; % CHECK f1529
+  \addplot[icurve, domain=1:4.4] {1+sqrt(x-1)}; % CHECK fi1529
+  \node[cdot, label=left:{$(1, 1)$}] at (axis cs:1,1) {}; \onpt{f1529}{1}{1}
+  \node[cdot, label=right:{$(2, 2)$}] at (axis cs:2,2) {}; \onpt{fi1529}{2}{2}
+  \node[blue!75!black, left] at (axis cs:2.75,4.3) {$y = \f(x)$};
+  \node[red!75!black, below right] at (axis cs:3.3,2.5) {$y = \finv(x)$};
+  \node[black!60, right] at (axis cs:4.3,4.4) {$y = x$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Solving f(x) = f\texorpdfstring{$^{-1}$}{-1}(x)}\label{sub:ffinv}
+% ---------------------------------------------------------------------
+Where do the graphs of $\f$ and $\finv$ meet? Every point of $y = x$ that lies on one graph lies on the other, because it is its own reflection. So the solutions of $\f(x) = x$ are always solutions of $\f(x) = \finv(x)$. The question is whether there are any \emph{others}.
+
+\begin{theorem}{Where the graphs of f and its inverse meet}
+If $\f$ is \textbf{increasing} on its domain, then the graphs of $y = \f(x)$ and $y = \finv(x)$ can only meet on the line $y = x$. So
+\[
+\f(x) = \finv(x) \iff \f(x) = x \qquad \text{(for $x$ in both $\Dom{\f}$ and $\Dom{\finv}$)}.
+\]
+If $\f$ is \textbf{decreasing}, this short cut is \textbf{not} valid.
+\end{theorem}
+Why: suppose the graphs met at $(a, b)$ with $a < b$. Then $\f(a) = b$ and, reflecting, $\f(b) = a$. So $a < b$ but $\f(a) = b > a = \f(b)$: $\f$ went down, which an increasing function cannot do. A decreasing function \emph{can} do this, and then the graphs meet in mirror pairs off the line.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:solveinc]
+For $\f(x) = x^{2} - 2x + 2,\ x \in \RR,\ x \geq 1$ from Example \ref{ex:fgraph}, solve $\f(x) = \finv(x)$.
+\end{example}
+\solution{
+$\f$ is increasing on $x \geq 1$, so $\f(x) = \finv(x) \iff \f(x) = x$:
+\[
+x^{2} - 2x + 2 = x \iff x^{2} - 3x + 2 = 0 \iff (x - 1)(x - 2) = 0.
+\]
+Both roots satisfy $x \geq 1$ (and lie in $\Dom{\finv} = [1, \infty)$), so $x = \ans{ex15210}{1 \text{ or } 2}$. These are the two points in the diagram of Example \ref{ex:fgraph}.
+}
+
+\begin{question}
+In Example \ref{ex:posroot}, $\f(x) = (x - 2)^{2} + 3$, $x \geq 2$. The equation $\f(x) = x$ becomes $x^{2} - 5x + 7 = 0$, which has no real roots. What does that say about the graphs of $\f$ and $\finv$? Could a function and its inverse meet \emph{only} at points off the line $y = x$?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:cube]
+The function $\f$ is defined by $\f(x) = -x^{3},\ x \in \RR$.
+\begin{enumerate}[(a)]
+  \item Find $\finv(x)$.
+  \item Solve the equation $\f(x) = \finv(x)$.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+(a)\quad $y = -x^{3} \Rightarrow x = -\sqrt[3]{y}$. So $\finv(x) = \ans{ex15211}{-\sqrt[3]{x}}$, \ $\ans{ex15211d}{x \in \RR}$.
+
+(b)\quad $\f$ is \emph{decreasing}, so we may not replace $\finv$ by $x$. Apply $\f$ to both sides instead ($\f$ is one-one, so nothing is lost):
+\begin{align*}
+-x^{3} = -\sqrt[3]{x} &\iff x^{9} = x \\
+&\iff x\,(x^{8} - 1) = 0.
+\end{align*}
+So $x = \ans{ex15211s}{-1,\ 0 \text{ or } 1}$. On the graph: $(0, 0)$ is on $y = x$, while $(1, -1)$ and $(-1, 1)$ are a mirror pair \emph{off} the line.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.2cm, height=6.2cm, xmin=-2.1, xmax=2.1, ymin=-2.1, ymax=2.1, axis equal image]
+  \addplot[yeqx, domain=-1.9:1.9] {x};
+  \addplot[fcurve, domain=-1.24:1.24] {-x^3}; % CHECK f15211
+  \addplot[icurve, domain=-1.24:1.24] ({-x^3},{x}); % CHECK fi15211
+  \node[cdot, label={[font=\footnotesize, xshift=-1mm]below left:{$(-1, 1)$}}] at (axis cs:-1,1) {}; \onpt{f15211}{-1}{1}
+  \node[cdot, label={[font=\footnotesize, xshift=1mm]above right:{$(1, -1)$}}] at (axis cs:1,-1) {}; \onpt{fi15211}{1}{-1}
+  \node[cdot] at (axis cs:0,0) {};
+  \node[blue!75!black, left] at (axis cs:-1.24,1.9) {$\f$};
+  \node[red!75!black, above] at (axis cs:1.9,-1.24) {$\finv$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+\begin{mistake}
+\textbf{Common mistake:} using the short cut $\f(x) = x$ when $\f$ is decreasing. In Example \ref{ex:cube}:
+\begin{align*}
+\f(x) = \finv(x) \iff -x^{3} = x \iff x\,(x^{2} + 1) = 0 \iff x = 0 & & &\wrong \quad \text{(two solutions lost)} \\
+\f(x) = \finv(x) \iff x^{9} = x \iff x = -1,\ 0 \text{ or } 1 & & &\cmark
+\end{align*}
+Before using $\f(x) = x$, say why it is allowed: ``since $\f$ is increasing''.
+\end{mistake}
+
+\begin{info}
+\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+\textbf{On the GC.} \texttt{Y1 = -X\^{}3} and \texttt{Y2 = -}$\sqrt[3]{\ }$\texttt{(X)} (the cube root is \texttt{4:}$\sqrt[3]{\ }$ in the \tikey{math} menu). Use \tikey{zoom} \texttt{5:ZSquare}.
+
+Then \tikey{2nd}\,\tikey{trace} \texttt{5:intersect}, once near each crossing, gives $x = -1$, $0$ and $1$.
+
+The GC is the safe method when $\f$ is decreasing and the algebra is hard: it finds the mirror pairs that $\f(x) = x$ misses.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\fill[gray!10] (0,0) rectangle (4.4,3.1); \draw[very thick, black!70] (0,0) rectangle (4.4,3.1);
+\begin{scope}[shift={(2.2,1.55)}, x=1.15cm, y=0.85cm]
+  \draw[black!50] (-1.85,0) -- (1.85,0); \draw[black!50] (0,-1.75) -- (0,1.75);
+  \draw[blue!75!black, thick, domain=-1.2:1.2, samples=60, smooth] plot (\x, {-(\x)^3});
+  \draw[red!75!black, thick, domain=-1.2:1.2, samples=60, smooth] plot ({-(\x)^3}, \x);
+  \foreach \p in {(-1,1),(0,0),(1,-1)} \node[circle, fill=black, inner sep=1.2pt] at \p {};
+\end{scope}
+\node[font=\tiny\ttfamily, anchor=south west] at (0.05,0.02) {Intersection X=-1 Y=1};
+\end{tikzpicture}
+\end{minipage}
+\end{info}
+
+\medskip
+\noindent\textbf{Summary: how to solve $\f(x) = \finv(x)$.}
+\begin{center}
+\begin{tikzpicture}[
+  q/.style={draw=blue!50!black, fill=blue!6, rounded corners, thick, align=center, text width=4.6cm, minimum height=14mm},
+  a/.style={draw=teal!55!black, fill=teal!8, thick, align=center, text width=7.2cm, minimum height=14mm},
+  arr/.style={-{Stealth[length=2.4mm]}, thick}]
+\node[q] (q) at (0,0) {Solving $\f(x) = \finv(x)$:\\ is $\f$ increasing on $\Dom{\f}$?};
+\node[a] (y) at (7.6,1.1) {\textbf{Yes:} solve $\f(x) = x$, keep roots in $\Dom{\f}$ and $\Dom{\finv}$};
+\node[a] (n) at (7.6,-1.1) {\textbf{No:} solve $\f\big(\f(x)\big) = x$, or use the GC \texttt{intersect}};
+\draw[arr] (q.east) -- ++(0.4,0) |- (y.west);
+\draw[arr] (q.east) -- ++(0.4,0) |- (n.west);
+\end{tikzpicture}
+\end{center}

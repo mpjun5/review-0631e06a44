@@ -1,0 +1,440 @@
+% =====================================================================
+\clearpage
+\section{Method of Separable Variables}
+% =====================================================================
+Now $y$ appears on the right-hand side, for example $\dydx = 3y$. We cannot simply integrate $3y$ with respect to $x$, because we do not know what $y$ is yet.
+
+% ---------------------------------------------------------------------
+\subsection{The Form \texorpdfstring{$\dfrac{dy}{dx} = f(y)$}{dy/dx = f(y)}}
+% ---------------------------------------------------------------------
+% [V3 R4] '?' question box removed
+The idea: move all the $y$'s to the left, then integrate. Follow each step and the reason on the right.
+
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{\qquad}l}
+\dydx &=& 3y & \\[2.4ex]
+\dfrac{1}{y}\,\dydx &=& 3 & \text{\small divide by $y$ (all $y$'s on the left)} \\[2.4ex]
+\displaystyle\int \dfrac{1}{y}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \displaystyle\int 3\,dx & \text{\small integrate both sides with respect to $x$} \\[2.4ex]
+\displaystyle\int \dfrac{1}{y}\,dy &=& \displaystyle\int 3\,dx & \text{\small the $dx$'s ``cancel''} \\[2.4ex]
+\ln|y| &=& 3x + c & \text{\small only \textbf{one} constant (see below)} \\[2.4ex]
+|y| &=& e^{3x + c} & \\[2.4ex]
+y &=& \pm e^{c}\,e^{3x} & \text{\small since } e^{3x + c} = e^c \times e^{3x} \\[2.4ex]
+y &=& Ae^{3x}, \quad A = \pm e^c & \text{\small rename the constant}
+\end{array}
+\]
+
+\begin{info}
+\textbf{Why only one constant?} Each integral gives a constant: $\ln|y| + a = 3x + b$. But then $\ln|y| = 3x + (b - a)$, and $b - a$ is just one constant. So write a single $c$, on the $x$ side.
+\end{info}
+
+\begin{mistake}
+\textbf{Common mistake:} from $\ln|y| = 3x + c$, writing $|y| = e^{3x} + c$ \wrong.\\[1mm]
+Correct: $|y| = e^{3x + c} = e^c\,e^{3x}$ \cmark. The constant multiplies; it is not added.
+\end{mistake}
+
+% [V3 R3] dy/dx = f(y): the right-hand side is a function of y only
+\clearpage
+% [R6] Theorem 11.3.1 (and its lead-in sentence) moved here, directly above Example 11.3.1
+When the right-hand side is a function of $y$ only, divide by it and integrate with respect to $x$.
+
+\begin{theorem}{Solving \texorpdfstring{$\dydx = f(y)$}{dy/dx = f(y)}}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dydx &=& f(y) \\[2.4ex]
+\dfrac{1}{f(y)}\,\dydx &=& 1 \\[2.4ex]
+\int \dfrac{1}{f(y)}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int 1\,dx \\[2.4ex]
+\int \dfrac{1}{f(y)}\,dy &=& \int 1\,dx
+\end{array}
+\]
+\end{theorem}
+
+% [V3 R4] Example 11.3.1 moved here (top of the dy/dx = f(y) page) and split into (a)/(b) (checked with sympy)
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+\begin{enumerate}[(a)]
+    \item Find the general solution of $\dydx = 3y$.
+    \item Given that $y = 5$ when $x = 0$, find the particular solution.
+\end{enumerate}
+\end{example}
+\solution{
+\noindent\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+(a)\vspace{-2mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dfrac{1}{y}\,\dydx &=& 3 \\[2.4ex]
+\int \dfrac{1}{y}\,dy &=& \int 3\,dx \\[2.4ex]
+\ln|y| &=& 3x + c \\[2.4ex]
+|y| &=& e^{3x + c} \\[2.4ex]
+y &=& \pm e^{c}\,e^{3x} \\[2.4ex]
+\therefore\ y &=& Ae^{3x}, \quad A = \pm e^{c}
+\end{array}
+\]
+(b)\vspace{-2mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+x = 0,\ y = 5: \quad 5 &=& Ae^{0} \\[2.4ex]
+A &=& 5 \\[2.4ex]
+\therefore\ y &=& 5e^{3x}
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{4mm}
+\centering
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.2cm, height=5.6cm, xmin=-1.3, xmax=0.8, ymin=-7, ymax=9]
+  \foreach \A in {-3, -1, 1, 2} {
+    \addplot[member, domain=-1.2:{min(0.7, ln(8.5/abs(\A))/3)}, forget plot] {\A*exp(3*x)};
+  }
+  \addplot[curve, very thick, domain=-1.2:0.17] {5*exp(3*x)};
+  \node[pt] at (axis cs:0,5) {};
+  \node[left, blue] at (axis cs:0,6.2) {$y(0) = 5$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize Family $y = Ae^{3x}$;\\ highlighted: $y = 5e^{3x}$ ($A = 5$).\par}
+\end{minipage}
+}
+
+% [V3 R4] TOGGLES (pending confirmation): set to \...true / \...false
+%   old Ex 11.3.2 (dy/dx = 3 - 2y): removed   -> \showExThreeMinusTwoYfalse
+%   old Ex 11.3.3 (dy/dx = 4 + y^2): kept     -> \showExFourPlusYsqtrue
+\ifdefined\ifshowExThreeMinusTwoY\else\newif\ifshowExThreeMinusTwoY\fi
+\ifdefined\ifshowExFourPlusYsq\else\newif\ifshowExFourPlusYsq\fi
+\showExThreeMinusTwoYfalse
+\showExFourPlusYsqtrue
+\ifshowExThreeMinusTwoY
+\begin{example}
+Solve $\dydx = 3 - 2y$, given that $y = 1$ when $x = 0$.
+\end{example}
+\solution{
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dydx &=& 3 - 2y \\[2.4ex]
+\dfrac{1}{3 - 2y}\,\dydx &=& 1 \\[2.4ex]
+\int \dfrac{1}{3 - 2y}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int 1\,dx \\[2.4ex]
+\int \dfrac{1}{3 - 2y}\,dy &=& \int 1\,dx \\[2.4ex]
+-\dfrac{1}{2}\ln|3 - 2y| &=& x + c \\[2.4ex]
+\ln|3 - 2y| &=& -2x - 2c \\[2.4ex]
+|3 - 2y| &=& e^{-2x - 2c} \\[2.4ex]
+|3 - 2y| &=& e^{-2c}e^{-2x} \\[2.4ex]
+3 - 2y &=& Ae^{-2x}, \quad A = \pm e^{-2c} \\[2.4ex]
+x = 0,\ y = 1: \quad 3 - 2(1) &=& Ae^{0} \\[2.4ex]
+A &=& 1 \\[2.4ex]
+2y &=& 3 - e^{-2x} \\[2.4ex]
+\therefore\ y &=& \dfrac{3 - e^{-2x}}{2}
+\end{array}
+\]
+}
+
+\fi
+\ifshowExFourPlusYsq
+\begin{example}
+Find the general solution of $\dydx = 4 + y^2$.
+\end{example}
+\solution{
+% [V3 R4] graph beside the working
+\noindent\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dydx &=& 4 + y^2 \\[2.4ex]
+\dfrac{1}{4 + y^2}\,\dydx &=& 1 \\[2.4ex]
+\int \dfrac{1}{4 + y^2}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int 1\,dx \\[2.4ex]
+\int \dfrac{1}{4 + y^2}\,dy &=& \int 1\,dx \\[2.4ex]
+\dfrac{1}{2}\tan^{-1}\dfrac{y}{2} &=& x + C \\[2.4ex]
+\tan^{-1}\dfrac{y}{2} &=& 2x + 2C \\[2.4ex]
+&=& 2x + B, \quad B = 2C \\[2.4ex]
+\dfrac{y}{2} &=& \tan(2x + B) \\[2.4ex]
+\therefore\ y &=& 2\tan(2x + B)
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{2mm}\centering
+% [V3 R3] family of solution curves, one particular solution highlighted
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.6cm, height=5.4cm, xmin=-1.4, xmax=1.4, ymin=-6.5, ymax=6.5]
+  \foreach \B in {-1.2, 1.2} {
+    \addplot[member, domain={(-1.25-\B)/2}:{(1.25-\B)/2}, forget plot] {2*tan(2*x + \B)};
+  }
+  \addplot[curve, very thick, domain=-0.625:0.625] {2*tan(2*x)};
+  \node[pt] at (axis cs:0,0) {};
+  \node[right, blue] at (axis cs:0.25,-1.6) {$y(0) = 0$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\centering Family $y = 2\tan(2x + B)$ (one branch of each); highlighted: $y(0) = 0$ ($B = 0$).\par}
+\end{minipage}
+}
+
+\fi
+\begin{example}
+Find the general solution of $y\dydx = y + 1$, for $y > -1$.
+\end{example}
+\solution{
+% [V3 R4] graph beside the working
+\noindent\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+y\dydx &=& y + 1 \\[2.4ex]
+\dfrac{y}{y + 1}\,\dydx &=& 1 \\[2.4ex]
+\int \dfrac{y}{y + 1}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int 1\,dx \\[2.4ex]
+\int \dfrac{y}{y + 1}\,dy &=& \int 1\,dx \\[2.4ex]
+\int \left(1 - \dfrac{1}{y + 1}\right) dy &=& \int 1\,dx \\[2.4ex]
+y - \ln(y + 1) &=& x + C
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{2mm}\centering
+% [V3 R3] family of solution curves, one particular solution highlighted
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.6cm, height=5.2cm, xmin=-2.5, xmax=4, ymin=-1.4, ymax=3.7]
+  \draw[asym] (axis cs:-3,-1) -- (axis cs:4,-1);
+  \foreach \C in {-1.5, 1.5} {
+    \addplot[member, domain=-0.97:3.5, samples=150, variable=\t, forget plot] ({\t - ln(\t + 1) - \C}, {\t});
+  }
+  \addplot[curve, very thick, domain=-0.97:3.5, samples=150, variable=\t] ({\t - ln(\t + 1)}, {\t});
+  \node[pt] at (axis cs:0,0) {};
+  \node[right, blue] at (axis cs:0.6,1.3) {$y(0) = 0$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\centering Family $y - \ln(y + 1) = x + C$; highlighted: $y(0) = 0$ ($C = 0$). Dashed: $y = -1$.\par}
+\end{minipage}
+}
+
+% [V3 R4] this example on its own page
+\clearpage
+\begin{example}
+Find the general solution of $\dydx - y = y^2$.
+\end{example}
+\solution{
+% [V3 R4] completing the square + MF27 (was partial fractions)
+{\small MF27: \ $\displaystyle\int \dfrac{1}{x^2 - a^2}\,dx = \dfrac{1}{2a}\ln\left(\dfrac{x - a}{x + a}\right) + c \quad (x > a)$\par}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dydx - y &=& y^2 \\[2.4ex]
+\dydx &=& y + y^2 \\[2.4ex]
+&=& \left(y + \dfrac{1}{2}\right)^2 - \left(\dfrac{1}{2}\right)^2 \\[2.4ex]
+\int \dfrac{1}{\left(y + \frac{1}{2}\right)^2 - \left(\frac{1}{2}\right)^2}\,dy &=& \int 1\,dx \\[2.4ex]
+\dfrac{1}{2\left(\frac{1}{2}\right)}\ln\left|\dfrac{y + \frac{1}{2} - \frac{1}{2}}{y + \frac{1}{2} + \frac{1}{2}}\right| &=& x + c \\[2.4ex]
+\ln\left|\dfrac{y}{1 + y}\right| &=& x + c \\[2.4ex]
+\left|\dfrac{y}{1 + y}\right| &=& e^{x + c} \\[2.4ex]
+\left|\dfrac{y}{1 + y}\right| &=& e^{c}e^{x} \\[2.4ex]
+\dfrac{y}{1 + y} &=& Ae^{x}, \quad A = \pm e^{c} \\[2.4ex]
+y &=& Ae^{x} + Aye^{x} \\[2.4ex]
+y\left(1 - Ae^{x}\right) &=& Ae^{x} \\[2.4ex]
+\therefore\ y &=& \dfrac{Ae^{x}}{1 - Ae^{x}}
+\end{array}
+\]
+
+% [V3 R3] family of solution curves, one particular solution highlighted
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.4cm, height=5.4cm, xmin=-3.2, xmax=2.2, ymin=-1.6, ymax=5.2]
+  \draw[asym] (axis cs:-3,0) -- (axis cs:2,0);
+  \draw[asym] (axis cs:-3,-1) -- (axis cs:2,-1);
+  \addplot[member, domain=-3:1.2, forget plot] {0.25*exp(x)/(1 - 0.25*exp(x))};
+  \addplot[member, domain=-3:2, forget plot] {-1*exp(x)/(1 + exp(x))};
+  \addplot[member, domain=-3:2, forget plot] {-0.25*exp(x)/(1 + 0.25*exp(x))};
+  \addplot[curve, very thick, domain=-3:0.51] {0.5*exp(x)/(1 - 0.5*exp(x))};
+  \node[pt] at (axis cs:0,1) {};
+  \node[left, blue] at (axis cs:0,1.2) {$y(0) = 1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize Family $y = \dfrac{Ae^{x}}{1 - Ae^{x}}$ ($A = \frac{1}{4}, -\frac{1}{4}, -1$); highlighted: $y(0) = 1$ ($A = \frac{1}{2}$). Dashed: $y = 0$ and $y = -1$.}
+\end{center}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Equations with \texorpdfstring{$x$}{x} and \texorpdfstring{$y$}{y}}
+% ---------------------------------------------------------------------
+The same idea works whenever the $x$'s and $y$'s can be pulled apart.
+
+\begin{theorem}{Method of Separable Variables}
+\textbf{Goal:} gather all the $y$'s on the LHS (with $dy$) and all the $x$'s on the RHS (with $dx$).
+\begin{enumerate}
+    \item Rearrange using $\times$ or $\div$ only (\textbf{not} $+$ or $-$), so that the LHS has only $y$'s and the RHS has only $x$'s.
+    \item Integrate both sides: $\displaystyle\int (\text{$y$ terms})\,dy = \int (\text{$x$ terms})\,dx$, with one constant $C$.
+    \item Use any given condition to find $C$, and make $y$ the subject if asked.
+\end{enumerate}
+\end{theorem}
+
+% [V3 R2] Item 6
+\begin{mistake}
+\textbf{Common mistake:} separating with $+$ or $-$. For $\dydx = x + y$, writing
+\[
+\dydx - y = x \quad\Longrightarrow\quad \int \left(\dydx - y\right) dx = \int x\,dx \ \ \wrong
+\]
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Solve $\dydx = (2x + 1)e^{-y}$, given that $y = 0$ when $x = 0$.
+\end{example}
+\solution{
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dydx &=& (2x + 1)e^{-y} \\[2.4ex]
+e^{y}\,\dydx &=& 2x + 1 \\[2.4ex]
+\int e^{y}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int (2x + 1)\,dx \\[2.4ex]
+\int e^{y}\,dy &=& \int (2x + 1)\,dx \\[2.4ex]
+e^{y} &=& x^2 + x + C \\[2.4ex]
+x = 0,\ y = 0: \quad e^{0} &=& 0 + 0 + C \\[2.4ex]
+C &=& 1 \\[2.4ex]
+e^{y} &=& x^2 + x + 1 \\[2.4ex]
+\therefore\ y &=& \ln\left(x^2 + x + 1\right)
+\end{array}
+\]
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Find the general solution of $x\dydx = 3y + 6$, for $x > 0$.
+\end{example}
+\solution{
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+x\dydx &=& 3y + 6 \\[2.4ex]
+\dfrac{1}{3y + 6}\,\dydx &=& \dfrac{1}{x} \\[2.4ex]
+\int \dfrac{1}{3y + 6}\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+\int \dfrac{1}{3y + 6}\,dy &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+\int \dfrac{1}{3(y + 2)}\,dy &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+\dfrac{1}{3}\ln|y + 2| &=& \ln|x| + c \\[2.4ex]
+|x| &=& x, \quad \because\ x > 0 \\[2.4ex]
+\dfrac{1}{3}\ln|y + 2| &=& \ln x + c \\[2.4ex]
+\ln|y + 2| &=& 3\ln x + 3c \\[2.4ex]
+\ln|y + 2| &=& \ln x^{3} + 3c \\[2.4ex]
+|y + 2| &=& e^{\ln x^{3} + 3c} \\[2.4ex]
+|y + 2| &=& e^{3c}\cdot x^{3} \\[2.4ex]
+y + 2 &=& \pm e^{3c}x^{3} \\[2.4ex]
+y + 2 &=& Ax^{3}, \quad A = \pm e^{3c} \\[2.4ex]
+\therefore\ y &=& Ax^{3} - 2
+\end{array}
+\]
+
+% [V3 R3] family of solution curves, one particular solution highlighted
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.4cm, height=5.4cm, xmin=-0.2, xmax=1.9, ymin=-6.5, ymax=6.5]
+  \foreach \A in {-1, -0.4, 0.4, 2} {
+    \addplot[member, domain=0:1.6, forget plot] {\A*x^3 - 2};
+  }
+  \addplot[curve, very thick, domain=0:1.6] {x^3 - 2};
+  \node[pt] at (axis cs:1,-1) {};
+  \node[right, blue] at (axis cs:1.02,-1.25) {$y(1) = -1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize Family $y = Ax^{3} - 2$, $x > 0$; highlighted: $y(1) = -1$ ($A = 1$).}
+\end{center}
+}
+
+% [V3 R4] old Examples 11.3.8 (dy/dx = xy, y = 2 when x = 0) and 11.3.9 (dy/dx = e^{x-y}) removed;
+% their source is saved in backup-r4/removed_ex_11_3_8_and_9.tex
+
+% [V3 R4] old Example 11.3.10 ((1 + x^2) dy/dx = 1 + y^2) removed; source in backup-r4/removed_ex_11_3_10.tex
+
+\begin{info}
+Integrals such as $\displaystyle\int \dfrac{1}{4 + y^2}\,dy$ or $\displaystyle\int \dfrac{1}{1 - x^2}\,dx$ use the standard results in MF27. If the denominator is a quadratic that is not in the list, try completing the square, or partial fractions.
+\end{info}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Do We Always Make \texorpdfstring{$y$}{y} the Subject?}
+% ---------------------------------------------------------------------
+Make $y$ the subject only when the question asks for $y$ in terms of $x$; otherwise you may stop at a line such as $\sin y = x^2 + C$.
+
+% [V3 R4] old Example 11.3.11 (x dy/dx = y^2 - 1) removed; source in backup-r4/removed_ex_11_3_11.tex
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Find the general solution of $\dydx = 2x\sec y$. (You need not make $y$ the subject.)
+\end{example}
+\solution{
+% [V3 R4] question changed from cos y dy/dx = 2x
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dydx &=& 2x\sec y \\[1.8ex]
+\dydx &=& \dfrac{2x}{\cos y} \\[1.8ex]
+\cos y\,\dydx &=& 2x \\[1.8ex]
+\int \cos y\,\dfrac{dy}{\cancel{dx}}\,\cancel{dx} &=& \int 2x\,dx \\[1.8ex]
+\int \cos y\,dy &=& \int 2x\,dx \\[1.8ex]
+\sin y &=& x^2 + C
+\end{array}
+\]
+}
+
+% [R5] left: y = sin^{-1}(x^2 + 1/2) (principal values, real only for |x| <= 1/sqrt 2); right: all of sin y = x^2 + 1/2
+\pgfplotsset{sinybox/.style={axis lines=middle, clip=true,
+  xmin=-3.2, xmax=3.2, ymin=-6.6, ymax=6.6, scale only axis, width=6.2cm, height=7.6cm, % [V3 R4] enlarged (was axis equal image, height 6.2cm, width about 3cm)
+  xtick={-2,-1,1,2}, ytick={-6.2832,-3.1416,3.1416,6.2832},
+  yticklabels={$-2\pi$,$-\pi$,$\pi$,$2\pi$}, tick label style={font=\scriptsize},
+  xlabel=$x$, ylabel=$y$, every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  every axis y label/.style={at={(current axis.above origin)},anchor=south}, trig format=deg}}
+\begin{center}
+\begin{minipage}[t]{0.45\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[sinybox]
+  % [R5] y = sin^{-1}(x^2 + 1/2), drawn as x = sin(u)/sqrt 2 (u from -90 to 90 deg) so the samples crowd near the vertical ends x = +-1/sqrt 2
+  \addplot[red!70!black, thick, smooth, samples=101, domain=-90:90, variable=\u] ({sin(\u)/sqrt(2)}, {rad(asin(min(0.5 + 0.5*sin(\u)^2, 1)))});
+\end{axis}
+\end{tikzpicture}\\[1mm]
+{\small $y = \sin^{-1}\left(x^2 + \dfrac{1}{2}\right)$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[sinybox]
+  % [V3 R4] every closed loop of sin y = x^2 + 1/2 inside the window (k = -1, 0), drawn densely as x = +-sqrt(sin y - 1/2)
+  \foreach \k in {-1,0} {
+    \addplot[blue, thick, smooth, samples=241, domain={pi/6 + 2*pi*\k}:{5*pi/6 + 2*pi*\k}, variable=\t] ({sqrt(max(sin(deg(\t)) - 0.5, 0))}, {\t});
+    \addplot[blue, thick, smooth, samples=241, domain={pi/6 + 2*pi*\k}:{5*pi/6 + 2*pi*\k}, variable=\t] ({-sqrt(max(sin(deg(\t)) - 0.5, 0))}, {\t});
+  }
+\end{axis}
+\end{tikzpicture}\\[1mm]
+{\small $\sin y = x^2 + \dfrac{1}{2}$}
+\end{minipage}
+
+\smallskip
+{\small $\sin y = x^2 + C \ \Rightarrow\ y = \sin^{-1}\left(x^2 + C\right)$ (principal values), \textbf{not} $\sin^{-1}\left(x^2\right) + C$.}
+\end{center}
+
+% [V3 R4] the two short notes side by side (saves a near-empty page)
+\noindent\begin{minipage}[t]{0.48\textwidth}
+\subsubsection*{Tidy constants}
+When the answer has a messy constant, give it a new name.
+\[
+\begin{gathered}
+y = \dfrac{A}{2}e^{2x} - \dfrac{1}{2} \quad\cmark \\[1mm]
+y = Be^{2x} - \dfrac{1}{2}, \ \ \text{where } B = \dfrac{A}{2} \quad\cmark\cmark
+\end{gathered}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsubsection*{Different letters, same method}
+In real-world problems the letters change, but the method does not. Compare
+\[
+\ddt{x} = -0.5x \qquad\Longleftrightarrow\qquad \dydx = -0.5y .
+\]
+Here $x$ plays the role of $y$ (the unknown), and $t$ plays the role of $x$.
+\end{minipage}
+
+% [V3 R4] old Example 11.3.13 (dx/dt = -0.5x) removed; source in backup-r4/removed_ex_11_3_13.tex
+% [V3 R4] subsection 11.3.4 'Families of Solution Curves' (with old Example 11.3.14, y dy/dx = x) removed;
+% source in backup-r4/removed_subsec_11_3_4_families.tex

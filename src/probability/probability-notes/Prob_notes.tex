@@ -1,0 +1,33 @@
+% =====================================================================
+% Prob_notes.tex: MAIN FILE for the chapter Probability.
+% Teacher's copy (solutions shown). Build with ./build.sh
+% The chapter text lives in parts/*.tex (one file per section).
+% Shared book preamble: preamble_build.tex (copied from the Vectors / PnC chapter).
+% Chapter-only additions: preamble_local.tex (+ ../prob_common.tex).
+% =====================================================================
+\documentclass[a4paper]{book}
+
+\input{preamble_build}
+\input{preamble_local}
+
+% avoid stretched gaps when a box moves to the next page (as in the DE build)
+\raggedbottom
+
+\begin{document}
+
+% CHAPTER NUMBER: set by \chapnum in ../prob_common.tex (default 14).
+% Change it there; the notes and the slides both follow it.
+\setcounter{chapter}{\numexpr\chapnum-1\relax}
+
+\input{parts/p0_header}
+\input{parts/p1_sample_spaces}
+\input{parts/p2_combining}
+\input{parts/p3_conditional}
+\input{parts/p4_independence}
+\input{parts/p5_venn}
+\input{parts/p6_trees}
+\input{parts/p7_tables}
+\input{parts/p8_pnc}
+\input{parts/p9_beyond}
+
+\end{document}

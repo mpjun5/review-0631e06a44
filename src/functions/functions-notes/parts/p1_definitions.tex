@@ -1,0 +1,445 @@
+% =====================================================================
+\clearpage
+\section{Functions, Domain and Range}\label{sec:functions}
+% =====================================================================
+Many quantities depend on others: the fare depends on the distance, the area of a square depends on its side, the temperature of a cooling cup of tea depends on the time. Mathematics handles all of these with one idea. We describe \emph{which inputs are allowed}, and a \emph{rule} that turns each allowed input into exactly one output.
+
+% ---------------------------------------------------------------------
+\subsection{Rule, Domain, Codomain and Range}
+% ---------------------------------------------------------------------
+\begin{definition}{Function}
+A \textbf{function} $\f$ from a set $X$ to a set $Y$ is a rule that assigns to \textbf{each} element $x$ of $X$ \textbf{exactly one} element of $Y$, written $\f(x)$.
+\begin{itemize}
+  \item $X$ is the \textbf{domain} of $\f$, written $\Dom{\f}$. \ $Y$ is the \textbf{codomain}.
+  \item $\f(x)$ is the \textbf{image} of $x$ under $\f$.
+  \item The \textbf{range} of $\f$, written $\Ran{\f}$, is the set of all the images: \ $\Ran{\f} = \{\f(x) : x \in \Dom{\f}\}$.
+\end{itemize}
+\end{definition}
+In words: a function is a machine with a list of allowed inputs (the domain). Every allowed input must produce an output, and only one. The codomain is the set the outputs are \emph{allowed} to land in; the range is the set they \emph{actually} land in, so the range is always inside the codomain. Two different inputs may share an output (many-one is fine); one input may never have two outputs.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}
+    \draw[setov=blue!60!black] (0,0) ellipse (0.8 and 1.4);
+    \draw[setov=orange!80!black] (3,0) ellipse (0.8 and 1.6);
+    \node at (0,1.75) {$X$}; \node at (3,1.95) {$Y$};
+    \foreach \i/\t in {1/0.8,2/0,3/-0.8} \node (a\i) at (0,\t) {$\i$};
+    \foreach \j/\t/\v in {1/1.05/1,2/0.35/4,3/-0.35/9,4/-1.05/7} \node (b\j) at (3,\t) {$\v$};
+    \draw[maparr] (a1) -- (b1); \draw[maparr] (a2) -- (b2); \draw[maparr] (a3) -- (b3);
+    \node[align=center] at (1.5,-2.3) {one-one: a function};
+  \end{scope}
+  \begin{scope}[xshift=5.6cm]
+    \draw[setov=blue!60!black] (0,0) ellipse (0.8 and 1.4);
+    \draw[setov=orange!80!black] (3,0) ellipse (0.8 and 1.6);
+    \foreach \i/\t/\v in {1/0.8/-1,2/0/0,3/-0.8/1} \node (a\i) at (0,\t) {$\v$};
+    \foreach \j/\t/\v in {1/0.7/0,2/-0.3/1,3/-1.1/2} \node (b\j) at (3,\t) {$\v$};
+    \draw[maparr] (a1) -- (b2); \draw[maparr] (a2) -- (b1); \draw[maparr] (a3) -- (b2);
+    \node[align=center] at (1.5,-2.3) {many-one: still a function};
+  \end{scope}
+  \begin{scope}[xshift=11.2cm]
+    \draw[setov=blue!60!black] (0,0) ellipse (0.8 and 1.4);
+    \draw[setov=orange!80!black] (3,0) ellipse (0.8 and 1.6);
+    \foreach \i/\t/\v in {1/0.8/4,2/0/1,3/-0.8/0} \node (a\i) at (0,\t) {$\v$};
+    \foreach \j/\t/\v in {1/1.1/2,2/0.35/-2,3/-0.4/1,4/-1.1/0} \node (b\j) at (3,\t) {$\v$};
+    \draw[maparr] (a1) -- (b1); \draw[maparr] (a1) -- (b2); \draw[maparr] (a2) -- (b3); \draw[maparr] (a3) -- (b4);
+    \node[align=center] at (1.5,-2.3) {one-many: \textcolor{red!70!black}{not} a function};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+The first diagram is $x \maps x^2$ on $\{1,2,3\}$: its range is $\{1,4,9\}$, and $7$ is in the codomain but not in the range. The second is $x \maps x^2$ on $\{-1,0,1\}$. The third sends $4$ to both $2$ and $-2$ (``a number whose square is $4$''), so it is not a function.
+
+\textbf{How functions are written in H2 Mathematics.} The domain and the rule together define the function. The codomain is not usually stated (take it to be $\RR$). Both forms below are used in examination questions, and they mean the same thing:
+\[
+\f : x \maps x^{2} - 4x + 1, \quad x \in \RR, \qquad\qquad \f(x) = x^{2} - 4x + 1, \quad x \in \RR.
+\]
+A restricted domain is written with inequalities after the set, for example $x \in \RR,\ x \geq 2$ \ or \ $x \in \RR,\ -1 < x \leq 3$. Ranges are usually given in interval notation: $[a, b]$ includes both ends, $(a, b)$ includes neither, and $[a, \infty)$ has no upper end. $\RR^{+}$ means the positive reals, so $x \in \RR^{+}$ is the same as $x \in \RR,\ x > 0$.
+
+\begin{caution}
+Two functions $\f$ and $\g$ are \textbf{equal} if they have the \textbf{same domain} $D$ and $\f(x) = \g(x)$ for every $x \in D$. $\f(x) = x^2,\ x \in \RR$ and $\g(x) = x^2,\ x \in \RR,\ x \geq 0$ have the same rule but different domains, so they are different functions: $\Ran{\f} = \Ran{\g} = [0, \infty)$, yet only $\g$ will have an inverse (Section \ref{sec:inverse}).
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:mapping]
+Each diagram shows a rule from $A = \{1, 2, 3\}$ to $B = \{2, 4, 6, 8\}$.
+\begin{center}
+\begin{tikzpicture}[font=\small, scale=0.82, every node/.style={transform shape}]
+  \foreach \k/\lab in {0/(a),1/(b),2/(c),3/(d)} {
+    \begin{scope}[xshift=\k*4.6cm]
+      \draw[setov=blue!60!black] (0,0) ellipse (0.6 and 1.15);
+      \draw[setov=orange!80!black] (2.2,0) ellipse (0.6 and 1.4);
+      \foreach \i/\t in {1/0.65,2/0,3/-0.65} \node (a\k\i) at (0,\t) {$\i$};
+      \foreach \v/\t in {2/0.95,4/0.32,6/-0.32,8/-0.95} \node (b\k\v) at (2.2,\t) {$\v$};
+      \node at (1.1,-1.75) {\lab};
+    \end{scope}}
+  \draw[maparr] (a01) -- (b02); \draw[maparr] (a02) -- (b04); \draw[maparr] (a03) -- (b06);
+  \draw[maparr] (a11) -- (b12); \draw[maparr] (a11) -- (b14); \draw[maparr] (a12) -- (b16); \draw[maparr] (a13) -- (b18);
+  \draw[maparr] (a21) -- (b24); \draw[maparr] (a22) -- (b24); \draw[maparr] (a23) -- (b28);
+  \draw[maparr] (a31) -- (b32); \draw[maparr] (a32) -- (b36);
+\end{tikzpicture}
+\end{center}
+For each diagram, decide whether it shows a function with domain $A$. If it does, state its range.
+\end{example}
+\solution{
+(a)\quad Each element of $A$ has exactly one image. It is a function, with range $\ans{ex1511a}{\{2,4,6\}}$. ($8$ is in the codomain only.)
+
+(b)\quad $1$ has two images, $2$ and $4$. \ans{ex1511b}{Not a function}.
+
+(c)\quad Each element has exactly one image (two of them share the image $4$, which is allowed). It is a function, with range $\ans{ex1511c}{\{4,8\}}$.
+
+(d)\quad $3$ has no image, so the rule is not defined on all of $A$. \ans{ex1511d}{Not a function} with domain $A$. (It would be a function with domain $\{1,2\}$.)
+}
+
+\begin{question}
+Dirichlet's function sends every rational number to $1$ and every irrational number to $0$. It has domain $\RR$ and range $\{0, 1\}$, and no one can draw its graph. Is it really a function? What, in the definition above, makes the answer ``yes''?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:notation]
+The function $\f$ is defined by $\f : x \maps x^{2} - 4x + 1,\ x \in \RR$.
+\begin{enumerate}[(a)]
+  \item Find $\f(3)$ and $\f(-1)$.
+  \item Find and simplify $\f(a+1)$.
+  \item Find the values of $x$ whose image is $6$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $\f(3) = 9 - 12 + 1 = \ans{ex1512a}{-2}$, \quad $\f(-1) = 1 + 4 + 1 = \ans{ex1512b}{6}$.
+
+(b)\quad $\f(a+1) = (a+1)^{2} - 4(a+1) + 1 = a^{2} + 2a + 1 - 4a - 4 + 1 = \ans{ex1512c}{a^{2}-2a-2}$.
+
+(c)\quad $x^{2} - 4x + 1 = 6 \iff x^{2} - 4x - 5 = 0 \iff (x-5)(x+1) = 0$, so $x = \ans{ex1512d}{-1 \text{ or } 5}$.
+
+Two different inputs have the same image $6$. That is allowed for a function, but it will stop $\f$ from having an inverse (Section \ref{sec:inverse}).
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Vertical Line Test}\label{sub:vlt}
+% ---------------------------------------------------------------------
+Most functions in this course are rules on real numbers, and we picture them by their graphs $y = \f(x)$. A point $(x, y)$ is on the graph exactly when $y$ is the image of $x$. So the definition of a function has a picture: above each $x$ in the domain there must be \emph{exactly one} point of the graph.
+
+\begin{definition}{Vertical line test}
+A curve is the graph of a function of $x$ on a domain $D$ if and only if \textbf{every vertical line} $x = k$, with $k \in D$, cuts the curve at \textbf{exactly one} point.
+\end{definition}
+In words: slide a vertical ruler across the domain. If it ever touches the curve twice, some $x$ has two $y$-values, and the curve is not a function. If it ever misses the curve, some $x$ in the domain has no image. To show that a curve is \emph{not} a function, one vertical line that fails is enough; name it.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=5.2cm, xmin=-2.4, xmax=2.6, ymin=-1.2, ymax=4.6]
+  \addplot[fcurve, domain=-2:2] {x^2};
+  \draw[hline, red!70!black] (axis cs:1.2,-1) -- (axis cs:1.2,4.4);
+  \node[cdot] at (axis cs:1.2,1.44) {};
+  \node[right, align=left] at (axis cs:1.3,0.6) {$x = k$ cuts once};
+  \node[left] at (axis cs:-1.95,3.9) {$y = x^{2}$};
+\end{axis}
+\end{tikzpicture}
+\pairgap
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=5.2cm, xmin=-1.4, xmax=4.4, ymin=-2.6, ymax=2.6]
+  \addplot[fcurve, domain=0:2.5, samples=100] ({x^2/2}, {x});
+  \addplot[fcurve, domain=0:2.5, samples=100] ({x^2/2}, {-x});
+  \draw[hline, red!70!black] (axis cs:2,-2.5) -- (axis cs:2,2.5);
+  \node[cdot] at (axis cs:2,2) {}; \node[cdot] at (axis cs:2,-2) {};
+  \node[right] at (axis cs:2.05,0.45) {$x = 2$ cuts twice};
+  \node[right] at (axis cs:3.2,2.3) {$y^{2} = 2x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Left: every vertical line meets $y = x^2$ once, so it is a function (many-one, but a function). Right: $x = 2$ meets $y^{2} = 2x$ at $(2, 2)$ and $(2, -2)$, so the curve is not a function of $x$.
+
+\begin{question}
+The vertical line test checks whether $y$ is a function of $x$. What would you do to a graph to test whether $x$ is a function of $y$? Keep your answer; it is the key to the whole of Section \ref{sec:inverse}.
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:vlt]
+Use the vertical line test to decide which curves represent $y$ as a function of $x$. If a curve does not, give a vertical line that fails.
+\par (a)\ \ $y^{2} = x + 1$ \qquad (b)\ \ $y = x^{3} - 3x$ \qquad (c)\ \ $x^{2} + y^{2} = 4$ \qquad (d)\ \ $y = \sqrt{4 - x^{2}}$
+\end{example}
+\solution{
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=4.3cm, height=3.9cm, xmin=-1.5, xmax=3.3, ymin=-2.4, ymax=2.4]
+  \addplot[fcurve, domain=0:2] ({x^2-1},{x}); \addplot[fcurve, domain=0:2] ({x^2-1},{-x});
+  \draw[hline, red!70!black] (axis cs:0,-2.3) -- (axis cs:0,2.3);
+  \node[cdot] at (axis cs:0,1) {}; \node[cdot] at (axis cs:0,-1) {};
+  \node at (axis cs:2.4,-2.2) {(a)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=4.3cm, height=3.9cm, xmin=-2.4, xmax=2.6, ymin=-3, ymax=3]
+  \addplot[fcurve, domain=-2.1:2.1] {x^3-3*x}; % CHECK c1513b
+  \draw[hline] (axis cs:-1.3,-2.9) -- (axis cs:-1.3,2.9);
+  \node at (axis cs:1.9,-2.7) {(b)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=4.3cm, height=3.9cm, xmin=-2.7, xmax=2.9, ymin=-2.7, ymax=2.7]
+  \addplot[fcurve, domain=0:360, samples=90, smooth] ({2*cos(x)},{2*sin(x)});
+  \draw[hline, red!70!black] (axis cs:1,-2.6) -- (axis cs:1,2.6);
+  \node[cdot] at (axis cs:1,1.732) {}; \node[cdot] at (axis cs:1,-1.732) {};
+  \node at (axis cs:2.2,-2.5) {(c)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=4.3cm, height=3.9cm, xmin=-2.7, xmax=2.9, ymin=-0.8, ymax=2.7]
+  \addplot[fcurve, domain=-2:2, samples=200] {sqrt(4-x^2)}; % CHECK c1513d
+  \draw[hline] (axis cs:1,-0.7) -- (axis cs:1,2.6);
+  \node at (axis cs:2.2,-0.6) {(d)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(a)\quad \ans{ex1513a}{Not a function}: the line $x = 0$ meets the curve at $(0, 1)$ and $(0, -1)$.
+
+(b)\quad \ans{ex1513b}{A function}: every vertical line meets the cubic exactly once (a horizontal line may cut it three times, but that does not matter here).
+
+(c)\quad \ans{ex1513c}{Not a function}: the line $x = 1$ meets the circle at $(1, \sqrt{3})$ and $(1, -\sqrt{3})$.
+
+(d)\quad \ans{ex1513d}{A function} on $x \in \RR,\ -2 \leq x \leq 2$: the square root is never negative, so only the upper half of the circle is drawn, and each vertical line meets it once.
+}
+
+\begin{info}
+\textbf{The square root sign means the non-negative root.} $\sqrt{4} = 2$, never $-2$. That is why $y = \sqrt{4 - x^{2}}$ is a function while $x^{2} + y^{2} = 4$ is not, and it is the answer to the calculator question at the start of the chapter: a key must give one output.
+\end{info}
+
+\begin{caution}
+The vertical line test is applied only for $x$ \textbf{in the stated domain}. The curve $y = \sqrt{4-x^2}$ has no point above $x = 3$, but $3$ is not in its domain, so that line is not a failure.
+\end{caution}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:split]
+The curve $C$ has equation $y^{2} = x + 1$.
+\begin{enumerate}[(a)]
+  \item Explain why $C$ is not the graph of a function.
+  \item $C$ is made of two halves, each of which is the graph of a function. Write down the rule and the domain of each, and state each range.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+(a)\quad The line $x = 3$ meets $C$ at $(3, 2)$ and $(3, -2)$: one $x$, two $y$-values. $C$ fails the vertical line test.
+
+(b)\quad Solve for $y$: $y = \pm\sqrt{x + 1}$, which needs $x + 1 \geq 0$. Choosing one sign gives one output for each $x$.
+\begin{itemize}
+  \item Upper half: $y = \ans{ex1514a}{\sqrt{x + 1}}$, with range $\ans{ex1514r1}{[0, \infty)}$.
+  \item Lower half: $y = \ans{ex1514b}{-\sqrt{x + 1}}$, with range $\ans{ex1514r2}{(-\infty, 0]}$.
+\end{itemize}
+Both have domain $\ans{ex1514d}{x \in \RR,\ x \geq -1}$. The point $(-1, 0)$ belongs to both halves.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=5.6cm, xmin=-1.8, xmax=4.6, ymin=-2.6, ymax=2.6]
+  \domband{-1}{4.4}
+  \addplot[fcurve, domain=-1:4.4, samples=200] {sqrt(x+1)}; % CHECK u1514
+  \addplot[hcurve, domain=-1:4.4, samples=200] {-sqrt(x+1)}; % CHECK l1514
+  \draw[hline, red!70!black] (axis cs:3,-2.5) -- (axis cs:3,2.5);
+  \node[cdot, label=above left:{$(3, 2)$}] at (axis cs:3,2) {}; \onpt{u1514}{3}{2}
+  \node[cdot, label=below left:{$(3, -2)$}] at (axis cs:3,-2) {}; \onpt{l1514}{3}{-2}
+  \node[cdot, label=above left:{$(-1, 0)$}] at (axis cs:-1,0) {};
+  \node[blue!75!black, right] at (axis cs:3.1,1.3) {$y = \sqrt{x+1}$};
+  \node[teal!50!black, right] at (axis cs:3.1,-1.3) {$y = -\sqrt{x+1}$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Finding the Range from a Graph}
+% ---------------------------------------------------------------------
+The range is the set of $y$-values the graph actually reaches. The safest method is always the same: \textbf{sketch the graph over the stated domain only}, then look at the curve from the side and see how much of the $y$-axis it covers.
+
+\begin{definition}{Range from a graph}
+If $y = \f(x)$ is sketched for $x \in \Dom{\f}$ only, then $\Ran{\f}$ is the \textbf{projection of the graph onto the $y$-axis}: \ $c \in \Ran{\f}$ exactly when the horizontal line $y = c$ meets the sketched graph.
+\end{definition}
+In words: shade the domain on the $x$-axis, draw the curve above that shading and nowhere else, and then squash the curve sideways onto the $y$-axis. What lands there is the range. Look out for three things: turning points (they often give the largest or smallest value), the \emph{ends} of the domain (included $\bullet$ or not included $\circ$), and asymptotes (values approached but never reached).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=7.4cm, height=6cm, xmin=-0.8, xmax=5.4, ymin=-5, ymax=6.4]
+  \domband{0}{4} \ranband{-4}{5}
+  \addplot[fcurve, domain=0:4] {x^2-6*x+5}; % CHECK f1515
+  \addplot[fcurve, densely dotted, thin, domain=4:5.2] {x^2-6*x+5};
+  \draw[proj] (axis cs:0,5) -- (axis cs:0,5);
+  \draw[proj] (axis cs:3,-4) -- (axis cs:0,-4);
+  \draw[proj] (axis cs:4,-3) -- (axis cs:4,0);
+  \node[cdot, label=right:{$(0, 5)$}] at (axis cs:0,5) {}; \onpt{f1515}{0}{5}
+  \node[cdot, label=below:{$(3, -4)$}] at (axis cs:3,-4) {}; \onpt{f1515}{3}{-4}
+  \node[odot, label=right:{$(4, -3)$}] at (axis cs:4,-3) {}; \onpt{f1515}{4}{-3}
+  \node[left] at (axis cs:0,-4) {$-4$};
+  \node[above] at (axis cs:4,0) {$4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{center}\small
+\domchip\ domain $0 \leq x < 4$ \qquad \ranchip\ range $[-4, 5]$ \qquad (dotted: the part of the parabola that is \emph{not} in the domain)
+\end{center}
+
+\textbf{Quadratics: complete the square.} For a quadratic, completing the square gives the turning point without any calculus:
+\[
+x^{2} - 6x + 5 = (x - 3)^{2} - 9 + 5 = (x - 3)^{2} - 4.
+\]
+Since $(x-3)^{2} \geq 0$, the smallest value is $-4$, at $x = 3$. The graph above uses this function on $0 \leq x < 4$. The minimum point is inside the domain, so $-4$ is in the range; the top of the range comes from the end $x = 0$.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:rangequad]
+The function $\f$ has rule $\f(x) = x^{2} - 6x + 5$. Find the range of $\f$ for each domain.
+\par (a)\ \ $x \in \RR$ \qquad (b)\ \ $x \in \RR,\ 0 \leq x < 4$ \qquad (c)\ \ $x \in \RR,\ x > 4$
+\end{example}
+\solution{
+$\f(x) = (x-3)^{2} - 4$: a U-shaped parabola with minimum point $(3, -4)$.
+
+(a)\quad Every value from $-4$ upwards is reached: $\Ran{\f} = \ans{ex1515a}{[-4, \infty)}$.
+
+(b)\quad The minimum point is in the domain. $\f(0) = 5$ (included) and $\f(4) = -3$ (not included, but $-3$ is reached anyway, for example at $x = 2$). See the graph above: $\Ran{\f} = \ans{ex1515b}{[-4, 5]}$.
+
+(c)\quad For $x > 4$ the parabola is increasing, and $\f(4) = -3$ is not included: $\Ran{\f} = \ans{ex1515c}{(-3, \infty)}$.
+}
+
+\begin{mistake}
+\textbf{Common mistake:} finding the range from the two ends of the domain only. In Example \ref{ex:rangequad}(b):
+\begin{align*}
+\Ran{\f} &= [\f(4), \f(0)] = [-3, 5] & &\wrong \\
+\Ran{\f} &= [\f(0), \f(4)) = [5, -3) & &\wrong\,\wrong \ \text{(even worse: not even an interval)} \\
+\Ran{\f} &= [-4, 5] \quad \text{(the minimum } (3, -4) \text{ is inside the domain)} & &\cmark
+\end{align*}
+The ends give the range only when the function is increasing or decreasing over the whole domain. Sketch first.
+\end{mistake}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{More Ranges: Asymptotes, Endpoints and the GC}
+% ---------------------------------------------------------------------
+Exponential, logarithmic and reciprocal graphs have asymptotes. A value that the curve only \emph{approaches} is not in the range, so it gets a round bracket. Before you sketch, recall the basic shapes: $y = e^{x}$ (above the $x$-axis, through $(0,1)$), $y = \ln x$ (only for $x > 0$, through $(1, 0)$), and $y = \dfrac{1}{x}$ (two branches, both axes as asymptotes).
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:asym]
+Sketch each graph over its domain and state the range.
+\begin{enumerate}[(a)]
+  \item $\g(x) = 2 + \dfrac{3}{x-1},\ x \in \RR,\ x > 1$
+  \item $\h(x) = \ln(x+2),\ x \in \RR,\ -1 < x \leq 3$
+  \item $\mathrm{k}(x) = 1 - e^{-x},\ x \in \RR,\ x \geq 0$
+\end{enumerate}
+\end{example}
+\solution{
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.4cm, height=4.8cm, xmin=-0.6, xmax=6.3, ymin=-0.6, ymax=8.5]
+  \domband{1}{6} \ranband{2}{8.3}
+  \addplot[fcurve, domain=1.45:6] {2+3/(x-1)}; % CHECK g1516
+  \draw[asym] (axis cs:1,-0.5) -- (axis cs:1,8.4) node[above right] {$x = 1$};
+  \draw[asym] (axis cs:-0.5,2) -- (axis cs:6.2,2) node[right] {$y = 2$};
+  \node[left] at (axis cs:0,2) {$2$};
+  \node at (axis cs:4.5,7.5) {(a)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.4cm, height=4.8cm, xmin=-2.4, xmax=4.2, ymin=-1.4, ymax=2.4]
+  \domband{-1}{3} \ranband{0}{1.609}
+  \addplot[fcurve, domain=-1:3] {ln(x+2)}; % CHECK h1516
+  \addplot[fcurve, densely dotted, thin, domain=-1.74:-1] {ln(x+2)};
+  \node[odot, label=above left:{$(-1, 0)$}] at (axis cs:-1,0) {}; \onpt{h1516}{-1}{0}
+  \node[cdot, label=above:{$(3, \ln 5)$}] at (axis cs:3,1.609) {};
+  \draw[proj] (axis cs:3,1.609) -- (axis cs:0,1.609);
+  \node at (axis cs:3.2,-1.1) {(b)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=5.4cm, height=4.8cm, xmin=-0.8, xmax=5.4, ymin=-0.5, ymax=1.6]
+  \domband{0}{5} \ranband{0}{1}
+  \addplot[fcurve, domain=0:5] {1-exp(-x)}; % CHECK k1516
+  \draw[asym] (axis cs:-0.5,1) -- (axis cs:5.3,1) node[above left] {$y = 1$};
+  \node[cdot, label=below right:{$O$}] at (axis cs:0,0) {}; \onpt{k1516}{0}{0}
+  \node[left] at (axis cs:0,1) {$1$};
+  \node at (axis cs:4.5,0.4) {(c)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(a)\quad For $x > 1$, $\dfrac{3}{x-1}$ takes every positive value and never $0$. So $\Ran{\g} = \ans{ex1516a}{(2, \infty)}$. The asymptote $y = 2$ is not reached.
+
+(b)\quad $\ln$ is increasing. $\h(-1) = \ln 1 = 0$ is \emph{not} included (the end $x = -1$ is open), and $\h(3) = \ln 5$ is included. $\Ran{\h} = \ans{ex1516b}{(0, \ln 5]}$.
+
+(c)\quad $\mathrm{k}(0) = 0$ is included; as $x \to \infty$, $e^{-x} \to 0$ so $\mathrm{k}(x) \to 1$, never reaching it. $\Ran{\mathrm{k}} = \ans{ex1516c}{[0, 1)}$.
+}
+
+\begin{caution}
+The GC draws pixels. It cannot show you whether an end point is included ($\bullet$) or not ($\circ$), and it does not draw asymptotes. After using the GC, \textbf{substitute the ends of the domain} yourself, and think about what happens far away.
+\end{caution}
+
+\textbf{Finding a range on the GC (TI-84 Plus CE).} Use this when the function is not a quadratic and you cannot find the turning points by algebra.
+\begin{enumerate}
+  \item \tikey{y=}: type the rule, and restrict it to the domain by dividing by the condition, for example
+  \texttt{Y1 = (X\^{}3-3X+1)/(X$\geq$-2 and X$\leq$2.5)}. The signs $\geq$, $\leq$ are in \tikey{2nd}\,\tikey{math} (TEST) and \texttt{and} is in its LOGIC menu. (Newer operating systems also have \texttt{piecewise(} in \tikey{math}.)
+  \item \tikey{window}: set Xmin and Xmax a little outside the domain, then \tikey{zoom} \texttt{0:ZoomFit}.
+  \item \tikey{2nd}\,\tikey{trace} (CALC): \texttt{3:minimum} and \texttt{4:maximum} give the turning points; \texttt{1:value} gives $\f$ at each end of the domain.
+  \item Compare the turning values with the end values. The smallest and largest of them are the ends of the range.
+\end{enumerate}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:gcrange]
+The function $\f$ is defined by $\f(x) = x^{3} - 3x + 1,\ x \in \RR,\ -2 \leq x \leq \dfrac{5}{2}$. Use a graphing calculator to find the range of $\f$, giving the ends exactly.
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+On the GC: minimum at $(1, -1)$ and maximum at $(-1, 3)$. The ends are $\f(-2) = -8 + 6 + 1 = -1$ and $\f\!\left(\dfrac{5}{2}\right) = \dfrac{125}{8} - \dfrac{15}{2} + 1 = \dfrac{73}{8}$.
+
+The local maximum $3$ is \emph{not} the largest value: the right-hand end is higher. The lowest value $-1$ is reached twice, at $x = -2$ and at $x = 1$. So
+\[
+\Ran{\f} = \ans{ex1517}{\left[-1, \dfrac{73}{8}\right]}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=6.2cm, xmin=-2.6, xmax=3.2, ymin=-2, ymax=10.4]
+  \domband{-2}{2.5} \ranband{-1}{9.125}
+  \addplot[fcurve, domain=-2:2.5] {x^3-3*x+1}; % CHECK f1517
+  \node[cdot, label=left:{$(-2, -1)$}] at (axis cs:-2,-1) {}; \onpt{f1517}{-2}{-1}
+  \node[cdot, label=above:{$(-1, 3)$}] at (axis cs:-1,3) {}; \onpt{f1517}{-1}{3}
+  \node[cdot, label=below:{$(1, -1)$}] at (axis cs:1,-1) {}; \onpt{f1517}{1}{-1}
+  \node[cdot, label=right:{$\left(\dfrac{5}{2}, \dfrac{73}{8}\right)$}] at (axis cs:2.5,9.125) {}; \onpt{f1517}{2.5}{9.125}
+  \draw[proj] (axis cs:2.5,9.125) -- (axis cs:0,9.125);
+  \draw[proj] (axis cs:-2,-1) -- (axis cs:1,-1);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:recip]
+Find the range of $\f(x) = \dfrac{4}{x^{2} + 2x + 5},\ x \in \RR$.
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+Complete the square in the denominator: $x^{2} + 2x + 5 = (x+1)^{2} + 4 \geq 4$, with equality only at $x = -1$. The denominator is always positive and can be as large as we like. So
+\[
+0 < \dfrac{4}{(x+1)^{2} + 4} \leq \dfrac{4}{4} = 1,
+\]
+and $\Ran{\f} = \ans{ex1518}{(0, 1]}$. The top value $1$ is reached at $x = -1$; the $x$-axis is an asymptote, so $0$ is not reached.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.8cm, height=5cm, xmin=-6.2, xmax=4.6, ymin=-0.3, ymax=1.45]
+  \ranband{0}{1}
+  \addplot[fcurve, domain=-6:4.4] {4/(x^2+2*x+5)}; % CHECK f1518
+  \node[cdot, label=above left:{$(-1, 1)$}] at (axis cs:-1,1) {}; \onpt{f1518}{-1}{1}
+  \draw[proj] (axis cs:-1,1) -- (axis cs:0,1);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+}
+
+\begin{mistake}
+\textbf{Common mistake:} reading a ``nice'' value off the formula instead of off the graph. In Example \ref{ex:recip}:
+\begin{align*}
+\Ran{\f} &= \left(0, \dfrac{4}{5}\right] \quad (\text{using } \f(0) = \dfrac{4}{5} \text{ as the largest value}) & &\wrong \\
+\Ran{\f} &= [0, 1] \quad (\text{including the asymptote value } 0) & &\wrong\,\wrong \\
+\Ran{\f} &= (0, 1] \quad (\text{largest value at the vertex } x = -1\text{; } 0 \text{ never reached}) & &\cmark
+\end{align*}
+The $y$-intercept is just one point of the graph. The largest value is where the denominator is smallest, and an asymptote value always gets a round bracket.
+\end{mistake}

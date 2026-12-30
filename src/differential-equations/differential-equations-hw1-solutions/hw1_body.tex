@@ -1,0 +1,337 @@
+%% DE HW1 (v2 final, 2026-10-19): 5 questions, 54 marks. Single source: \defQ / \defA / \defS.
+%% Q1-Q4 = v1 Q1-Q4 unchanged; Q5 = v1 Q6 (9758/2018/P1/Q10, verbatim). v1 Q5 and Q7 removed.
+%% No Check Your Understanding table (cyu_rows.tex / cyu.sty kept on disk, not used here). No suggested time.
+%% Solutions: equations only, aligned at '=', \therefore / \because. Checked in checks/verify_hw1_v2.py (sympy).
+%% Prelim questions with context are ADAPTED: context removed, the differential equation and conditions kept.
+\newcommand{\hwd}{\mathrm{d}}
+\providecommand{\dydt}{\dfrac{\hwd y}{\hwd t}}
+\providecommand{\dxdt}{\dfrac{\hwd x}{\hwd t}}
+\providecommand{\cond}[1]{\par\noindent$#1:$\par\nobreak}
+
+%% ===================================================================== 1
+\defQ{1}{DHS/2024 Prelim/P1 (adapted)}{%
+It is given that $\dydx=\dfrac{1}{2}\dfrac{(\ln x)^{2}}{x}+\dfrac{1}{x}$ where $x>0$. Find the equation of the curve $y=\mathrm{f}(x)$ given that it passes through the point $\left(\e,\tfrac{7}{6}\right)$. \mk{3}}
+\defA{1}{$y=\dfrac{1}{6}(\ln x)^{3}+\ln x$}
+\defS{1}{%
+\solsrc{pub}{Adapted from DHS 2024 Prelim P1 Q3 (the derivative there is the ``shown'' result; the tangent part is replaced by finding the curve). Checked with sympy.}
+\begin{topalign}
+y &= \int\left(\dfrac{1}{2}\dfrac{(\ln x)^{2}}{x}+\dfrac{1}{x}\right)\hwd x\\
+&= \dfrac{1}{2}\int(\ln x)^{2}\cdot\dfrac{1}{x}\,\hwd x+\int\dfrac{1}{x}\,\hwd x\\
+&= \dfrac{1}{2}\cdot\dfrac{(\ln x)^{3}}{3}+\ln\lvert x\rvert+C\\
+&= \dfrac{1}{6}(\ln x)^{3}+\ln x+C\quad(\because\ x>0)
+\end{topalign}
+\cond{x=\e,\ y=\tfrac{7}{6}}
+\begin{topalign}
+\dfrac{7}{6} &= \dfrac{1}{6}(\ln\e)^{3}+\ln\e+C\\
+\dfrac{7}{6} &= \dfrac{1}{6}+1+C\\
+C &= 0\\
+\therefore\ y &= \dfrac{1}{6}(\ln x)^{3}+\ln x
+\end{topalign}}
+
+%% ===================================================================== 2
+\defQ{2}{EJC/2025 Prelim/P1; RI/2026 Prelim/P1; ACJC/2026 Prelim/P1 (adapted)}{%
+\begin{qparts}
+\pt{(a)} Solve the differential equation $\dydt=-k\sqrt{y}$, where $k$ is a positive constant, given that $y=h$ when $t=0$, to find $\sqrt{y}$ in terms of $t$, $h$ and $k$. \mk{4}
+\pt{(b)} It is given that $\dfrac{\hwd P}{\hwd t}=h-0.02P$, where $h$ is a positive constant.
+\begin{qparts}
+\pt{(i)} Without solving the differential equation, determine the value of $h$ if $P$ approaches $600$ as $t\to\infty$. \mk{2}
+\pt{(ii)} Solve the differential equation to find an expression for $P$ in terms of $t$ and $h$. Hence, state the behaviour of $P$, in terms of $h$, as $t\to\infty$. \mk{5}
+\end{qparts}
+\pt{(c)} Solve the differential equation $\dydt=1-0.2y$, given that $y=\ln 50$ when $t=0$, and show that $y$ can be expressed as $y=5\left(1-K\e^{-0.2t}\right)$, where $K$ is a constant to be determined to 4 decimal places. \mk{4}
+\end{qparts}}
+\defA{2}{\begin{aparts}
+\pt{(a)} $\sqrt{y}=\sqrt{h}-\dfrac{1}{2}kt$
+\pt{(b)(i)} $h=12$
+\pt{(b)(ii)} $P=50h+A\e^{-0.02t}$; $P$ approaches $50h$.
+\pt{(c)} $K=0.2176$
+\end{aparts}}
+\defS{2}{%
+\solsrc{pub}{(a) EJC 2025 Prelim P1 Q11(a); (b) RI 2026 Prelim P1 Q7(c),(d); (c) ACJC 2026 Prelim P1 Q11(b) (published $K=0.2176$). Context removed; equations and conditions unchanged. Checked with sympy.}
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\dydt &= -k\sqrt{y}\\
+\int y^{-\frac{1}{2}}\,\hwd y &= \int -k\,\hwd t\\
+\dfrac{y^{\frac{1}{2}}}{\frac{1}{2}} &= -kt+c\\
+2\sqrt{y} &= -kt+c
+\end{topalign}
+\cond{t=0,\ y=h}
+\begin{topalign}
+2\sqrt{h} &= -k(0)+c\\
+c &= 2\sqrt{h}\\
+2\sqrt{y} &= -kt+2\sqrt{h}\\
+\therefore\ \sqrt{y} &= \sqrt{h}-\dfrac{1}{2}kt
+\end{topalign}
+\pt{(b)(i)} \cond{t\to\infty:\ P\to600,\ \dfrac{\hwd P}{\hwd t}\to0}
+\begin{topalign}
+0 &= h-0.02(600)\\
+0 &= h-12\\
+\therefore\ h &= 12
+\end{topalign}
+\pt{(b)(ii)} \begin{topalign}
+\dfrac{\hwd P}{\hwd t} &= h-0.02P\\
+\int\dfrac{1}{h-0.02P}\,\hwd P &= \int 1\,\hwd t\\
+-\dfrac{1}{0.02}\ln\lvert h-0.02P\rvert &= t+c\\
+-50\ln\lvert h-0.02P\rvert &= t+c\\
+\ln\lvert h-0.02P\rvert &= -\dfrac{t}{50}-\dfrac{c}{50}\\
+\lvert h-0.02P\rvert &= \e^{-\frac{c}{50}}\,\e^{-0.02t}\\
+h-0.02P &= \pm\e^{-\frac{c}{50}}\,\e^{-0.02t}\\
+h-0.02P &= B\e^{-0.02t},\quad B=\pm\e^{-\frac{c}{50}}\\
+0.02P &= h-B\e^{-0.02t}\\
+P &= 50h-50B\e^{-0.02t}\\
+\therefore\ P &= 50h+A\e^{-0.02t},\quad A=-50B
+\end{topalign}
+\cond{t\to\infty}
+\begin{topalign}
+\e^{-0.02t} &\to 0\\
+\therefore\ P &\to 50h
+\end{topalign}
+$P$ approaches $50h$.
+\pt{(c)} \begin{topalign}
+\dydt &= 1-0.2y\\
+\int\dfrac{1}{1-0.2y}\,\hwd y &= \int 1\,\hwd t\\
+-\dfrac{1}{0.2}\ln\lvert 1-0.2y\rvert &= t+c\\
+-5\ln\lvert 1-0.2y\rvert &= t+c\\
+\ln\lvert 1-0.2y\rvert &= -0.2t-0.2c\\
+\lvert 1-0.2y\rvert &= \e^{-0.2c}\,\e^{-0.2t}\\
+1-0.2y &= \pm\e^{-0.2c}\,\e^{-0.2t}\\
+1-0.2y &= K\e^{-0.2t},\quad K=\pm\e^{-0.2c}\\
+0.2y &= 1-K\e^{-0.2t}\\
+y &= 5\left(1-K\e^{-0.2t}\right)\quad\text{(shown)}
+\end{topalign}
+\cond{t=0,\ y=\ln50}
+\begin{topalign}
+\ln 50 &= 5\left(1-K\e^{0}\right)\\
+\ln 50 &= 5(1-K)\\
+1-K &= \dfrac{\ln 50}{5}\\
+K &= 1-\dfrac{\ln 50}{5}\\
+\therefore\ K &= 0.2176\ \text{(4 d.p.)}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 3
+\defQ{3}{HCI/2025 Prelim/P1; TJC/2025 Prelim/P1 (adapted)}{%
+\begin{qparts}
+\pt{(a)} It is given that $\dfrac{\hwd Q}{\hwd t}=kQ(500-Q)$, where $k$ is a positive constant, and $Q=1000$ when $t=0$. Solve the differential equation, expressing $Q$ in terms of $k$ and $t$. \mk{5}
+\pt{(b)} It is given that $\dxdt=kx(P-x)$, where $k$ and $P$ are constants with $P>4$, and that $x=4$ and $\dxdt=P-4$ when $t=0$.
+\begin{qparts}
+\pt{(i)} Find the value of $k$. \mk{1}
+\pt{(ii)} Solve the differential equation and find $x$ in terms of $P$ and $t$. \mk{5}
+\end{qparts}
+\end{qparts}}
+\defA{3}{\begin{aparts}
+\pt{(a)} $Q=\dfrac{1000}{2-\e^{-500kt}}$
+\pt{(b)(i)} $k=\dfrac{1}{4}$
+\pt{(b)(ii)} $x=\dfrac{4P\e^{\frac{P}{4}t}}{P-4+4\e^{\frac{P}{4}t}}$
+\end{aparts}}
+\defS{3}{%
+\solsrc{pub}{(a) HCI 2025 Prelim P1 Q10(b)(ii); (b) TJC 2025 Prelim P1 Q12(b)(ii). Context removed. Checked with sympy.}
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\dfrac{\hwd Q}{\hwd t} &= kQ(500-Q)\\
+\dfrac{1}{Q(500-Q)} &= \dfrac{1}{500}\left(\dfrac{1}{Q}+\dfrac{1}{500-Q}\right)\\
+\int\dfrac{1}{Q(500-Q)}\,\hwd Q &= \int k\,\hwd t\\
+\dfrac{1}{500}\int\left(\dfrac{1}{Q}+\dfrac{1}{500-Q}\right)\hwd Q &= \int k\,\hwd t\\
+\dfrac{1}{500}\Big(\ln\lvert Q\rvert-\ln\lvert 500-Q\rvert\Big) &= kt+c\\
+\ln\left\lvert\dfrac{Q}{500-Q}\right\rvert &= 500kt+500c\\
+\left\lvert\dfrac{Q}{500-Q}\right\rvert &= \e^{500c}\,\e^{500kt}\\
+\dfrac{Q}{500-Q} &= \pm\e^{500c}\,\e^{500kt}\\
+\dfrac{Q}{500-Q} &= A\e^{500kt},\quad A=\pm\e^{500c}
+\end{topalign}
+\cond{t=0,\ Q=1000}
+\begin{topalign}
+\dfrac{1000}{500-1000} &= A\e^{0}\\
+A &= -2\\
+\dfrac{Q}{500-Q} &= -2\e^{500kt}\\
+Q &= -2\e^{500kt}(500-Q)\\
+Q &= -1000\e^{500kt}+2Q\e^{500kt}\\
+2Q\e^{500kt}-Q &= 1000\e^{500kt}\\
+Q\left(2\e^{500kt}-1\right) &= 1000\e^{500kt}\\
+Q &= \dfrac{1000\e^{500kt}}{2\e^{500kt}-1}\\
+\therefore\ Q &= \dfrac{1000}{2-\e^{-500kt}}
+\end{topalign}
+\pt{(b)(i)} \cond{t=0:\ x=4,\ \dxdt=P-4}
+\begin{topalign}
+P-4 &= k(4)(P-4)\\
+1 &= 4k\quad(\because\ P>4\ \Rightarrow\ P-4\ne0)\\
+\therefore\ k &= \dfrac{1}{4}
+\end{topalign}
+\pt{(b)(ii)} \begin{topalign}
+\dxdt &= \dfrac{1}{4}x(P-x)\\
+\dfrac{1}{x(P-x)} &= \dfrac{1}{P}\left(\dfrac{1}{x}+\dfrac{1}{P-x}\right)\\
+\int\dfrac{1}{x(P-x)}\,\hwd x &= \int\dfrac{1}{4}\,\hwd t\\
+\dfrac{1}{P}\int\left(\dfrac{1}{x}+\dfrac{1}{P-x}\right)\hwd x &= \int\dfrac{1}{4}\,\hwd t\\
+\dfrac{1}{P}\Big(\ln\lvert x\rvert-\ln\lvert P-x\rvert\Big) &= \dfrac{1}{4}t+c\\
+\ln\left\lvert\dfrac{x}{P-x}\right\rvert &= \dfrac{P}{4}t+Pc\\
+\left\lvert\dfrac{x}{P-x}\right\rvert &= \e^{Pc}\,\e^{\frac{P}{4}t}\\
+\dfrac{x}{P-x} &= \pm\e^{Pc}\,\e^{\frac{P}{4}t}\\
+\dfrac{x}{P-x} &= A\e^{\frac{P}{4}t},\quad A=\pm\e^{Pc}
+\end{topalign}
+\cond{t=0,\ x=4}
+\begin{topalign}
+\dfrac{4}{P-4} &= A\e^{0}\\
+A &= \dfrac{4}{P-4}\\
+\dfrac{x}{P-x} &= \dfrac{4}{P-4}\e^{\frac{P}{4}t}\\
+(P-4)x &= 4\e^{\frac{P}{4}t}(P-x)\\
+(P-4)x &= 4P\e^{\frac{P}{4}t}-4x\e^{\frac{P}{4}t}\\
+(P-4)x+4x\e^{\frac{P}{4}t} &= 4P\e^{\frac{P}{4}t}\\
+x\left(P-4+4\e^{\frac{P}{4}t}\right) &= 4P\e^{\frac{P}{4}t}\\
+\therefore\ x &= \dfrac{4P\e^{\frac{P}{4}t}}{P-4+4\e^{\frac{P}{4}t}}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 4
+\defQ{4}{JPJC/2026 Prelim/P1; CJC/2025 Prelim/P1 (adapted)}{%
+\begin{qparts}
+\pt{(a)} It is given that $\dxdt=-\dfrac{1}{4}\left[(x-4)^{2}-9\right]$, and $x=15$ when $t=0$.
+\begin{qparts}
+\pt{(i)} Solve the differential equation, expressing $x$ in terms of $t$. \mk{5}
+\pt{(ii)} Describe the behaviour of $x$ as $t\to\infty$. \mk{1}
+\end{qparts}
+\pt{(b)} It is given that $\dfrac{\hwd r}{\hwd t}=\dfrac{k\left(100-r^{2}\right)}{2r}$, where $k>0$ and $r>0$, and $r=1$ when $t=0$. Solve the differential equation, expressing $r$ in the form $r=\sqrt{P-Q\e^{-kt}}$, where $P$ and $Q$ are constants to be determined. \mk{6}
+\end{qparts}}
+\defA{4}{\begin{aparts}
+\pt{(a)(i)} $x=\dfrac{49-4\e^{-\frac{3}{2}t}}{7-4\e^{-\frac{3}{2}t}}$
+\pt{(a)(ii)} $x$ decreases and approaches $7$.
+\pt{(b)} $r=\sqrt{100-99\e^{-kt}}$; $P=100$, $Q=99$
+\end{aparts}}
+\defS{4}{%
+\solsrc{pub}{(a) JPJC 2026 Prelim P1 Q12(ii)--(iv) (modified equation with $a=3$, $x(0)=15$); (b) CJC 2025 Prelim P1 Q9(b). Context removed. Checked with sympy.}
+\begin{qparts}
+\pt{(a)(i)} \begin{topalign}
+\text{MF27: }\int\dfrac{1}{x^{2}-a^{2}}\,\hwd x &= \dfrac{1}{2a}\ln\left\lvert\dfrac{x-a}{x+a}\right\rvert+c\\[1ex]
+\dxdt &= -\dfrac{1}{4}\left[(x-4)^{2}-9\right]\\
+\int\dfrac{1}{(x-4)^{2}-3^{2}}\,\hwd x &= \int-\dfrac{1}{4}\,\hwd t\\
+\dfrac{1}{2(3)}\ln\left\lvert\dfrac{(x-4)-3}{(x-4)+3}\right\rvert &= -\dfrac{1}{4}t+c\\
+\dfrac{1}{6}\ln\left\lvert\dfrac{x-7}{x-1}\right\rvert &= -\dfrac{1}{4}t+c\\
+\ln\left\lvert\dfrac{x-7}{x-1}\right\rvert &= -\dfrac{3}{2}t+6c\\
+\left\lvert\dfrac{x-7}{x-1}\right\rvert &= \e^{6c}\,\e^{-\frac{3}{2}t}\\
+\dfrac{x-7}{x-1} &= \pm\e^{6c}\,\e^{-\frac{3}{2}t}\\
+\dfrac{x-7}{x-1} &= A\e^{-\frac{3}{2}t},\quad A=\pm\e^{6c}
+\end{topalign}
+\cond{t=0,\ x=15}
+\begin{topalign}
+\dfrac{15-7}{15-1} &= A\e^{0}\\
+A &= \dfrac{8}{14}\\
+&= \dfrac{4}{7}\\
+\dfrac{x-7}{x-1} &= \dfrac{4}{7}\e^{-\frac{3}{2}t}\\
+7(x-7) &= 4\e^{-\frac{3}{2}t}(x-1)\\
+7x-49 &= 4x\e^{-\frac{3}{2}t}-4\e^{-\frac{3}{2}t}\\
+7x-4x\e^{-\frac{3}{2}t} &= 49-4\e^{-\frac{3}{2}t}\\
+x\left(7-4\e^{-\frac{3}{2}t}\right) &= 49-4\e^{-\frac{3}{2}t}\\
+\therefore\ x &= \dfrac{49-4\e^{-\frac{3}{2}t}}{7-4\e^{-\frac{3}{2}t}}
+\end{topalign}
+\pt{(a)(ii)} \cond{t\to\infty}
+\begin{topalign}
+\e^{-\frac{3}{2}t} &\to 0\\
+x &\to \dfrac{49-0}{7-0}\\
+x &\to 7
+\end{topalign}
+\cond{x>7}
+\begin{topalign}
+(x-4)^{2}-9 &> 3^{2}-9=0\\
+\dxdt &= -\dfrac{1}{4}\left[(x-4)^{2}-9\right]<0
+\end{topalign}
+$\therefore$ $x$ decreases and approaches $7$.
+\pt{(b)} \begin{topalign}
+\dfrac{\hwd r}{\hwd t} &= \dfrac{k\left(100-r^{2}\right)}{2r}\\
+\int\dfrac{2r}{100-r^{2}}\,\hwd r &= \int k\,\hwd t\\
+-\int\dfrac{-2r}{100-r^{2}}\,\hwd r &= \int k\,\hwd t\\
+-\ln\left\lvert 100-r^{2}\right\rvert &= kt+c\\
+\ln\left\lvert 100-r^{2}\right\rvert &= -kt-c\\
+\left\lvert 100-r^{2}\right\rvert &= \e^{-c}\,\e^{-kt}\\
+100-r^{2} &= \pm\e^{-c}\,\e^{-kt}\\
+100-r^{2} &= Q\e^{-kt},\quad Q=\pm\e^{-c}
+\end{topalign}
+\cond{t=0,\ r=1}
+\begin{topalign}
+100-1^{2} &= Q\e^{0}\\
+Q &= 99\\
+100-r^{2} &= 99\e^{-kt}\\
+r^{2} &= 100-99\e^{-kt}\\
+r &= \sqrt{100-99\e^{-kt}}\quad(\because\ r>0)\\
+\therefore\ P &= 100,\quad Q=99
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 5
+\defQ{5}{GCE A-Level/2018/9758 P1/Q10}{%
+An electrical circuit comprises a power source of $V$ volts in series with a resistance of $R$ ohms, a capacitance of $C$ farads and an inductance of $L$ henries. The current in the circuit, $t$ seconds after turning on the power, is $I$ amps and the charge on the capacitor is $q$ coulombs. The circuit can be used by scientists to investigate resonance, to model heavily damped motion and to tune into radio stations on a stereo tuner. It is given that $R$, $C$ and $L$ are constants, and that $I=0$ when $t=0$.
+
+A differential equation for the circuit is $L\dfrac{\hwd I}{\hwd t}+RI+\dfrac{q}{C}=V$, where $I=\dfrac{\hwd q}{\hwd t}$.
+\begin{qparts}
+\pt{(i)} Show that, under certain conditions on $V$ which should be stated,
+\[L\dfrac{\hwd^{2}I}{\hwd t^{2}}+R\dfrac{\hwd I}{\hwd t}+\dfrac{I}{C}=0.\] \mk{2}
+\end{qparts}
+It is now given that the differential equation in part (i) holds for the rest of the question.
+\begin{qparts}
+\pt{(ii)} Given that $I=At\e^{-\frac{Rt}{2L}}$ is a solution of the differential equation, where $A$ is a positive constant, show that $C=\dfrac{4L}{R^{2}}$. \mk{5}
+\pt{(iii)} In a particular circuit, $R=4$, $L=3$ and $C=0.75$. Find the maximum value of $I$ in terms of $A$, showing that this value is a maximum. \mk{4}
+\pt{(iv)} Sketch the graph of $I$ against $t$. \mk{2}
+\end{qparts}}
+\defA{5}{\begin{aparts}
+\pt{(i)} $V$ is a constant.
+\pt{(ii)} Shown.
+\pt{(iii)} $I_{\max}=\dfrac{3A}{2\e}$ at $t=\dfrac{3}{2}$
+\pt{(iv)} See solutions.
+\end{aparts}}
+\defS{5}{%
+\solsrc{pub}{RI suggested solution for 2018 A-Level P1 Q10 (grail.moe/library/9387); question text from the 2018 paper image supplied by the teacher. Checked with sympy.}
+\begin{qparts}
+\pt{(i)} \begin{topalign}
+L\dfrac{\hwd I}{\hwd t}+RI+\dfrac{q}{C} &= V\\
+L\dfrac{\hwd^{2}I}{\hwd t^{2}}+R\dfrac{\hwd I}{\hwd t}+\dfrac{1}{C}\dfrac{\hwd q}{\hwd t} &= \dfrac{\hwd V}{\hwd t}\\
+L\dfrac{\hwd^{2}I}{\hwd t^{2}}+R\dfrac{\hwd I}{\hwd t}+\dfrac{I}{C} &= \dfrac{\hwd V}{\hwd t}\quad\left(\because\ I=\dfrac{\hwd q}{\hwd t}\right)
+\end{topalign}
+\cond{V\text{ is a constant}}
+\begin{topalign}
+\dfrac{\hwd V}{\hwd t} &= 0\\
+\therefore\ L\dfrac{\hwd^{2}I}{\hwd t^{2}}+R\dfrac{\hwd I}{\hwd t}+\dfrac{I}{C} &= 0\quad\text{(shown)}
+\end{topalign}
+\pt{(ii)} \begin{topalign}
+I &= At\e^{-\frac{Rt}{2L}}\\
+\dfrac{\hwd I}{\hwd t} &= A\e^{-\frac{Rt}{2L}}-\dfrac{AR}{2L}t\e^{-\frac{Rt}{2L}}\\
+\dfrac{\hwd^{2}I}{\hwd t^{2}} &= -\dfrac{AR}{2L}\e^{-\frac{Rt}{2L}}-\dfrac{AR}{2L}\e^{-\frac{Rt}{2L}}+\dfrac{AR^{2}}{4L^{2}}t\e^{-\frac{Rt}{2L}}\\
+&= -\dfrac{AR}{L}\e^{-\frac{Rt}{2L}}+\dfrac{AR^{2}}{4L^{2}}t\e^{-\frac{Rt}{2L}}\\[1ex]
+L\dfrac{\hwd^{2}I}{\hwd t^{2}}+R\dfrac{\hwd I}{\hwd t}+\dfrac{I}{C} &= 0\\
+L\left(-\dfrac{AR}{L}\e^{-\frac{Rt}{2L}}+\dfrac{AR^{2}}{4L^{2}}t\e^{-\frac{Rt}{2L}}\right) &\\
++R\left(A\e^{-\frac{Rt}{2L}}-\dfrac{AR}{2L}t\e^{-\frac{Rt}{2L}}\right)+\dfrac{1}{C}At\e^{-\frac{Rt}{2L}} &= 0\\
+-AR\e^{-\frac{Rt}{2L}}+\dfrac{AR^{2}}{4L}t\e^{-\frac{Rt}{2L}} &\\
++AR\e^{-\frac{Rt}{2L}}-\dfrac{AR^{2}}{2L}t\e^{-\frac{Rt}{2L}}+\dfrac{A}{C}t\e^{-\frac{Rt}{2L}} &= 0\\
+-\dfrac{AR^{2}}{4L}t\e^{-\frac{Rt}{2L}}+\dfrac{A}{C}t\e^{-\frac{Rt}{2L}} &= 0\\
+At\e^{-\frac{Rt}{2L}}\left(\dfrac{1}{C}-\dfrac{R^{2}}{4L}\right) &= 0\\
+\dfrac{1}{C}-\dfrac{R^{2}}{4L} &= 0\quad\left(\because\ A>0,\ t>0,\ \e^{-\frac{Rt}{2L}}>0\right)\\
+\dfrac{1}{C} &= \dfrac{R^{2}}{4L}\\
+\therefore\ C &= \dfrac{4L}{R^{2}}\quad\text{(shown)}
+\end{topalign}
+\pt{(iii)} \begin{topalign}
+\dfrac{4L}{R^{2}} &= \dfrac{4(3)}{4^{2}}\\
+&= 0.75\\
+&= C\\[1ex]
+I &= At\e^{-\frac{4t}{2(3)}}\\
+&= At\e^{-\frac{2}{3}t}\\
+\dfrac{\hwd I}{\hwd t} &= A\e^{-\frac{2}{3}t}-\dfrac{2}{3}At\e^{-\frac{2}{3}t}\\
+&= A\left(1-\dfrac{2}{3}t\right)\e^{-\frac{2}{3}t}
+\end{topalign}
+\cond{\dfrac{\hwd I}{\hwd t}=0}
+\begin{topalign}
+A\left(1-\dfrac{2}{3}t\right)\e^{-\frac{2}{3}t} &= 0\\
+1-\dfrac{2}{3}t &= 0\quad\left(\because\ A>0,\ \e^{-\frac{2}{3}t}>0\right)\\
+t &= \dfrac{3}{2}\\[1ex]
+\dfrac{\hwd^{2}I}{\hwd t^{2}} &= -\dfrac{2}{3}A\e^{-\frac{2}{3}t}-\dfrac{2}{3}A\left(1-\dfrac{2}{3}t\right)\e^{-\frac{2}{3}t}
+\end{topalign}
+\cond{t=\dfrac{3}{2}}
+\begin{topalign}
+\dfrac{\hwd^{2}I}{\hwd t^{2}} &= -\dfrac{2}{3}A\e^{-1}-\dfrac{2}{3}A\left(1-1\right)\e^{-1}\\
+&= -\dfrac{2A}{3\e}\\
+&< 0\quad(\because\ A>0)\\
+\therefore\ I_{\max} &= A\left(\dfrac{3}{2}\right)\e^{-\frac{2}{3}\left(\frac{3}{2}\right)}\\
+&= \dfrac{3A}{2\e}
+\end{topalign}
+\pt{(iv)} \solfig[xmin=0, xmax=9, ymin=0, ymax=0.75, xlabel={$t$}, ylabel={$I$}, samples=150, domain=0:8.5, ytick=\empty, xtick=\empty]{%
+\addplot[very thick, red] {x*exp(-2*x/3)};
+\addplot[only marks, mark=*, mark size=1.4pt] coordinates {(1.5,0.5518)};
+\node[anchor=south west] at (axis cs:1.5,0.5518) {$\left(\tfrac{3}{2},\tfrac{3A}{2\e}\right)$};
+\node[anchor=north east] at (axis cs:0,0) {$O$};
+\node[anchor=south west, font=\scriptsize] at (axis cs:3.6,0.32) {$I=At\e^{-\frac{2}{3}t}$};
+\node[anchor=north] at (axis cs:7.8,0) {$I=0$};}
+\end{qparts}}

@@ -1,0 +1,319 @@
+% =====================================================================
+\clearpage
+\section{Area Between Two Curves}
+% =====================================================================
+Now the region is trapped between two curves (or a curve and a line). We already know how to find the area under each curve, so we simply \textbf{subtract one area from the other}.
+
+% ---------------------------------------------------------------------
+\subsection{Top Minus Bottom}
+% ---------------------------------------------------------------------
+If both curves are above the $x$-axis, the region between them is the area under the top curve minus the area under the bottom curve:
+\[
+\text{Area} = \int_a^b y_{\text{top}}\,dx - \int_a^b y_{\text{bottom}}\,dx = \int_a^b \left(y_{\text{top}} - y_{\text{bottom}}\right) dx .
+\]
+
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{3mm}}c@{\hspace{3mm}}c@{\hspace{3mm}}c@{\hspace{3mm}}c@{}}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[minus, xmin=-0.3, xmax=4.4, ymin=-0.4, ymax=3.6, width=4.6cm]
+  \fill[hlreg] plot[domain=0.8:3.6, samples=40] (axis cs:\x,{0.7 + 0.25*(\x - 2.2)^2}) -- plot[domain=3.6:0.8, samples=40] (axis cs:\x,{2.2 + 0.4*sin(deg(1.5*\x)) + 0.05*\x*\x}) -- cycle;
+  \addplot[gray, thick, domain=0.4:4, samples=60] {2.2 + 0.4*sin(deg(1.5*x)) + 0.05*x*x};
+  \addplot[gray, thick, domain=0.4:4, samples=60] {0.7 + 0.25*(x - 2.2)^2};
+  \node[above left] at (axis cs:0.8,0) {$a$};
+  \node[above right] at (axis cs:3.6,0) {$b$};
+\end{axis}
+\end{tikzpicture}
+& \Large $=$ &
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[minus, xmin=-0.3, xmax=4.4, ymin=-0.4, ymax=3.6, width=4.6cm]
+  \fill[hlreg] (axis cs:0.8,0) -- plot[domain=0.8:3.6, samples=40] (axis cs:\x,{2.2 + 0.4*sin(deg(1.5*\x)) + 0.05*\x*\x}) -- (axis cs:3.6,0) -- cycle;
+  \addplot[gray, thick, domain=0.4:4, samples=60] {2.2 + 0.4*sin(deg(1.5*x)) + 0.05*x*x};
+  \addplot[gray!60, thick, domain=0.4:4, samples=60] {0.7 + 0.25*(x - 2.2)^2};
+  \node[above left] at (axis cs:0.8,0) {$a$};
+  \node[above right] at (axis cs:3.6,0) {$b$};
+\end{axis}
+\end{tikzpicture}
+& \Large $-$ &
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[minus, xmin=-0.3, xmax=4.4, ymin=-0.4, ymax=3.6, width=4.6cm]
+  \fill[hlreg] (axis cs:0.8,0) -- plot[domain=0.8:3.6, samples=40] (axis cs:\x,{0.7 + 0.25*(\x - 2.2)^2}) -- (axis cs:3.6,0) -- cycle;
+  \addplot[gray!60, thick, domain=0.4:4, samples=60] {2.2 + 0.4*sin(deg(1.5*x)) + 0.05*x*x};
+  \addplot[gray, thick, domain=0.4:4, samples=60] {0.7 + 0.25*(x - 2.2)^2};
+  \node[above left] at (axis cs:0.8,0) {$a$};
+  \node[above right] at (axis cs:3.6,0) {$b$};
+\end{axis}
+\end{tikzpicture}
+\\[1mm]
+\textcolor{hl}{required area} & & \textcolor{hl}{$\displaystyle\int_a^b y_{\text{top}}\,dx$} & & \textcolor{hl}{$\displaystyle\int_a^b y_{\text{bottom}}\,dx$}
+\end{tabular}
+\end{center}
+
+\begin{question}
+What if some of the region lies below the $x$-axis? Do we need to split the integral?
+\end{question}
+
+% [Sat] approved between-curves graph (from /workspace/aoi_previews/between_curves/bc_styles.tex, v2, lopsided)
+%   #1 = vertical shift k, #2 / #3 = side (below/above) for the a / b labels
+%   f(x) = -x^4/4 + x^3 - x^2 + x/2 + 1/4 + k   (blue quartic, top)
+%   g(x) = 1 - x/2 + k                         (red line, bottom; explicit styling, not line2)
+%   f - g = (x-1)(3-x)(x^2+1)/4: real roots only x = a = 1 and x = b = 3; area = 26/15
+\providecommand{\betweengraph}[3]{%
+\begin{tikzpicture}[baseline=0pt]
+\begin{axis}[sketch, width=4.9cm, height=5.2cm, xmin=-0.3, xmax=4.1, ymin=-4.4, ymax=3.6]
+  \fill[blue!22] plot[domain=1:3, samples=50] (axis cs:\x,{-0.25*\x^4 + \x^3 - \x^2 + 0.5*\x + 0.25 + #1}) -- (axis cs:1,{0.5 + #1}) -- cycle;
+  \draw[gray, dashed, thin] (axis cs:1,{0.5 + #1}) -- (axis cs:1,0);
+  \draw[gray, dashed, thin] (axis cs:3,{-0.5 + #1}) -- (axis cs:3,0);
+  \addplot[curve, domain=0.6:3.15] {-0.25*x^4 + x^3 - x^2 + 0.5*x + 0.25 + #1};
+  \addplot[red!75!black, semithick, samples=2, domain=0.6:3.15] {1 - 0.5*x + #1};
+  \node[pt] at (axis cs:1,{0.5 + #1}) {};
+  \node[pt] at (axis cs:3,{-0.5 + #1}) {};
+  \node[#2, inner sep=2pt] at (axis cs:1,0) {$a$};
+  \node[#3, inner sep=2pt] at (axis cs:3,0) {$b$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[above, blue, inner sep=2.5pt] at (axis cs:2.05,{1.33 + #1}) {$y = f(x)$};
+  \node[right, red!75!black, inner sep=2pt] at (axis cs:3.15,{1 - 0.5*3.15 + #1}) {$y = g(x)$};
+\end{axis}
+\end{tikzpicture}}
+\begin{chgblock}{Second set of three graphs redrawn: asymmetric curves, same region translated down (teacher-approved version from aoi_previews/between_curves)}
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\betweengraph{2}{below}{below} & \betweengraph{-0.25}{below}{above} & \betweengraph{-2.8}{above}{above}\\
+(i) both curves above the $x$-axis & (ii) region crosses the $x$-axis & (iii) both curves below the $x$-axis
+\end{tabular}
+\end{center}
+\end{chgblock}
+
+\textbf{No.} Translate both curves upwards by $k$ units, where $k$ is large enough that both curves lie above the $x$-axis, as in (i). The region moves but its area does not change, and
+\[
+\int_a^b \Big(\left(y_{\text{top}} + k\right) - \left(y_{\text{bottom}} + k\right)\Big)\,dx = \int_a^b \left(y_{\text{top}} - y_{\text{bottom}}\right) dx .
+\]
+So the same integral works in all three cases. Only the \textbf{order} of the curves matters, not where the $x$-axis is.
+
+\begin{theorem}{Area Between Two Curves}
+If $y_{\text{top}} \geq y_{\text{bottom}}$ for $a \leq x \leq b$, the area between the two curves from $x = a$ to $x = b$ is
+\[
+\text{Area} = \int_a^b \left(y_{\text{top}} - y_{\text{bottom}}\right) dx .
+\]
+\end{theorem}
+
+\clearpage
+\begin{example}
+Find the area of the region bounded by the curve $y = x^2 - 2x$ and the line $y = x + 4$. \mk{4}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+x^2 - 2x = x + 4 \ &\Rightarrow\ (x + 1)(x - 4) = 0 \\
+&\Rightarrow\ x = -1 \text{ or } x = 4 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= \int_{-1}^{4} \Big((x + 4) - \left(x^2 - 2x\right)\Big)\,dx \\
+&= \int_{-1}^{4} \left(-x^2 + 3x + 4\right) dx \\
+&= \Big[\,-\dfrac{x^3}{3} + \dfrac{3x^2}{2} + 4x\,\Big]_{-1}^{4} \\
+&= \dfrac{56}{3} - \left(-\dfrac{13}{6}\right) \\
+&= \dfrac{125}{6}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.4cm, height=5.6cm, xmin=-2, xmax=5.3, ymin=-2, ymax=9.5]
+  \fill[blue!22] plot[domain=-1:4, samples=2] (axis cs:\x,{\x + 4}) -- plot[domain=4:-1, samples=50] (axis cs:\x,{\x*\x - 2*\x}) -- cycle;
+  \addplot[curve, domain=-1.5:4.4] {x^2 - 2*x};
+  \addplot[line2, domain=-1.8:4.6] {x + 4};
+  \node[pt] at (axis cs:-1,3) {};
+  \node[pt] at (axis cs:4,8) {};
+  \node[anchor=east] at (axis cs:-1.2,3.3) {$(-1, 3)$};
+  \node[right] at (axis cs:4.1,7.6) {$(4, 8)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[below right] at (axis cs:2,0) {$2$};
+  \node[left, red!75!black] at (axis cs:3.2,8.6) {$y = x + 4$};
+  \node[right, blue] at (axis cs:4.4,6) {$y = x^2 - 2x$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{example}
+Find the exact area of the region bounded by the curve $y = \dfrac{4}{x}$ and the line $x + y = 5$. \mk{5}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+\dfrac{4}{x} = 5 - x \ &\Rightarrow\ x^2 - 5x + 4 = 0 \\
+&\Rightarrow\ x = 1 \text{ or } x = 4 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= \int_1^4 (5 - x)\,dx - \int_1^4 \dfrac{4}{x}\,dx \\
+&= \Big[\,5x - \dfrac{x^2}{2}\,\Big]_1^4 - \Big[\,4\ln x\,\Big]_1^4 \\
+&= \left(12 - \dfrac{9}{2}\right) - 4\ln 4 \\
+&= \dfrac{15}{2} - 8\ln 2
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.6cm, height=4.8cm, xmin=-0.4, xmax=5.6, ymin=-0.4, ymax=5.6]
+  \fill[blue!22] plot[domain=1:4, samples=2] (axis cs:\x,{5 - \x}) -- plot[domain=4:1, samples=50] (axis cs:\x,{4/\x}) -- cycle;
+  \addplot[curve, domain=0.75:5.4] {4/x};
+  \addplot[line2, domain=0.2:5] {5 - x};
+  \node[pt] at (axis cs:1,4) {};
+  \node[pt] at (axis cs:4,1) {};
+  \node[right] at (axis cs:1.1,4.3) {$(1, 4)$};
+  \node[above right] at (axis cs:4,1.05) {$(4, 1)$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+}
+\chgremoved{Removed graph-minus-graph illustration from second graph}{removed here: graph $-$ graph illustration (two small graphs with their integrals)}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Curves That Cross, and Using the GC}
+% ---------------------------------------------------------------------
+If the two curves cross between $x = a$ and $x = b$, the top and bottom curves \textbf{swap}. Split the integral at every intersection, and use top minus bottom on each piece.
+
+To find the limits, solve $y_1 = y_2$. If the equation cannot be solved exactly, graph both curves on the GC and use \gckey{2nd} \gckey{TRACE} (\gc{CALC}) \gc{5:intersect} to find where they meet.
+
+\begin{example}
+Find the total area of the regions bounded by the curve $y = x^3 - 3x$ and the line $y = x$. \mk{5}
+\end{example}
+\solution{
+\solpair[0.66]{
+\begin{align*}
+x^3 - 3x = x \ &\Rightarrow\ x\left(x^2 - 4\right) = 0 \\
+&\Rightarrow\ x = -2, \ 0 \text{ or } 2 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= \int_{-2}^{0} \Big(\left(x^3 - 3x\right) - x\Big)\,dx + \int_0^2 \Big(x - \left(x^3 - 3x\right)\Big)\,dx \\
+&= \Big[\,\dfrac{x^4}{4} - 2x^2\,\Big]_{-2}^{0} + \Big[\,2x^2 - \dfrac{x^4}{4}\,\Big]_0^2 \\
+&= \big(0 - (4 - 8)\big) + (8 - 4) \\
+&= 8
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=4.6cm, height=5.4cm, xmin=-2.7, xmax=2.9, ymin=-3.4, ymax=3.6]
+  \fill[blue!22] plot[domain=-2:0, samples=40] (axis cs:\x,{\x^3 - 3*\x}) -- (axis cs:-2,-2) -- cycle;
+  \fill[blue!22] plot[domain=0:2, samples=2] (axis cs:\x,\x) -- plot[domain=2:0, samples=40] (axis cs:\x,{\x^3 - 3*\x}) -- cycle;
+  \addplot[curve, domain=-2.25:2.25] {x^3 - 3*x};
+  \addplot[line2, domain=-2.5:2.5] {x};
+  \node[pt] at (axis cs:2,2) {};
+  \node[pt] at (axis cs:-2,-2) {};
+  \node[right] at (axis cs:2.05,1.7) {$(2, 2)$};
+  \node[left] at (axis cs:-2.05,-1.7) {$(-2, -2)$};
+  \node[below right] at (axis cs:0,-0.1) {$O$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{mistake}
+\textbf{Common mistake:} one integral across the crossing point at $x = 0$:
+\[
+\int_{-2}^{2} \Big(x - \left(x^3 - 3x\right)\Big)\,dx = \Big[\,2x^2 - \dfrac{x^4}{4}\,\Big]_{-2}^{2} = 4 - 4 = 0 \ \ \wrong
+\qquad\quad
+\text{Split at } x = 0: \ \ 4 + 4 = 8 \ \ \cmark
+\]
+\end{mistake}
+
+\begin{example}
+The curves $y = \cos x$ and $y = x^2 - 1$ meet at two points. Find the area of the region bounded by the two curves. \mk{3}
+\end{example}
+\solution{
+\solpair{
+Using GC, coordinates of intersection are $(-1.17650, 0.38416)$ and $(1.17650, 0.38416)$.
+\begin{align*}
+\therefore\ \text{Area} &= \int_{-1.17650}^{1.17650} \Big(\cos x - \left(x^2 - 1\right)\Big)\,dx \\
+&= \ldots \\
+&\approx 3.11
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4.6cm, xmin=-2, xmax=2.3, ymin=-1.4, ymax=1.6]
+  \fill[blue!22] plot[domain=-1.1765:1.1765, samples=50] (axis cs:\x,{cos(\x)}) -- plot[domain=1.1765:-1.1765, samples=50] (axis cs:\x,{\x*\x - 1}) -- cycle;
+  \addplot[curve, domain=-1.8:1.8] {cos(x)};
+  \addplot[line2, domain=-1.5:1.5, samples=80, smooth] {x^2 - 1};
+  \node[pt] at (axis cs:1.1765,0.3842) {};
+  \node[pt] at (axis cs:-1.1765,0.3842) {};
+  \node[above right] at (axis cs:0,0) {$O$};
+  \node[left, blue] at (axis cs:-1.82,-0.23) {$y = \cos x$};
+  \node[right, red!75!black] at (axis cs:1.55,1.3) {$y = x^2 - 1$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{caution}
+Note that the question never says it wants the exact value, so using the GC to integrate is fine.
+\end{caution}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Integrating with Respect to \texorpdfstring{$y$}{y}: Right Minus Left}
+% ---------------------------------------------------------------------
+\begin{question}
+For the region bounded by $y^2 = x$ and $y = x - 2$ (below), the \emph{lower} boundary changes at $x = 1$. Is there a way to avoid splitting the integral?
+\end{question}
+
+Integrate with respect to $y$ instead. Between $y = c$ and $y = d$ the region runs from the left curve $x_{\text{left}}$ to the right curve $x_{\text{right}}$. Here the left boundary is always the parabola and the right boundary is always the line, so one integral is enough.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.4cm, height=5.6cm, xmin=-0.6, xmax=5.4, ymin=-1.9, ymax=2.9]
+  \fill[blue!22] plot[variable=\t, domain=-1:2, samples=60] (axis cs:{\t*\t},\t) -- (axis cs:1,-1) -- cycle;
+  \addplot[curve, variable=t, domain=-1.5:2.3] ({t*t}, {t});
+  \addplot[line2, domain=0.2:4.9] {x - 2};
+  \draw[densely dashed, gray] (axis cs:0,2) -- (axis cs:4,2);
+  \draw[densely dashed, gray] (axis cs:0,-1) -- (axis cs:1,-1);
+  \node[left] at (axis cs:0,2) {$d$};
+  \node[left] at (axis cs:0,-1) {$c$};
+  \node[pt] at (axis cs:1,-1) {};
+  \node[pt] at (axis cs:4,2) {};
+  \node[right, blue] at (axis cs:5.29,2.3) {$x_{\text{left}} = y^2$};
+  \node[right, red!75!black] at (axis cs:4.9,2.9) {$x_{\text{right}} = y + 2$};
+  \node[above left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{Area Between Two Curves (with Respect to \texorpdfstring{$y$}{y})}
+If $x_{\text{right}} \geq x_{\text{left}}$ for $c \leq y \leq d$, with $x$ written in terms of $y$,
+\[
+\text{Area} = \int_c^d \left(x_{\text{right}} - x_{\text{left}}\right) dy .
+\]
+\end{theorem}
+
+\begin{example}
+Find the area of the region bounded by the curve $y^2 = x$ and the line $y = x - 2$. \mk{4}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+x = y^2, \quad x &= y + 2 \\
+y^2 = y + 2 \ &\Rightarrow\ (y - 2)(y + 1) = 0 \\
+&\Rightarrow\ y = -1 \text{ or } y = 2 
+\end{align*}
+\vspace{-1mm}
+\begin{align*}
+\text{Area} &= \int_{-1}^{2} \left((y + 2) - y^2\right) dy \\
+&= \Big[\,\dfrac{y^2}{2} + 2y - \dfrac{y^3}{3}\,\Big]_{-1}^{2} \\
+&= \dfrac{10}{3} - \left(-\dfrac{7}{6}\right) \\
+&= \dfrac{9}{2}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.6cm, height=5.2cm, xmin=-0.6, xmax=5.4, ymin=-2.2, ymax=2.9]
+  \fill[blue!22] plot[variable=\t, domain=-1:2, samples=60] (axis cs:{\t*\t},\t) -- (axis cs:1,-1) -- cycle;
+  \addplot[curve, variable=t, domain=-1.5:2.3] ({t*t}, {t});
+  \addplot[line2, domain=0.2:4.9] {x - 2};
+  \node[pt] at (axis cs:1,-1) {};
+  \node[pt] at (axis cs:4,2) {};
+  \node[below] at (axis cs:1,-1.6) {$(1, -1)$};
+  \node[above left] at (axis cs:3.9,2.05) {$(4, 2)$};
+  \node[above left] at (axis cs:0,0) {$O$};
+  \node[right, red!75!black] at (axis cs:4.9,2.7) {$y = x - 2$};
+  \node[right, blue] at (axis cs:2.3,-1.5) {$y^2 = x$};
+\end{axis}
+\end{tikzpicture}
+}
+}

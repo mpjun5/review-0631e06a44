@@ -1,0 +1,316 @@
+% =====================================================================
+\clearpage
+\section{Piecewise, Periodic and Self-Inverse Functions}
+% =====================================================================
+Real rules often change halfway. A taxi charges a flat fare for the first kilometre and then a rate per kilometre; income tax uses one rate up to a threshold and another above it. A function given by different formulas on different parts of its domain is called \textbf{piecewise}. If one piece of pattern repeats for ever, like the tide or the hands of a clock, the function is \textbf{periodic}.
+
+% ---------------------------------------------------------------------
+\subsection{Piecewise Functions}
+% ---------------------------------------------------------------------
+\begin{definition}{Piecewise function}
+A \textbf{piecewise function} is defined by different rules on different, non-overlapping, parts of its domain, for example
+\[
+\f(x) = \begin{cases} 4 - x^{2}, & 0 \leq x \leq 2, \\[1mm] 2x - 4, & 2 < x \leq 4. \end{cases}
+\]
+\end{definition}
+In words: to find $\f(a)$, first decide which piece $a$ belongs to, then use that piece's rule only. To sketch $\f$, sketch each rule over its own interval and nowhere else, and mark each end with $\bullet$ (included) or $\circ$ (not included). The pieces must not overlap, otherwise one $x$ could get two values and $\f$ would not be a function.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=7.2cm, height=5.6cm, xmin=-0.8, xmax=5, ymin=-0.8, ymax=5]
+  \domband{0}{4} \ranband{0}{4}
+  \addplot[fcurve, domain=0:2] {4-x^2}; % CHECK f1541
+  \addplot[hcurve, domain=2:4, samples=2] {2*x-4}; % CHECK f1541
+  \node[cdot, label=left:{$(0, 4)$}] at (axis cs:0,4) {}; \onpt{f1541}{0}{4}
+  \node[cdot, label=below:{$(2, 0)$}] at (axis cs:2,0) {}; \onpt{f1541}{2}{0}
+  \node[cdot, label=right:{$(4, 4)$}] at (axis cs:4,4) {}; \onpt{f1541}{4}{4}
+  \draw[hline] (axis cs:-0.6,3) -- (axis cs:4.8,3);
+  \node[cdot] at (axis cs:1,3) {}; \onpt{f1541}{1}{3}
+  \node[cdot] at (axis cs:3.5,3) {}; \onpt{f1541}{3.5}{3}
+  \node[blue!75!black, left] at (axis cs:1.35,1.6) {$4 - x^{2}$};
+  \node[teal!50!black, right] at (axis cs:3.05,1.6) {$2x - 4$};
+\end{axis}
+\end{tikzpicture}
+\pairgap
+\begin{minipage}[b]{0.38\textwidth}
+\small The two pieces meet at $(2, 0)$: the first piece includes $x = 2$, and the second starts just after it, so there is no clash.
+
+\medskip
+The orange line $y = 3$ cuts the graph twice, at $x = 1$ and $x = \dfrac{7}{2}$. So this $\f$ has no inverse.
+\vspace{6mm}
+\end{minipage}
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:pw1]
+For the function $\f$ defined above,
+\begin{enumerate}[(a)]
+  \item find $\f(1)$, $\f(2)$ and $\f(3)$;
+  \item state the range of $\f$;
+  \item explain why $\finv$ does not exist.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad $1$ and $2$ are in the first piece: $\f(1) = 4 - 1 = \ans{ex1541a}{3}$, \ $\f(2) = 4 - 4 = \ans{ex1541b}{0}$. \ $3$ is in the second piece: $\f(3) = 6 - 4 = \ans{ex1541c}{2}$.
+
+(b)\quad The first piece covers $[0, 4]$, the second covers $(0, 4]$. Together: $\Ran{\f} = \ans{ex1541r}{[0, 4]}$.
+
+(c)\quad $\f(1) = 3$ and $\f\!\left(\dfrac{7}{2}\right) = 7 - 4 = 3$, so $\f$ is \ans{ex1541d}{not one-one} and $\finv$ does not exist.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:pwinv]
+The function $\f$ is defined by
+\[
+\f(x) = \begin{cases} \dfrac{x}{2} + 1, & -2 \leq x < 0, \\[2mm] (x + 1)^{2}, & 0 \leq x \leq 1. \end{cases}
+\]
+\begin{enumerate}[(a)]
+  \item Sketch the graph of $y = \f(x)$ and show that $\finv$ exists.
+  \item Find $\finv$ in a similar form.
+\end{enumerate}
+\end{example}
+\solution{\par\nopagebreak
+\begin{minipage}[t]{0.52\textwidth}
+\vspace{0pt}
+(a)\quad The first piece is a line from $(-2, 0)$ (included) up to $(0, 1)$ (not included). The second is part of a parabola from $(0, 1)$ to $(1, 4)$. Every horizontal line $y = k$, $0 \leq k \leq 4$, cuts the graph exactly once, so $\f$ is one-one and $\finv$ exists. $\Ran{\f} = \ans{ex1542r}{[0, 4]}$.
+
+(b)\quad Invert each piece. Its range becomes its domain.
+\begin{itemize}
+  \item $y = \dfrac{x}{2} + 1 \Rightarrow x = 2y - 2$, for $0 \leq y < 1$.
+  \item $y = (x + 1)^{2}$ with $x + 1 > 0 \Rightarrow x = \sqrt{y} - 1$, for $1 \leq y \leq 4$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.6cm, height=6.6cm, xmin=-2.6, xmax=4.6, ymin=-2.6, ymax=4.6, axis equal image]
+  \addplot[yeqx, domain=-2.4:4.4] {x};
+  \addplot[fcurve, domain=-2:0, samples=2] {x/2+1}; % CHECK f1542
+  \addplot[fcurve, domain=0:1] {(x+1)^2}; % CHECK f1542
+  \addplot[icurve, domain=0:1, samples=2] {2*x-2}; % CHECK fi1542
+  \addplot[icurve, domain=1:4] {sqrt(x)-1}; % CHECK fi1542
+  \node[cdot, label=above left:{$(-2, 0)$}] at (axis cs:-2,0) {}; \onpt{f1542}{-2}{0}
+  \node[cdot, label=right:{$(1, 4)$}] at (axis cs:1,4) {}; \onpt{f1542}{1}{4}
+  \node[cdot, label=below right:{$(4, 1)$}] at (axis cs:4,1) {}; \onpt{fi1542}{4}{1}
+  \node[cdot, label=right:{$(0, -2)$}] at (axis cs:0,-2) {}; \onpt{fi1542}{0}{-2}
+  \node[blue!75!black] at (axis cs:-1.6,2.2) {$y = \f(x)$};
+  \node[red!75!black] at (axis cs:3,-0.8) {$y = \finv(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\smallskip
+\[
+\finv(x) = \begin{cases} \ans{ex1542a}{2x - 2}, & \ans{ex1542ad}{0 \leq x < 1}, \\[2mm] \ans{ex1542b}{\sqrt{x} - 1}, & \ans{ex1542bd}{1 \leq x \leq 4}. \end{cases}
+\]
+}
+
+\begin{mistake}
+\textbf{Common mistake:} inverting each piece but keeping the old intervals. In Example \ref{ex:pwinv}:
+\begin{align*}
+\finv(x) &= \begin{cases} 2x - 2, & -2 \leq x < 0 \\ \sqrt{x} - 1, & 0 \leq x \leq 1 \end{cases} & &\wrong \quad \text{(these are the intervals of } \Dom{\f}\text{)} \\[1mm]
+\finv(x) &= \begin{cases} 2x - 2, & 0 \leq x < 1 \\ \sqrt{x} - 1, & 1 \leq x \leq 4 \end{cases} & &\cmark \quad \text{(each piece's range becomes its domain)}
+\end{align*}
+Test one value: $\f(-2) = 0$, so $\finv(0)$ must be $-2$. The wrong version cannot even accept $x = 4$.
+\end{mistake}
+
+\begin{info}
+\textbf{Piecewise functions on the GC.} On OS 5.3 or later: \tikey{y=}, then \tikey{math}, scroll to \texttt{B:piecewise(}, choose $2$ pieces and type each rule with its condition. On older calculators, add the pieces with conditions: \texttt{Y1 = (X/2+1)/(X$\geq$-2 and X<0)} and \texttt{Y2 = (X+1)\^{}2/(X$\geq$0 and X$\leq$1)}. The GC joins pixels, so draw the $\bullet$ and $\circ$ ends yourself.
+\end{info}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Periodic Functions Defined Piecewise}
+% ---------------------------------------------------------------------
+\begin{definition}{Periodic function}
+A function $\f$ is \textbf{periodic} if there is a positive number $p$ such that
+\[
+\f(x + p) = \f(x) \qquad \text{for every } x \in \Dom{\f}.
+\]
+The smallest such $p$ is the \textbf{period}.
+\end{definition}
+In words: shift the graph $p$ units to the right and it lands on itself. So we only need to know $\f$ over \emph{one} period, the basic pattern, and we copy it left and right as far as the question asks. $\sin x$ and $\cos x$ are periodic with period $2\pi$. In examinations a periodic function is usually given by one piecewise pattern plus a sentence such as ``$\f(x + 3) = \f(x)$ for all real values of $x$''.
+
+\textbf{To evaluate} $\f(a)$: add or subtract whole periods until the input lands in the basic interval. \textbf{To sketch}: draw the basic pattern, then translate copies by $\pm p$, $\pm 2p, \ldots$ until the requested interval is covered. Check the joins: do the copies meet, or is there a jump?
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:period3]
+The function $\f$ is defined by
+\[
+\f(x) = \begin{cases} x^{2}, & 0 \leq x \leq 1, \\ 1, & 1 < x \leq 2, \\ 3 - x, & 2 < x < 3, \end{cases}
+\qquad \text{and} \qquad \f(x + 3) = \f(x) \ \text{for all real } x.
+\]
+\begin{enumerate}[(a)]
+  \item Sketch the graph of $y = \f(x)$ for $-3 \leq x \leq 6$.
+  \item Find $\f(10)$, $\f(-0.5)$ and $\f(7.5)$.
+  \item State the range of $\f$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad The basic pattern on $[0, 3)$ is shown in blue on the middle third; the other two copies are the same pattern shifted by $-3$ and $+3$. At $x = 3$ the last piece reaches $3 - 3 = 0 = \f(0)$, so the copies join without a gap.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=14.5cm, height=4.6cm, xmin=-3.6, xmax=6.8, ymin=-0.5, ymax=1.6,
+  xtick={-3,-2,-1,1,2,3,4,5,6}, ytick={1}, tick label style={font=\scriptsize}, xmajorticks=true, ymajorticks=true]
+  \domband{-3}{6}
+  \addplot[fcurve, domain=-3:-2] {(x+3)^2}; % CHECK p1543
+  \addplot[fcurve, domain=-2:-1, samples=2] {1}; % CHECK p1543
+  \addplot[fcurve, domain=-1:0, samples=2] {3-(x+3)}; % CHECK p1543
+  \addplot[fcurve, domain=0:1] {x^2}; % CHECK p1543
+  \addplot[fcurve, domain=1:2, samples=2] {1}; % CHECK p1543
+  \addplot[fcurve, domain=2:3, samples=2] {3-x}; % CHECK p1543
+  \addplot[fcurve, domain=3:4] {(x-3)^2}; % CHECK p1543
+  \addplot[fcurve, domain=4:5, samples=2] {1}; % CHECK p1543
+  \addplot[fcurve, domain=5:6, samples=2] {3-(x-3)}; % CHECK p1543
+  \node[cdot] at (axis cs:-3,0) {}; \node[cdot] at (axis cs:6,0) {};
+  \draw[proj] (axis cs:0,1) -- (axis cs:2,1);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(b)\quad $\f(10) = \f(10 - 9) = \f(1) = \ans{ex1543a}{1}$. \quad $\f(-0.5) = \f(2.5) = 3 - 2.5 = \ans{ex1543b}{\dfrac{1}{2}}$. \quad $\f(7.5) = \f(1.5) = \ans{ex1543c}{1}$.
+
+(c)\quad Over one period the values run from $0$ to $1$: $\Ran{\f} = \ans{ex1543r}{[0, 1]}$.
+}
+
+\begin{mistake}
+\textbf{Common mistake:} putting a value outside the basic interval straight into the basic rule. In Example \ref{ex:period3}:
+\begin{align*}
+\f(-0.5) &= (-0.5)^{2} = \dfrac{1}{4} \quad (\text{the rule } x^{2} \text{ holds only for } 0 \leq x \leq 1) & &\wrong \\
+\f(-0.5) &= \f(-0.5 + 3) = \f(2.5) = 3 - 2.5 = \dfrac{1}{2} & &\cmark
+\end{align*}
+Shift into $[0, 3)$ \emph{first}, then choose the piece.
+\end{mistake}
+
+\begin{info}
+\textbf{A periodic function on the GC.} If the basic pattern is \texttt{Y1} on $0 \leq x < 3$, then \texttt{Y2 = Y1(X - 3 int(X/3))} repeats it with period $3$: the expression \texttt{X - 3 int(X/3)} brings any $x$ back into $[0, 3)$. (\texttt{int(} is in \tikey{math}, NUM.) Use \tikey{window} to choose the interval you want.
+\end{info}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:period2]
+The function $\g$ is defined by $\g(x) = x(2 - x)$ for $0 \leq x < 2$, and $\g(x + 2) = \g(x)$ for all real $x$.
+\begin{enumerate}[(a)]
+  \item Sketch the graph of $y = \g(x)$ for $-2 \leq x \leq 4$, and state the range of $\g$.
+  \item Solve $\g(x) = \dfrac{3}{4}$ for $-2 \leq x \leq 4$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad One arch from $(0, 0)$ up to $(1, 1)$ and down to $(2, 0)$, repeated every $2$ units. $\Ran{\g} = \ans{ex1544r}{[0, 1]}$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=12.5cm, height=4.4cm, xmin=-2.6, xmax=4.8, ymin=-0.4, ymax=1.5,
+  xtick={-2,-1,1,2,3,4}, ytick={1}, tick label style={font=\scriptsize}, xmajorticks=true, ymajorticks=true]
+  \domband{-2}{4}
+  \addplot[fcurve, domain=-2:0] {(x+2)*(2-(x+2))}; % CHECK p1544
+  \addplot[fcurve, domain=0:2] {x*(2-x)}; % CHECK p1544
+  \addplot[fcurve, domain=2:4] {(x-2)*(2-(x-2))}; % CHECK p1544
+  \addplot[hline, domain=-2.4:4.4, samples=2] {0.75};
+  \node[cdot, red!70!black, fill=red!70!black] at (axis cs:-1.5,0.75) {}; \onpt{p1544}{-1.5}{0.75}
+  \node[cdot, red!70!black, fill=red!70!black] at (axis cs:-0.5,0.75) {}; \onpt{p1544}{-0.5}{0.75}
+  \node[cdot, red!70!black, fill=red!70!black] at (axis cs:0.5,0.75) {}; \onpt{p1544}{0.5}{0.75}
+  \node[cdot, red!70!black, fill=red!70!black] at (axis cs:1.5,0.75) {}; \onpt{p1544}{1.5}{0.75}
+  \node[cdot, red!70!black, fill=red!70!black] at (axis cs:2.5,0.75) {}; \onpt{p1544}{2.5}{0.75}
+  \node[cdot, red!70!black, fill=red!70!black] at (axis cs:3.5,0.75) {}; \onpt{p1544}{3.5}{0.75}
+  \node[right] at (axis cs:4.4,0.75) {$y = \dfrac{3}{4}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(b)\quad In the basic interval: $x(2 - x) = \dfrac{3}{4} \iff 4x^{2} - 8x + 3 = 0 \iff (2x - 1)(2x - 3) = 0$, so $x = \dfrac{1}{2}$ or $\dfrac{3}{2}$. Shift by $\pm 2$ while staying in $[-2, 4]$:
+\[
+x = \ans{ex1544}{-\dfrac{3}{2},\ -\dfrac{1}{2},\ \dfrac{1}{2},\ \dfrac{3}{2},\ \dfrac{5}{2},\ \dfrac{7}{2}}.
+\]
+Six solutions: the line $y = \dfrac{3}{4}$ cuts each of the three arches twice.
+}
+
+\begin{caution}
+Solve in the basic interval \textbf{first}, and only then add multiples of the period. Do not substitute the shifted rule $(x - 2)(4 - x)$ into a solver for each copy by hand; it is slower, and copying errors are common.
+\end{caution}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Self-Inverse Functions}
+% ---------------------------------------------------------------------
+Some functions undo themselves. Changing the sign, $x \maps -x$, is one: do it twice and you are back where you started. So is $x \maps \dfrac{1}{x}$ on $x \neq 0$. A function like this is its own inverse.
+
+\begin{definition}{Self-inverse function}
+A one-one function $\f$ is \textbf{self-inverse} if $\finv = \f$: the same rule \textbf{and} the same domain. Equivalently, $\Ran{\f} = \Dom{\f}$ and
+\[
+\f^{2}(x) = \f\big(\f(x)\big) = x \qquad \text{for every } x \in \Dom{\f}.
+\]
+\end{definition}
+In words: apply $\f$ twice and you get back to the start. On the graph, reflecting in $y = x$ must give the same curve, so \textbf{the graph of a self-inverse function is symmetric about the line} $y = x$. To find $\finv$ for such a function, there is no algebra to do: $\finv(x) = \f(x)$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=6.4cm, xmin=-5.5, xmax=8.5, ymin=-5.5, ymax=8.5, axis equal image]
+  \addplot[yeqx, domain=-5.3:8.3] {x};
+  \addplot[fcurve, domain=-5.3:1.04] {(2*x+3)/(x-2)}; % CHECK f1545
+  \addplot[fcurve, domain=3.11:8.3] {(2*x+3)/(x-2)}; % CHECK f1545
+  \draw[asym] (axis cs:2,-5.4) -- (axis cs:2,8.4) node[pos=0.95, right] {$x = 2$};
+  \draw[asym] (axis cs:-5.4,2) -- (axis cs:8.4,2) node[right] {$y = 2$};
+  \node[cdot, label=below right:{$(2, 2)$}] at (axis cs:2,2) {};
+\end{axis}
+\end{tikzpicture}
+\pairgap
+\begin{tikzpicture}
+\begin{axis}[fnplot, width=6.4cm, height=6.4cm, xmin=-0.6, xmax=3, ymin=-0.6, ymax=3, axis equal image]
+  \domband{0}{2} \ranband{0}{2}
+  \addplot[yeqx, domain=0:2.8] {x};
+  \addplot[fcurve, domain=0:2, samples=200] {sqrt(4-x^2)}; % CHECK f1546
+  \node[cdot, label=left:{$(0, 2)$}] at (axis cs:0,2) {}; \onpt{f1546}{0}{2}
+  \node[cdot, label=below:{$(2, 0)$}] at (axis cs:2,0) {}; \onpt{f1546}{2}{0}
+  \node[cdot, label=above right:{$(\sqrt{2}, \sqrt{2})$}] at (axis cs:1.4142,1.4142) {}; \onpt{f1546}{1.41421356}{1.41421356}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Both curves are their own mirror image in $y = x$. Left: $y = \dfrac{2x+3}{x-2}$, whose asymptotes $x = 2$ and $y = 2$ swap with each other and whose centre $(2, 2)$ is on $y = x$. Right: a quarter circle $y = \sqrt{4 - x^{2}}$, $0 \leq x \leq 2$.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:selfinv]
+The function $\f$ is defined by $\f : x \maps \dfrac{2x + 3}{x - 2},\ x \in \RR,\ x \neq 2$.
+\begin{enumerate}[(a)]
+  \item Find $\f^{2}(x)$. Hence write down $\finv(x)$, and state the domain of $\finv$.
+  \item Find the exact value of $\f^{2027}(3)$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad For $x \neq 2$, $\f(x) = 2 + \dfrac{7}{x - 2}$ never equals $2$, so $\Ran{\f} = \RR \setminus \{2\} = \Dom{\f}$ and $\f^{2}$ exists.
+\[
+\f^{2}(x) = \dfrac{2\left(\dfrac{2x+3}{x-2}\right) + 3}{\dfrac{2x+3}{x-2} - 2} = \dfrac{2(2x+3) + 3(x-2)}{(2x+3) - 2(x-2)} = \dfrac{7x}{7} = \ans{ex1545a}{x}.
+\]
+$\f$ undoes itself, so $\finv(x) = \f(x) = \ans{ex1545b}{\dfrac{2x+3}{x-2}}$, with $\ans{ex1545bd}{x \in \RR,\ x \neq 2}$.
+
+(b)\quad $\f^{2027} = \f^{2026}\f = \f$ (since $2026$ is even, $\f^{2026}$ does nothing). So $\f^{2027}(3) = \f(3) = \dfrac{9}{1} = \ans{ex1545c}{9}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}[label=ex:quarter]
+The function $\f$ is defined by $\f(x) = \sqrt{4 - x^{2}},\ x \in \RR,\ 0 \leq x \leq 2$. Show that $\f$ is self-inverse, and describe the symmetry of its graph.
+\end{example}
+\solution{
+For $0 \leq x \leq 2$, $4 - x^{2}$ runs from $4$ down to $0$, so $\Ran{\f} = \ans{ex1546r}{[0, 2]} = \Dom{\f}$. Then for $0 \leq x \leq 2$,
+\[
+\f^{2}(x) = \sqrt{4 - \left(\sqrt{4 - x^{2}}\right)^{2}} = \sqrt{x^{2}} = |x| = \ans{ex1546}{x} \qquad (\text{as } x \geq 0).
+\]
+So $\finv = \f$, and $\f$ is self-inverse. Its graph, a quarter of the circle $x^{2} + y^{2} = 4$, is symmetric about the line $y = x$ (right-hand diagram above).
+}
+
+\begin{mistake}
+\textbf{Common mistake:} reading $\f^{2}(x)$ as a square. In Example \ref{ex:selfinv}:
+\begin{align*}
+\f^{2}(x) &= \big(\f(x)\big)^{2} = \left(\dfrac{2x+3}{x-2}\right)^{2} & &\wrong \\
+\f^{2}(x) &= \f\big(\f(x)\big) = x & &\cmark
+\end{align*}
+For functions, $\f^{2}$ means ``apply $\f$ twice''. (The notation $\sin^{2} x = (\sin x)^{2}$ is a special exception for trigonometric functions.)
+\end{mistake}
+
+\begin{caution}
+The step $\sqrt{x^{2}} = x$ used $x \geq 0$. On the domain $-2 \leq x \leq 2$, the same rule gives $\f^{2}(x) = |x|$, which is not $x$ when $x < 0$; and $\f$ would not even be one-one. Self-inverse depends on the domain.
+\end{caution}
+
+\begin{question}
+$x \maps -x$, \ $x \maps \dfrac{1}{x}$ and $x \maps \dfrac{2x+3}{x-2}$ are all self-inverse, and none of them is increasing. Is there an \emph{increasing} self-inverse function other than $x \maps x$ itself? (Think about where the graphs of $\f$ and $\finv$ may meet when $\f$ is increasing.)
+\end{question}
+
+\begin{info}
+\textbf{Spotting a self-inverse function on the GC.} Graph \texttt{Y1} $= \f(x)$, then \tikey{2nd}\,\tikey{prgm} (DRAW) \texttt{8:DrawInv Y1} in a \texttt{ZSquare} window. If the reflected curve lands exactly on top of the original, $\f$ is probably self-inverse; then prove it with $\f^{2}(x) = x$. A picture is evidence, not a proof.
+\end{info}

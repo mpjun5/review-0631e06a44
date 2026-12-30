@@ -1,0 +1,132 @@
+% =====================================================================
+\clearpage
+\section{Groups and the Case Method}
+% =====================================================================
+Two more ideas finish the chapter: splitting people into \textbf{groups}, and breaking a harder question into \textbf{cases} with a case table.
+
+% ---------------------------------------------------------------------
+\subsection{Dividing Objects into Groups}
+% ---------------------------------------------------------------------
+\textbf{A small case.} Four students A, B, C, D are split into two pairs. It matters whether the groups are \textbf{labelled} (Team \textcolor{red!70!black}{Red} and Team \textcolor{blue!70!black}{Blue}) or \textbf{not labelled} (just ``two pairs''). Here is every way, for both:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Labelled:} \ \textcolor{red!70!black}{\textbf{Red}} $|$ \textcolor{blue!70!black}{\textbf{Blue}} & & \textbf{Not labelled} \\ \hline
+\oc{grpL}{AB | CD} & \multirow{2}{*}{$\Longrightarrow$} & \multirow{2}{*}{\oc{grpU}{\{AB, CD\}}} \\
+\oc{grpL}{CD | AB} & & \\ \hline
+\oc{grpL}{AC | BD} & \multirow{2}{*}{$\Longrightarrow$} & \multirow{2}{*}{\oc{grpU}{\{AC, BD\}}} \\
+\oc{grpL}{BD | AC} & & \\ \hline
+\oc{grpL}{AD | BC} & \multirow{2}{*}{$\Longrightarrow$} & \multirow{2}{*}{\oc{grpU}{\{AD, BC\}}} \\
+\oc{grpL}{BC | AD} & & \\ \hline
+$\nCr{4}{2} \times \nCr{2}{2} = \ans{grpL}{6}$ & & $\dfrac{6}{2!} = \ans{grpU}{3}$ \\ \hline
+\end{tabular}
+\qquad
+\begin{minipage}{0.36\textwidth}
+\small
+\textbf{Labelled:} choose 2 of the 4 for Red ($\nCr{4}{2}$); the other 2 are Blue ($\nCr{2}{2} = 1$).\\[2mm]
+\textbf{Not labelled:} swapping the names Red and Blue gives the same two pairs, so each grouping was counted $2!$ times. Divide by $2!$.
+\end{minipage}
+\end{center}
+
+\begin{theorem}{Dividing into Groups}
+\begin{enumerate}
+    \item Choose the members of the groups one group at a time and \textbf{multiply}. This counts the groups as \textbf{labelled} (first group, second group, \ldots).
+    \item If $k$ groups have the \textbf{same size} and are \textbf{not labelled}, divide by $k!$.
+\end{enumerate}
+\end{theorem}
+Groups of \emph{different} sizes can always be told apart (by their size), so there is nothing to divide by.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Nine students are divided into groups. Find the number of ways if
+\begin{enumerate}[(a)]
+    \item the groups have 4, 3 and 2 students,
+    \item there are 3 groups of 3 students,
+    \item there are 3 groups of 3 students, and the groups are given 3 different projects.
+\end{enumerate}
+\end{example}
+\solution{
+(a) $\nCr{9}{4} \times \nCr{5}{3} \times \nCr{2}{2} = 126 \times 10 \times 1 = \ans{grp432}{1260}$ \quad (different sizes: no dividing).\\[2mm]
+(b) $\dfrac{\nCr{9}{3} \times \nCr{6}{3} \times \nCr{3}{3}}{3!} = \dfrac{84 \times 20 \times 1}{6} = \ans{grp333}{280}$ \quad (3 equal groups, not labelled).\\[2mm]
+(c) The projects label the groups, so do not divide: \ $84 \times 20 \times 1 = \ans{grp333L}{1680}$ \ $\big(= 280 \times 3!\big)$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Six badminton players are split into 3 pairs for doubles practice. In how many ways can this be done?
+\end{example}
+\solution{
+$\dfrac{\nCr{6}{2} \times \nCr{4}{2} \times \nCr{2}{2}}{3!} = \dfrac{15 \times 6 \times 1}{6} = \ans{pairs6}{15}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Case Method}
+% ---------------------------------------------------------------------
+When the objects are \textbf{not all different} and we only use \emph{some} of them, no single formula works. Split the question into cases.
+
+\textbf{A small case.} How many 2-letter arrangements can be made from the letters of \textsf{BOOK}? The letters available are B, O, O, K. Either the 2 letters are different, or they are both O:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Case} & \textbf{Count} & \textbf{All of them} \\ \hline
+2 different letters (from B, O, K) & $\nPr{3}{2} = 6$ & \oc{book2}{BO}, \oc{book2}{OB}, \oc{book2}{BK}, \oc{book2}{KB}, \oc{book2}{OK}, \oc{book2}{KO} \\ \hline
+2 identical letters (O, O) & $1$ & \oc{book2}{OO} \\ \hline
+\textbf{Total} & $6 + 1 = \ans{book2}{7}$ & \\ \hline
+\end{tabular}
+\end{center}
+($\nPr{4}{2} = 12$ is \textbf{wrong}: it treats the two O's as different. $\dfrac{n!}{p!}$ is wrong too: not all the letters are used.)
+
+\begin{theorem}{The Case Method}
+1. Decide what changes from case to case (e.g.\ how many repeated letters are used, or how many men).\\
+2. Draw a \textbf{case table}, one row for each case. The cases must not overlap and must cover everything.\\
+3. Count each case (multiply within a row), then \textbf{add} the rows.
+\end{theorem}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Three letters are taken from the letters of the word \textsf{APPLE}. Find the number of \ (a) different selections of 3 letters, \ (b) different 3-letter arrangements.
+\end{example}
+\solution{
+The letters are A, P, P, L, E: four different letters, one of which (P) appears twice.\\[1mm]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Case} & \textbf{(a) selections} & \textbf{(b) arrangements} \\ \hline
+3 different letters (from A, P, L, E) & $\nCr{4}{3} = 4$ & $\nPr{4}{3} = 24$ \\ \hline
+P, P and 1 other letter (A, L or E) & $\nCr{3}{1} = 3$ & $3 \times \dfrac{3!}{2!} = 9$ \\ \hline
+\textbf{Total} & $4 + 3 = \ans{appleSel}{7}$ & $24 + 9 = \ans{appleArr}{33}$ \\ \hline
+\end{tabular}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Five different gifts are given to three children, Xin, Yusof and Zara. Every child must get at least one gift. In how many ways can the gifts be given out?
+\end{example}
+\solution{
+The numbers of gifts add up to 5, each at least 1, so the shares are 3, 1, 1 or 2, 2, 1 (in some order).\\[1mm]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Case} & \textbf{Working} & \textbf{Count} \\ \hline
+shares 3, 1, 1 & which child gets 3 (3); \ which 3 gifts ($\nCr{5}{3}$); \ the other 2 gifts ($2!$) & $3 \times 10 \times 2 = 60$ \\ \hline
+shares 2, 2, 1 & which child gets 1 (3); \ which gift ($\nCr{5}{1}$); \ split the other 4 ($\nCr{4}{2}$) & $3 \times 5 \times 6 = 90$ \\ \hline
+\multicolumn{2}{|r|}{\textbf{Total}} & $60 + 90 = \ans{gifts}{150}$ \\ \hline
+\end{tabular}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A committee of 4 is chosen from 3 men and 4 women. How many committees have at least 2 men?
+\end{example}
+\solution{\par
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Case} & 2 men, 2 women & 3 men, 1 woman & \textbf{Total} \\ \hline
+\textbf{Count} & $\nCr{3}{2} \times \nCr{4}{2} = 18$ & $\nCr{3}{3} \times \nCr{4}{1} = 4$ & $18 + 4 = \ans{men2}{22}$ \\ \hline
+\end{tabular}
+}

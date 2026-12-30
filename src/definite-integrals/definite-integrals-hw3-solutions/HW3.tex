@@ -1,0 +1,269 @@
+% Definite Integrals: Homework 3 (LaTeX version of HW3.pdf, Maximus Pung Jun).
+%   HW3.tex       -> FINAL homework (HW3.pdf): Q1, Q5, Q4, Q7, Q6, Q2 of the original sheet, numbered 1, 2, 3, ...;
+%                    tags show the source only; no challenge section.
+%   HW3_full.tex  -> archive: all original questions in the original order.
+%   HW3_review.tex -> final homework with amendments shaded yellow + hover notes.
+%   HW3_solutions.tex -> worked solutions (same numbering).
+\documentclass[a4paper,11pt,oneside]{book}
+\input{di_style}
+\ditle{Homework 3}
+
+% =====================================================================
+\defQ{1}{DHS Prelim 9758/2025/P1}{%
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=14.5cm, height=7.2cm, xmin=0, xmax=3.3, ymin=0, ymax=1.95, clip=false]
+  % REVIEW: rectangles redrawn with equal widths (0.4 each; previously 0.3 and 0.5)
+  \foreach \a/\b in {1/1.4, 1.4/1.8, 2.2/2.6, 2.6/3} {
+    \edef\temp{\noexpand\draw[rect\ifreview, fill=yellow!55\fi] (axis cs:\a,0) rectangle (axis cs:\b,{sqrt(\a)});}\temp}
+  \addplot[curve, domain=0:3.3, samples=200] {sqrt(x)};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[below, font=\scriptsize] at (axis cs:1,0) {$1$};
+  \node[below, font=\scriptsize, yshift=-8pt] at (axis cs:1.4,0) {$1+h$};
+  \node[below, font=\scriptsize] at (axis cs:1.8,0) {$1+2h$};
+  \node[below, font=\scriptsize] at (axis cs:2.2,0) {$1+(n-2)h$};
+  \node[below, font=\scriptsize, yshift=-8pt] at (axis cs:2.6,0) {$1+(n-1)h$};
+  \node[below, font=\scriptsize] at (axis cs:3,0) {$3$};
+  \node at (axis cs:2.0,0.6) {$\cdots$};
+  \node[below, font=\scriptsize] at (axis cs:2.0,-0.02) {$\cdots$};
+  \ifreview\node[anchor=north east, inner sep=1pt] at (axis cs:3.3,1.95) {\chgnote{Diagram amended: all rectangles now have equal width h, as the question states. Previously widths were unequal.}};\fi
+  \node[font=\small] at (axis cs:2.1,1.75) {$y=\mathrm{f}(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The diagram above shows a sketch of the graph of $y=\mathrm{f}(x)$ for $x\ge 0$. There are $n$ rectangles each of width $h$ drawn under the curve for $1\le x\le 3$. Each rectangle when rotated through $2\pi$ radians about the $x$-axis, will result in a cylindrical disc. The total volume of the $n$ cylindrical discs $V_1$, can be used to estimate the volume $V$, which is the actual volume generated when the region bounded by the curve, the lines $x=1$ and $x=3$, and the $x$-axis is rotated through $2\pi$ radians about the $x$-axis.
+\begin{qparts}
+\pt{(a)} Show that $V_1$, the total volume of the $n$ cylindrical discs, is given by $\displaystyle V_1=\pi h\sum_{r=0}^{n-1}\left[\mathrm{f}(1+rh)\right]^2$.\par
+State the value of $h$ in terms of $n$. \mk{3}
+\pt{(b)} From the above diagram, it can be observed that $V_1<V$. Write down $V_2$, a similar expression as $V_1$ where $V_2>V$. \mk{1}
+\end{qparts}
+It is now given that $\mathrm{f}(x)=\dfrac{x^2}{\sqrt{1+\mathrm{e}^x}}$ for $x\ge 0$.
+\begin{qparts}
+\pt{(c)} Find the value of $\displaystyle\lim_{n\to\infty}V_1$. \mk{2}
+\end{qparts}}
+
+% =====================================================================
+\defQ{2}{ASRJC 2021 Prelim P2}{%
+It is given that $R$ is the region bounded by the $x$-axis, the $y$-axis, the line $x=1$ and the curve $y=x^2+1$. The area of $R$ can be estimated by calculating the sum of the areas of trapeziums with equal widths. The diagram below (not drawn to scale) shows an example of two such trapeziums.\\
+{[}Area of trapezium $=\dfrac{1}{2}\times$ sum of parallel sides $\times$ height{]}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=8cm, height=7cm, xmin=0, xmax=1.4, ymin=0, ymax=2.6, clip=false]
+  \addplot[curve, domain=0:1.17] {x^2+1};
+  \draw[red!75!black, semithick] (axis cs:0,1) -- (axis cs:0.5,1.25) -- (axis cs:1,2);
+  \draw[thin] (axis cs:0.5,0) -- (axis cs:0.5,1.25);
+  \draw[thin] (axis cs:1,0) -- (axis cs:1,2);
+  \node[below left] at (axis cs:0,0) {$0$};
+  \node[below] at (axis cs:0.5,0) {$\frac{1}{2}$};
+  \node[below] at (axis cs:1,0) {$1$};
+  \node[font=\small, anchor=east] at (axis cs:1.02,2.4) {$y=x^2+1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{qparts}
+\pt{(i)} Find the total area of the trapeziums shown in the diagram. \mk{2}
+\end{qparts}
+To better estimate the area of $R$, $n$ trapeziums of equal width are drawn.
+\begin{qparts}
+\pt{(ii)} State the length of the shorter side of the $k^{\text{th}}$ trapezium for $1\le k\le n$. Hence show that its area is given by
+\[\dfrac{(k-1)^2+k^2}{2n^3}+\dfrac{1}{n}\ \text{units}^2.\]
+\mk{3}
+\end{qparts}
+The sum of the areas of the $n$ trapeziums is given as $A$ units$^2$.
+\begin{qparts}
+\pt{(iii)} Find $A$, giving your answers in terms of $n$.\hfill\textbf{[4]}\\
+{[}You may use $\displaystyle\sum_{r=1}^{n}r^2=\dfrac{n(n+1)(2n+1)}{6}$.{]}
+\pt{(iv)} State whether $A$ is an overestimate or an underestimate of the area of region $R$. \mk{1}
+\pt{(v)} Use your answer in part \textbf{(iii)} to find the exact area for region $R$. \mk{1}
+\end{qparts}}
+
+% =====================================================================
+\defQ{3}{ACJC/2010/I}{%
+The region $R$ in the first quadrant is bounded by the curve $2y^2=a(2a-x)$, where $a>0$, and the line joining $(2a,0)$ and $(0,a)$. The region $S$, lying in the first quadrant, is bounded by the curve $2y^2=a(2a-x)$ and the lines $x=2a$ and $y=a$.
+\begin{qparts}
+\pt{(i)} Draw a sketch showing the regions $R$ and $S$. \mk{1}
+\pt{(ii)} Find, in terms of $a$, the volume of the solid formed when $S$ is rotated completely about the $x$-axis. \mk{4}
+\pt{(iii)} By using a suitable translation, find, in terms of $a$, the volume of the solid formed when $R$ is rotated completely about the line $x=2a$. \mk{4}
+\end{qparts}}
+
+% =====================================================================
+\defQ{4}{IJC/2011/I}{%
+\begin{qparts}
+\pt{(i)} Verify, without the use of a calculator, that $\theta=\dfrac{\pi}{4}$ is a root of the equation
+\[\tan^2\theta-2\cos^2\theta=0.\]
+\mk{1}
+\pt{(ii)} By sketching the graphs of $y=\tan^2\left(\dfrac{x}{2}\right)$ and $y=2\cos^2\left(\dfrac{x}{2}\right)$, solve exactly the inequality
+\[\tan^2\left(\dfrac{x}{2}\right)>2\cos^2\left(\dfrac{x}{2}\right)\]
+for $-\pi<x<\pi$. \mk{2}
+\pt{(iii)} Hence evaluate exactly
+\[\int_{0}^{\frac{2\pi}{3}}\left|\tan^2\left(\dfrac{x}{2}\right)-2\cos^2\left(\dfrac{x}{2}\right)\right|\mathrm{d}x.\]
+\mk{6}
+\end{qparts}}
+
+% =====================================================================
+\defQ{5}{ACJC2011/P1}{%
+The region $R$ is bounded by the curve $y=\dfrac{1}{\left(1+4x^2\right)^2}$, the line $x=\dfrac{\sqrt{3}}{2}$, the $x$-axis and the $y$-axis, as shown in the diagram below.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=12.5cm, height=6cm, xmin=-2.3, xmax=2.5, ymin=-0.12, ymax=1.45, clip=false]
+  \addplot[region, domain=0:sqrt(3)/2, samples=80] {1/(1+4*x^2)^2} \closedcycle;
+  \addplot[curve, domain=-2.2:2.4, samples=200] {1/(1+4*x^2)^2};
+  \draw[thin] (axis cs:{sqrt(3)/2},0) -- (axis cs:{sqrt(3)/2},0.9);
+  \node[font=\small, above] at (axis cs:{sqrt(3)/2},0.9) {$x=\dfrac{\sqrt{3}}{2}$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[font=\small] at (axis cs:-1.5,0.72) {$y=\dfrac{1}{\left(1+4x^2\right)^2}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{qparts}
+\pt{(i)} Using the substitution $x=\dfrac{1}{2}\tan t$, find the exact area of $R$. \mk{6}
+\pt{(ii)} Find the volume of the solid formed when $R$ is rotated completely about the $y$-axis. \mk{3}
+\end{qparts}}
+
+% =====================================================================
+% circle + ellipse figure: \ccfig{b}{shade both sides? 0/1}
+\newcommand{\ccfig}[2]{%
+\begin{tikzpicture}
+\begin{axis}[qfig, trig format=deg, width=9.5cm, height=7.2cm, axis equal image, xmin=-11.5, xmax=12, ymin=-6.8, ymax=7.5, clip=false]
+  \ifnum#2=0
+    % left region inside the ellipse and outside the circle
+    \fill[blue!22] plot[domain=180:{180-acos(sqrt(125/8)/10)}, samples=60, variable=\t] ({10*cos(\t)},{10/3*sin(\t)})
+       -- plot[domain={180-acos(sqrt(125/8)/5)}:{180+acos(sqrt(125/8)/5)}, samples=60, variable=\t] ({5*cos(\t)},{5*sin(\t)})
+       -- plot[domain={180+acos(sqrt(125/8)/10)}:180, samples=60, variable=\t] ({10*cos(\t)},{10/3*sin(\t)}) -- cycle;
+  \else
+    \fill[blue!22, even odd rule] plot[domain=0:360, samples=120, variable=\t] ({10*cos(\t)},{5*sin(\t)}) -- cycle
+       plot[domain=0:360, samples=120, variable=\t] ({5*cos(\t)},{5*sin(\t)}) -- cycle;
+  \fi
+  \addplot[curve, domain=0:360, samples=150, trig format=deg, variable=\t] ({10*cos(\t)},{10/#1*sin(\t)});
+  \addplot[curve, domain=0:360, samples=150, trig format=deg, variable=\t] ({5*cos(\t)},{5*sin(\t)});
+  \foreach \v in {-10,-5,5,10} {\edef\temp{\noexpand\node[below left, inner sep=1.5pt] at (axis cs:\v,0) {$\v$};}\temp}
+  \node[below left, inner sep=1.5pt] at (axis cs:0,0) {$0$};
+  \node[left] at (axis cs:0,5.4) {$5$};
+  \node[left] at (axis cs:0,-5.5) {$-5$};
+  \node (c1) at (axis cs:3.2,7.2) {$C_1$};
+  \draw[-{Stealth[length=1.6mm]}, thin] (c1) -- (axis cs:0.25,5.1);
+  \node (c2) at (axis cs:9.6,{10/#1*0.8+2.4}) {$C_2$};
+  \draw[-{Stealth[length=1.6mm]}, thin] (c2) -- (axis cs:{10*cos(42)},{10/#1*sin(42)});
+\end{axis}
+\end{tikzpicture}}
+\defQ{6}{RJC/2014/I}{%
+Curves $C_1$ and $C_2$ are given by the equations
+\begin{align*}
+C_1&:\ x^2+y^2=25\\
+C_2&:\ ax^2+by^2=100
+\end{align*}
+where $a$ and $b$ are positive real constants such that $a<b$.
+\begin{qparts}
+\pt{(a)} Find the condition(s) on the values of $a$ and $b$ such that $C_1$ and $C_2$ intersect at exactly 4 points. \mk{2}
+\pt{(b)} The diagram shows the curves $C_1$ and $C_2$ when $a=1$ and $b=9$.
+\begin{center}\ccfig{3}{0}\end{center}
+Find the area of the shaded region. \mk{3}
+\pt{(c)} The diagram shows the curves $C_1$ and $C_2$ when $a=1$ and $b=4$.
+\begin{center}\ccfig{2}{1}\end{center}
+Find the exact volume when the shaded region is rotated through $\pi$ radians about the $y$-axis. \mk{4}
+\end{qparts}}
+
+% =====================================================================
+\defQ{7}{DHS Prelim/2020/01}{%
+\begin{qparts}
+\pt{(i)} Use the substitution $x=3\sin\theta$ to show that
+\[\int_{0}^{x_0}\sqrt{9-x^2}\dx=\dfrac{x_0}{2}\sqrt{9-\left(x_0\right)^2}+\dfrac{9}{2}\sin^{-1}\left(\dfrac{x_0}{3}\right),\]
+where $0\le x_0\le 3$. \mk{4}
+\end{qparts}
+The shaded region in the diagram below is enclosed by the curve $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$ for $x\ge 0$, the $y$-axis and the two lines starting from the origin $O$, each making an angle $\alpha$ with the $x$-axis.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[qfig, width=11cm, height=8.4cm, axis equal image, xmin=-3.3, xmax=4.5, ymin=-2.6, ymax=2.6, clip=false]
+  \addplot[region, domain=0:{3/sqrt(2)}, samples=60] {2*sqrt(1-x^2/9)} -- (axis cs:0,0) -- cycle;
+  \fill[blue!22] (axis cs:0,0) -- (axis cs:{3/sqrt(2)},{-sqrt(2)}) -- plot[domain={3/sqrt(2)}:0, samples=60] ({\x},{-2*sqrt(1-\x^2/9)}) -- cycle;
+  \addplot[region, domain={3/sqrt(2)}:0, samples=60] {-2*sqrt(1-x^2/9)} -- (axis cs:0,0) -- cycle;
+  \addplot[curve, domain=0:360, samples=150, trig format=deg, variable=\t] ({3*cos(\t)},{2*sin(\t)});
+  \draw[thin] (axis cs:0,0) -- (axis cs:3.3,2.2);
+  \draw[thin] (axis cs:0,0) -- (axis cs:3.3,-2.2);
+  \node[pt] at (axis cs:{3/sqrt(2)},{sqrt(2)}) {};
+  \node[above left] at (axis cs:{3/sqrt(2)},{sqrt(2)}) {$A$};
+  \addplot[thin, black, domain=-33.69:33.69, samples=30, trig format=deg] ({0.6*cos(x)},{0.6*sin(x)});
+  \node at (axis cs:0.95,0.35) {$\alpha$};
+  \node at (axis cs:0.95,-0.35) {$\alpha$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{qparts}
+\begin{chgblock}{Given a part label and marks. [2] is an estimate - the paper's own mark for this line could not be confirmed. Later parts renumbered.}
+\pt{(ii)} Given that $\tan\alpha=\dfrac{2}{3}$ and $A$ is the point of intersection between the line in the first quadrant and the curve, show that the coordinates of $A$ are $\left(\dfrac{3}{\sqrt{2}},\sqrt{2}\right)$. \mk{2}
+\end{chgblock}
+\pt{\chg{Renumbered from (ii)}{(iii)}} Show that the area of the shaded region is $k\pi$, where $k$ is a constant to be determined. \mk{3}
+\end{qparts}
+A toy is made by rotating the shaded region completely about the $y$-axis.
+\begin{qparts}
+\pt{\chg{Renumbered from (iii)}{(iv)}} Find the volume of the toy. \mk{3}
+\pt{\chg{Renumbered from (iv)}{(v)}} The toy is now fully enclosed into a cylindrical shape container. State the smallest possible dimensions of the container, assuming that it is made of a material of negligible thickness. \mk{1}
+\end{qparts}}
+
+% ===================== ANSWERS (as in HW3.pdf) ======================
+\defA{1}{\begin{aparts}
+\pt{(a)} Shown. $h=\dfrac{2}{n}$
+\pt{(b)} $\displaystyle\pi h\sum_{r=1}^{n}\left[\mathrm{f}(1+rh)\right]^2$
+\pt{(c)} $12.3$
+\end{aparts}}
+\defA{2}{\begin{aparts}
+\pt{(i)} $\dfrac{11}{8}\units{2}$
+\pt{(ii)} $\dfrac{(k-1)^2}{n^2}+1$; Shown.
+\pt{(iii)} $\dfrac{4}{3}+\dfrac{1}{6n^2}$
+\pt{(iv)} Overestimate.
+\pt{(v)} $\dfrac{4}{3}$
+\end{aparts}}
+\defA{3}{\begin{aparts}
+\pt{(i)} \chg{Was: Shown. Part (i) asks for a sketch.}{Sketch.}
+\pt{(ii)} $\pi a^3$
+\pt{(iii)} $\dfrac{8\pi a^3}{15}$
+\end{aparts}}
+\defA{4}{\begin{aparts}
+\pt{(i)} Shown.
+\pt{(ii)} $-\pi<x<-\dfrac{\pi}{2}$ or $\dfrac{\pi}{2}<x<\pi$
+\pt{(iii)} $\dfrac{2\pi}{3}+\dfrac{3\sqrt{3}}{2}-2$
+\end{aparts}}
+\defA{5}{\begin{aparts}
+\pt{(i)} $\dfrac{\pi}{12}+\dfrac{\sqrt{3}}{16}$
+\pt{(ii)} $\dfrac{3\pi}{16}$
+\end{aparts}}
+\defA{6}{\begin{aparts}
+\pt{(a)} $0<a<4<b$
+\pt{(b)} \chg{Corrected. Was 50pi/3 - 25sqrt15/8 - (100/3)arcsin(sqrt10/8) = 26.71, which omitted the circular segment of C1 (4.37). Correct value 22.34.}{$\dfrac{25\pi}{6}+25\sin^{-1}\left(\dfrac{\sqrt{10}}{4}\right)-\dfrac{100}{3}\sin^{-1}\left(\dfrac{\sqrt{10}}{8}\right)\approx 22.34$}
+\pt{(c)} $500\pi$
+\end{aparts}}
+\defA{7}{\begin{aparts}
+\pt{(i)} Shown.
+\pt{\chg{New part (ii): the coordinates of A, previously an unlabelled line}{(ii)}} Shown.
+\pt{\chg{Renumbered from (ii)}{(iii)}} Shown. $k=\dfrac{3}{2}$
+\pt{\chg{Renumbered from (iii)}{(iv)}} $12\pi\left(2-\sqrt{2}\right)$
+\pt{\chg{Renumbered from (iv)}{(v)}} Radius $\dfrac{3\sqrt{2}}{2}$, height 4.
+\end{aparts}}
+
+% A solutions file sets \def\diquestionsonly{1} and \input{HW3} to reuse the questions above.
+\ifdefined\diquestionsonly\expandafter\endinput\fi
+
+\begin{document}
+\ifshortlist
+  \dititleblock
+\else
+  \dititleblock[Archive version: all original questions in their original order.]
+\fi
+
+\disection{Questions}
+\ifshortlist
+  \putQ{1}\putQ{5}\putQ{4}\putQ{7}\putQ{6}\putQ{2}
+\else
+  \putQ{1}\putQ{2}\putQ{3}\putQ{4}\putQ{5}\putQ{6}\putQ{7}
+\fi
+
+\clearpage
+\disection{Answers}
+\ifshortlist
+  \putA{1}\putA{5}\putA{4}\putA{7}\putA{6}\putA{2}
+\else
+  \putA{1}\putA{2}\putA{3}\putA{4}\putA{5}\putA{6}\putA{7}
+\fi
+\diend
+\end{document}

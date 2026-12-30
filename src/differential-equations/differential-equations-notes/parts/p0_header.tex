@@ -1,0 +1,27 @@
+% =====================================================================
+% Chapter 11: Differential Equations (v3), H2 Mathematics 9758.
+% Follows the flow of Maximus's own DE notes (outline 1-5 and his
+% handwritten explanations). Every worked example is marked
+%   % EXAMPLE: placeholder, Maximus to review/replace
+% Blue `question' boxes = thought-provoking questions only.
+% Worked examples = `example' box (see preamble_build.tex).
+% =====================================================================
+
+% Local plotting styles (built on Maximus's `standard' style)
+\pgfplotsset{
+  sketch/.style={standard, axis line style={thin, black!45}, % thin light axes (teacher rule)
+    ticks=none, xlabel=$x$, ylabel=$y$,
+    width=7.6cm, height=6cm,
+    every node/.append style={font=\footnotesize}},
+  curve/.style={blue, semithick, smooth, samples=150},
+  member/.style={blue!60!black, thin, smooth, samples=150},
+}
+\tikzset{
+  asym/.style={black, dashed, thin},
+  pt/.style={circle, fill=black, inner sep=1.1pt},
+}
+% Derivative macros (\dydx, \dvdx, \dudx, \ddydx, \ddt) are defined in preamble_build.tex.
+
+\chapter{Differential Equations}
+
+\localtableofcontents

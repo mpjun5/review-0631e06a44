@@ -1,0 +1,11 @@
+%% Solution | Comments rows for ri_solstyle (comments typeset in the Comments column)
+\makeatletter
+% \crow[offset]{working}{comment}: working in the Solution column, comment beside it
+\renewcommand{\crow}[3][0pt]{\par\noindent\begin{minipage}[t]{\linewidth}\raggedright\lineskiplimit=3pt\lineskip=5pt\parskip=1ex #2\par\end{minipage}%
+  \rlap{\hskip2\ri@pad\begin{minipage}[t]{\dimexpr\ri@C-2.6\ri@pad\relax}\vspace{0pt}\vspace*{#1}%
+  \fontsize{11}{13.2}\selectfont\linespread{1}\selectfont\raggedright\parskip=0pt\lineskiplimit=2pt\lineskip=4pt #3\par\end{minipage}}\par}
+\renewcommand{\orrow}{\ri@row{}}% unlabelled row (OR / Alternative), rule above
+\renewcommand{\hrow}[1]{\ri@row{#1}}% heading row as in the source
+% rows are unbreakable boxes here; let TeX move a row that does not fit (no stale-position pushes)
+\renewcommand{\ri@rowh}[1]{\ri@h=0pt}
+\makeatother

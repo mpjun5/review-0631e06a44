@@ -1,0 +1,32 @@
+% =====================================================================
+% preamble_local.tex: extra packages and styles for the Permutations and
+% Combinations chapter ONLY. Loaded after preamble_build.tex (a verbatim
+% copy of the shared book preamble from the DE build, so that it can be
+% re-synced by copying it over again).
+% =====================================================================
+\usepackage{forest}
+\usepackage{array, multirow, booktabs, diagbox}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing, calc, positioning, fit}
+\input{pnc_common}
+
+% tree diagrams (forest): grow to the right, outcomes listed at the leaves
+\forestset{
+  pnc/.style={for tree={grow'=0, parent anchor=east, child anchor=west,
+    anchor=west, l sep=7mm, s sep=1.6mm, inner sep=1.2pt,
+    font=\small\sffamily, edge={black!60, thin}},
+    where level=0{font=\small\bfseries, inner sep=2pt}{}},
+  leafout/.style={label={[font=\small, inner sep=1pt]right:{$\to$\ #1}}},
+}
+% small tables of outcomes
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\hd}[1]{\textbf{#1}}
+% Numbers of the form 40 320 (thin space)
+\newcommand{\thsp}{\,}
+% Student copy: minimum working space under each example (the rest of the
+% page is shared out as extra space by the "plus 1fill"). 2cm (instead of the
+% book's 3cm) keeps the student copy on the same page breaks as the teacher
+% copy, because many P&C solutions are only one or two lines long.
+\setlength\workspace{2cm plus 1fill}
+
+% [HOUSE 2026-11-09] notes in Times New Roman + TeX Gyre Termes Math (house_format/SPEC.md)
+\input{house_fonts}

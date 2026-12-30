@@ -1,0 +1,186 @@
+% =====================================================================
+\clearpage
+\section{Sample Spaces and Equally Likely Outcomes}
+% =====================================================================
+Pascal and Fermat solved de M\'er\'e's problem by writing down \emph{every} way a game could go. We do the same. Before any formula, we ask two questions: \textbf{what can happen}, and \textbf{is each of those things equally likely}?
+
+% ---------------------------------------------------------------------
+\subsection{Experiments, Outcomes and Events}
+% ---------------------------------------------------------------------
+Tossing a coin, throwing a die, or drawing a card from a pack are all \textbf{experiments}: we know what \emph{could} happen, but not what \emph{will} happen.
+
+\begin{definition}{Sample space and event}
+An \textbf{outcome} is one possible result of an experiment. The \textbf{sample space} $S$ is the set of \textbf{all} possible outcomes. An \textbf{event} is a set of outcomes, that is, a part of $S$. We write $n(A)$ for the number of outcomes in an event $A$.
+\end{definition}
+In plain words: the sample space is the complete list of what can happen, and an event is the part of that list we are interested in. ``Throw a die and get an even number'' is the event $\{2, 4, 6\}$ inside $S = \{1, 2, 3, 4, 5, 6\}$.
+
+Here are the sample spaces of three small experiments, written out in full.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Experiment} & \textbf{Sample space $S$ (every outcome)} & $n(S)$ \\ \hline
+Toss one coin & $\{\oc{coin1}{H},\ \oc{coin1}{T}\}$ & $2$ \\ \hline
+Throw one die & $\{\oc{die1}{1},\ \oc{die1}{2},\ \oc{die1}{3},\ \oc{die1}{4},\ \oc{die1}{5},\ \oc{die1}{6}\}$ & $6$ \\ \hline
+Toss two coins & $\{\oc{coin2}{HH},\ \oc{coin2}{HT},\ \oc{coin2}{TH},\ \oc{coin2}{TT}\}$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+For two coins, HT (first coin heads, second tails) and TH are \textbf{different} outcomes, even if the coins look the same. Imagine one coin is a 10-cent coin and the other a 50-cent coin. A tree diagram shows why there are $2\times 2 = 4$ outcomes, by the multiplication principle of Chapter~\pncchap:
+\begin{center}
+\begin{forest} prob
+[Start
+  [H, p={\dfrac{1}{2}} [H, p={\dfrac{1}{2}}, leaf={\lf{coin2t}{HH}{\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{4}}}] [T, p={\dfrac{1}{2}}, leaf={\lf{coin2t}{HT}{\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{4}}}]]
+  [T, p={\dfrac{1}{2}} [H, p={\dfrac{1}{2}}, leaf={\lf{coin2t}{TH}{\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{4}}}] [T, p={\dfrac{1}{2}}, leaf={\lf{coin2t}{TT}{\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{4}}}]]
+]
+\end{forest}
+\end{center}
+
+\begin{question}
+In 1754 the great mathematician d'Alembert argued that when two coins are tossed, the number of heads is $0$, $1$ or $2$, so the probability of two heads is $\dfrac{1}{3}$. Look at the tree. What went wrong?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A coin is tossed three times.
+\begin{enumerate}[(a)]
+  \item Draw a tree diagram and list the sample space.
+  \item Find the probability of exactly two heads.
+  \item Find the probability of at least one head.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad Each toss doubles the number of branches, so there are $2\times 2\times 2 = \ans{coins3n}{8}$ equally likely outcomes. The outcomes with exactly two heads are shaded.
+\begin{center}
+\begin{forest} prob, leaf/.append style={minimum height=8.5mm}
+[Start
+  [H, p={\dfrac{1}{2}}
+    [H, p={\dfrac{1}{2}} [H, p={\dfrac{1}{2}}, leaf={\lf{coins3}{HHH}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}] [T, p={\dfrac{1}{2}}, leaf={\lfy{coins3}{HHT}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}]]
+    [T, p={\dfrac{1}{2}} [H, p={\dfrac{1}{2}}, leaf={\lfy{coins3}{HTH}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}] [T, p={\dfrac{1}{2}}, leaf={\lf{coins3}{HTT}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}]]]
+  [T, p={\dfrac{1}{2}}
+    [H, p={\dfrac{1}{2}} [H, p={\dfrac{1}{2}}, leaf={\lfy{coins3}{THH}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}] [T, p={\dfrac{1}{2}}, leaf={\lf{coins3}{THT}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}]]
+    [T, p={\dfrac{1}{2}} [H, p={\dfrac{1}{2}}, leaf={\lf{coins3}{TTH}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}] [T, p={\dfrac{1}{2}}, leaf={\lf{coins3}{TTT}{\dfrac{1}{2}\times\dfrac{1}{2}\times\dfrac{1}{2}}{\dfrac{1}{8}}}]]]
+]
+\end{forest}
+\end{center}
+$S = \{\oc{coins3l}{HHH},\ \oc{coins3l}{HHT},\ \oc{coins3l}{HTH},\ \oc{coins3l}{HTT},\ \oc{coins3l}{THH},\ \oc{coins3l}{THT},\ \oc{coins3l}{TTH},\ \oc{coins3l}{TTT}\}$.
+
+(b)\quad Exactly two heads $= \{$HHT, HTH, THH$\}$, so $\Pr(\text{exactly two heads}) = \ans{coins3two}{\dfrac{3}{8}}$.
+
+(c)\quad Only TTT has no head. So $\Pr(\text{at least one head}) = \dfrac{8-1}{8} = \ans{coins3one}{\dfrac{7}{8}}$.
+}
+
+When an experiment has \textbf{two} parts, a \textbf{grid} shows the sample space even more compactly than a tree: one part along the side, the other along the top, one cell for each outcome. Here a coin is tossed and a die is thrown. The $2\times 6 = 12$ cells are equally likely, and the event ``a head and an even number'' is shaded.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{|c||c|c|c|c|c|c|}
+\hline
+\diagbox[width=14mm, height=8mm]{\small coin}{\small die} & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\ \hline\hline
+H & \oc{coindie}{H1} & \ocy{coindie}{H2} & \oc{coindie}{H3} & \ocy{coindie}{H4} & \oc{coindie}{H5} & \ocy{coindie}{H6} \\ \hline
+T & \oc{coindie}{T1} & \oc{coindie}{T2} & \oc{coindie}{T3} & \oc{coindie}{T4} & \oc{coindie}{T5} & \oc{coindie}{T6} \\ \hline
+\end{tabular}
+\qquad
+\begin{minipage}[c]{4.6cm}
+$3$ of the $12$ cells are shaded, so
+\[
+\Pr(\text{H and even}) = \dfrac{3}{12} = \ans{coindie}{\dfrac{1}{4}}.
+\]
+\end{minipage}
+\end{center}
+The next subsection makes this ``count and divide'' precise. For two dice the grid is $6\times 6$.
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Classical Probability: Counting Equally Likely Outcomes}
+% ---------------------------------------------------------------------
+If every outcome in $S$ is equally likely, then probability is just a fraction of a count.
+
+\begin{definition}{Probability for equally likely outcomes}
+If the sample space $S$ has a finite number of \textbf{equally likely} outcomes, the probability of an event $A$ is
+\[
+\Pr(A) = \dfrac{n(A)}{n(S)} = \dfrac{\text{number of outcomes in } A}{\text{total number of outcomes}}.
+\]
+\end{definition}
+In words: count the outcomes you want, and divide by the number of outcomes there are. Two facts follow straight away. Since $0 \le n(A) \le n(S)$, every probability lies between $0$ and $1$. And $\Pr(S) = 1$: \emph{something} must happen. A probability of $0$ means ``impossible'', and $1$ means ``certain''.
+
+\begin{caution}
+The formula needs the outcomes to be \textbf{equally likely}. The \emph{sums} of two dice, $2, 3, \ldots, 12$, are \textbf{not} equally likely, so they cannot be used as the sample space. The $36$ ordered pairs $(1,1), (1,2), \ldots, (6,6)$ are. (That is also the answer to d'Alembert: HH, HT, TH and TT are equally likely; ``0, 1, 2 heads'' are not.)
+\end{caution}
+
+When two dice are thrown, the best picture of the sample space is a $6\times 6$ \textbf{grid}: the row is the first die, the column is the second die, and each cell is one equally likely outcome. Writing the sum in each cell turns the grid into a table of outcomes.
+\begin{center}
+\dicegrid[0.62]{pair}{grid36}{}
+\qquad
+\dicegrid[0.62]{sum}{sum8}{2/6,3/5,4/4,5/3,6/2}
+\end{center}
+\begin{center}
+\small Left: all $36$ outcomes. \qquad Right: the same grid with the sum in each cell; the event ``sum is $8$'' is shaded, so $\Pr(\text{sum is } 8) = \ans{sum8}{\dfrac{5}{36}}$.
+\end{center}
+
+\begin{mistake}
+\textbf{Common mistake:} using outcomes that are not equally likely.
+\begin{align*}
+\Pr(\text{sum is } 7) &= \dfrac{1}{11} \quad \text{(``there are 11 possible sums'')} & &\wrong \\
+\Pr(\text{sum is } 7) &= \dfrac{6}{36} = \dfrac{1}{6} \quad \text{(6 of the 36 cells)} & &\cmark
+\end{align*}
+A sum of $7$ can be made in six ways; a sum of $2$ only as $(1,1)$. They cannot both have probability $\dfrac{1}{11}$.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Two fair dice are thrown. Find the probability that
+\begin{enumerate}[(a)]
+  \item the sum is $7$, \qquad (b)\ \ the sum is at least $10$, \qquad (c)\ \ at least one die shows a six.
+\end{enumerate}
+\end{example}
+\solution{
+Each of the $36$ cells is equally likely. Shade the event, count the shaded cells, and divide by $36$.
+\begin{center}
+\begin{tabular}{ccc}
+\dicegrid[0.5]{sum}{sum7}{1/6,2/5,3/4,4/3,5/2,6/1} &
+\dicegrid[0.5]{sum}{sum10up}{4/6,5/5,5/6,6/4,6/5,6/6} &
+\dicegrid[0.5]{sum}{six1}{6/1,6/2,6/3,6/4,6/5,6/6,1/6,2/6,3/6,4/6,5/6} \\[1mm]
+(a)\ $6$ cells & (b)\ $6$ cells & (c)\ $11$ cells
+\end{tabular}
+\end{center}
+(a)\quad $\Pr(\text{sum is } 7) = \dfrac{6}{36} = \ans{sum7}{\dfrac{1}{6}}$. The shaded cells lie on one diagonal.
+
+(b)\quad Sums $10$, $11$ and $12$ use $3 + 2 + 1 = 6$ cells, so $\Pr(\text{sum} \ge 10) = \dfrac{6}{36} = \ans{sum10up}{\dfrac{1}{6}}$.
+
+(c)\quad A six on the first die is the bottom row ($6$ cells); a six on the second die is the last column ($6$ cells). The cell $(6,6)$ is in both, so only $6 + 6 - 1 = 11$ cells are shaded: $\Pr(\text{at least one six}) = \ans{six1}{\dfrac{11}{36}}$.
+}
+
+\begin{info}
+\textbf{GC: exact fractions.} Type the calculation, for example $11 \div 36$, then \tikey{math} \tikey{1} (\textsf{\textgreater Frac}) \tikey{enter}. The GC returns $\dfrac{11}{36}$. Give exact answers where you can; otherwise give $3$ significant figures.
+\end{info}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Three girls, Amy, Bea and Cara, and two boys, Dev and Eli, are in a study group. Two of them are chosen at random to present.
+\begin{enumerate}[(a)]
+  \item List every possible pair.
+  \item Find the probability that both are girls, and the probability that one girl and one boy are chosen.
+  \item Check (b) using the counting methods of Chapter~\pncchap.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad Write each student as A, B, C (girls), D, E (boys). The order of choosing does not matter, so there are $10$ pairs. Pairs of two girls are shaded green; one girl and one boy are underlined in the list on the right.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\ocy{pair5}{AB} & \oc{pair5}{AD} & \oc{pair5}{BD} & \oc{pair5}{DE} \\ \hline
+\ocy{pair5}{AC} & \oc{pair5}{AE} & \oc{pair5}{BE} & \\ \hline
+\ocy{pair5}{BC} & \oc{pair5}{CD} & \oc{pair5}{CE} & \\ \hline
+\end{tabular}
+\qquad
+\begin{tabular}{l}
+both girls: \ AB, AC, BC \ ($3$ pairs)\\[1mm]
+one of each: \ \underline{AD, AE, BD, BE, CD, CE} \ ($6$ pairs)\\[1mm]
+both boys: \ DE \ ($1$ pair)
+\end{tabular}
+\end{center}
+(b)\quad $\Pr(\text{both girls}) = \ans{pair5gg}{\dfrac{3}{10}}$, \quad $\Pr(\text{one of each}) = \dfrac{6}{10} = \ans{pair5gb}{\dfrac{3}{5}}$. (Check: $\dfrac{3}{10} + \dfrac{6}{10} + \dfrac{1}{10} = 1$.)
+
+(c)\quad The total number of pairs is $\nCr{5}{2} = 10$. Both girls: $\nCr{3}{2} = 3$ ways. One of each: $\nCr{3}{1}\times\nCr{2}{1} = 6$ ways. The same fractions. Section \chapnum.8 does this for larger numbers, where listing is no longer possible.
+}

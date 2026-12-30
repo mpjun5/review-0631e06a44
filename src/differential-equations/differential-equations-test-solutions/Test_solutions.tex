@@ -1,0 +1,20 @@
+% Differential Equations (Ch11): Test worked solutions / mark scheme. Questions in the prelim
+% format of Test.pdf (prelim_style.tex); working in the RI 2026 "Solutions with comments" table
+% layout (ri_solstyle.tex): part label + [marks] | working (M1/A1/B1 at the right) | comments.
+\documentclass[a4paper,11pt,oneside]{book}
+\input{de_style}
+\input{test_questions}
+\def\prelimkeepcolour{1}
+\input{prelim_style}
+\def\risoltitle{H2 Math Differential Equations Test: Solutions with comments}
+\input{ri_solstyle}
+\pgfplotsset{hl/.style={blue!70!black, very thick, smooth, samples=120}, hl2/.style={red!70!black, very thick, smooth, samples=120}, fam/.style={black!45, thin, smooth, samples=100}}
+\ditle{Test Solutions}
+% 2026-10-27: no M/A/B marks printed in the solutions (his format); the sources keep the tags.
+\renewcommand{\tagm}[1]{}\renewcommand{\award}[1]{}
+\begin{document}
+\risolfront
+\noindent Total marks: 61\par
+\risolQraw{1}{diA}\risolQraw{7}{diA}\risolQraw{8}{diA}\risolQraw{5}{diA}\risolQraw{6}{diA}
+\diend[END OF TEST]
+\end{document}

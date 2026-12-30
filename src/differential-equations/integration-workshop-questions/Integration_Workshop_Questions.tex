@@ -1,0 +1,111 @@
+\documentclass[a4paper,11pt,oneside]{book}
+\def\housemode{hw}
+\input{house}
+\housechapter{Integration Workshop}
+\ditle{Questions}
+\usepackage{multicol}
+\newcommand{\mf}{\ \text{\small\textcolor{black!55}{(MF27)}}}
+\providecommand{\dv}{\,\mathrm{d}v}
+\providecommand{\du}{\,\mathrm{d}u}
+\providecommand{\dy}{\,\mathrm{d}y}
+\providecommand{\cosec}{\operatorname{cosec}}
+\providecommand{\e}{\mathrm{e}}
+
+\begin{document}
+\dititleblock[Integrals that commonly appear when solving differential equations. Leave answers with $+C$; use modulus signs in $\ln$ where needed. You may use the List of Formulae (MF27).]
+\defQ{1}{}{%
+For each of the following statements, state whether it is true or false.
+\begin{tftable}
+\tfrowl{(a)}{$\displaystyle \int\dfrac{1}{2x+1}\dx=\ln|2x+1|+C$}{F}{}
+\tfrowl{(b)}{$\displaystyle \int\e^{3x}\dx=\dfrac{1}{3}\e^{3x}+C$}{T}{}
+\tfrowl{(c)}{$\displaystyle \int x\left(x^2+5\right)^7\dx=\dfrac{\left(x^2+5\right)^8}{8(2)}+C$}{T}{}
+\tfrowl{(d)}{$\displaystyle \int\dfrac{1}{4-y}\dy=-\ln|4-y|+C$}{T}{}
+\tfrowl{(e)}{$\displaystyle \int\dfrac{x}{x^2+1}\dx=\dfrac{1}{2}\ln\left(x^2+1\right)+C$}{T}{}
+\tfrowl{(f)}{$\displaystyle \int\left(x^2+1\right)^4\dx=\dfrac{\left(x^2+1\right)^5}{5(2x)}+C$}{F}{}
+\tfrowl{(g)}{$\displaystyle \int\dfrac{1}{1+x^2}\dx=\ln\left(1+x^2\right)+C$}{F}{}
+\tfrowl{(h)}{$\displaystyle \int\tan x\dx=\ln|\sec x|+C$}{T}{}
+\tfrowl{(i)}{$\displaystyle \int\cos^2x\dx=\dfrac{\cos^3x}{3}+C$}{F}{}
+\tfrowl{(j)}{$\displaystyle \int\ln x\dx=\dfrac{1}{x}+C$}{F}{}
+\tfrowl{(k)}{$\displaystyle \int\dfrac{1}{x^2}\dx=\ln\left(x^2\right)+C$}{F}{}
+\tfrowl{(l)}{$\displaystyle \int x^2\left(x^3-2\right)^4\dx=\dfrac{\left(x^3-2\right)^5}{5(3)}+C$}{T}{}
+\tfrowl{(m)}{$\displaystyle \int\dfrac{1}{2x}\dx=\dfrac{1}{2}\ln|2x|+C$}{T}{}
+\tfrowl{(n)}{$\displaystyle \int\cos 3x\dx=3\sin 3x+C$}{F}{}
+\tfrowl{(o)}{$\displaystyle \int\sin^4x\dx=\dfrac{\sin^5x}{5(\cos x)}+C$}{F}{}
+\tfrowl{(p)}{$\displaystyle \int(3x+1)^4\dx=\dfrac{(3x+1)^5}{15}+C$}{T}{}
+\tfrowl{(q)}{$\displaystyle \int\dfrac{1}{9-x^2}\dx=\dfrac{1}{6}\ln\left|\dfrac{3+x}{3-x}\right|+C$}{T}{}
+\tfrowl{(r)}{$\displaystyle \int\cos x\sin^4x\dx=\dfrac{\sin^5x}{5}+C$}{T}{}
+\tfrowl{(s)}{$\displaystyle \int\dfrac{1}{\sqrt{9-x^2}}\dx=\dfrac{1}{3}\sin^{-1}\left(\dfrac{x}{3}\right)+C$}{F}{}
+\tfrowl{(t)}{$\displaystyle \int\dfrac{1}{4+x^2}\dx=\dfrac{1}{2}\tan^{-1}\left(\dfrac{x}{2}\right)+C$}{T}{}
+\tfrowl{(u)}{$\displaystyle \int\sin^2x\dx=\dfrac{\sin^3x}{3}+C$}{F}{}
+\tfrowl{(v)}{$\displaystyle \int\dfrac{1}{y(2-y)}\dy=\dfrac{1}{2}\ln\left|\dfrac{y}{2-y}\right|+C$}{T}{}
+\tfrowl{(w)}{$\displaystyle \int x\e^{x}\dx=x\e^{x}+C$}{F}{}
+\tfrowl{(x)}{$\displaystyle \int x\left(1-x^2\right)^3\dx=\dfrac{\left(1-x^2\right)^4}{4(-2)}+C$}{T}{}
+\tfrowl{(y)}{$\displaystyle \int\dfrac{2x}{x^2+5}\dx=\ln\left(x^2+5\right)+C$}{T}{}
+\tfrowl{(z)}{$\displaystyle \int\e^{-2x}\dx=-2\e^{-2x}+C$}{F}{}
+\tfrowl{(aa)}{$\displaystyle \int\left(x^3+1\right)^2\dx=\dfrac{\left(x^3+1\right)^3}{3\left(3x^2\right)}+C$}{F}{}
+\tfrowl{(ab)}{$\displaystyle \int\dfrac{1}{3-2x}\dx=\dfrac{1}{2}\ln|3-2x|+C$}{F}{}
+\tfrowl{(ac)}{$\displaystyle \int\cos x\dx=\sin x$}{F}{}
+\tfrowl{(ad)}{$\displaystyle \int\sin x\cos^3x\dx=\dfrac{\cos^4x}{4(-1)}+C$}{T}{}
+\end{tftable}}
+\putTFlong{1}
+\clearpage
+\newcounter{iwq}\setcounter{iwq}{1}
+\newcommand{\iwsection}[1]{\par\needspace{5\baselineskip}\medskip\noindent{\large\scshape #1}\par\smallskip}
+\newcommand{\Q}[1]{\par\needspace{3\baselineskip}\medskip\stepcounter{iwq}\noindent\textbf{\theiwq}\quad #1\par}
+\setlength{\columnsep}{0.8cm}\begin{multicols}{2}\raggedright
+\iwsection{Section A: Integrals of $\dfrac{1}{ax+b}$ and Reverse Chain Rule}
+\Q{Find $\int\dfrac{1}{3x+2}\dx$.}
+\Q{Find $\int\dfrac{1}{5-2y}\dy$.}
+\Q{Find $\int\dfrac{1}{k-y}\dy$, where $k$ is a constant.}
+\Q{Find $\int 2x\left(x^2+1\right)^4\dx$.}
+\Q{Find $\int x\e^{x^2}\dx$.}
+\Q{Find $\int\dfrac{x^2}{x^3+4}\dx$.}
+\Q{Find $\int\dfrac{\e^{2x}}{1+\e^{2x}}\dx$.}
+\iwsection{Section B: Standard Integrals from MF27}
+\Q{Find $\int\tan 2x\dx$.}
+\Q{Find $\int\cosec 3x\dx$.}
+\Q{Find $\int\dfrac{1}{9+x^2}\dx$.}
+\Q{Find $\int\dfrac{1}{\sqrt{4-x^2}}\dx$.}
+\Q{Find $\int\dfrac{1}{100-v^2}\dv$.}
+\Q{Find $\int\dfrac{1}{x^2-16}\dx$.}
+\Q{Find $\int\dfrac{1}{4x^2+9}\dx$.}
+\Q{Find $\int\dfrac{1}{y(3-y)}\dy$.}
+\Q{(a) Express $-6x+1$ in the form $A(2x-2)+B$, where $A$ and $B$ are constants to be determined.\par\quad\ (b) Hence, find $\int\dfrac{-6x+1}{x^2-2x+5}\dx$.}
+\Q{(a) Express $4x+3$ in the form $A(2x+4)+B$, where $A$ and $B$ are constants to be determined.\par\quad\ (b) Hence, find $\int\dfrac{4x+3}{x^2+4x-5}\dx$.}
+\Q{(a) Express $x+5$ in the form $A(2-2x)+B$, where $A$ and $B$ are constants to be determined.\par\quad\ (b) Hence, find $\int\dfrac{x+5}{\sqrt{3+2x-x^2}}\dx$.}
+\iwsection{Section C: Integration by Parts}
+\Q{Find $\int x\e^{3x}\dx$.}
+\Q{Find $\int x\sin 2x\dx$.}
+\Q{Find $\int x\ln x\dx$.}
+\iwsection{Section D: Integration by a Given Substitution}
+\Q{Find $\int\dfrac{1}{1+\sqrt{x}}\dx$, using the substitution  $u=\sqrt{x}$.}
+\Q{Find $\int x\sqrt{2x+1}\dx$, using the substitution  $u=2x+1$.}
+\end{multicols}
+\clearpage\disection{Answers}
+\noindent\makebox[2.4em][l]{\textbf{1}}\textbf{(a)} F\quad \textbf{(b)} T\quad \textbf{(c)} T\quad \textbf{(d)} T\quad \textbf{(e)} T\quad \textbf{(f)} F\quad \textbf{(g)} F\quad \textbf{(h)} T\quad \textbf{(i)} F\quad \textbf{(j)} F\quad \textbf{(k)} F\quad \textbf{(l)} T\quad \textbf{(m)} T\quad \textbf{(n)} F\quad \textbf{(o)} F\quad \textbf{(p)} T\quad \textbf{(q)} T\quad \textbf{(r)} T\quad \textbf{(s)} F\quad \textbf{(t)} T\quad \textbf{(u)} F\quad \textbf{(v)} T\quad \textbf{(w)} F\quad \textbf{(x)} T\quad \textbf{(y)} T\quad \textbf{(z)} F\quad \textbf{(aa)} F\quad \textbf{(ab)} F\quad \textbf{(ac)} F\quad \textbf{(ad)} T\par\medskip
+\begin{multicols}{2}\raggedright
+\par\noindent\makebox[2.4em][l]{\textbf{2}}$\displaystyle \dfrac{1}{3}\ln|3x+2|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{3}}$\displaystyle -\dfrac{1}{2}\ln|5-2y|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{4}}$\displaystyle -\ln|k-y|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{5}}$\displaystyle \dfrac{\left(x^2+1\right)^5}{5}+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{6}}$\displaystyle \dfrac{1}{2}\e^{x^2}+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{7}}$\displaystyle \dfrac{1}{3}\ln\left|x^3+4\right|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{8}}$\displaystyle \dfrac{1}{2}\ln\left(1+\e^{2x}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{9}}$\displaystyle \dfrac{1}{2}\ln|\sec 2x|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{10}}$\displaystyle -\dfrac{1}{3}\ln|\cosec 3x+\cot 3x|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{11}}$\displaystyle \dfrac{1}{3}\tan^{-1}\left(\dfrac{x}{3}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{12}}$\displaystyle \sin^{-1}\left(\dfrac{x}{2}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{13}}$\displaystyle \dfrac{1}{20}\ln\left|\dfrac{10+v}{10-v}\right|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{14}}$\displaystyle \dfrac{1}{8}\ln\left|\dfrac{x-4}{x+4}\right|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{15}}$\displaystyle \dfrac{1}{6}\tan^{-1}\left(\dfrac{2x}{3}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{16}}$\displaystyle \dfrac{1}{3}\ln\left|\dfrac{y}{3-y}\right|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{17}}$\displaystyle -3\ln\left(x^2-2x+5\right)-\dfrac{5}{2}\tan^{-1}\left(\dfrac{x-1}{2}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{18}}$\displaystyle 2\ln\left|x^2+4x-5\right|-\dfrac{5}{6}\ln\left|\dfrac{x-1}{x+5}\right|+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{19}}$\displaystyle -\sqrt{3+2x-x^2}+6\sin^{-1}\left(\dfrac{x-1}{2}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{20}}$\displaystyle \dfrac{1}{3}x\e^{3x}-\dfrac{1}{9}\e^{3x}+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{21}}$\displaystyle -\dfrac{1}{2}x\cos 2x+\dfrac{1}{4}\sin 2x+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{22}}$\displaystyle \dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{23}}$\displaystyle 2\sqrt{x}-2\ln\left(1+\sqrt{x}\right)+C$\par\smallskip
+\par\noindent\makebox[2.4em][l]{\textbf{24}}$\displaystyle \dfrac{1}{10}(2x+1)^{\frac{5}{2}}-\dfrac{1}{6}(2x+1)^{\frac{3}{2}}+C$\par\smallskip
+\end{multicols}\diend
+\end{document}

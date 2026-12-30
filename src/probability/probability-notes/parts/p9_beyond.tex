@@ -1,0 +1,84 @@
+% =====================================================================
+% Out-of-syllabus section and "For your interest" at the end of the
+% chapter. Every page from here on has a grey line in the left margin
+% and "Out of syllabus" / "For your interest" in the header.
+% =====================================================================
+\clearpage
+\oosmargin
+\rhead{\textcolor{gray}{\textbf{Out of syllabus}}\quad Chapter \thechapter: \leftmark}
+\section{Beyond the Syllabus}
+% =====================================================================
+\oosnote[The syllabus asks for conditional probabilities ``in simple cases'', worked from a tree or from $\Pr(A\given B) = \dfrac{\Pr(A\cap B)}{\Pr(B)}$. Bayes' theorem as a named formula, and independence of three or more events, are not required. Nothing in this section is examined.]
+
+% ---------------------------------------------------------------------
+\subsection{Bayes' Theorem}
+% ---------------------------------------------------------------------
+Thomas Bayes, an English minister, worked out how to ``turn a conditional probability round''; his essay was published in 1763, after his death. Every ``reverse'' question in Section \chapnum.6.2 was an instance of his result. Written as a formula: if $B_1, B_2, \ldots, B_k$ are mutually exclusive and together fill $S$ (the first-stage branches of a tree), then for any event $A$,
+\[
+\Pr(B_i\given A) = \dfrac{\Pr(B_i)\,\Pr(A\given B_i)}{\Pr(B_1)\,\Pr(A\given B_1) + \Pr(B_2)\,\Pr(A\given B_2) + \cdots + \Pr(B_k)\,\Pr(A\given B_k)}.
+\]
+The numerator is one leaf of the tree; the denominator is all the leaves with $A$. That is exactly the tree method, so you never need the formula.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A factory has three machines. Machine $X$ makes $\dfrac{1}{2}$ of the items, $Y$ makes $\dfrac{3}{10}$ and $Z$ makes $\dfrac{1}{5}$. The proportions of defective items are $\dfrac{1}{50}$ for $X$, $\dfrac{1}{25}$ for $Y$ and $\dfrac{1}{20}$ for $Z$. An item is chosen at random and is found to be defective. Find the probability that it was made by $Z$.
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.58\textwidth}
+\begin{forest} prob, leaf/.append style={minimum height=8.5mm}
+[Start
+  [$X$, p={\dfrac{1}{2}} [D, p={\dfrac{1}{50}}, leaf={\lfy{bayes}{$X\cap D$}{\dfrac{1}{2}\times\dfrac{1}{50}}{\dfrac{1}{100}}}] [$D'$, p={\dfrac{49}{50}}, leaf={\lf{bayes}{$X\cap D'$}{\dfrac{1}{2}\times\dfrac{49}{50}}{\dfrac{49}{100}}}]]
+  [$Y$, p={\dfrac{3}{10}} [D, p={\dfrac{1}{25}}, leaf={\lfy{bayes}{$Y\cap D$}{\dfrac{3}{10}\times\dfrac{1}{25}}{\dfrac{3}{250}}}] [$D'$, p={\dfrac{24}{25}}, leaf={\lf{bayes}{$Y\cap D'$}{\dfrac{3}{10}\times\dfrac{24}{25}}{\dfrac{36}{125}}}]]
+  [$Z$, p={\dfrac{1}{5}} [D, p={\dfrac{1}{20}}, leaf={\lfy{bayes}{$Z\cap D$}{\dfrac{1}{5}\times\dfrac{1}{20}}{\dfrac{1}{100}}}] [$D'$, p={\dfrac{19}{20}}, leaf={\lf{bayes}{$Z\cap D'$}{\dfrac{1}{5}\times\dfrac{19}{20}}{\dfrac{19}{100}}}]]
+]
+\end{forest}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}
+$\Pr(D) = \dfrac{1}{100} + \dfrac{3}{250} + \dfrac{1}{100} = \ans{bay1}{\dfrac{4}{125}}$.
+
+$\Pr(Z\given D) = \dfrac{\ \dfrac{1}{100}\ }{\dfrac{4}{125}} = \ans{bay2}{\dfrac{5}{16}}$.
+
+$Z$ makes only $\dfrac{1}{5}$ of the items but $\dfrac{5}{16}$ of the defective ones, because its defect rate is the highest.
+\end{minipage}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Three Events: Pairwise Independent Is Not Enough}
+% ---------------------------------------------------------------------
+For three events, ``independent'' needs \textbf{four} equations: each pair must satisfy $\Pr(A\cap B) = \Pr(A)\Pr(B)$, and also $\Pr(A\cap B\cap C) = \Pr(A)\Pr(B)\Pr(C)$. The last one does not follow from the other three.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Two fair coins are tossed. $A$ is ``the first coin is heads'', $B$ is ``the second coin is heads'' and $C$ is ``the two coins match''. Show that each pair of events is independent, but $\Pr(A\cap B\cap C) \ne \Pr(A)\Pr(B)\Pr(C)$.
+\end{example}
+\solution{
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}
+\hline
+outcome & $A$ & $B$ & $C$ \\ \hline
+\oc{coin2c}{HH} & \cmark & \cmark & \cmark \\ \hline
+\oc{coin2c}{HT} & \cmark & & \\ \hline
+\oc{coin2c}{TH} & & \cmark & \\ \hline
+\oc{coin2c}{TT} & & & \cmark \\ \hline
+\end{tabular}
+\end{center}
+Each event has $2$ of the $4$ outcomes, so each has probability $\dfrac{1}{2}$. Each pair shares exactly one outcome (HH), so each intersection has probability $\dfrac{1}{4} = \dfrac{1}{2}\times\dfrac{1}{2}$: the pairs are independent. But $A\cap B\cap C = \{\text{HH}\}$ has probability $\ans{tri1}{\dfrac{1}{4}}$, not $\dfrac{1}{8}$. Once $A$ and $B$ are known, $C$ is certain.
+}
+
+% =====================================================================
+\clearpage
+\rhead{\textcolor{gray}{\textbf{For your interest}}\quad Chapter \thechapter: \leftmark}
+\section{For Your Interest}
+% =====================================================================
+A few places where probability turns up outside the examination. These are illustrations, not facts to memorise.
+\begin{itemize}
+  \setlength{\itemsep}{2.6mm}
+  \item \textbf{De M\'er\'e's bets (the question at the start of the chapter).} At least one six in $4$ throws: $1 - \left(\dfrac{5}{6}\right)^{4} = \dfrac{671}{1296} \approx \ans{fyi1}{0.518}$, a little better than even. At least one double six in $24$ throws of two dice: $1 - \left(\dfrac{35}{36}\right)^{24} \approx \ans{fyi2}{0.491}$, a little worse. ``$\dfrac{4}{6} = \dfrac{24}{36}$'' adds probabilities of events that overlap, the mistake of Section \chapnum.2.2.
+  \item \textbf{The birthday problem.} In a class of $23$ people (ignoring 29 February, and assuming all $365$ birthdays equally likely), the probability that two share a birthday is $1 - \dfrac{365\times 364\times\cdots\times 343}{365^{23}} \approx \ans{fyi3}{0.507}$. With $40$ people it is about $\ans{fyi4}{0.891}$. Most people guess much lower, because they think of matching \emph{their own} birthday.
+  \item \textbf{The Monty Hall problem.} A prize is behind one of three doors. You pick a door; the host, who knows where the prize is, opens another door with no prize, and offers a swap. Swapping wins with probability $\ans{fyi5}{\dfrac{2}{3}}$: it wins exactly when your first choice was wrong. A tree with the host's choices on the second stage shows it.
+  \item \textbf{TOTO.} Choosing $6$ numbers from $49$, the chance of matching all $6$ drawn numbers with one ticket is $\dfrac{1}{\nCr{49}{6}} = \dfrac{1}{\ans{fyi6}{13\,983\,816}}$.
+  \item \textbf{The prosecutor's fallacy.} Confusing $\Pr(\text{evidence}\given\text{innocent})$ with $\Pr(\text{innocent}\given\text{evidence})$ has led to wrongful convictions. It is the mistake of Section \chapnum.3.1, and the screening test of Section \chapnum.6.2 shows how far apart the two can be.
+  \item \textbf{Spam filters} use Bayes' theorem word by word: given that an email contains certain words, how likely is it to be spam?
+\end{itemize}

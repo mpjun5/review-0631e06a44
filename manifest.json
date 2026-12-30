@@ -59,6 +59,106 @@
           "type": "Solutions",
           "deleted": null,
           "source": "src/definite-integrals/definite-integrals-test-solutions/Test_solutions.tex"
+        },
+        {
+          "title": "Definite Integrals notes",
+          "slug": "definite-integrals-notes",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 2963,
+          "type": "Notes",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-notes/DI_notes.tex"
+        },
+        {
+          "title": "Definite Integrals HW1",
+          "slug": "definite-integrals-hw1",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 97,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-hw1/HW1.tex"
+        },
+        {
+          "title": "Definite Integrals HW1 solutions",
+          "slug": "definite-integrals-hw1-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 174,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-hw1-solutions/HW1_solutions.tex"
+        },
+        {
+          "title": "Definite Integrals HW2",
+          "slug": "definite-integrals-hw2",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 89,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-hw2/HW2.tex"
+        },
+        {
+          "title": "Definite Integrals HW2 solutions",
+          "slug": "definite-integrals-hw2-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 207,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-hw2-solutions/HW2_solutions.tex"
+        },
+        {
+          "title": "Definite Integrals HW3",
+          "slug": "definite-integrals-hw3",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 123,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-hw3/HW3.tex"
+        },
+        {
+          "title": "Definite Integrals HW3 solutions",
+          "slug": "definite-integrals-hw3-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 213,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-hw3-solutions/HW3_solutions.tex"
+        },
+        {
+          "title": "Definite Integrals Worksheet student",
+          "slug": "definite-integrals-worksheet-student",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 119,
+          "type": "Worksheet",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-worksheet-student/DI_Worksheet_student.tex"
+        },
+        {
+          "title": "Definite Integrals Worksheet teacher",
+          "slug": "definite-integrals-worksheet-teacher",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 266,
+          "type": "Worksheet",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-worksheet-teacher/DI_Worksheet_teacher.tex"
+        },
+        {
+          "title": "Definite Integrals DHS Topical solutions",
+          "slug": "definite-integrals-dhs-topical-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 2100,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/definite-integrals/definite-integrals-dhs-topical-solutions/Applications_of_Integration_DHS_Topical_solutions.tex"
         }
       ]
     },
@@ -127,6 +227,16 @@
           "type": "Example Questions",
           "deleted": null,
           "source": "src/syllabus-9758-statistics/syllabus-9758-statistics-example-questions/stats_examples.tex"
+        },
+        {
+          "title": "Statistics: Adding a Data Point Equal to the Mean",
+          "slug": "statistics-adding-a-data-point-equal-to-the-mean",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 84,
+          "type": "Document",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/syllabus-9758-statistics/statistics-adding-a-data-point-equal-to-the-mean/Adding a Data Point Equal to the Mean.tex"
         }
       ]
     },
@@ -263,6 +373,46 @@
           "type": "Solutions",
           "status": "in progress",
           "deleted": null
+        },
+        {
+          "title": "Vectors I: Additional",
+          "slug": "vectors-i-additional",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 82,
+          "type": "Document",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/vectors/vectors-i-additional/Vectors_I_Additional.tex"
+        },
+        {
+          "title": "Vectors I: Additional solutions",
+          "slug": "vectors-i-additional-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 114,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/vectors/vectors-i-additional-solutions/Vectors_I_Additional_solutions.tex"
+        },
+        {
+          "title": "RVHS Vectors Topical solutions",
+          "slug": "rvhs-vectors-topical-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 125,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/vectors/rvhs-vectors-topical-solutions/RVHS_Vectors_Topical_solutions.tex"
+        },
+        {
+          "title": "Vectors Foot of Perpendicular",
+          "slug": "vectors-foot-of-perpendicular",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 68,
+          "type": "Document",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/vectors/vectors-foot-of-perpendicular/doc.tex"
         }
       ]
     },
@@ -347,6 +497,156 @@
           "type": "Solutions",
           "status": "in progress",
           "deleted": null
+        },
+        {
+          "title": "Integration Workshop Questions",
+          "slug": "integration-workshop-questions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 89,
+          "type": "Questions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/integration-workshop-questions/Integration_Workshop_Questions.tex"
+        },
+        {
+          "title": "Integration Workshop Solutions",
+          "slug": "integration-workshop-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 115,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/integration-workshop-solutions/Integration_Workshop_Solutions.tex"
+        },
+        {
+          "title": "Differential Equations notes",
+          "slug": "differential-equations-notes",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 2212,
+          "type": "Notes",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-notes/DE_notes.tex"
+        },
+        {
+          "title": "Differential Equations HW1",
+          "slug": "differential-equations-hw1",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 78,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-hw1/HW1.tex"
+        },
+        {
+          "title": "Differential Equations HW1 solutions",
+          "slug": "differential-equations-hw1-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 119,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-hw1-solutions/HW1_solutions.tex"
+        },
+        {
+          "title": "Differential Equations HW2",
+          "slug": "differential-equations-hw2",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 74,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-hw2/HW2.tex"
+        },
+        {
+          "title": "Differential Equations HW2 solutions",
+          "slug": "differential-equations-hw2-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 114,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-hw2-solutions/HW2_solutions.tex"
+        },
+        {
+          "title": "Differential Equations HW3",
+          "slug": "differential-equations-hw3",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 86,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-hw3/HW3.tex"
+        },
+        {
+          "title": "Differential Equations HW3 solutions",
+          "slug": "differential-equations-hw3-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 147,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-hw3-solutions/HW3_solutions.tex"
+        },
+        {
+          "title": "Differential Equations Test",
+          "slug": "differential-equations-test",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 117,
+          "type": "Test",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-test/Test.tex"
+        },
+        {
+          "title": "Differential Equations Test solutions",
+          "slug": "differential-equations-test-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 136,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-test-solutions/Test_solutions.tex"
+        },
+        {
+          "title": "Differential Equations Extra Questions",
+          "slug": "differential-equations-extra-questions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 101,
+          "type": "Questions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-extra-questions/DE_Extra.tex"
+        },
+        {
+          "title": "Differential Equations Extra Questions solutions",
+          "slug": "differential-equations-extra-questions-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 191,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/differential-equations-extra-questions-solutions/DE_Extra_solutions.tex"
+        },
+        {
+          "title": "Rates of Change Practice",
+          "slug": "rates-of-change-practice",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 83,
+          "type": "Document",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/rates-of-change-practice/Rates of Change Practice.tex"
+        },
+        {
+          "title": "Rates of Change Practice solutions",
+          "slug": "rates-of-change-practice-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 141,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/differential-equations/rates-of-change-practice-solutions/Rates of Change Practice solutions.tex"
         }
       ]
     },
@@ -408,6 +708,248 @@
           "type": "Solutions",
           "status": "in progress",
           "deleted": null
+        }
+      ]
+    },
+    {
+      "name": "Permutations and Combinations",
+      "slug": "permutations-and-combinations",
+      "docs": [
+        {
+          "title": "Permutations and Combinations notes",
+          "slug": "permutations-and-combinations-notes",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 258,
+          "type": "Notes",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-notes/PnC_notes.tex"
+        },
+        {
+          "title": "Permutations and Combinations HW1",
+          "slug": "permutations-and-combinations-hw1",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 80,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-hw1/PnC_HW1.tex"
+        },
+        {
+          "title": "Permutations and Combinations HW1 solutions",
+          "slug": "permutations-and-combinations-hw1-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 126,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-hw1-solutions/PnC_HW1_solutions.tex"
+        },
+        {
+          "title": "Permutations and Combinations HW2",
+          "slug": "permutations-and-combinations-hw2",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 66,
+          "type": "Homework",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-hw2/PnC_HW2.tex"
+        },
+        {
+          "title": "Permutations and Combinations HW2 solutions",
+          "slug": "permutations-and-combinations-hw2-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 142,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-hw2-solutions/PnC_HW2_solutions.tex"
+        },
+        {
+          "title": "Permutations and Combinations Extra Questions",
+          "slug": "permutations-and-combinations-extra-questions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 81,
+          "type": "Questions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-extra-questions/PnC_Extra.tex"
+        },
+        {
+          "title": "Permutations and Combinations Extra Questions solutions",
+          "slug": "permutations-and-combinations-extra-questions-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 159,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-extra-questions-solutions/PnC_Extra_solutions.tex"
+        },
+        {
+          "title": "Permutations and Combinations Test",
+          "slug": "permutations-and-combinations-test",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 115,
+          "type": "Test",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-test/PnC_Test.tex"
+        },
+        {
+          "title": "Permutations and Combinations Test solutions",
+          "slug": "permutations-and-combinations-test-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 115,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-test-solutions/PnC_Test_solutions.tex"
+        },
+        {
+          "title": "Permutations and Combinations Workshop",
+          "slug": "permutations-and-combinations-workshop",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 123,
+          "type": "Document",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-workshop/PnC_Workshop.tex"
+        },
+        {
+          "title": "Permutations and Combinations Workshop solutions",
+          "slug": "permutations-and-combinations-workshop-solutions",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 152,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/permutations-and-combinations/permutations-and-combinations-workshop-solutions/PnC_Workshop_solutions.tex"
+        }
+      ]
+    },
+    {
+      "name": "Probability",
+      "slug": "probability",
+      "docs": [
+        {
+          "title": "Probability notes",
+          "slug": "probability-notes",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 314,
+          "type": "Notes",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/probability/probability-notes/Prob_notes.tex"
+        }
+      ]
+    },
+    {
+      "name": "Functions",
+      "slug": "functions",
+      "docs": [
+        {
+          "title": "Functions notes",
+          "slug": "functions-notes",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 552,
+          "type": "Notes",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/functions/functions-notes/Fn_notes.tex"
+        }
+      ]
+    },
+    {
+      "name": "Sequences and Series",
+      "slug": "sequences-and-series",
+      "docs": [
+        {
+          "title": "Sequences and Series Formula Sheet",
+          "slug": "sequences-and-series-formula-sheet",
+          "updated": "30 Dec 2026, 09:01 AM SGT",
+          "size_kb": 90,
+          "type": "Document",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/sequences-and-series/sequences-and-series-formula-sheet/formula_sheet.tex"
+        }
+      ]
+    },
+    {
+      "name": "2025 A Level H2 Mathematics",
+      "slug": "2025-a-level-h2-mathematics",
+      "docs": [
+        {
+          "title": "2025 A Level H2 Mathematics Paper 1",
+          "slug": "2025-a-level-h2-mathematics-paper-1",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 130,
+          "type": "Test",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/2025-a-level-h2-mathematics/2025-a-level-h2-mathematics-paper-1/P1.tex"
+        },
+        {
+          "title": "2025 A Level H2 Mathematics Paper 1 Solutions",
+          "slug": "2025-a-level-h2-mathematics-paper-1-solutions",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 145,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/2025-a-level-h2-mathematics/2025-a-level-h2-mathematics-paper-1-solutions/P1S.tex"
+        },
+        {
+          "title": "2025 A Level H2 Mathematics Paper 2",
+          "slug": "2025-a-level-h2-mathematics-paper-2",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 135,
+          "type": "Test",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/2025-a-level-h2-mathematics/2025-a-level-h2-mathematics-paper-2/P2.tex"
+        },
+        {
+          "title": "2025 A Level H2 Mathematics Paper 2 Solutions",
+          "slug": "2025-a-level-h2-mathematics-paper-2-solutions",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 144,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/2025-a-level-h2-mathematics/2025-a-level-h2-mathematics-paper-2-solutions/P2S.tex"
+        }
+      ]
+    },
+    {
+      "name": "Additional Mathematics",
+      "slug": "additional-mathematics",
+      "docs": [
+        {
+          "title": "Additional Mathematics Tangents Through a Point solutions",
+          "slug": "additional-mathematics-tangents-through-a-point-solutions",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 85,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/additional-mathematics/additional-mathematics-tangents-through-a-point-solutions/am.tex"
+        }
+      ]
+    },
+    {
+      "name": "Elementary Mathematics",
+      "slug": "elementary-mathematics",
+      "docs": [
+        {
+          "title": "Secondary 4 Elementary Mathematics Prelim 2026 Paper 1 and Paper 2 Worked Solutions",
+          "slug": "secondary-4-elementary-mathematics-prelim-2026-paper-1-and-paper-2-worked-solutions",
+          "updated": "30 Dec 2026, 09:50 AM SGT",
+          "size_kb": 1756,
+          "type": "Solutions",
+          "status": "in progress",
+          "deleted": null,
+          "source": "src/elementary-mathematics/secondary-4-elementary-mathematics-prelim-2026-paper-1-and-paper-2-worked-solutions/main.tex"
         }
       ]
     }

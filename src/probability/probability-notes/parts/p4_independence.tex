@@ -1,0 +1,192 @@
+% =====================================================================
+\clearpage
+\section{Independent Events}
+% =====================================================================
+A coin has no memory. After five heads in a row, the next toss is still heads with probability $\dfrac{1}{2}$; believing otherwise is called the \emph{gambler's fallacy}, and casinos depend on it. Events like this, where one tells you nothing about the other, are called independent.
+
+% ---------------------------------------------------------------------
+\subsection{Independence}
+% ---------------------------------------------------------------------
+Two dice are thrown. Let $A$ be ``the first die is even'' and $B$ be ``the second die shows $5$ or $6$''.
+\begin{center}
+\dicegridAB[0.55]{pair}{ind1A}{2/1,2/2,2/3,2/4,2/5,2/6,4/1,4/2,4/3,4/4,4/5,4/6,6/1,6/2,6/3,6/4,6/5,6/6}{ind1B}{1/5,1/6,2/5,2/6,3/5,3/6,4/5,4/6,5/5,5/6,6/5,6/6}
+\qquad
+\begin{minipage}[c]{7cm}
+Orange rows: $A$, \ $\Pr(A) = \dfrac{18}{36} = \dfrac{1}{2}$.\\[1mm]
+Hatched columns: $B$, \ $\Pr(B) = \dfrac{12}{36} = \dfrac{1}{3}$.\\[1mm]
+Both marks: $A\cap B$, $6$ cells, so
+\[
+\Pr(A\cap B) = \dfrac{6}{36} = \dfrac{1}{6} = \dfrac{1}{2}\times\dfrac{1}{3} = \Pr(A)\,\Pr(B).
+\]
+And $\Pr(B\given A) = \dfrac{6}{18} = \dfrac{1}{3} = \Pr(B)$: knowing $A$ does not change the chance of $B$.
+\end{minipage}
+\end{center}
+
+\begin{definition}{Independent events}
+Events $A$ and $B$ are \textbf{independent} if
+\[
+\Pr(A\cap B) = \Pr(A)\times\Pr(B).
+\]
+Equivalently (when $\Pr(B) > 0$), \ $\Pr(A\given B) = \Pr(A)$; \ or (when $\Pr(A) > 0$), \ $\Pr(B\given A) = \Pr(B)$.
+\end{definition}
+In plain words: $A$ and $B$ are independent if knowing that one has happened does not change the probability of the other. To \textbf{show} independence, work out both sides of one of these equations and compare. To show that events are \textbf{not} independent, one inequality is enough.
+
+\begin{theorem}{Complements of independent events}
+If $A$ and $B$ are independent, then so are $A$ and $B'$, \ $A'$ and $B$, \ and $A'$ and $B'$.
+\end{theorem}
+For example, $\Pr(A\cap B') = \Pr(A) - \Pr(A\cap B) = \Pr(A) - \Pr(A)\Pr(B) = \Pr(A)\,\big(1 - \Pr(B)\big) = \Pr(A)\,\Pr(B')$.
+
+\begin{caution}
+Never \textbf{assume} that two events are independent. Use $\Pr(A\cap B) = \Pr(A)\Pr(B)$ only if the question says the events are independent, or you have shown it, or the situation is clearly physically separate (two different dice, two separate tosses, trials ``independently of each other'').
+\end{caution}
+
+\teachernewpage
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Two fair dice are thrown. $A$ is ``the sum is $7$'', $C$ is ``the sum is $8$'' and $B$ is ``the first die shows $3$''.
+\begin{enumerate}[(a)]
+  \item Show that $A$ and $B$ are independent.
+  \item Show that $C$ and $B$ are not independent.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{center}
+\begin{tabular}{cc}
+\dicegridAB[0.48]{sum}{indA}{1/6,2/5,3/4,4/3,5/2,6/1}{indB}{3/1,3/2,3/3,3/4,3/5,3/6} &
+\dicegridAB[0.48]{sum}{indC}{2/6,3/5,4/4,5/3,6/2}{indB}{3/1,3/2,3/3,3/4,3/5,3/6} \\[1mm]
+(a) $A$ orange, $B$ hatched & (b) $C$ orange, $B$ hatched
+\end{tabular}
+\end{center}
+(a)\quad $\Pr(A) = \dfrac{6}{36} = \dfrac{1}{6}$, \ $\Pr(B) = \dfrac{1}{6}$, and $A\cap B = \{(3,4)\}$. So $\Pr(A\cap B) = \ans{indAB}{\dfrac{1}{36}} = \dfrac{1}{6}\times\dfrac{1}{6} = \Pr(A)\Pr(B)$: \ independent.
+
+(b)\quad $\Pr(C) = \dfrac{5}{36}$, and $C\cap B = \{(3,5)\}$. Then $\Pr(C)\Pr(B) = \dfrac{5}{36}\times\dfrac{1}{6} = \ans{indCB}{\dfrac{5}{216}}$, but $\Pr(C\cap B) = \dfrac{1}{36} = \dfrac{6}{216}$. They are not equal, so $C$ and $B$ are \textbf{not} independent. (Equivalently $\Pr(C\given B) = \dfrac{1}{6} \ne \dfrac{5}{36} = \Pr(C)$.)
+}
+
+\begin{question}
+Why does ``sum is $7$'' behave differently from ``sum is $8$''? Look along each row of the grid: how many cells in the row make a $7$, and how many make an $8$?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Events $A$ and $B$ are independent, with $\Pr(A) = \dfrac{1}{3}$ and $\Pr(A\cup B) = \dfrac{3}{5}$. Find
+\begin{enumerate}[(a)]
+  \item $\Pr(B)$, \qquad (b)\ \ $\Pr(A'\cap B')$, \qquad (c)\ \ $\Pr(A\given B')$.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad Let $\Pr(B) = p$. By the addition rule and independence,
+\[
+\dfrac{3}{5} = \dfrac{1}{3} + p - \dfrac{1}{3}p \quad\Longrightarrow\quad \dfrac{2}{3}p = \dfrac{4}{15} \quad\Longrightarrow\quad p = \ans{indp}{\dfrac{2}{5}}.
+\]
+(b)\quad $A'$ and $B'$ are also independent: $\Pr(A'\cap B') = \dfrac{2}{3}\times\dfrac{3}{5} = \ans{indq}{\dfrac{2}{5}}$. \ (Check: $1 - \Pr(A\cup B) = 1 - \dfrac{3}{5} = \dfrac{2}{5}$.)
+
+(c)\quad $A$ and $B'$ are independent, so $\Pr(A\given B') = \Pr(A) = \ans{indr}{\dfrac{1}{3}}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A basketball player scores each free throw with probability $\dfrac{3}{4}$, independently of every other throw. She takes three free throws. Find the probability that she scores
+\begin{enumerate}[(a)]
+  \item all three, \qquad (b)\ \ at most two, \qquad (c)\ \ exactly two.
+\end{enumerate}
+\end{example}
+\solution{
+Write S for score and M for miss. Independence lets us multiply along the three throws.
+
+(a)\quad $\Pr(\text{SSS}) = \left(\dfrac{3}{4}\right)^{3} = \ans{ft1}{\dfrac{27}{64}}$.
+
+(b)\quad ``At most two'' is the complement of ``all three'': $1 - \dfrac{27}{64} = \ans{ft2}{\dfrac{37}{64}}$.
+
+(c)\quad Exactly two scores can happen in $3$ orders (shaded in the tree), and each order has the same probability:
+\begin{center}
+\begin{forest} prob, leaf/.append style={minimum height=8.5mm}
+[Start
+    [S, p={\dfrac{3}{4}}
+    [S, p={\dfrac{3}{4}} [S, p={\dfrac{3}{4}}, leaf={\lf{ft}{SSS}{\dfrac{3}{4}\times\dfrac{3}{4}\times\dfrac{3}{4}}{\dfrac{27}{64}}}] [M, p={\dfrac{1}{4}}, leaf={\lfy{ft}{SSM}{\dfrac{3}{4}\times\dfrac{3}{4}\times\dfrac{1}{4}}{\dfrac{9}{64}}}]]
+    [M, p={\dfrac{1}{4}} [S, p={\dfrac{3}{4}}, leaf={\lfy{ft}{SMS}{\dfrac{3}{4}\times\dfrac{1}{4}\times\dfrac{3}{4}}{\dfrac{9}{64}}}] [M, p={\dfrac{1}{4}}, leaf={\lf{ft}{SMM}{\dfrac{3}{4}\times\dfrac{1}{4}\times\dfrac{1}{4}}{\dfrac{3}{64}}}]]]
+    [M, p={\dfrac{1}{4}}
+    [S, p={\dfrac{3}{4}} [S, p={\dfrac{3}{4}}, leaf={\lfy{ft}{MSS}{\dfrac{1}{4}\times\dfrac{3}{4}\times\dfrac{3}{4}}{\dfrac{9}{64}}}] [M, p={\dfrac{1}{4}}, leaf={\lf{ft}{MSM}{\dfrac{1}{4}\times\dfrac{3}{4}\times\dfrac{1}{4}}{\dfrac{3}{64}}}]]
+    [M, p={\dfrac{1}{4}} [S, p={\dfrac{3}{4}}, leaf={\lf{ft}{MMS}{\dfrac{1}{4}\times\dfrac{1}{4}\times\dfrac{3}{4}}{\dfrac{3}{64}}}] [M, p={\dfrac{1}{4}}, leaf={\lf{ft}{MMM}{\dfrac{1}{4}\times\dfrac{1}{4}\times\dfrac{1}{4}}{\dfrac{1}{64}}}]]]
+]
+\end{forest}
+\end{center}
+\[
+\Pr(\text{exactly two}) = 3\times\left(\dfrac{3}{4}\right)^{2}\times\dfrac{1}{4} = 3\times\dfrac{9}{64} = \ans{ft3}{\dfrac{27}{64}}.
+\]
+The eight leaves add up to $1$, and the answers to (a) and (c) happen to be equal.
+}
+
+\begin{question}
+Is ``independently of every other throw'' realistic? Many fans believe in a \emph{hot hand}: after a few scores, a player is more likely to score again. Statisticians argued about this for over thirty years. If the hot hand is real, which of the answers above would go up, and which would go down?
+\end{question}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Independent is Not the Same as Mutually Exclusive}
+% ---------------------------------------------------------------------
+The two words sound alike and are often confused. They describe completely different things.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.4cm}|p{5.6cm}|p{5.6cm}|}
+\hline
+ & \textbf{Mutually exclusive} & \textbf{Independent} \\ \hline
+Meaning & $A$ and $B$ cannot happen together & $A$ happening does not change the chance of $B$ \\ \hline
+Test & $\Pr(A\cap B) = 0$ & $\Pr(A\cap B) = \Pr(A)\times\Pr(B)$ \\ \hline
+Rule it gives & \textbf{add}: $\Pr(A\cup B) = \Pr(A) + \Pr(B)$ & \textbf{multiply}: $\Pr(A\cap B) = \Pr(A)\,\Pr(B)$ \\ \hline
+Venn diagram & circles do not overlap (you can \textbf{see} it) & overlap of the right \textbf{size} (you cannot see it) \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{theorem}{Mutually exclusive events are not independent}
+If $\Pr(A) > 0$ and $\Pr(B) > 0$ and $A$, $B$ are mutually exclusive, then $A$ and $B$ are \textbf{not} independent.
+\end{theorem}
+The reason is the plain-language meaning. If $A$ and $B$ are mutually exclusive, knowing that $A$ happened tells you for certain that $B$ did not: $\Pr(B\given A) = 0 \ne \Pr(B)$. That is the opposite of ``no influence''. In symbols, $\Pr(A\cap B) = 0$ but $\Pr(A)\Pr(B) > 0$.
+
+\begin{mistake}
+\textbf{Common mistake:} treating mutually exclusive events as independent. Here $\Pr(A) = \dfrac{1}{4}$, $\Pr(B) = \dfrac{1}{3}$, and $A$, $B$ are mutually exclusive.
+\begin{align*}
+\Pr(A\cap B) &= \Pr(A)\times\Pr(B) = \dfrac{1}{4}\times\dfrac{1}{3} = \dfrac{1}{12} & &\wrong \\
+\Pr(A\cup B) &= \dfrac{1}{4} + \dfrac{1}{3} - \dfrac{1}{12} = \dfrac{1}{2} & &\wrong\,\wrong \ \text{(even worse: the error is carried on)}\\
+\Pr(A\cap B) &= 0, \qquad \Pr(A\cup B) = \dfrac{1}{4} + \dfrac{1}{3} = \dfrac{7}{12} & &\cmark
+\end{align*}
+``Mutually exclusive'' means \textbf{no overlap}: add. ``Independent'' means \textbf{multiply}.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+$\Pr(A) = \dfrac{1}{4}$ and $\Pr(B) = \dfrac{1}{3}$. Find $\Pr(A\cup B)$ when
+\begin{enumerate}[(a)]
+  \item $A$ and $B$ are mutually exclusive,
+  \item $A$ and $B$ are independent,
+  \item $A$ is a subset of $B$ (whenever $A$ happens, $B$ happens).
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\centering}p{4.9cm}>{\centering}p{4.9cm}>{\centering\arraybackslash}p{4.9cm}}
+\begin{tikzpicture}[scale=0.72]
+\draw[thick] (-2,-1.3) rectangle (2,1.3);
+\fill[vshade] (-0.95,0) circle (0.7); \fill[vshade] (0.9,0) circle (0.85);
+\draw[thick, blue!50!black] (-0.95,0) circle (0.7); \draw[thick, red!55!black] (0.9,0) circle (0.85);
+\node[font=\small] at (-0.95,0) {$\dfrac{1}{4}$}; \node[font=\small] at (0.9,0) {$\dfrac{1}{3}$};
+\node[font=\small\bfseries, blue!50!black] at (-1.65,0.95) {$A$}; \node[font=\small\bfseries, red!55!black] at (1.65,0.95) {$B$};
+\end{tikzpicture}
+&
+\venn[0.72]{vAuB}{10,11,01}{$\dfrac{1}{6}$}{$\dfrac{1}{12}$}{$\dfrac{1}{4}$}{}
+&
+\begin{tikzpicture}[scale=0.72]
+\draw[thick] (-2,-1.3) rectangle (2,1.3);
+\fill[vshade] (0.3,0) circle (1.1);
+\draw[thick, red!55!black] (0.3,0) circle (1.1); \draw[thick, blue!50!black] (0,-0.1) circle (0.6);
+\node[font=\small] at (0,-0.1) {$\dfrac{1}{4}$}; \node[font=\scriptsize] at (0.95,0.35) {$\dfrac{1}{12}$};
+\node[font=\small\bfseries, blue!50!black] at (-0.75,0.55) {$A$}; \node[font=\small\bfseries, red!55!black] at (1.65,0.95) {$B$};
+\end{tikzpicture}
+\\
+(a) no overlap & (b) overlap $\dfrac{1}{4}\times\dfrac{1}{3} = \dfrac{1}{12}$ & (c) $A$ inside $B$ \\[1mm]
+$\Pr(A\cup B) = \dfrac{1}{4} + \dfrac{1}{3} = \ans{iva}{\dfrac{7}{12}}$ &
+$\dfrac{1}{4} + \dfrac{1}{3} - \dfrac{1}{12} = \ans{ivb}{\dfrac{1}{2}}$ &
+$\Pr(A\cup B) = \Pr(B) = \ans{ivc}{\dfrac{1}{3}}$
+\end{tabular}
+\end{center}
+}

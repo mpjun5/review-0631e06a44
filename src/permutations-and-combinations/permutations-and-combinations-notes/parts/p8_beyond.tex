@@ -1,0 +1,113 @@
+% =====================================================================
+% Out-of-syllabus section and "For your interest" at the end of the
+% chapter (same style as the DE and AoI chapters). Every page from here on
+% has a grey line in the left margin (\oosmargin, preamble_build.tex) and
+% "Out of syllabus" / "For your interest" in the header.
+% =====================================================================
+\clearpage
+\oosmargin
+\rhead{\textcolor{gray}{\textbf{Out of syllabus}}\quad Chapter \thechapter: \leftmark}
+\section{Beyond the Syllabus}
+% =====================================================================
+\oosnote
+
+% ---------------------------------------------------------------------
+\subsection{Derangements}
+% ---------------------------------------------------------------------
+Three friends, A, B and C, each bring a gift and put it in a pile. Each friend then takes one gift at random. In how many ways does \textbf{nobody} get their own gift back? Here is who takes whose gift (the first letter is the gift A takes, and so on); the ones where someone gets their own gift are crossed out:
+\begin{center}
+\ocx{der3}{ABC} \quad \ocx{der3}{ACB} \quad \ocx{der3}{BAC} \quad \ocy{der3}{BCA} \quad \ocy{der3}{CAB} \quad \ocx{der3}{CBA}
+\qquad $\Longrightarrow$ \ \ \ans{der3}{2} ways.
+\end{center}
+An arrangement in which no object is in its own place is called a \textbf{derangement}. The number of derangements of $n$ objects, $D_n$, is found with the \textbf{inclusion--exclusion principle}:
+\[
+D_n = n!\left(1 - \dfrac{1}{1!} + \dfrac{1}{2!} - \dfrac{1}{3!} + \cdots + \dfrac{(-1)^n}{n!}\right).
+\]
+So $D_3 = 6\left(1 - 1 + \dfrac{1}{2} - \dfrac{1}{6}\right) = 2$, \ $D_4 = \ans{der4}{9}$ \ and \ $D_5 = \ans{der5}{44}$. The bracket tends to $e^{-1}$, so $D_n$ is the whole number closest to $\dfrac{n!}{e}$: in a large ``Secret Santa'', the chance that nobody draws their own name is about $\dfrac{1}{e} \approx 0.37$.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Four letters are put into four addressed envelopes at random, one letter in each. In how many ways is \textbf{every} letter in the wrong envelope?
+\end{example}
+\solution{
+$D_4 = 4!\left(1 - 1 + \dfrac{1}{2} - \dfrac{1}{6} + \dfrac{1}{24}\right) = 24 - 24 + 12 - 4 + 1 = \ans{der4}{9}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Identical Objects into Different Boxes}
+% ---------------------------------------------------------------------
+In how many ways can 4 \textbf{identical} sweets be shared among 3 children, X, Y and Z (a child may get none)? Write each sharing as a row of 4 sweets $\bullet$ and 2 dividers $|$: the sweets before the first divider go to X, between the dividers to Y, and after the second divider to Z.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|l|l|}
+\hline
+\oc{sweets}{(4,0,0)}\ \ $\bullet\bullet\bullet\bullet||$ & \oc{sweets}{(3,1,0)}\ \ $\bullet\bullet\bullet|\bullet|$ & \oc{sweets}{(3,0,1)}\ \ $\bullet\bullet\bullet||\bullet$ \\ \hline
+\oc{sweets}{(2,2,0)}\ \ $\bullet\bullet|\bullet\bullet|$ & \oc{sweets}{(2,1,1)}\ \ $\bullet\bullet|\bullet|\bullet$ & \oc{sweets}{(2,0,2)}\ \ $\bullet\bullet||\bullet\bullet$ \\ \hline
+\oc{sweets}{(1,3,0)}\ \ $\bullet|\bullet\bullet\bullet|$ & \oc{sweets}{(1,2,1)}\ \ $\bullet|\bullet\bullet|\bullet$ & \oc{sweets}{(1,1,2)}\ \ $\bullet|\bullet|\bullet\bullet$ \\ \hline
+\oc{sweets}{(1,0,3)}\ \ $\bullet||\bullet\bullet\bullet$ & \oc{sweets}{(0,4,0)}\ \ $|\bullet\bullet\bullet\bullet|$ & \oc{sweets}{(0,3,1)}\ \ $|\bullet\bullet\bullet|\bullet$ \\ \hline
+\oc{sweets}{(0,2,2)}\ \ $|\bullet\bullet|\bullet\bullet$ & \oc{sweets}{(0,1,3)}\ \ $|\bullet|\bullet\bullet\bullet$ & \oc{sweets}{(0,0,4)}\ \ $||\bullet\bullet\bullet\bullet$ \\ \hline
+\end{tabular}
+\end{center}
+Every sharing is a row of 6 symbols, 4 of one kind and 2 of another, so there are $\dfrac{6!}{4!\,2!} = \nCr{6}{2} = \ans{sweets}{15}$ sharings. This is called the ``stars and bars'' method.
+
+\begin{theorem}{Identical Objects into Different Boxes (not in the H2 syllabus)}
+The number of ways to put $n$ identical objects into $k$ different boxes (empty boxes allowed) is $\nCr{n + k - 1}{k - 1}$.
+\end{theorem}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Inclusion--Exclusion for Three Sets}
+% ---------------------------------------------------------------------
+In H2 we use $n(A \cup B) = n(A) + n(B) - n(A \cap B)$: when we add $A$ and $B$, the overlap is counted twice, so we take it away once. For three sets, the overlaps are taken away, but then the middle region has been added 3 times and taken away 3 times, so we add it back:
+\begin{center}
+\begin{minipage}[c]{0.3\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+\fill[red!25, opacity=0.6] (0,0) circle (1.1);
+\fill[blue!25, opacity=0.6] (1.2,0) circle (1.1);
+\fill[green!30, opacity=0.6] (0.6,-1) circle (1.1);
+\draw (0,0) circle (1.1) (1.2,0) circle (1.1) (0.6,-1) circle (1.1);
+\node at (-0.6,0.95) {$A$}; \node at (1.85,0.95) {$B$}; \node at (0.6,-2.35) {$C$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.66\textwidth}
+\[
+\begin{aligned}
+n(A \cup B \cup C) = {} & n(A) + n(B) + n(C) \\
+& - n(A \cap B) - n(A \cap C) - n(B \cap C) \\
+& + n(A \cap B \cap C).
+\end{aligned}
+\]
+\end{minipage}
+\end{center}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+How many of the whole numbers from 1 to 100 are divisible by 2, 3 or 5?
+\end{example}
+\solution{
+Let $A$, $B$, $C$ be the numbers divisible by 2, 3 and 5. Then $n(A) = 50$, $n(B) = 33$, $n(C) = 20$, $n(A \cap B) = 16$ (multiples of 6), $n(A \cap C) = 10$, $n(B \cap C) = 6$ and $n(A \cap B \cap C) = 3$ (multiples of 30):
+\[
+50 + 33 + 20 - 16 - 10 - 6 + 3 = \ans{div235}{74} .
+\]
+}
+
+% =====================================================================
+\clearpage
+\rhead{\textcolor{gray}{\textbf{For your interest}}\quad Chapter \thechapter: \leftmark}
+\section{For Your Interest}
+% =====================================================================
+Some large (and small) counts from everyday life. None of this is examined; these are common examples, not facts to memorise.
+\begin{itemize}
+    \setlength{\itemsep}{2.2mm}
+    \item \textbf{TOTO.} A ticket chooses 6 numbers from 1 to 49, so there are $\nCr{49}{6} = \ans{toto}{13\,983\,816}$ different tickets. Only one of them wins the jackpot.
+    \item \textbf{4D.} The numbers 0000 to 9999: $10^4 = \ans{fourD}{10\,000}$ numbers.
+    \item \textbf{Handshakes.} If each of 30 students shakes hands once with every other student, there are $\nCr{30}{2} = \ans{handshake}{435}$ handshakes (a handshake is a \emph{selection} of 2 people).
+    \item \textbf{Braille.} Each Braille cell has 6 dots, each raised or flat. Leaving out the blank cell, there are $2^6 - 1 = \ans{braille}{63}$ patterns: enough for the letters, digits and punctuation.
+    \item \textbf{DNA.} The genetic code reads DNA three ``letters'' at a time, from the 4 letters A, C, G, T: $4^3 = \ans{codon}{64}$ ``words'', which code for only 20 amino acids (so there is a lot of repetition).
+    \item \textbf{Passwords.} An 8-character password made of letters (upper and lower case) and digits can be any of $62^8 \approx 2.18 \times 10^{14}$ strings. Adding just one more character multiplies this by 62.
+    \item \textbf{Shuffling cards.} A deck of 52 cards can be arranged in $52! \approx 8.07 \times 10^{67}$ ways. This is so large that a well-shuffled deck is almost certainly in an order that has never happened before.
+    \item \textbf{Rubik's Cube.} The number of positions you can reach is $\dfrac{8! \times 3^7 \times 12! \times 2^{11}}{2} = 43\,252\,003\,274\,489\,856\,000$ (corner pieces, corner twists, edge pieces, edge flips, divided by 2 because only half of the swaps are possible).
+    \item \textbf{Necklaces.} Four different beads on a necklace: a necklace can be \emph{turned over}, so a seating and its mirror image are the same. The answer is $\dfrac{(4 - 1)!}{2} = \ans{necklace}{3}$, not $(4 - 1)! = 6$.
+\end{itemize}

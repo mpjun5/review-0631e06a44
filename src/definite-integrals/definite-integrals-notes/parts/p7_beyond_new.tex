@@ -1,0 +1,213 @@
+% =====================================================================
+% Out-of-syllabus section at the end of the chapter. Every page from here
+% on has a grey line in the left margin (\oosmargin) and "Out of syllabus"
+% in the header.
+% =====================================================================
+\clearpage
+\oosmargin
+\rhead{\textcolor{gray}{\textbf{Out of syllabus}}\quad Chapter \thechapter: \leftmark}
+\section{Beyond the Syllabus}
+% =====================================================================
+\oosnote[Nothing in this section is examined directly in H2 Mathematics.]
+
+% ---------------------------------------------------------------------
+\subsection{Area Bounded by a Parametric Curve (Not Tested Directly)}
+% ---------------------------------------------------------------------
+The area bounded by a curve $x = x(t)$, $y = y(t)$, the lines $x = a$, $x = b$ and the $x$-axis is
+\[
+\int_a^b y\,dx = \int_{t_1}^{t_2} y\,\dfrac{dx}{dt}\,dt ,
+\]
+where $x(t_1) = a$ and $x(t_2) = b$.
+
+\begin{caution}
+\textbf{Out of syllabus, BUT} the formula $\displaystyle\int_{t_1}^{t_2} y\,\dfrac{dx}{dt}\,dt$ can be \textbf{given} to you in the exam, and you are then expected to use it (e.g.\ VJC 2025 Promo Q11, \chg{Renumbered: was Example 10.7.2 (Section 10.7 is now 10.6)}{Example 10.6.2} below).\par\smallskip
+Notice that the limits are now values of $t$. Match each $x$-limit to its own $t$-value ($x = a$ gives $t_1$, $x = b$ gives $t_2$). Do not swap the $t$-limits round, even if the lower limit turns out bigger than the upper one.
+\end{caution}
+
+Similarly, other formulas that are out of the syllabus can be given in the exam, and you are then expected to know how to use them. Some examples:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|}
+\hline
+Arc length of the curve $y = f(x)$ & Surface area when $y = f(x)$ is rotated $2\pi$ radians \\
+from $x = a$ to $x = b$ & about the $x$-axis, from $x = a$ to $x = b$ \\[1mm]
+$L = \displaystyle\int_a^b \sqrt{1 + \left(\dfrac{dy}{dx}\right)^2}\,dx$ & $S = 2\pi\displaystyle\int_a^b y\sqrt{1 + \left(\dfrac{dy}{dx}\right)^2}\,dx$ \\[4mm]
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage % [Sat] example starts on a new page
+\ifnum\reviewcopy=1 \noindent\chg{Example starts on a new page}{\footnotesize\itshape [Example starts on a new page]}\par\fi
+\begin{example}
+The parametric equations of a curve $C$ are $x = 3\sin t$, $y = \cos t$, where $0 \leq t \leq 2\pi$. Find the exact area of the region bounded by $C$ and the lines $x = 1$ and $x = 3$. \mk{5}
+\end{example}
+\solution{
+\solpair[0.62]{
+\begin{align*}
+\dfrac{dx}{dt} &= 3\cos t \\
+x = 1 \ &\Rightarrow\ t = \sin^{-1}\dfrac{1}{3}, \qquad x = 3 \ \Rightarrow\ t = \dfrac{\pi}{2} \\[1mm]
+\text{Area} &= 2\int_1^3 y\,dx \\
+&= 2\int_{\sin^{-1}\frac{1}{3}}^{\frac{\pi}{2}} (\cos t)(3\cos t)\,dt \\
+&= 3\int_{\sin^{-1}\frac{1}{3}}^{\frac{\pi}{2}} (1 + \cos 2t)\,dt \\
+&= 3\Big[\,t + \dfrac{1}{2}\sin 2t\,\Big]_{\sin^{-1}\frac{1}{3}}^{\frac{\pi}{2}} \\
+&= 3\Big[\,t + \sin t\cos t\,\Big]_{\sin^{-1}\frac{1}{3}}^{\frac{\pi}{2}} \\
+&= 3\left(\dfrac{\pi}{2} - \sin^{-1}\dfrac{1}{3} - \dfrac{1}{3}\cdot\dfrac{2\sqrt{2}}{3}\right) \\
+&= \dfrac{3\pi}{2} - 3\sin^{-1}\dfrac{1}{3} - \dfrac{2\sqrt{2}}{3}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.4cm, height=3.8cm, xmin=-3.8, xmax=4, ymin=-1.5, ymax=1.6, axis equal image]
+  \fill[blue!22] plot[domain=0.3398:2.8018, samples=60] (axis cs:{3*sin(\x)},{cos(\x)}) -- cycle;
+  \addplot[curve, variable=t, domain=0:2*pi, samples=120] ({3*sin(t)}, {cos(t)});
+  \draw[thin] (axis cs:1,-1.4) -- (axis cs:1,1.4);
+  \node[right] at (axis cs:1,1.3) {$x = 1$};
+  \node[below right] at (axis cs:3,0) {$3$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\clearpage % [Sat] example starts on a new page
+\ifnum\reviewcopy=1 \noindent\chg{Example starts on a new page}{\footnotesize\itshape [Example starts on a new page]}\par\fi
+\begin{example}[title={Example~\thetcbcounter\quad\normalfont (VJC 2025 Promo Q11(c), adapted)}]
+The parametric equations $x = t^2$, $y = 20te^{-t}$, for $0 \leq t \leq 6$, model a section of a roller coaster track; $x$ is the horizontal distance and $y$ the vertical distance from the ground, in metres. A wind-blocking panel is attached beneath the track. Its cross-sectional area is modelled by the area under the curve from $t = 0$ to $t = 6$. The area of the region under a parametric curve from $t = \alpha$ to $t = \beta$ is given by the formula $\displaystyle\int_{\alpha}^{\beta} y\left(\dfrac{dx}{dt}\right) dt$.
+\begin{enumerate}[(i)]
+    \item Show that the cross-sectional area of the panel is $\displaystyle\int_a^b kt^2e^{-t}\,dt$, where $a$, $b$ and $k$ are integers to be determined. \mk{2}
+    \item Find the exact area of the panel. \mk{4}
+\end{enumerate}
+\end{example}
+\solution{
+\solpair[0.6]{
+(i)\vspace{-3mm}
+\begin{align*}
+\dfrac{dx}{dt} &= 2t \\
+\text{Area} &= \int_0^6 \left(20te^{-t}\right)(2t)\,dt \\
+&= \int_0^6 40t^2e^{-t}\,dt \\
+&\therefore\ k = 40, \ a = 0, \ b = 6
+\end{align*}
+(ii)\vspace{-3mm}
+\begin{align*}
+\int t^2e^{-t}\,dt &= -t^2e^{-t} + \int 2te^{-t}\,dt \\
+&= -t^2e^{-t} - 2te^{-t} + \int 2e^{-t}\,dt \\
+&= -e^{-t}\left(t^2 + 2t + 2\right) + C \\[1mm]
+\text{Area} &= 40\Big[-e^{-t}\left(t^2 + 2t + 2\right)\Big]_0^6 \\
+&= 40\left(-50e^{-6} + 2\right) \\
+&= 80 - 2000e^{-6}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4cm, xmin=-2, xmax=40, ymin=-1, ymax=9]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:6, samples=80] (axis cs:{\x*\x},{20*\x*exp(-\x)}) -- (axis cs:36,0) -- cycle;
+  \addplot[curve, variable=t, domain=0:6, samples=100] ({t*t}, {20*t*exp(-t)});
+  \draw[thin] (axis cs:36,0) -- (axis cs:36,0.3);
+  \node[below] at (axis cs:36,0) {$36$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[above right] at (axis cs:6,7) {$C$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{The Shell Method}
+% ---------------------------------------------------------------------
+\begin{question}
+The region under $y = 2x - x^2$ (above the $x$-axis) is rotated about the $y$-axis. To use $\pi\displaystyle\int x^2\,dy$ we need $x$ in terms of $y$. What goes wrong?
+\end{question}
+
+\noindent\begin{minipage}[c]{0.40\textwidth}
+\begin{chgblock}{Intro trimmed (same meaning; the 2 pi x f(x) formula kept). Last two pages merged: paragraph now beside the diagram, text unchanged}
+Solving $y = 2x - x^2$ for $x$ gives \emph{two} values, $x = 1 \pm \sqrt{1 - y}$, so we would need a big solid minus a small one. Instead, take a thin vertical strip at distance $x$ from the axis, of height $f(x)$ and width $\delta x$. Rotated about the $y$-axis, it sweeps out a thin \textbf{cylindrical shell} (like a toilet-roll tube). Flattened, it is almost a slab of length $2\pi x$, height $f(x)$ and thickness $\delta x$, with volume about $2\pi x f(x)\,\delta x$.
+\end{chgblock}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}
+\centering
+\chg{Shell diagram reduced to 64\% and placed beside the intro paragraph (was 82\%, below it; last two pages merged)}{\scalebox{0.64}{%
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4.6cm, xmin=-0.3, xmax=2.5, ymin=-0.3, ymax=1.4]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:2, samples=60] (axis cs:\x,{2*\x - \x*\x}) -- cycle;
+  \fill[strip] (axis cs:1.3,0) rectangle (axis cs:1.38,{2*1.34 - 1.34^2});
+  \addplot[curve, domain=0:2.1] {2*x - x^2};
+  \draw[dimarrow] (axis cs:0,-0.14) -- (axis cs:1.34,-0.14) node[midway, below] {$x$};
+  \node[left] at (axis cs:1.28,0.5) {$f(x)$};
+  \node[above right] at (axis cs:2,0) {$2$};
+  \node[above left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\hspace{2mm}
+{\large$\xrightarrow{\ \text{rotate about the } y\text{-axis}\ }$}
+\hspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[solid3d, x={(1.1cm,0.22cm)}, y={(-0.5cm,0.3cm)}, z={(0cm,1.5cm)}]
+  \addplot3[solidsurf, opacity=0.35, point meta=z, domain=0:2, y domain=0:360, samples=25, samples y=40]
+    ({x*cos(y)}, {x*sin(y)}, {2*x - x*x});
+  \addplot3[surf, shader=interp, draw=none, opacity=0.85, point meta={cos(x-60)},
+    colormap={sh}{rgb255=(150,25,25) rgb255=(215,60,60) rgb255=(245,140,140)},
+    domain=0:360, y domain=0:0.8844, samples=60, samples y=2] ({1.44*cos(x)}, {1.44*sin(x)}, {y});
+  \addplot3[surf, shader=interp, draw=none, point meta={-cos(x-60)},
+    colormap={sh2}{rgb255=(225,110,110) rgb255=(245,170,170)},
+    domain=0:360, y domain=0:0.8844, samples=60, samples y=2] ({1.22*cos(x)}, {1.22*sin(x)}, {y});
+  \addplot3[surf, shader=flat, draw=none, point meta=1, colormap={tp}{rgb255=(250,175,175) rgb255=(250,175,175)},
+    domain=1.22:1.44, y domain=0:360, samples=2, samples y=60] ({x*cos(y)}, {x*sin(y)}, {0.8844});
+  \draw[red!50!black, thin] plot[domain=0:360, samples=80] (axis cs:{1.44*cos(\x)},{1.44*sin(\x)},0.8844);
+  \draw[red!50!black, thin] plot[domain=0:360, samples=80] (axis cs:{1.22*cos(\x)},{1.22*sin(\x)},0.8844);
+  \draw[red!50!black, thin, dashed] plot[domain=0:360, samples=80] (axis cs:{1.44*cos(\x)},{1.44*sin(\x)},0);
+  \draw[ax3] (axis cs:0,0,-0.2) -- (axis cs:0,0,1.8) node[above] {$y$};
+  \draw[ax3] (axis cs:0,0,0) -- (axis cs:2.6,0,0) node[right] {$x$};
+  \node[red!70!black, below] at (axis cs:0.6,0,-0.4) {shell of radius $x$, height $f(x)$};
+\end{axis}
+\end{tikzpicture}%
+}}
+\end{minipage}
+
+\begin{theorem}{The Shell Method (not in the H2 syllabus)}
+When the region under $y = f(x) \geq 0$ from $x = a$ to $x = b$ (with $0 \leq a < b$) is rotated through $2\pi$ radians about the $y$-axis,
+\[
+\text{Volume} = 2\pi\int_a^b x f(x)\,dx .
+\]
+\end{theorem}
+
+% [Sat 4:23 PM] last two pages merged: the shell section (intro, theorem, example and solution) now fits on one page, so no page break before the example
+\ifnum\reviewcopy=1 \noindent\chg{Last two pages merged: the shell example no longer starts on a new page; the whole shell section (intro, diagram, theorem, example and solution) is on one page. Diagram reduced to 68 percent, solution sketch reduced, spacing tightened. No text cut.}{\footnotesize\itshape [Last two pages merged]}\par\fi
+\begin{example}
+The region bounded by $y = 2x - x^2$ and the $x$-axis is rotated completely about the $y$-axis. Find the volume of the solid formed
+\begin{parts}
+    \item using the shell method, \mk{3}
+    \item using $\pi\displaystyle\int x^2\,dy$. \mk{5}
+\end{parts}
+\end{example}
+\solution{
+\solpair[0.62]{
+(a)\vspace{-3mm}
+\begin{align*}
+\text{Volume} &= 2\pi\int_0^2 x\left(2x - x^2\right) dx \\
+&= 2\pi\Big[\,\dfrac{2x^3}{3} - \dfrac{x^4}{4}\,\Big]_0^2 \\
+&= 2\pi\left(\dfrac{16}{3} - 4\right) \\
+&= \dfrac{8\pi}{3}
+\end{align*}
+(b)\vspace{-3mm}
+\begin{align*}
+x &= 1 \pm \sqrt{1 - y} \\
+\text{Volume} &= \pi\int_0^1 \left(1 + \sqrt{1 - y}\right)^2 dy - \pi\int_0^1 \left(1 - \sqrt{1 - y}\right)^2 dy \\
+&= \pi\int_0^1 4\sqrt{1 - y}\,dy \\
+&= 4\pi\Big[-\dfrac{2}{3}(1 - y)^{\frac{3}{2}}\Big]_0^1 \\
+&= \dfrac{8\pi}{3}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=4.2cm, height=3.1cm, xmin=-0.3, xmax=2.5, ymin=-0.2, ymax=1.3]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:2, samples=60] (axis cs:\x,{2*\x - \x*\x}) -- cycle;
+  \addplot[curve, domain=0:2.1] {2*x - x^2};
+  \node[above right] at (axis cs:2,0) {$2$};
+  \node[above left] at (axis cs:0,0) {$O$};
+  \node[above] at (axis cs:1,1) {$(1, 1)$};
+\end{axis}
+\end{tikzpicture}\\[2mm]
+\minipair{\solY{1 + sqrt(max(1 - x, 0))}{0}{1}{2}{1}{2.5}{1.5}{blue!70!black}}{\solY{1 - sqrt(max(1 - x, 0))}{0}{1}{0}{1}{2.5}{1.5}{blue!70!black}}
+}
+}
+\clearpage
+\oosmarginoff

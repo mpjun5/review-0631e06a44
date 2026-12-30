@@ -1,0 +1,88 @@
+\documentclass[a4paper,11pt,oneside]{book}
+\input{de_style}
+\ditle{Adding a Data Point Equal to the Mean}
+\def\prelimkeepcolour{1}
+\input{prelim_style}
+\def\risoltitle{H2 Math Statistics: Adding a Data Point Equal to the Mean}
+\input{ri_solstyle}
+\defaultfontfeatures{Mapping=tex-text}
+\usetikzlibrary{calc}
+\definecolor{newpt}{RGB}{214,39,40}
+\definecolor{oldpt}{RGB}{31,119,180}
+\begin{document}
+\risolfront
+\begin{center}{\Large\bfseries Adding a Data Point Equal to the Mean}\\[2pt]
+{\small Correction to what was said in class: the SD \emph{does} change --- it \textbf{decreases}.}\end{center}
+
+\noindent\textbf{Setup.} Data $x_1,\dots,x_n$, mean $\bar x$, \quad $S=\sum_{i=1}^{n}(x_i-\bar x)^2$, \quad $\sigma^2=\dfrac{S}{n}$. \;Add $x_{n+1}=\bar x$.
+
+\noindent\textbf{New mean}
+\begin{align*}
+\bar x_{\text{new}} &= \frac{n\bar x+\bar x}{n+1}\\
+&= \frac{(n+1)\bar x}{n+1}\\
+&= \bar x
+\end{align*}
+\noindent\textbf{New sum of squared deviations}
+\begin{align*}
+S_{\text{new}} &= \sum_{i=1}^{n}(x_i-\bar x)^2+(\bar x-\bar x)^2\\
+&= S+0\\
+&= S
+\end{align*}
+\noindent\textbf{New variance}
+\begin{align*}
+\sigma^2_{\text{new}} &= \frac{S}{n+1}\\
+&< \frac{S}{n} \qquad (\because\ S>0,\ n+1>n)\\
+&= \sigma^2\\
+\therefore\ \sigma_{\text{new}} &< \sigma
+\end{align*}
+\noindent{\small (Strict when $\sigma>0$; if all values are equal, $\sigma=0$ stays $0$.)}
+\noindent\textbf{Sample SD} ($\div$ by $n-1$): same argument, denominator $n-1\to n$:
+\begin{align*}
+s^2_{\text{new}} &= \frac{S}{n} < \frac{S}{n-1} = s^2
+\end{align*}
+
+\noindent\textbf{Example.} $2,\,4,\,6,\,8,\,10$ \quad then add $6$.
+\begin{align*}
+\bar x &= \tfrac{30}{5} = 6, & \bar x_{\text{new}} &= \tfrac{36}{6} = 6\\
+S &= 16+4+0+4+16 = 40, & S_{\text{new}} &= 40+0 = 40\\
+\sigma &= \sqrt{\tfrac{40}{5}} = \sqrt8 \approx 2.83, & \sigma_{\text{new}} &= \sqrt{\tfrac{40}{6}} \approx 2.58\\
+s &= \sqrt{\tfrac{40}{4}} = \sqrt{10} \approx 3.16, & s_{\text{new}} &= \sqrt{\tfrac{40}{5}} = \sqrt8 \approx 2.83
+\end{align*}
+
+\newcommand{\dotplot}[2]{% #1 label, #2 include new point (0/1)
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[->] (0.6,0)--(11.4,0);
+\foreach \t in {1,...,11}{\draw (\t,0.08)--(\t,-0.08) node[below,font=\scriptsize]{\t};}
+\draw[dashed,thick] (6,-0.1)--(6,1.75) node[above,font=\small]{$\bar x=6$};
+\foreach \v/\h in {2/0.6,4/1.15,8/1.15,10/0.6}{
+  \draw[oldpt!60,line width=1.5pt,-|] (6,\h)--(\v,\h);
+  \node[font=\tiny,above] at ({(6+\v)/2},\h) {$\pgfmathparse{int((\v-6)*(\v-6))}\pgfmathresult$};
+  \fill[oldpt] (\v,0.25) circle (3pt);}
+\ifnum#2=1 \fill[oldpt] (6.0,0.25) circle (3pt);\fill[newpt] (6,0.55) circle (3.5pt);\else\fill[oldpt] (6,0.25) circle (3pt);\fi
+\ifnum#2=1 \draw[newpt,->] (7.6,1.55) node[right,font=\scriptsize]{new point $6$: deviation $=0$}--(6.12,0.6);\fi
+\node[anchor=west,font=\small\bfseries] at (0.6,1.75){#1};
+\end{tikzpicture}}
+
+\begin{center}
+\dotplot{Before ($n=5$)}{0}\\[4pt]
+\dotplot{After ($n=6$)}{1}\\[2pt]
+{\scriptsize Bars: deviation from $\bar x$ (labels: squared deviation). Same bars, same total $S=40$.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.22cm,y=1cm]
+\foreach \y/\n/\c in {1/5/oldpt,0/6/newpt}{
+  \draw[fill=gray!15] (0,\y) rectangle (40,\y+0.5);
+  \pgfmathsetmacro\w{40/\n}
+  \foreach \k in {1,...,\n}{\draw[\c,thick] ({(\k-1)*\w},\y) rectangle ({\k*\w},\y+0.5);}
+  \node[left,font=\small] at (0,\y+0.25){$40\div\n$};
+  \node[right,font=\small] at (40,\y+0.25){$\sigma^2=\pgfmathparse{40/\n}\pgfmathprintnumber[precision=2]{\pgfmathresult}$};}
+\node[font=\scriptsize] at (20,1.75){total $S=40$ shared equally among the points};
+\end{tikzpicture}
+\end{center}
+
+\begin{tcolorbox}[colback=red!5,colframe=red!60!black,title=Common misconception,sharp corners]
+``Adding the mean changes nothing.'' \quad \textbf{False.}\\
+Mean: unchanged. \quad $S$: unchanged. \quad $n$: $+1$ \;$\Rightarrow$\; variance and SD \textbf{decrease}.
+\end{tcolorbox}
+\end{document}

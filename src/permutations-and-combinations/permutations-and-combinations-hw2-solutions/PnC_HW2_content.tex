@@ -1,0 +1,514 @@
+% =====================================================================
+% PnC_HW2_content.tex : questions, final answers (\ans) and worked
+% solutions (soln) for P&C Homework 2. Used by BOTH PnC_HW2.tex (question
+% paper) and PnC_HW2_solutions.tex (worked solutions). Edit here only.
+% Questions are taken from school tutorials (source printed in small
+% text). Every number in \av{..}{..} and \fv{..}{..} is checked by
+% checks/verify_all.py.
+% Coverage: rest of 12.5 (not next to each other, alternating), 12.6
+% (circular), 12.7 (groups, cases), then mixed questions.
+% =====================================================================
+
+\qsection{Section A: Objects not next to each other (\chapnum.5)}
+
+% ---------------------------------------------------------------- Q1
+\begin{qn}[RI 2025 S1A Tutorial Q6; 9740/2009/II/8]
+Find the number of ways in which the letters of the word ELEVATED can be arranged if
+\begin{parts}
+\item there are no restrictions, \mk{1}
+\item T and D must not be next to one another, \mk{2}
+\item consonants (L, V, T, D) and vowels (E, A) must alternate, \mk{3}
+\item between any two Es there must be at least 2 other letters. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-1a}{6720} \quad \textbf{(b)}~\av{HW2-1b}{5040} \quad \textbf{(c)}~\av{HW2-1c}{192} \quad \textbf{(d)}~\av{HW2-1d}{480}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+ELEVATED: 8 letters, with E three times and L, V, A, T, D once each.
+\sbsnext
+E, E, E, L, V, A, T, D
+\end{sbs}
+\end{spart}
+\begin{spart}{(a)}
+$\dfrac{8!}{3!}=\fv{HW2-1a}{6720}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+\textbf{Slotting method.} First arrange the other 6 letters E, E, E, L, V, A:
+\[\dfrac{6!}{3!}=120.\]
+This creates 7 gaps (including the two ends):
+\[{\wedge}\,\square\,{\wedge}\,\square\,{\wedge}\,\square\,{\wedge}\,\square\,{\wedge}\,\square\,{\wedge}\,\square\,{\wedge}\]
+Put T and D into 2 different gaps, in order: $\nPr{7}{2}=42$.
+\[120\times42=\fv{HW2-1b}{5040}.\]
+\sbsnext
+\textbf{Check (complement):} T and D together: glue them into a block (2 internal orders), 7 units with E three times:
+\[6720-\dfrac{7!}{3!}\times2\]\[=6720-1680=5040.\]
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+There are 4 consonants and 4 vowels, so the pattern is either
+\[\text{C\,V\,C\,V\,C\,V\,C\,V}\quad\text{or}\quad\text{V\,C\,V\,C\,V\,C\,V\,C}.\]
+For each pattern: the 4 consonants in the C places: $4!=24$; the vowels E, E, E, A in the V places: $\dfrac{4!}{3!}=4$.
+\[2\times24\times4=\fv{HW2-1c}{192}.\]
+\sbsnext
+\xmark\ \ $4!\times\nCr{5}{4}\times\dfrac{4!}{3!}=\av{HW2-1c-wrong}{480}$
+
+\note{keeps the vowels apart, but if an inner gap is left empty two consonants are together, e.g.\ E\,L\,E\,V\,T\,E\,D\,A.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+Number the places 1 to 8. ``At least 2 other letters between'' means the positions of consecutive Es differ by at least 3, so the Es are in places
+\[(1,4,7),\ (1,4,8),\ (1,5,8)\ \text{or}\ (2,5,8).\]
+The other 5 letters (all different) fill the remaining places: $5!$.
+\[4\times5!=\fv{HW2-1d}{480}.\]
+\sbsnext
+$\mathbf{E}\,\square\,\square\,\mathbf{E}\,\square\,\square\,\mathbf{E}\,\square$ \ is $(1,4,7)$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q2
+\begin{qn}[RI 2018 MYE Q9, via RVHS 2022 Statistics Tutorial 1, Additional Practice Q9]
+The eleven letters in the word INSTITUTION are individually printed on eleven identical cards.
+\begin{parts}
+\item The eleven cards are arranged in a line.
+  \begin{rparts}
+  \item Find the number of different arrangements of the eleven cards that can be made. \mk{1}
+  \item Find the number of different arrangements that can be made if S, U and O are separated from one another. \mk{2}
+  \end{rparts}
+\item Three cards are to be chosen from the eleven cards; the order in which they are chosen does not matter. Find the number of different possible selections of three cards. \mk{3}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{HW2-2ai}{554\,400} \quad \textbf{(ii)}~\av{HW2-2aii}{282\,240} \quad \textbf{(b)}~\av{HW2-2b}{37}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+INSTITUTION: 11 letters, with I three times, T three times, N twice, and S, U, O once each.
+\sbsnext
+I, I, I, T, T, T, N, N, S, U, O
+\end{sbs}
+\end{spart}
+\begin{spart}{(a)(i)}
+$\dfrac{11!}{3!\,3!\,2!}=\fv{HW2-2ai}{554\,400}$.
+\end{spart}
+\begin{spart}{(a)(ii)}
+\begin{sbs}{0.62}
+Arrange the other 8 letters I, I, I, T, T, T, N, N first:
+\[\dfrac{8!}{3!\,3!\,2!}=560.\]
+This gives 9 gaps. Slot S, U, O into 3 different gaps (in order): $\nPr{9}{3}=504$.
+\[560\times504=\fv{HW2-2aii}{282\,240}.\]
+\sbsnext
+\xmark\ \ Total $-$ (S, U, O all together)
+
+$=554\,400-\dfrac{9!}{3!\,3!\,2!}\times3!=\av{HW2-2aii-wrong}{524\,160}$
+
+\note{``Separated from one another'' means no two of them are next to each other. The complement of ``all three together'' still contains arrangements with S and U together but O apart.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+The cards with the same letter are identical, so a selection is decided by \textbf{how many of each letter} it has. Split into cases:
+
+\textbf{Case 1:} all three the same letter (I\,I\,I or T\,T\,T): 2.
+
+\textbf{Case 2:} two the same, one different. The pair is I, T or N (3 ways); the third letter is any of the other 5 letters (5 ways): $3\times5=15$.
+
+\textbf{Case 3:} all different, from the 6 letters I, N, S, T, U, O: $\nCr{6}{3}=20$.
+
+Total $=2+15+20=\fv{HW2-2b}{37}$.
+\sbsnext
+\xmark\ \ $\nCr{11}{3}=165$
+
+\note{treats the three I cards (and the three T cards) as different, so for example $\{\text{I}_1,\text{N},\text{S}\}$ and $\{\text{I}_2,\text{N},\text{S}\}$ are counted as two selections.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q3
+\begin{qn}[RI 2025 S1A Additional Practice Q8]
+A photographer is positioning 5 men and 4 women for a photo shoot. Find the number of ways the photographer can position them in a row
+\begin{parts}
+\item if no two people of the same sex are to stand next to each other, \mk{2}
+\item if the photographer positions the men in the order from shortest on the left to tallest on the right. (Assume that all the men are of different heights and are not necessarily standing together in a group.) \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-3a}{2880} \quad \textbf{(b)}~\av{HW2-3b}{3024}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+With 5 men and 4 women, the only possible pattern is
+\[\text{M\,W\,M\,W\,M\,W\,M\,W\,M}.\]
+Men in the M places: $5!$; women in the W places: $4!$.
+\[5!\times4!=\fv{HW2-3a}{2880}.\]
+\sbsnext
+A pattern starting with W would need 5 women.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Choose the places for the 4 women and arrange them: $\nPr{9}{4}=3024$. The men then fill the 5 places left in \textbf{one} way only (shortest to tallest).
+\[\nPr{9}{4}\times1=\fv{HW2-3b}{3024}.\]
+\sbsnext
+\textbf{Check:} $\dfrac{9!}{5!}=3024$. Of the $5!$ orders of the men only one is allowed, so divide by $5!$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qsection{Section B: Circular arrangements (\chapnum.6)}
+
+% ---------------------------------------------------------------- Q4
+\begin{qn}[RI 2025 S1A Tutorial Q3; NJC Prelim 9233/2005/I/7, modified]
+\begin{parts}
+\item A resort hotel has 3 single rooms, 5 double rooms and 4 family rooms. On a particular week, 2 individuals book a single room each, 3 couples book a double room each and 3 families book a family room each. Given that all the rooms are available for that week and each room has a distinct design theme, find the number of different possible bookings of rooms amongst the guests. \mk{2}
+\item A family of 6 adults and 3 children are to be seated at a round table. Find the number of possible arrangements such that
+  \begin{rparts}
+  \item all the 3 children sit together, \mk{2}
+  \item none of the children sit together. \mk{2}
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-4a}{8640} \quad \textbf{(b)(i)}~\av{HW2-4bi}{4320} \quad \textbf{(ii)}~\av{HW2-4bii}{14\,400}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+The rooms are all different, so each type of booking is an arrangement (permutation):
+\[\nPr{3}{2}\times\nPr{5}{3}\times\nPr{4}{3}=6\times60\times24=\fv{HW2-4a}{8640}.\]
+\sbsnext
+Single rooms: 2 individuals, 3 rooms: $\nPr{3}{2}$.\\
+Double: $\nPr{5}{3}$. \ Family: $\nPr{4}{3}$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(i)}
+\begin{sbs}{0.62}
+Glue the 3 children into one block. There are now $6+1=7$ units round the table:
+\[(7-1)!\times3!=720\times6=\fv{HW2-4bi}{4320}.\]
+\sbsnext
+$n$ units round a table: $(n-1)!$.\\
+$3!$: order of the children inside the block.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(ii)}
+\begin{sbs}{0.62}
+Seat the 6 adults first: $(6-1)!=120$.
+
+There are now 6 gaps between the adults (round a table the number of gaps equals the number of people). Put the 3 children into 3 different gaps: $\nPr{6}{3}=120$.
+\[120\times120=\fv{HW2-4bii}{14\,400}.\]
+\xmark\ \ $8!-4320=\av{HW2-4bii-wrong}{36\,000}$\quad\note{(total $-$ all three together) still includes arrangements with exactly two children together.}
+\sbsnext
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\fill[brown!25, draw=brown!60!black] (0,0) circle (0.75);
+\foreach \k in {0,...,5} {
+  \node[circle, draw=blue!50!black, fill=white, inner sep=0.6pt, minimum size=5mm, font=\scriptsize\sffamily\bfseries] at ({90-60*\k}:0.75) {A};
+  \node[red!70!black, font=\footnotesize] at ({60-60*\k}:1.05) {$\wedge$};}
+\end{tikzpicture}
+\end{center}
+6 adults, 6 gaps ($\wedge$).
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q5
+\begin{qn}[RI 2025 S1A Additional Practice Q14]
+2 men and 5 women go to a restaurant. They choose an outdoor round table with 7 seats for their meal. Find the number of ways the group can be seated if
+\begin{parts}
+\item the two men are not seated next to each other, \mk{2}
+\item one of the women, Mary, is to be seated between the two men. \mk{2}
+\end{parts}
+Before their orders arrive, they request to shift to a table in the `non-smoking' section of the restaurant. They are then given a round table with 10 seats. Find the number of ways they can be seated if
+\begin{parts}[resume]
+\item the empty seats are adjacent to each other, \mk{2}
+\item none of the empty seats are adjacent to each other and there must be more than 1 person between any two empty seats. \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-5a}{480} \quad \textbf{(b)}~\av{HW2-5b}{48} \quad \textbf{(c)}~\av{HW2-5c}{5040} \quad \textbf{(d)}~\av{HW2-5d}{5040}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Seat the 5 women: $(5-1)!=24$. This gives 5 gaps; put the 2 men into 2 different gaps: $\nPr{5}{2}=20$.
+\[24\times20=\fv{HW2-5a}{480}.\]
+\sbsnext
+\textbf{Check (complement):} $6!-5!\times2!=720-240=480$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Block \fbox{M\,Mary\,M}: the men can swap, 2 ways. The block and the other 4 women make 5 units:
+\[(5-1)!\times2=\fv{HW2-5b}{48}.\]
+\sbsnext
+\rtable[0.6]{M,Mary,M,W,W}
+
+\note{the block must stay in the order man, Mary, man.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+There are 3 empty seats. Empty seats are identical, so treat them as 3 identical objects E.
+
+Glue E\,E\,E into one block (1 internal arrangement). Units: the block and 7 people, 8 units round the table:
+\[(8-1)!=\fv{HW2-5c}{5040}.\]
+\sbsnext
+The table seats are not numbered, so only the positions relative to the people matter; that is why the empty seats behave like identical objects.
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+Seat the 7 people first: $(7-1)!=720$. This gives 7 gaps, numbered 1 to 7 round the table.
+
+Each empty seat goes into a different gap, and two chosen gaps must not be next to each other (otherwise only 1 person sits between those empty seats). List the choices of 3 gaps out of 7 in a circle with no two neighbouring:
+\[\{1,3,5\},\ \{1,3,6\},\ \{1,4,6\},\ \{2,4,6\},\]\[\{2,4,7\},\ \{2,5,7\},\ \{3,5,7\}.\]
+That is 7 choices. The empty seats are identical, so there is no further ordering.
+\[720\times7=\fv{HW2-5d}{5040}.\]
+\sbsnext
+Gap 7 and gap 1 are neighbours (the table is round), so $\{1,3,7\}$ is \textbf{not} allowed.
+
+\textbf{Check:} round the circle the 3 empty seats split the 7 people into 3 runs, each of at least 2: the run sizes are $2,2,3$ in some order.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q6
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q11; 9740 N2007/II/9]
+A group of 12 people consists of 6 married couples.
+\begin{parts}
+\item The group stand in a line.
+  \begin{rparts}
+  \item Find the number of different possible orders. \mk{1}
+  \item Find the number of different possible orders in which each man stands next to his wife. \mk{2}
+  \end{rparts}
+\item The group stand in a circle.
+  \begin{rparts}
+  \item Find the number of different possible arrangements. \mk{1}
+  \item Find the number of different possible arrangements if men and women alternate. \mk{2}
+  \item Find the number of different possible arrangements if each man stands next to his wife and men and women alternate. \mk{2}
+  \item Suppose the group is asked to sit at a round table with 11 white chairs and one black chair such that a particular couple must be seated together. Find the number of different seating arrangements. \mk{2}
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{HW2-6ai}{479\,001\,600} \quad \textbf{(ii)}~\av{HW2-6aii}{46\,080} \quad \textbf{(b)(i)}~\av{HW2-6bi}{39\,916\,800} \quad \textbf{(ii)}~\av{HW2-6bii}{86\,400} \quad \textbf{(iii)}~\av{HW2-6biii}{240} \quad \textbf{(iv)}~\av{HW2-6biv}{87\,091\,200}}
+\begin{soln}
+\begin{spart}{(a)(i)}
+$12!=\fv{HW2-6ai}{479\,001\,600}$.
+\end{spart}
+\begin{spart}{(a)(ii)}
+Each couple is a block (2 internal orders). 6 blocks in a line:
+$6!\times2^{6}=720\times64=\fv{HW2-6aii}{46\,080}$.
+\end{spart}
+\begin{spart}{(b)(i)}
+$(12-1)!=11!=\fv{HW2-6bi}{39\,916\,800}$.
+\end{spart}
+\begin{spart}{(b)(ii)}
+\begin{sbs}{0.62}
+Seat the 6 men in a circle: $(6-1)!=120$. There are 6 gaps and 6 women, so every gap gets one woman: $6!=720$.
+\[120\times720=\fv{HW2-6bii}{86\,400}.\]
+\sbsnext
+Once the men are fixed the seats between them are distinguishable, so the women are arranged in $6!$ ways (not $5!$).
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(iii)}
+\begin{sbs}{0.62}
+Treat each couple as a block: $(6-1)!=120$ ways round the circle.
+
+To alternate, \textbf{every} block must face the same way: all ``man then wife'' going clockwise, or all ``wife then man''. That is only 2 ways, not $2^{6}$.
+\[120\times2=\fv{HW2-6biii}{240}.\]
+\sbsnext
+\xmark\ \ $5!\times2^{6}$\quad\note{if one couple is MW and the next is WM, two women (or two men) end up side by side.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(iv)}
+\begin{sbs}{0.62}
+The black chair makes every seat different (each seat can be described by its position from the black chair), so this is like 12 seats in a numbered circle.
+
+Choose 2 neighbouring seats for the couple: 12 pairs of neighbouring seats round the table; the couple can sit in 2 orders. The other 10 people fill the other 10 seats: $10!$.
+\[12\times2\times10!=\fv{HW2-6biv}{87\,091\,200}.\]
+\sbsnext
+\textbf{Other method:} block of the couple $+$ 10 people $=$ 11 units in a circle: $10!\times2$ ways; then choose where the black chair is relative to them: 12 ways. Same answer.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qsection{Section C: Groups and selections with cases (\chapnum.7)}
+
+% ---------------------------------------------------------------- Q7
+\begin{qn}[2024 JC P\&C Tutorial (Topic 18) Q10(a)]
+In how many ways can a party of 10 children be divided into
+\begin{parts}
+\item three groups consisting of 2, 3, 5 children, \mk{1}
+\item two groups consisting of 5 children each, \mk{2}
+\item three groups consisting of 3, 3, 4 children? \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-7a}{2520} \quad \textbf{(b)}~\av{HW2-7b}{126} \quad \textbf{(c)}~\av{HW2-7c}{2100}}
+\begin{soln}
+\begin{spart}{(a)}
+The groups have different sizes, so they can be told apart:
+$\nCr{10}{2}\times\nCr{8}{3}\times\nCr{5}{5}=45\times56\times1=\fv{HW2-7a}{2520}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Choosing 5 children for ``the first group'' and the rest for ``the second group'' counts every division twice (group $\{A,\dots\}$ chosen first, or chosen second). The groups are not labelled, so divide by $2!$:
+\[\dfrac{\nCr{10}{5}\times\nCr{5}{5}}{2!}=\fv{HW2-7b}{126}.\]
+\sbsnext
+\xmark\ \ $\nCr{10}{5}=\av{HW2-7b-wrong}{252}$
+
+\note{choosing $\{1,2,3,4,5\}$ gives the same division as choosing $\{6,7,8,9,10\}$.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+The two groups of 3 are the same size, so divide by $2!$:
+\[\dfrac{\nCr{10}{3}\times\nCr{7}{3}\times\nCr{4}{4}}{2!}=\dfrac{120\times35}{2}=\fv{HW2-7c}{2100}.\]
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q8
+\begin{qn}[RI 2025 S1A Tutorial Q7; 9740/2014/II/6]
+A team in a particular sport consists of 1 goalkeeper, 4 defenders, 2 midfielders and 4 attackers. A certain club has 3 goalkeepers, 8 defenders, 5 midfielders and 6 attackers.
+\begin{parts}
+\item How many different teams can be formed by the club? \mk{2}
+\end{parts}
+One of the midfielders in the club is the brother of one of the attackers in the club.
+\begin{parts}[resume]
+\item How many different teams can be formed which include exactly one of the two brothers? \mk{3}
+\end{parts}
+The two brothers leave the club. The club manager decides that one of the remaining midfielders can play as either a midfielder or as a defender.
+\begin{parts}[resume]
+\item How many different teams can be formed by the club? \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-8a}{31\,500} \quad \textbf{(b)}~\av{HW2-8b}{16\,800} \quad \textbf{(c)}~\av{HW2-8c}{8820}}
+\begin{soln}
+\begin{spart}{(a)}
+$\nCr{3}{1}\times\nCr{8}{4}\times\nCr{5}{2}\times\nCr{6}{4}=3\times70\times10\times15=\fv{HW2-8a}{31\,500}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+\textbf{Case 1:} the midfielder brother is in, the attacker brother is out:
+\[\nCr{3}{1}\times\nCr{8}{4}\times\nCr{4}{1}\times\nCr{5}{4}=4200\]
+\textbf{Case 2:} the attacker brother is in, the midfielder brother is out:
+\[\nCr{3}{1}\times\nCr{8}{4}\times\nCr{4}{2}\times\nCr{5}{3}=12\,600\]
+Total $=4200+12\,600=\fv{HW2-8b}{16\,800}$.
+\sbsnext
+Case 1: 1 more M from the other 4; 4 A from the 5 who are not his brother.
+
+Case 2: 2 M from the 4 others; 3 more A from the other 5.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Now the club has 3 G, 8 D, 4 M and 5 A, and one particular midfielder $X$ can play M or D. Split into cases on $X$:
+
+\textbf{Case 1:} $X$ plays midfield: $\nCr{3}{1}\times\nCr{8}{4}\times\nCr{3}{1}\times\nCr{5}{4}=3150$
+
+\textbf{Case 2:} $X$ plays defence: $\nCr{3}{1}\times\nCr{8}{3}\times\nCr{3}{2}\times\nCr{5}{4}=2520$
+
+\textbf{Case 3:} $X$ does not play: $\nCr{3}{1}\times\nCr{8}{4}\times\nCr{3}{2}\times\nCr{5}{4}=3150$
+
+Total $=3150+2520+3150=\fv{HW2-8c}{8820}$.
+\sbsnext
+\xmark\ \ $\nCr{3}{1}\times\nCr{9}{4}\times\nCr{4}{2}\times\nCr{5}{4}$
+
+\note{puts $X$ in both pools, so a team with $X$ chosen as a defender \emph{and} as a midfielder is counted.}
+
+\cmark\ \ Split into cases on the one player who has two roles.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\solnewpage
+\qsection{Section D: Mixed problems}
+
+% ---------------------------------------------------------------- Q9
+\begin{qn}[RI 2025 S1A Additional Practice Q18]
+Seven cards each have a single digit written on them. The digits on the seven cards are 2, 2, 5, 7, 7, 7, 7 respectively.
+
+Find the number of different 4-digit numbers that can be formed by placing four of the cards side by side. \mk{4}
+\ans{\av{HW2-9}{39}}
+\begin{soln}
+\begin{spart}{}
+\begin{minipage}[t]{\linewidth}\vspace{0pt}\parskip=0.5ex
+List the cases by how many 2s, 5s and 7s are used (at most two 2s, one 5 and four 7s), then count the arrangements of each case:
+
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}l@{\quad}l@{\qquad\qquad}l@{\quad}l@{}}
+7\,7\,7\,7 & 1 & 2\,5\,7\,7 & $\dfrac{4!}{2!}=12$\\
+5\,7\,7\,7 & $\dfrac{4!}{3!}=4$ & 2\,2\,7\,7 & $\dfrac{4!}{2!\,2!}=6$\\
+2\,7\,7\,7 & $\dfrac{4!}{3!}=4$ & 2\,2\,5\,7 & $\dfrac{4!}{2!}=12$\\
+\end{tabular}
+
+\vspace{0.5ex}Total $=1+4+4+12+6+12=\fv{HW2-9}{39}$.
+\end{minipage}
+
+
+\xmark\ \ $\nPr{7}{4}=840$ \ \note{the two 2s and the four 7s are identical, so different orders of the cards often give the same number.}\\
+\cmark\ \ With repeated objects, split into cases by \emph{which} objects are chosen, then arrange each case.
+\end{spart}
+\end{soln}
+\end{qn}
+
+% --------------------------------------------------------------- Q10
+\solnewpage
+\begin{qn}[RI 2025 S1A Tutorial Q14; AJC 2018 JC2 Mid-Year CT 9758/II/3]
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+Four double-decker beds are arranged in a row. Eight boys, three of whom are Andrew, Ben and Perry, are to be allocated to these beds.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\foreach \b in {1,...,4} {
+  \draw[thick, brown!60!black] ({3*\b-3},0) rectangle ({3*\b-1},2.6);
+  \draw[fill=blue!8] ({3*\b-2.9},0.2) rectangle ({3*\b-1.1},0.8);
+  \draw[fill=blue!8] ({3*\b-2.9},1.6) rectangle ({3*\b-1.1},2.2);
+  \node[font=\tiny] at ({3*\b-2},0.5) {lower};
+  \node[font=\tiny] at ({3*\b-2},1.9) {upper};
+  \node[font=\scriptsize, below] at ({3*\b-2},0) {Bed \b};}
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\item Find the number of ways of allocating the beds to the eight boys. \mk{1}
+\item If Perry does not want to share the same double-decker bed as Andrew, find the number of ways of allocating the beds to the eight boys. \mk{2}
+\item Besides not sharing the same double-decker bed as Andrew, Perry, who is afraid of heights, has also requested to be allocated on the lower deck. Ben, who is Perry's best friend, has requested to be allocated on a lower deck bed next to Perry. Find the number of ways of allocating the beds to the eight boys based on these requests. \mk{2}
+\end{parts}
+The eight boys decide to hold a meeting at a round table with eight seats.
+\begin{parts}[resume]
+\item Find the number of ways of arranging the boys at the round table if Perry is to be seated next to Andrew or Ben but not between them. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{HW2-10a}{40\,320} \quad \textbf{(b)}~\av{HW2-10b}{34\,560} \quad \textbf{(c)}~\av{HW2-10c}{3600} \quad \textbf{(d)}~\av{HW2-10d}{2400}}
+\begin{soln}
+\begin{spart}{(a)}
+8 different places (4 beds $\times$ 2 decks), 8 boys: $8!=\fv{HW2-10a}{40\,320}$.
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+\[\slots{8/Perry, 6/Andrew, 6!/{the other 6}}=\fv{HW2-10b}{34\,560}\]
+\sbsnext
+Perry: any of the 8 places. Andrew: not Perry's place and not the other deck of Perry's bed, so 6.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Perry and Ben are on the lower decks of two \textbf{neighbouring} beds: the pair of beds is $(1,2)$, $(2,3)$ or $(3,4)$, and Perry and Ben can swap: $3\times2=6$.
+
+Andrew: 6 places left, minus the upper deck of Perry's bed: 5. The other 5 boys: $5!$.
+\[6\times5\times5!=\fv{HW2-10c}{3600}.\]
+\sbsnext
+\textbf{Check (complement):} $6\times(6!-5!)$: Andrew in the upper deck of Perry's bed is the only bad case, $5!$ ways.
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+Let $n(A)$ = Perry next to Andrew, $n(B)$ = Perry next to Ben.
+\[n(A)=n(B)=(7-1)!\times2=1440\]
+Perry between Andrew and Ben (block A\,P\,B or B\,P\,A): $(6-1)!\times2=240$.
+
+Perry next to Andrew or Ben: $1440+1440-240=2640$.
+
+Remove the ``between them'' arrangements:
+\[2640-240=\fv{HW2-10d}{2400}.\]
+\sbsnext
+\textbf{Other method:} next to exactly one of them $=n(A)+n(B)-2\times240$. The arrangements with Perry between them are counted in both $n(A)$ and $n(B)$, so subtract them twice.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}

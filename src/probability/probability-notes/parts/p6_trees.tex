@@ -1,0 +1,312 @@
+% =====================================================================
+\clearpage
+\section{Tree Diagrams}
+% =====================================================================
+When an experiment happens in \textbf{stages} (one draw and then another, one day and then the next, one game and then the next), a tree diagram shows every way it can go. Each path from the start to a leaf is one outcome, and the leaves together are the whole sample space.
+
+% ---------------------------------------------------------------------
+\subsection{With and Without Replacement}
+% ---------------------------------------------------------------------
+\begin{theorem}{Rules for a tree diagram}
+\begin{enumerate}
+  \item On each branch write the probability of that branch, \textbf{given everything before it} on the path. The branches leaving one point add up to $1$.
+  \item \textbf{Multiply along a path} to get the probability of that outcome (the multiplication rule).
+  \item \textbf{Add the paths} you want. Different paths are mutually exclusive, so adding is allowed.
+\end{enumerate}
+\end{theorem}
+Check: all the leaves add up to $1$. \textbf{With replacement}, the object goes back, so the second-stage branches are the same as the first. \textbf{Without replacement}, the second stage is drawn from what is left, so its branches change.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A bag contains $3$ red balls and $2$ green balls. Two balls are taken at random, one after the other. Find the probability that both balls are the same colour if the first ball is taken
+\begin{enumerate}[(a)]
+  \item with replacement, \qquad (b)\ \ without replacement.
+\end{enumerate}
+\end{example}
+\solution{
+The same-colour leaves are shaded.
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{5mm}}c@{}}
+\begin{forest} prob
+[{(a)}
+  [R, p={\dfrac{3}{5}} [R, p={\dfrac{3}{5}}, leaf={\lfy{wr}{RR}{\dfrac{3}{5}\times\dfrac{3}{5}}{\dfrac{9}{25}}}] [G, p={\dfrac{2}{5}}, leaf={\lf{wr}{RG}{\dfrac{3}{5}\times\dfrac{2}{5}}{\dfrac{6}{25}}}]]
+  [G, p={\dfrac{2}{5}} [R, p={\dfrac{3}{5}}, leaf={\lf{wr}{GR}{\dfrac{2}{5}\times\dfrac{3}{5}}{\dfrac{6}{25}}}] [G, p={\dfrac{2}{5}}, leaf={\lfy{wr}{GG}{\dfrac{2}{5}\times\dfrac{2}{5}}{\dfrac{4}{25}}}]]
+]
+\end{forest}
+&
+\begin{forest} prob
+[{(b)}
+  [R, p={\dfrac{3}{5}} [R, p={\dfrac{2}{4}}, leaf={\lfy{wor}{RR}{\dfrac{3}{5}\times\dfrac{2}{4}}{\dfrac{3}{10}}}] [G, p={\dfrac{2}{4}}, leaf={\lf{wor}{RG}{\dfrac{3}{5}\times\dfrac{2}{4}}{\dfrac{3}{10}}}]]
+  [G, p={\dfrac{2}{5}} [R, p={\dfrac{3}{4}}, leaf={\lf{wor}{GR}{\dfrac{2}{5}\times\dfrac{3}{4}}{\dfrac{3}{10}}}] [G, p={\dfrac{1}{4}}, leaf={\lfy{wor}{GG}{\dfrac{2}{5}\times\dfrac{1}{4}}{\dfrac{1}{10}}}]]
+]
+\end{forest}
+\end{tabular}
+\end{center}
+(a)\quad $\Pr(\text{same colour}) = \dfrac{9}{25} + \dfrac{4}{25} = \ans{wr}{\dfrac{13}{25}}$.
+\qquad
+(b)\quad $\Pr(\text{same colour}) = \dfrac{3}{10} + \dfrac{1}{10} = \ans{wor}{\dfrac{2}{5}}$.
+
+Without replacement, the second ball is less likely to match the first, because one ball of that colour has gone.
+}
+
+\begin{mistake}
+\textbf{Common mistake:} forgetting ``without replacement''. For (b):
+\begin{align*}
+\Pr(\text{same colour}) &= \dfrac{3}{5}\times\dfrac{3}{5} + \dfrac{2}{5}\times\dfrac{2}{5} = \dfrac{13}{25} & &\wrong \\
+\Pr(\text{same colour}) &= \dfrac{3}{5}\times\dfrac{2}{4} + \dfrac{2}{5}\times\dfrac{1}{4} = \dfrac{2}{5} & &\cmark
+\end{align*}
+After a red ball is taken, $4$ balls are left and only $2$ are red. Every second-stage denominator is $4$.
+\end{mistake}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A box contains $4$ red counters and $3$ blue counters. Three counters are taken at random, one after another, without replacement. Find the probability that
+\begin{enumerate}[(a)]
+  \item exactly two of the counters are red, \qquad (b)\ \ at least one counter is blue.
+\end{enumerate}
+\end{example}
+\solution{
+The tree has $2\times 2\times 2 = 8$ leaves. The three leaves with exactly two red are shaded.
+\begin{center}
+\begin{forest} prob, leaf/.append style={minimum height=10mm}
+[Start
+  [R, p={\dfrac{4}{7}}
+    [R, p={\dfrac{3}{6}} [R, p={\dfrac{2}{5}}, leaf={\lf{rrb}{RRR}{\dfrac{4}{7}\times\dfrac{3}{6}\times\dfrac{2}{5}}{\dfrac{4}{35}}}] [B, p={\dfrac{3}{5}}, leaf={\lfy{rrb}{RRB}{\dfrac{4}{7}\times\dfrac{3}{6}\times\dfrac{3}{5}}{\dfrac{6}{35}}}]]
+    [B, p={\dfrac{3}{6}} [R, p={\dfrac{3}{5}}, leaf={\lfy{rrb}{RBR}{\dfrac{4}{7}\times\dfrac{3}{6}\times\dfrac{3}{5}}{\dfrac{6}{35}}}] [B, p={\dfrac{2}{5}}, leaf={\lf{rrb}{RBB}{\dfrac{4}{7}\times\dfrac{3}{6}\times\dfrac{2}{5}}{\dfrac{4}{35}}}]]]
+  [B, p={\dfrac{3}{7}}
+    [R, p={\dfrac{4}{6}} [R, p={\dfrac{3}{5}}, leaf={\lfy{rrb}{BRR}{\dfrac{3}{7}\times\dfrac{4}{6}\times\dfrac{3}{5}}{\dfrac{6}{35}}}] [B, p={\dfrac{2}{5}}, leaf={\lf{rrb}{BRB}{\dfrac{3}{7}\times\dfrac{4}{6}\times\dfrac{2}{5}}{\dfrac{4}{35}}}]]
+    [B, p={\dfrac{2}{6}} [R, p={\dfrac{4}{5}}, leaf={\lf{rrb}{BBR}{\dfrac{3}{7}\times\dfrac{2}{6}\times\dfrac{4}{5}}{\dfrac{4}{35}}}] [B, p={\dfrac{1}{5}}, leaf={\lf{rrb}{BBB}{\dfrac{3}{7}\times\dfrac{2}{6}\times\dfrac{1}{5}}{\dfrac{1}{35}}}]]]
+]
+\end{forest}
+\end{center}
+(a)\quad $\Pr(\text{exactly two red}) = \dfrac{6}{35} + \dfrac{6}{35} + \dfrac{6}{35} = \ans{rrb1}{\dfrac{18}{35}}$. The three shaded paths have the same three numbers in a different order, so the same product.
+
+(b)\quad Only RRR has no blue counter: $\Pr(\text{at least one blue}) = 1 - \dfrac{4}{35} = \ans{rrb2}{\dfrac{31}{35}}$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Conditional Probability from a Tree}
+% ---------------------------------------------------------------------
+A tree is drawn in time order: first stage, then second stage. The branches show $\Pr(\text{second}\given\text{first})$. Questions often ask the other way round: \emph{given what happened at the end, what happened at the start?} The definition still works: find the two probabilities from the leaves and divide.
+\[
+\Pr(\text{first stage}\given\text{second stage}) = \dfrac{\Pr(\text{both})}{\Pr(\text{second stage})} = \dfrac{\text{the one leaf (or leaves) with both}}{\text{all the leaves with the second-stage event}}.
+\]
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Ali goes to school by bus with probability $\dfrac{2}{3}$, and otherwise by MRT. When he takes the bus he is late with probability $\dfrac{1}{5}$; when he takes the MRT he is late with probability $\dfrac{1}{10}$.
+\begin{enumerate}[(a)]
+  \item Find the probability that Ali is late on a given day.
+  \item Given that Ali is late, find the probability that he took the bus.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.56\textwidth}
+\begin{forest} prob
+[Start
+  [$B$ (bus), p={\dfrac{2}{3}} [$L$, p={\dfrac{1}{5}}, leaf={\lfy{ali}{$B\cap L$}{\dfrac{2}{3}\times\dfrac{1}{5}}{\dfrac{2}{15}}}] [$L'$, p={\dfrac{4}{5}}, leaf={\lf{ali}{$B\cap L'$}{\dfrac{2}{3}\times\dfrac{4}{5}}{\dfrac{8}{15}}}]]
+  [$M$ (MRT), p={\dfrac{1}{3}} [$L$, p={\dfrac{1}{10}}, leaf={\lfy{ali}{$M\cap L$}{\dfrac{1}{3}\times\dfrac{1}{10}}{\dfrac{1}{30}}}] [$L'$, p={\dfrac{9}{10}}, leaf={\lf{ali}{$M\cap L'$}{\dfrac{1}{3}\times\dfrac{9}{10}}{\dfrac{3}{10}}}]]
+]
+\end{forest}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\textwidth}
+$L$ is ``late''. (a)\quad Add the two shaded leaves:
+\[
+\Pr(L) = \dfrac{2}{15} + \dfrac{1}{30} = \dfrac{5}{30} = \ans{ali1}{\dfrac{1}{6}}.
+\]
+(b)\quad One of those leaves is ``bus'':
+\[
+\Pr(B\given L) = \dfrac{\ \dfrac{2}{15}\ }{\dfrac{1}{6}} = \ans{ali2}{\dfrac{4}{5}}.
+\]
+\end{minipage}
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+In a screening programme, $1$ person in $50$ has a certain condition. The test is positive for $\dfrac{9}{10}$ of the people who have the condition, and also (wrongly) for $\dfrac{1}{20}$ of the people who do not. A person is chosen at random and tested.
+\begin{enumerate}[(a)]
+  \item Find the probability that the test is positive.
+  \item Given that the test is positive, find the probability that the person has the condition.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{minipage}[c]{0.58\textwidth}
+\begin{forest} prob
+[Start
+  [$C$, p={\dfrac{1}{50}} [$T$, p={\dfrac{9}{10}}, leaf={\lfy{scr}{$C\cap T$}{\dfrac{1}{50}\times\dfrac{9}{10}}{\dfrac{9}{500}}}] [$T'$, p={\dfrac{1}{10}}, leaf={\lf{scr}{$C\cap T'$}{\dfrac{1}{50}\times\dfrac{1}{10}}{\dfrac{1}{500}}}]]
+  [$C'$, p={\dfrac{49}{50}} [$T$, p={\dfrac{1}{20}}, leaf={\lfy{scr}{$C'\cap T$}{\dfrac{49}{50}\times\dfrac{1}{20}}{\dfrac{49}{1000}}}] [$T'$, p={\dfrac{19}{20}}, leaf={\lf{scr}{$C'\cap T'$}{\dfrac{49}{50}\times\dfrac{19}{20}}{\dfrac{931}{1000}}}]]
+]
+\end{forest}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}
+$C$: has the condition; $T$: tests positive.\\[1mm](a)\quad $\Pr(T) = \dfrac{9}{500} + \dfrac{49}{1000} = \ans{scr1}{\dfrac{67}{1000}}$.
+
+(b)\quad $\Pr(C\given T) = \dfrac{\ \dfrac{18}{1000}\ }{\dfrac{67}{1000}} = \ans{scr2}{\dfrac{18}{67}}$, which is about $0.269$.
+\end{minipage}
+
+\medskip
+The same tree with \textbf{numbers of people} (imagine $1000$ people) makes the answer easy to see:
+\begin{center}
+\begin{tikzpicture}[font=\small, every node/.style={draw, rounded corners, inner sep=3pt}, level distance=0]
+\node[fill=black!5] (T) at (0,0) {$1000$ people};
+\node[fill=red!8] (C) at (3.4,0.75) {$20$ have it};
+\node[fill=blue!6] (N) at (3.4,-0.75) {$980$ do not};
+\node[fill=green!22] (Cp) at (7.2,1.2) {$18$ test $+$};
+\node (Cm) at (7.2,0.4) {$2$ test $-$};
+\node[fill=green!22] (Np) at (7.2,-0.4) {$49$ test $+$};
+\node (Nm) at (7.2,-1.2) {$931$ test $-$};
+\draw[->] (T) -- (C); \draw[->] (T) -- (N); \draw[->] (C) -- (Cp); \draw[->] (C) -- (Cm); \draw[->] (N) -- (Np); \draw[->] (N) -- (Nm);
+\node[draw=none, align=left, anchor=west] at (9.0,0) {$18 + 49 = 67$ positives,\\ only $18$ of them have it:\\ $\dfrac{18}{67}$};
+\end{tikzpicture}
+\end{center}
+}
+
+\begin{question}
+The test is right for $90\%$ of the people who have the condition, yet a positive result means only about a $27\%$ chance of having it. How can both be true? What would happen to the answer to (b) if the condition were even rarer?
+\end{question}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Use the tree of Example \chapnum.6.2 ($4$ red and $3$ blue counters, three taken without replacement). Find
+\begin{enumerate}[(a)]
+  \item the probability that exactly two counters are red, given that at least one counter is blue,
+  \item the probability that exactly two counters are red, given that the first counter is red.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad ``Exactly two red'' is inside ``at least one blue'' (a third counter is then blue), so the intersection is just ``exactly two red'':
+\[
+\Pr(\text{2 red}\given\text{at least 1 blue}) = \dfrac{\ \dfrac{18}{35}\ }{\dfrac{31}{35}} = \ans{rrb3}{\dfrac{18}{31}}.
+\]
+(b)\quad The first counter is red on the top half of the tree, $\Pr = \dfrac{4}{7} = \dfrac{20}{35}$. Exactly two red \emph{and} first red: RRB and RBR, $\dfrac{6}{35} + \dfrac{6}{35} = \dfrac{12}{35}$. So
+\[
+\Pr(\text{2 red}\given\text{first red}) = \dfrac{\ \dfrac{12}{35}\ }{\dfrac{20}{35}} = \ans{rrb4}{\dfrac{3}{5}}.
+\]
+(Check with the reduced sample space: after a red, the box has $3$ red and $3$ blue, and we need exactly one more red in two draws: $\dfrac{3}{6}\times\dfrac{3}{5} + \dfrac{3}{6}\times\dfrac{3}{5} = \dfrac{3}{5}$.)
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Games: First to Win, and Taking Turns}
+% ---------------------------------------------------------------------
+Many questions describe a game that \textbf{stops} as soon as something happens. Draw the tree, but stop a branch as soon as the game is over. The leaves are then the different ways the game can \emph{end}, and they can have different lengths.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Ann and Ben play a match of up to three games. The first player to win two games wins the match. Ann wins each game with probability $\dfrac{3}{5}$, independently of the other games, and there are no draws.
+\begin{enumerate}[(a)]
+  \item Find the probability that Ann wins the match.
+  \item Find the probability that the match lasts three games.
+  \item Given that the match lasts three games, find the probability that Ann wins it.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{center}
+\begin{forest} prob, leaf/.append style={minimum height=9mm}
+[Start
+  [A, p={\dfrac{3}{5}}
+    [A, p={\dfrac{3}{5}}, leaf={\lfy{bo3}{AA}{\dfrac{3}{5}\times\dfrac{3}{5}}{\dfrac{9}{25}}}]
+    [B, p={\dfrac{2}{5}} [A, p={\dfrac{3}{5}}, leaf={\lfy{bo3}{ABA}{\dfrac{3}{5}\times\dfrac{2}{5}\times\dfrac{3}{5}}{\dfrac{18}{125}}}] [B, p={\dfrac{2}{5}}, leaf={\lf{bo3}{ABB}{\dfrac{3}{5}\times\dfrac{2}{5}\times\dfrac{2}{5}}{\dfrac{12}{125}}}]]]
+  [B, p={\dfrac{2}{5}}
+    [A, p={\dfrac{3}{5}} [A, p={\dfrac{3}{5}}, leaf={\lfy{bo3}{BAA}{\dfrac{2}{5}\times\dfrac{3}{5}\times\dfrac{3}{5}}{\dfrac{18}{125}}}] [B, p={\dfrac{2}{5}}, leaf={\lf{bo3}{BAB}{\dfrac{2}{5}\times\dfrac{3}{5}\times\dfrac{2}{5}}{\dfrac{12}{125}}}]]
+    [B, p={\dfrac{2}{5}}, leaf={\lf{bo3}{BB}{\dfrac{2}{5}\times\dfrac{2}{5}}{\dfrac{4}{25}}}]]
+]
+\end{forest}
+\end{center}
+The match stops after AA or BB, so those leaves are short. Ann's wins are shaded.
+
+(a)\quad $\Pr(\text{Ann}) = \dfrac{9}{25} + \dfrac{18}{125} + \dfrac{18}{125} = \ans{bo3a}{\dfrac{81}{125}}$.
+
+(b)\quad Three games: ABA, ABB, BAA, BAB. \ $\dfrac{18 + 12 + 18 + 12}{125} = \ans{bo3b}{\dfrac{12}{25}}$.
+
+(c)\quad $\dfrac{\ \dfrac{36}{125}\ }{\dfrac{60}{125}} = \ans{bo3c}{\dfrac{3}{5}}$.
+
+
+\medskip
+In (c), once the first two games are split $1$--$1$, the match is decided by game $3$ alone, which Ann wins with probability $\dfrac{3}{5}$.
+}
+
+\teachernewpage
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+A bag contains $2$ white and $3$ red balls. Amir and Bella take turns to draw one ball, without replacement, Amir first. The first person to draw a white ball wins. Find the probability that Amir wins.
+\end{example}
+\solution{\par
+\begin{center}
+\begin{forest} prob, leaf/.append style={minimum height=8mm}
+[Start
+  [W, p={\dfrac{2}{5}}, leaf={\lfy{turn}{W}{\dfrac{2}{5}}{\dfrac{2}{5}}}]
+  [R, p={\dfrac{3}{5}}
+    [W, p={\dfrac{2}{4}}, leaf={\lf{turn}{RW}{\dfrac{3}{5}\times\dfrac{2}{4}}{\dfrac{3}{10}}}]
+    [R, p={\dfrac{2}{4}}
+      [W, p={\dfrac{2}{3}}, leaf={\lfy{turn}{RRW}{\dfrac{3}{5}\times\dfrac{2}{4}\times\dfrac{2}{3}}{\dfrac{1}{5}}}]
+      [R, p={\dfrac{1}{3}} [W, p={1}, leaf={\lf{turn}{RRRW}{\dfrac{3}{5}\times\dfrac{2}{4}\times\dfrac{1}{3}\times 1}{\dfrac{1}{10}}}]]]]
+]
+\end{forest}
+\end{center}
+Draws $1$ and $3$ are Amir's; draws $2$ and $4$ are Bella's. With only $3$ red balls, someone must draw a white ball by the fourth draw.
+
+$\Pr(\text{Amir wins}) = \dfrac{2}{5} + \dfrac{1}{5} = \ans{turn}{\dfrac{3}{5}}$.
+
+Check: Bella wins with $\dfrac{3}{10} + \dfrac{1}{10} = \dfrac{2}{5}$, and $\dfrac{3}{5} + \dfrac{2}{5} = 1$.
+
+}
+
+When a game \textbf{could go on for ever}, the tree never ends. The probabilities of the winning paths then form a geometric series, and the sum to infinity, $\dfrac{a}{1 - r}$ for $|r| < 1$, adds up all of them at once.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Amir and Bella take turns to throw a fair die, Amir first. The first person to throw a six wins. Find the probability that
+\begin{enumerate}[(a)]
+  \item Amir wins,
+  \item Amir wins on his third throw,
+  \item the game is over by the end of the fourth throw.
+\end{enumerate}
+\end{example}
+\solution{\par
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \i/\who/\col in {0/Amir/green!22, 1/Bella/black!7, 2/Amir/green!22, 3/Bella/black!7, 4/Amir/green!22} {
+  \pgfmathtruncatemacro{\k}{\i+1}
+  \node[draw, rounded corners, fill=black!4, inner sep=2.5pt] (n\i) at (2.95*\i,0) {throw \k};
+  \draw[->, black!70] (n\i.north) -- ++(1.0,1.15) node[above, fill=\col, rounded corners=1pt, inner sep=2pt] {6: \who\ wins};
+  \node[font=\footnotesize, left] at ($(n\i.north)+(0.5,0.62)$) {$\dfrac{1}{6}$};
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {\draw[->, black!70] (n\i) -- node[below=1pt, font=\footnotesize] {not 6: $\dfrac{5}{6}$} (n\j);}
+\draw[->, dashed, black!70] (n4) -- ++(1.1,0) node[right] {$\cdots$};
+\end{tikzpicture}
+\end{center}
+(a)\quad Amir wins on throw $1$, $3$, $5$, \ldots:
+\[
+\Pr(\text{Amir}) = \dfrac{1}{6} + \left(\dfrac{5}{6}\right)^{2}\dfrac{1}{6} + \left(\dfrac{5}{6}\right)^{4}\dfrac{1}{6} + \cdots
+= \dfrac{\dfrac{1}{6}}{1 - \dfrac{25}{36}} = \dfrac{1}{6}\times\dfrac{36}{11} = \ans{six6a}{\dfrac{6}{11}}.
+\]
+This is a geometric series with $a = \dfrac{1}{6}$ and $r = \dfrac{25}{36}$: each extra round (one throw each) multiplies by $\dfrac{5}{6}\times\dfrac{5}{6}$.
+
+(b)\quad Amir's third throw is throw $5$, so the first four throws are not sixes: $\left(\dfrac{5}{6}\right)^{4}\times\dfrac{1}{6} = \ans{six6b}{\dfrac{625}{7776}}$.
+
+(c)\quad Complement: the first four throws are all not sixes. $1 - \left(\dfrac{5}{6}\right)^{4} = 1 - \dfrac{625}{1296} = \ans{six6c}{\dfrac{671}{1296}}$.
+}
+
+\begin{info}
+\textbf{GC check of an infinite game.} Add many terms: \tikey{2nd} \tikey{stat} \textsf{MATH} \textsf{sum(}, then \tikey{2nd} \tikey{stat} \textsf{OPS} \textsf{seq(}: \ \textsf{sum(seq((5/6)\^{}(2X)*(1/6), X, 0, 60))}. The GC gives $0.545454\ldots$, which is $\dfrac{6}{11}$ to the accuracy shown.
+\end{info}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Chloe and Dan take turns to shoot at a target, Chloe first. Chloe hits with probability $\dfrac{1}{3}$ and Dan with probability $\dfrac{1}{2}$, independently each time. The first to hit the target wins.
+\begin{enumerate}[(a)]
+  \item Find the probability that Chloe wins.
+  \item Find the probability that the game is over within four shots.
+\end{enumerate}
+\end{example}
+\solution{
+(a)\quad One full round with no winner (Chloe misses, then Dan misses) has probability $\dfrac{2}{3}\times\dfrac{1}{2} = \dfrac{1}{3}$. Chloe wins on shot $1$, $3$, $5$, \ldots:
+\[
+\Pr(\text{Chloe}) = \dfrac{1}{3} + \dfrac{1}{3}\times\dfrac{1}{3} + \left(\dfrac{1}{3}\right)^{2}\times\dfrac{1}{3} + \cdots = \dfrac{\dfrac{1}{3}}{1 - \dfrac{1}{3}} = \ans{shoot1}{\dfrac{1}{2}}.
+\]
+Although Chloe is the weaker shooter, going first makes the game fair.
+
+(b)\quad Four shots without a hit is two full rounds without a winner: $\left(\dfrac{1}{3}\right)^{2} = \dfrac{1}{9}$. So $\Pr(\text{over within four shots}) = 1 - \dfrac{1}{9} = \ans{shoot2}{\dfrac{8}{9}}$.
+}

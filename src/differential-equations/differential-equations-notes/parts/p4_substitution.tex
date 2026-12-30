@@ -1,0 +1,266 @@
+% [V3 R4] toggle: HCI 2025 P1 Q3 family figure (false = hidden)
+\newif\ifshowHCIfig
+\showHCIfigfalse
+% [V3 R4] toggle: old Example 11.4.3 (u = x + y) (false = removed)
+\newif\ifshowExUxy
+\showExUxytrue
+% =====================================================================
+\clearpage
+\section{Solving Differential Equations by Substitution}
+% =====================================================================
+Some DEs cannot be separated as they are. A substitution, which the question will give you, changes them into a DE that can.
+
+% ---------------------------------------------------------------------
+\subsection{When Separating Does Not Work}
+% ---------------------------------------------------------------------
+\begin{question}
+Try to separate the variables in $\dydx = (x + y)^2$. Can you get all the $y$'s on one side and all the $x$'s on the other using only $\times$ and $\div$?
+\end{question}
+
+We cannot: $(x + y)^2$ does not split into (a function of $x$) $\times$ (a function of $y$). But if we call $u = x + y$, the right-hand side becomes $u^2$, which is much simpler. This is the idea of a substitution.
+
+\begin{theorem}{Solving a DE by a Given Substitution}
+\begin{enumerate}
+% [V3 R4] steps 1 and 2 swapped; old step 3 ('Solve it by separating the variables.') removed
+    \item \textbf{Replace} $y$ and $\dydx$ in the DE, and simplify. You should get a DE you can separate.
+    \item \textbf{Differentiate} the substitution with respect to $x$, to link $\dydx$ with the new derivative.
+    \item \textbf{Substitute back} to give the answer in terms of $x$ and $y$.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{l|l}
+\textbf{Substitution} & \textbf{Differentiate with respect to $x$} \\ \hline
+$y = vx$ & $\dydx = v + x\dfrac{dv}{dx}$ \qquad (product rule) \\
+$u = x + y$ & $\dfrac{du}{dx} = 1 + \dydx$ \\
+$u = xy$ & $\dfrac{du}{dx} = x\dydx + y$ \qquad (product rule)
+\end{tabular}
+\end{center}
+
+% [V3 R2] Item 8
+\begin{caution}
+You are \textbf{not} expected to come up with your own substitution. If substitution is the intended method, the question will give you the substitution to use.
+\end{caution}
+
+% [V3 R2] Item 7
+\begin{mistake}
+\textbf{Common mistake:} for $y = vx$, writing $\dydx = \dvdx$ \wrong, or $\dydx = x\dvdx$ \wrong, or even worse: $\dydx = v$ \wrong\wrong.\\[1mm]
+Both $v$ and $x$ change, so the product rule gives \textbf{two} terms: $\dydx = v + x\dvdx$ \cmark.
+\end{mistake}
+
+% [V3 R3] big highlighted reminder (regular weight, not bold)
+\begin{tcolorbox}[enhanced, colback=yellow!90!white, colframe=red!85!orange, boxrule=3.5pt, arc=2mm,
+  width=0.85\textwidth, center, halign=center, valign=center, top=7mm, bottom=7mm, before skip=6mm, after skip=6mm]
+{\Huge $v$ is not a constant}
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Substitution}
+% ---------------------------------------------------------------------
+This substitution is used when the DE can be written in terms of $\dfrac{y}{x}$.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+\begin{enumerate}[(a)]
+    \item Use the substitution $y = vx$ to show that the differential equation $x\dydx = x + y$, $x > 0$, becomes $x\dvdx = 1$.
+    \item Hence find $y$ in terms of $x$, given that $y = 2$ when $x = 1$.
+\end{enumerate}
+\end{example}
+\solution{(a)
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+y = vx &\Rightarrow& \dydx = v + x\dvdx \\[2.4ex]
+x\left(v + x\dvdx\right) &=& x + vx \\[2.4ex]
+vx + x^2\dvdx &=& x + vx \\[2.4ex]
+x^2\dvdx &=& x \\[2.4ex]
+x\dvdx &=& 1 \ \text{(shown)}
+\end{array}
+\]
+(b)
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+1\,\dvdx &=& \dfrac{1}{x} \\[2.4ex]
+\int 1\,\dfrac{dv}{\cancel{dx}}\,\cancel{dx} &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+\int 1\,dv &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+v &=& \ln x + C \\[2.4ex]
+\dfrac{y}{x} &=& \ln x + C \\[2.4ex]
+x = 1,\ y = 2: \quad 2 &=& \ln 1 + C \\[2.4ex]
+C &=& 2 \\[2.4ex]
+\therefore\ y &=& x\ln x + 2x
+\end{array}
+\]
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Use the substitution $y = vx$ to find the general solution of $x^2\dydx = y^2 + xy$, for $x > 0$.
+\end{example}
+\solution{
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+y = vx &\Rightarrow& \dydx = v + x\dvdx \\[2.4ex]
+x^2\left(v + x\dvdx\right) &=& v^2x^2 + vx^2 \\[2.4ex]
+v + x\dvdx &=& v^2 + v \\[2.4ex]
+x\dvdx &=& v^2 \\[2.4ex]
+\dfrac{1}{v^2}\,\dvdx &=& \dfrac{1}{x} \\[2.4ex]
+\int \dfrac{1}{v^2}\,\dfrac{dv}{\cancel{dx}}\,\cancel{dx} &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+\int \dfrac{1}{v^2}\,dv &=& \int \dfrac{1}{x}\,dx \\[2.4ex]
+-\dfrac{1}{v} &=& \ln x + C \\[2.4ex]
+v &=& -\dfrac{1}{\ln x + C} \\[2.4ex]
+\dfrac{y}{x} &=& -\dfrac{1}{\ln x + C} \\[2.4ex]
+\therefore\ y &=& -\dfrac{x}{\ln x + C}
+\end{array}
+\]
+
+% [V3 R4] family-of-curves figure removed
+}
+
+% [V3 R4] '!' box removed
+
+The same three steps work for any substitution you are given. % [V3 R4] was 'four' (theorem now has 3 steps)
+
+% [V3 R4] old Example 11.4.3 (u = x + y) hidden pending confirmation; toggle \showExUxytrue/false at the top of this file
+\ifshowExUxy
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Using the substitution $u = x + y$, solve $\dydx = (x + y)^2$, given that $y = 0$ when $x = 0$.
+\end{example}
+\solution{
+\[
+\renewcommand{\arraystretch}{1.1}% [V3 R4] tightened
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+u = x + y &\Rightarrow& \dudx = 1 + \dydx \\[1.4ex]
+\dudx &=& 1 + u^2 \\[1.4ex]
+\dfrac{1}{1 + u^2}\,\dudx &=& 1 \\[1.4ex]
+\int \dfrac{1}{1 + u^2}\,\dfrac{du}{\cancel{dx}}\,\cancel{dx} &=& \int 1\,dx \\[1.4ex]
+\int \dfrac{1}{1 + u^2}\,du &=& \int 1\,dx \\[1.4ex]
+\tan^{-1} u &=& x + C \\[1.4ex]
+x = 0,\ y = 0: \quad u &=& 0 \\[1.4ex]
+\tan^{-1} 0 &=& 0 + C \\[1.4ex]
+C &=& 0 \\[1.4ex]
+\tan^{-1}(x + y) &=& x \\[1.4ex]
+x + y &=& \tan x \\[1.4ex]
+\therefore\ y &=& \tan x - x
+\end{array}
+\]
+}
+
+\fi
+
+% [V3 R3] real prelim question: HCI 2025 Prelim Paper 1 Question 3 (answer checked against the HCI suggested solutions and sympy)
+\begin{example}[title={Example~\thetcbcounter\ (HCI 2025 Prelim P1 Q3)}]
+It is given that $\left(2xy\dydx + y^2\right)\cos x = \dfrac{1}{xy^2}$, where $0 < x < \dfrac{\pi}{2}$ and $y > 0$.
+\begin{enumerate}[(a)]
+    \item Using the substitution $u = xy^2$, show that the differential equation can be reduced to $\dudx = \dfrac{\sec x}{u}$.
+    \item Hence find the general solution to the differential equation.
+\end{enumerate}
+\end{example}
+\solution{
+(a)
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+u = xy^2 &\Rightarrow& \dudx = y^2 + x\left(2y\dydx\right) \\[2.4ex]
+\dudx &=& y^2 + 2xy\dydx \\[2.4ex]
+\left(y^2 + 2xy\dydx\right)\cos x &=& \dfrac{1}{xy^2} \\[2.4ex]
+\dudx\cos x &=& \dfrac{1}{u} \\[2.4ex]
+\dudx &=& \dfrac{\sec x}{u} \ \text{(shown)}
+\end{array}
+\]
+(b)
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+u\,\dudx &=& \sec x \\[2.4ex]
+\int u\,\dfrac{du}{\cancel{dx}}\,\cancel{dx} &=& \int \sec x\,dx \\[2.4ex]
+\int u\,du &=& \int \sec x\,dx \\[2.4ex]
+\dfrac{1}{2}u^2 &=& \ln|\sec x + \tan x| + c \quad \text{(MF27)} \\[2.4ex]
+\sec x + \tan x &>& 0, \quad \because\ 0 < x < \dfrac{\pi}{2} \\[2.4ex]
+\dfrac{1}{2}u^2 &=& \ln(\sec x + \tan x) + c \\[2.4ex]
+u^2 &=& 2\ln(\sec x + \tan x) + 2c \\[2.4ex]
+\left(xy^2\right)^2 &=& 2\ln(\sec x + \tan x) + C, \quad C = 2c \\[2.4ex]
+\therefore\ x^2y^4 &=& 2\ln(\sec x + \tan x) + C
+\end{array}
+\]
+
+% [V3 R4] HCI figure hidden; set \showHCIfigtrue at the top of this file to restore
+\ifshowHCIfig
+% [V3 R3] family of solution curves, one particular solution highlighted
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.4cm, height=5.2cm, xmin=-0.1, xmax=1.65, ymin=-0.2, ymax=3.6]
+  \foreach \C in {0.3, 3, 8} {
+    \addplot[member, domain=0.12:1.5, samples=150, forget plot] {((2*ln(1/cos(x) + tan(x)) + \C)/x^2)^(0.25)};
+  }
+  \addplot[curve, very thick, domain=0.12:1.5, samples=150] {((2*ln(1/cos(x) + tan(x)) + 1)/x^2)^(0.25)};
+  \node[pt] at (axis cs:1,1.3631) {};
+  \node[above right, blue] at (axis cs:1,1.39) {$x^2y^4 = 2\ln(\sec x + \tan x) + 1$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize Family $x^2y^4 = 2\ln(\sec x + \tan x) + C$, $0 < x < \frac{\pi}{2}$, $y > 0$ ($C = 0.3, 3, 8$); highlighted: $C = 1$.}
+\end{center}
+\fi
+}
+
+
+% [V3 R3] real prelim question: VJC 2025 Prelim Paper 1 Question 11(a), (b) (answer checked against the VJC solutions and sympy; part (c), a sketch, omitted)
+\begin{example}[title={Example~\thetcbcounter\ (VJC 2025 Prelim P1 Q11)}]
+It is given that $2\dydx + \dfrac{2}{x} - \ln x = y$.
+\begin{enumerate}[(a)]
+    \item Use the substitution $y = \ln\dfrac{u}{x}$ to show that the differential equation can be reduced to $\dudx = \mathrm{f}(u)$, where the function $\mathrm{f}(u)$ is to be found.
+    \item Given that $y$ has a minimum value at $x = 3$, solve the differential equation to find the particular solution for $y$ in terms of $x$.
+\end{enumerate}
+\end{example}
+\solution{
+% [V3 R4] (a) and (b) side by side so the example fits on one page
+% [R6] vertical rule between the columns (as in Examples 11.1.1 and 11.5.5)
+\noindent\begin{tabular}{@{}p{0.51\linewidth}@{\hspace{2.5mm}}!{\vrule}@{\hspace{2.5mm}}p{0.45\linewidth}@{}}
+(a)\vspace{-2mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+y = \ln\dfrac{u}{x} &\Rightarrow& y = \ln u - \ln x \\[2.4ex]
+\dydx &=& \dfrac{1}{u}\,\dudx - \dfrac{1}{x} \\[2.4ex]
+2\left(\dfrac{1}{u}\,\dudx - \dfrac{1}{x}\right) + \dfrac{2}{x} - \ln x &=& \ln u - \ln x \\[2.4ex]
+\dfrac{2}{u}\,\dudx - \dfrac{2}{x} + \dfrac{2}{x} - \ln x &=& \ln u - \ln x \\[2.4ex]
+\dfrac{2}{u}\,\dudx &=& \ln u \\[2.4ex]
+\dudx &=& \dfrac{1}{2}u\ln u \\[2.4ex]
+\mathrm{f}(u) &=& \dfrac{1}{2}u\ln u
+\end{array}
+\]
+&
+(b)\vspace{-2mm}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l}
+\dfrac{1}{u\ln u}\,\dudx &=& \dfrac{1}{2} \\[2.4ex]
+\int \dfrac{1}{u\ln u}\,\dfrac{du}{\cancel{dx}}\,\cancel{dx} &=& \int \dfrac{1}{2}\,dx \\[2.4ex]
+\int \dfrac{1}{u\ln u}\,du &=& \int \dfrac{1}{2}\,dx \\[2.4ex]
+\ln|\ln u| &=& \dfrac{x}{2} + c \\[2.4ex]
+|\ln u| &=& e^{\frac{x}{2} + c} \\[2.4ex]
+|\ln u| &=& e^{c}e^{\frac{x}{2}} \\[2.4ex]
+\ln u &=& Ae^{\frac{x}{2}}, \quad A = \pm e^{c} \\[2.4ex]
+\ln u &=& y + \ln x \\[2.4ex]
+y + \ln x &=& Ae^{\frac{x}{2}} \\[2.4ex]
+y &=& Ae^{\frac{x}{2}} - \ln x \\[2.4ex]
+\dydx &=& \dfrac{A}{2}e^{\frac{x}{2}} - \dfrac{1}{x} \\[2.4ex]
+x = 3,\ \dydx = 0: \quad 0 &=& \dfrac{A}{2}e^{\frac{3}{2}} - \dfrac{1}{3} \\[2.4ex]
+A &=& \dfrac{2}{3}e^{-\frac{3}{2}} \\[2.4ex]
+\therefore\ y &=& \dfrac{2}{3}e^{\frac{x - 3}{2}} - \ln x
+\end{array}
+\]
+\end{tabular}
+}
+
+
+
+\begin{caution}
+At the end, always \textbf{substitute back}. The question asks for $y$, not $u$ or $v$.
+\end{caution}

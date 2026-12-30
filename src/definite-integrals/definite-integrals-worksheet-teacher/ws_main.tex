@@ -1,0 +1,49 @@
+% Shared main body of DI_Worksheet_teacher.tex / DI_Worksheet_student.tex.
+% Before \input: \def\wsteacher{1} for the teacher copy.
+\documentclass[a4paper,11pt,oneside]{book}
+\input{di_style}
+\input{ws_questions}
+\ifdefined\wsteacher\input{ws_solutions}\else\input{ws_blank}\fi
+\def\prelimkeepcolour{1}
+\def\prelimtitle{DEFINITE INTEGRALS WORKSHEET}
+\input{prelim_style}
+\ifdefined\wsteacher
+  \def\risoltitle{H2 Math Definite Integrals Worksheet: Solutions with comments}
+\else
+  \def\risoltitle{H2 Math Definite Integrals Worksheet}
+\fi
+\input{ri_solstyle}
+\ditle{Worksheet}
+% ---- cover: the lecture-notes chapter opening (fncychap Lenny, as DI_notes.pdf page 1),
+%      with the big word "Worksheet" in place of the chapter number
+\makeatletter
+\newcommand{\wscover}{%
+  \begingroup
+  \renewcommand{\@chapapp}{Chapter 10}\renewcommand{\thechapter}{Worksheet}%
+  \ChNumVar{\fontsize{60}{64}\selectfont}%
+  \thispagestyle{empty}\@makechapterhead{Definite Integrals}%
+  \endgroup
+  \vspace*{4ex}
+  {\Large\color[rgb]{0.1,0.1,0.45}\textbf{Contents}}\par\vspace{2ex}
+  \renewcommand{\arraystretch}{1.45}%
+  \begin{tabular}{@{}p{0.12\linewidth}p{0.82\linewidth}l@{}}
+  1          & The definite integral                      & \\
+  2--4       & Definite integral as a limit of a sum      & \\
+  5--6       & Area between a curve and the $x$-axis; area between two curves & \\
+  7--8       & Curves that cross; modulus integrals       & \\
+  9--10      & Area between a curve and the $y$-axis      & \\
+  11         & Area under a parametric curve              & \\
+  12--15     & Volume of revolution (about the $x$-axis, the $y$-axis and a line parallel to an axis) & \\
+  \end{tabular}\par\vfill
+  {\small\ifdefined\wsteacher Teacher copy: worked solutions in the boxes.\else Write your working in the box below each question.\fi
+  \hfill Compiled by Maximus Pung Jun}\par
+  \clearpage}
+\makeatother
+\begin{document}
+\wscover
+\risolfront
+\risolQ{1}{diS}\risolQ{2}{diS}\risolQ{3}{diS}\risolQ{4}{diS}\risolQ{5}{diS}
+\risolQ{6}{diS}\risolQ{7}{diS}\risolQ{8}{diS}\risolQ{9}{diS}\risolQ{10}{diS}
+\risolQ{11}{diS}\risolQ{12}{diS}\risolQ{13}{diS}\risolQ{14}{diS}\risolQ{15}{diS}
+\diend[\ifdefined\wsteacher END OF SOLUTIONS\else END OF WORKSHEET\fi]
+\end{document}

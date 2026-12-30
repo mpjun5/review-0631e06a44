@@ -1,0 +1,209 @@
+% =====================================================================
+\clearpage
+\section{Area Between a Curve and the \texorpdfstring{$x$}{x}-axis}
+% =====================================================================
+We now use the definite integral to find areas: first for regions above the $x$-axis, then for regions below it.
+
+% ---------------------------------------------------------------------
+\subsection{Regions Above the \texorpdfstring{$x$}{x}-axis}
+% ---------------------------------------------------------------------
+From Section 10.1.2, the definite integral of a function that is positive on $[a, b]$ \emph{is} the area under its graph.
+
+\begin{minipage}[c]{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.2cm, height=5.2cm, xmin=-0.3, xmax=5.2, ymin=-0.4, ymax=3.6]
+  \fill[blue!22] (axis cs:1,0) -- plot[domain=1:4.2, samples=60] (axis cs:\x,{1 + 0.5*\x + 0.6*sin(1.3*\x)}) -- (axis cs:4.2,0) -- cycle;
+  \addplot[curve, domain=0.3:4.8] {1 + 0.5*x + 0.6*sin(1.3*x)};
+  \draw[thin] (axis cs:1,0) -- (axis cs:1,{1 + 0.5 + 0.6*sin(1.3)});
+  \draw[thin] (axis cs:4.2,0) -- (axis cs:4.2,{1 + 2.1 + 0.6*sin(1.3*4.2)});
+  \node[below] at (axis cs:1,0) {$a$};
+  \node[below] at (axis cs:4.2,0) {$b$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[above] at (axis cs:4.6,3.2) {$y = f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+If $y = f(x) \geq 0$ for $a \leq x \leq b$, the area of the region bounded by the curve, the $x$-axis and the lines $x = a$ and $x = b$ is
+\[
+\text{Area} = \int_a^b y\,dx .
+\]
+\end{minipage}
+
+\medskip
+Always \textbf{sketch the region first}, and mark where the curve meets the $x$-axis and any given lines. The sketch tells you the limits, and whether any part of the region lies below the $x$-axis.
+
+\begin{example}
+Find the exact area of the region bounded by the curve $y = \dfrac{2}{x + 1}$, the $x$-axis and the lines $x = 1$ and $x = 5$. \mk{3}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+\text{Area} &= \int_1^5 \dfrac{2}{x + 1}\,dx \\
+&= \Big[\,2\ln(x + 1)\,\Big]_1^5 \\
+&= 2\ln 6 - 2\ln 2 \\
+&= 2\ln 3
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.2cm, height=3.8cm, xmin=-0.4, xmax=6.3, ymin=-0.3, ymax=2.3]
+  \fill[blue!22] (axis cs:1,0) -- plot[domain=1:5, samples=50] (axis cs:\x,{2/(\x + 1)}) -- (axis cs:5,0) -- cycle;
+  \addplot[curve, domain=0:5.8] {2/(x + 1)};
+  \draw[thin] (axis cs:1,0) -- (axis cs:1,1);
+  \draw[thin] (axis cs:5,0) -- (axis cs:5,{1/3});
+  \node[below] at (axis cs:1,0) {$1$};
+  \node[below] at (axis cs:5,0) {$5$};
+  \node[left] at (axis cs:0,2) {$2$};
+  \node[below left] at (axis cs:0,0) {$O$};
+  \node[above right] at (axis cs:2.2,0.75) {$y = \dfrac{2}{x + 1}$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{example}
+Find the area of the finite region bounded by the curve $y = (x - 1)(5 - x)$ and the $x$-axis. \mk{3}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+\text{Area} &= \int_1^5 (x - 1)(5 - x)\,dx \\
+&= \int_1^5 \left(-x^2 + 6x - 5\right) dx \\
+&= \Big[\,-\dfrac{x^3}{3} + 3x^2 - 5x\,\Big]_1^5 \\
+&= \left(-\dfrac{125}{3} + 75 - 25\right) - \left(-\dfrac{1}{3} + 3 - 5\right) \\
+&= \dfrac{32}{3}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.2cm, height=4.4cm, xmin=-0.4, xmax=6.3, ymin=-2.2, ymax=5]
+  \fill[blue!22] (axis cs:1,0) -- plot[domain=1:5, samples=60] (axis cs:\x,{(\x - 1)*(5 - \x)}) -- cycle;
+  \addplot[curve, domain=0.4:5.6] {(x - 1)*(5 - x)};
+  \node[above left] at (axis cs:1,0) {$1$};
+  \node[above right] at (axis cs:5,0) {$5$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Regions Below the \texorpdfstring{$x$}{x}-axis}\label{sec:below}
+% ---------------------------------------------------------------------
+\begin{question}
+Evaluate $\displaystyle\int_0^{2\pi} \sin x\,dx$. Is the area between $y = \sin x$ and the $x$-axis from $x = 0$ to $x = 2\pi$ really zero?
+\end{question}
+
+Below the $x$-axis, $y < 0$, so the integral $\displaystyle\int_a^b y\,dx$ is \textbf{negative}. Areas are never negative, so the area of a region below the $x$-axis is the \textbf{negative} of the integral. If the curve crosses the $x$-axis, the positive and negative parts would cancel, so we \textbf{split the integral at the roots}.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.6cm, height=4.2cm, xmin=-0.4, xmax=4.4, ymin=-2.6, ymax=1.2]
+  \fill[orange!35] (axis cs:0.7,0) -- plot[domain=0.7:3.5, samples=60] (axis cs:\x,{0.6*(\x - 0.7)*(\x - 3.5)}) -- cycle;
+  \addplot[curve, domain=0.2:4] {0.6*(x - 0.7)*(x - 3.5)};
+  \node[above right] at (axis cs:0.7,0) {$a$};
+  \node[above left] at (axis cs:3.5,0) {$b$};
+  \node at (axis cs:2.1,-0.55) {\large$-$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.6cm, height=4.2cm, xmin=-0.4, xmax=4.4, ymin=-1.0, ymax=0.85]
+  \fill[blue!22] (axis cs:0.6,0) -- plot[domain=0.6:1.9, samples=40] (axis cs:\x,{0.3*(\x - 0.6)*(\x - 1.9)*(\x - 3.8)}) -- cycle;
+  \fill[orange!35] (axis cs:1.9,0) -- plot[domain=1.9:3.8, samples=50] (axis cs:\x,{0.3*(\x - 0.6)*(\x - 1.9)*(\x - 3.8)}) -- cycle;
+  \addplot[curve, domain=0.15:4] {0.3*(x - 0.6)*(x - 1.9)*(x - 3.8)};
+  \node[above left] at (axis cs:0.6,0) {$a$};
+  \node[below left] at (axis cs:1.9,0) {$c$};
+  \node[above left] at (axis cs:3.8,0) {$b$};
+  \node at (axis cs:1.25,0.13) {\large$+$};
+  \node at (axis cs:2.85,-0.22) {\large$-$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+    \item If $y \leq 0$ for $a \leq x \leq b$ (left): \qquad $\text{Area} = -\displaystyle\int_a^b y\,dx$.
+    \item If the curve crosses the $x$-axis at $x = c$ (right): \qquad $\text{Area} = \displaystyle\int_a^c y\,dx - \int_c^b y\,dx$.
+\end{itemize}
+
+\begin{example}
+Find the total area of the regions bounded by the curve $y = x(x - 1)(x - 3)$ and the $x$-axis. \mk{4}
+\end{example}
+\solution{
+\solpair{
+\begin{align*}
+y &= x^3 - 4x^2 + 3x \\
+\text{Area} &= \int_0^1 y\,dx - \int_1^3 y\,dx \\
+&= \Big[\,\dfrac{x^4}{4} - \dfrac{4x^3}{3} + \dfrac{3x^2}{2}\,\Big]_0^1 - \Big[\,\dfrac{x^4}{4} - \dfrac{4x^3}{3} + \dfrac{3x^2}{2}\,\Big]_1^3 \\
+&= \dfrac{5}{12} - \left(-\dfrac{9}{4} - \dfrac{5}{12}\right) \\
+&= \dfrac{37}{12}
+\end{align*}
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=4.4cm, xmin=-0.5, xmax=3.6, ymin=-2.4, ymax=1.2]
+  \fill[blue!22] (axis cs:0,0) -- plot[domain=0:1, samples=40] (axis cs:\x,{\x*(\x - 1)*(\x - 3)}) -- cycle;
+  \fill[orange!35] (axis cs:1,0) -- plot[domain=1:3, samples=50] (axis cs:\x,{\x*(\x - 1)*(\x - 3)}) -- cycle;
+  \addplot[curve, domain=-0.25:3.35] {x*(x - 1)*(x - 3)};
+  \node[above right] at (axis cs:1,0) {$1$};
+  \node[above left] at (axis cs:3,0) {$3$};
+  \node[below left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\clearpage
+\begin{example}
+The curve $C$ has equation $y = (x - 2)e^{x}$.
+\begin{parts}
+    \item Find the exact area of the region bounded by $C$ and the two axes. \mk{4}
+    \item The region bounded by $C$, the $x$-axis and the line $x = k$, where $k > 2$, has the same area as the region in (a). Show that $(k - 3)e^{k} = -3$, and use your GC to find $k$ correct to 3 significant figures. \mk{4}
+\end{parts}
+\end{example}
+\solution{
+\solpair[0.6]{
+(a)\vspace{-3mm}
+\begin{align*}
+\int (x - 2)e^{x}\,dx &= (x - 2)e^{x} - \int e^{x}\,dx \\
+&= (x - 3)e^{x} + C \\[1mm]
+\text{Area} &= -\int_0^2 (x - 2)e^{x}\,dx \\
+&= -\Big[\,(x - 3)e^{x}\,\Big]_0^2 \\
+&= -\left(-e^{2} - (-3)\right) \\
+&= e^{2} - 3
+\end{align*}
+(b)\vspace{-3mm}
+\begin{align*}
+\int_2^k (x - 2)e^{x}\,dx &= e^{2} - 3 \\
+\Big[\,(x - 3)e^{x}\,\Big]_2^k &= e^{2} - 3 \\
+(k - 3)e^{k} + e^{2} &= e^{2} - 3 \\
+(k - 3)e^{k} &= -3 \ \text{(shown)}
+\end{align*}
+Using GC, $k = 2.82$ (3 s.f.)
+}{
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6cm, height=6.2cm, xmin=-0.6, xmax=3.3, ymin=-3, ymax=15.5]
+  \fill[orange!35] (axis cs:0,0) -- plot[domain=0:2, samples=40] (axis cs:\x,{(\x - 2)*exp(\x)}) -- cycle;
+  \fill[blue!22] (axis cs:2,0) -- plot[domain=2:2.8214, samples=40] (axis cs:\x,{(\x - 2)*exp(\x)}) -- (axis cs:2.8214,0) -- cycle;
+  \addplot[curve, domain=-0.4:2.88] {(x - 2)*exp(x)};
+  \draw[thin] (axis cs:2.8214,0) -- (axis cs:2.8214,{0.8214*exp(2.8214)});
+  \node[above left] at (axis cs:2,0) {$2$};
+  \node[below] at (axis cs:2.85,0) {$k$};
+  \node[below left] at (axis cs:0,-2.1) {$-2$};
+  \node[above left] at (axis cs:0,0) {$O$};
+  \node[right] at (axis cs:2.88,15.2) {$C$};
+\end{axis}
+\end{tikzpicture}
+}
+}
+
+\begin{info}
+\textbf{GC check.} Use your GC to verify the exact answers above. For Example 10.2.4(a),
+\[
+-\int_0^2 (x - 2)e^{x}\,dx = 4.3890\ldots = e^{2} - 3 ,
+\]
+and for Example 10.2.3, \ $\displaystyle\int_0^1 x(x - 1)(x - 3)\,dx - \int_1^3 x(x - 1)(x - 3)\,dx = 3.0833\ldots = \dfrac{37}{12}$.
+\end{info}

@@ -1,0 +1,128 @@
+% =====================================================================
+\clearpage
+\section{Circular Arrangements}
+% =====================================================================
+At a round table there is no ``first'' seat and no ``end''. Only the \textbf{positions of people relative to each other} matter: who sits on whose left and right.
+
+% ---------------------------------------------------------------------
+\subsection{Arranging \texorpdfstring{$n$}{n} Objects in a Circle: \texorpdfstring{$(n - 1)!$}{(n-1)!}}
+% ---------------------------------------------------------------------
+\begin{question}
+Four friends sit at a round table. Everyone gets up and moves one seat clockwise. Is this a new seating arrangement? What does each person see on their left and on their right?
+\end{question}
+
+The four pictures below are \textbf{one and the same} circular arrangement: each one is the previous one turned (rotated) by one seat. Everybody has the same left-hand and right-hand neighbours in all four.
+\begin{center}
+\rtable[0.7]{rot4}{A,B,C,D} \quad $=$ \quad \rtable[0.7]{rot4}{D,A,B,C} \quad $=$ \quad \rtable[0.7]{rot4}{C,D,A,B} \quad $=$ \quad \rtable[0.7]{rot4}{B,C,D,A}
+\end{center}
+Reading clockwise from each seat, this one circle gives $4$ \textbf{different} rows: ABCD, BCDA, CDAB, DABC. So every circular arrangement of 4 people matches \textbf{4} of the $4! = 24$ arrangements in a row. Here are \textbf{all} the circular arrangements of A, B, C, D, each with its 4 rows underneath:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cccccc}
+\rtable[0.55]{circ4}{A,B,C,D} & \rtable[0.55]{circ4}{A,B,D,C} & \rtable[0.55]{circ4}{A,C,B,D} & \rtable[0.55]{circ4}{A,C,D,B} & \rtable[0.55]{circ4}{A,D,B,C} & \rtable[0.55]{circ4}{A,D,C,B} \\[1mm]
+\oc{circ4lin}{ABCD} & \oc{circ4lin}{ABDC} & \oc{circ4lin}{ACBD} & \oc{circ4lin}{ACDB} & \oc{circ4lin}{ADBC} & \oc{circ4lin}{ADCB} \\
+\oc{circ4lin}{BCDA} & \oc{circ4lin}{BDCA} & \oc{circ4lin}{CBDA} & \oc{circ4lin}{CDBA} & \oc{circ4lin}{DBCA} & \oc{circ4lin}{DCBA} \\
+\oc{circ4lin}{CDAB} & \oc{circ4lin}{DCAB} & \oc{circ4lin}{BDAC} & \oc{circ4lin}{DBAC} & \oc{circ4lin}{BCAD} & \oc{circ4lin}{CBAD} \\
+\oc{circ4lin}{DABC} & \oc{circ4lin}{CABD} & \oc{circ4lin}{DACB} & \oc{circ4lin}{BACD} & \oc{circ4lin}{CADB} & \oc{circ4lin}{BADC} \\
+\end{tabular}
+\end{center}
+All $24$ rows appear exactly once, in $6$ columns of $4$. So the number of circular arrangements is \ $\dfrac{4!}{4} = 3! = \ans{circ4}{6}$.
+
+\textbf{Another way to see it: fix one person.} Since turning the table does not matter, seat A first (anywhere: every seat is the same). Then fill the other seats \emph{clockwise from A}: \ \slots[0.85]{3/next to A, 2/next, 1/last} $= 3! = 6$. \ In the 6 pictures above, A is always at the top.
+
+\begin{definition}{Circular Arrangements}
+The number of ways to arrange $n$ different objects in a circle (where only the relative positions matter) is
+\[
+\dfrac{n!}{n} = (n - 1)! .
+\]
+\end{definition}
+In words: arrange them in a row ($n!$), then divide by $n$ because each circle has been counted once for each of its $n$ rotations. Or: fix one object, then arrange the other $n - 1$ around it.
+
+\begin{mistake}
+\textbf{Common mistake:} using $n!$ for people at a round table. \ Six friends sit at a round table:
+\begin{align*}
+6! &= \ans{round6wrong}{720} & &\wrong \quad \text{(each seating counted 6 times, once for each rotation)} \\
+(6 - 1)! = 5! &= \ans{round6}{120} & &\cmark
+\end{align*}
+\end{mistake}
+
+\textbf{Together in a circle: a small case.} A, B, C, D sit at a round table, with A and B next to each other. Of the 6 circles above, the 4 highlighted ones have A next to B:
+\begin{center}
+\rtabley{circ4tog}{A,B,C,D} \ \rtabley{circ4tog}{A,B,D,C} \ \rtable{circ4tog}{A,C,B,D} \ \rtabley{circ4tog}{A,C,D,B} \ \rtable{circ4tog}{A,D,B,C} \ \rtabley{circ4tog}{A,D,C,B}
+\end{center}
+Glue A and B: the 3 units \fbox{AB}, C, D go round the table in $(3 - 1)! = 2$ ways, and A, B swap in $2!$ ways: \ $2! \times 2! = \ans{circ4tog}{4}$.
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Six friends, including Ali and Bala, sit at a round table. Find the number of seating arrangements if
+\begin{enumerate}[(a)]
+    \item there are no restrictions,
+    \item Ali and Bala sit next to each other,
+    \item Ali and Bala do not sit next to each other.
+\end{enumerate}
+\end{example}
+\solution{
+(a) $(6 - 1)! = \ans{round6}{120}$.\\[1mm]
+(b) Glue Ali and Bala into one block: 5 units in a circle, $(5 - 1)! = 4!$, then $2!$ inside the block: \ $4! \times 2! = \ans{round6tog}{48}$.\\[1mm]
+(c) Complement: \ $120 - 48 = \ans{round6apart}{72}$.\\
+\phantom{(c)} Or: seat the other 4 first, $(4 - 1)! = 6$ ways; they make 4 gaps; put Ali and Bala into 2 different gaps, $\nPr{4}{2} = 12$: \ $6 \times 12 = 72$.
+}
+
+% ---------------------------------------------------------------------
+\clearpage
+\subsection{Numbered Seats and Restrictions in a Circle}
+% ---------------------------------------------------------------------
+If the seats are \textbf{numbered} (or can be told apart in some other way, for example one seat faces the door), then turning the table gives a \textbf{different} seating, because people move to different seats. Compare 3 people, A, B, C:
+\begin{center}
+\begin{minipage}[t]{0.3\textwidth}
+\centering
+\textbf{Seats all alike}\\[2mm]
+\rtable{circ3}{A,B,C} \quad \rtable{circ3}{A,C,B}\\[2mm]
+$(3 - 1)! = \ans{circ3}{2}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.66\textwidth}
+\centering
+\textbf{Seats numbered 1, 2, 3}\\[2mm]
+\rtablenum[0.5]{circ3num}{A,B,C} \ \rtablenum[0.5]{circ3num}{C,A,B} \ \rtablenum[0.5]{circ3num}{B,C,A} \ \ \vrule \ \
+\rtablenum[0.5]{circ3num}{A,C,B} \ \rtablenum[0.5]{circ3num}{B,A,C} \ \rtablenum[0.5]{circ3num}{C,B,A}\\[2mm]
+$2 \times 3 = 3! = \ans{circ3num}{6}$
+\end{minipage}
+\end{center}
+Each of the 2 circular arrangements can be turned to 3 different positions on the numbered seats.
+
+\begin{theorem}{Numbered (Distinguishable) Seats}
+If the $n$ seats around a table can be told apart, the number of arrangements of $n$ people is
+\[
+(n - 1)! \times n = n! ,
+\]
+the same as for a row. In general: work out the answer for identical seats, then \textbf{multiply by $n$}.
+\end{theorem}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Four boys and four girls sit at a round table with 8 seats.
+\begin{enumerate}[(a)]
+    \item Find the number of arrangements in which boys and girls sit alternately.
+    \item Find the number of arrangements in (a) if the seats are numbered from 1 to 8.
+\end{enumerate}
+\end{example}
+\solution{
+(a) Seat the 4 boys first: $(4 - 1)! = 3!$. The 4 seats between them are now all different (each is between a particular pair of boys), so the girls fill them in $4!$ ways: \ $3! \times 4! = \ans{alt}{144}$.\\[1mm]
+(b) Multiply by 8: \ $144 \times 8 = \ans{altnum}{1152}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Eight people, including Amy and Ben, sit at a round table with 8 equally spaced seats. In how many ways can they sit if Amy and Ben sit directly opposite each other?
+\end{example}
+\solution{
+Seat Amy anywhere (all seats are alike). Ben's seat is now fixed: directly opposite Amy. The other 6 seats are all different (each has a different position relative to Amy), so the other 6 people fill them in $6!$ ways: \ $1 \times 6! = \ans{opposite}{720}$.
+}
+
+% EXAMPLE: placeholder, Maximus to review/replace
+\begin{example}
+Three adults and three children sit at a round table. In how many ways can they sit if no two children sit next to each other?
+\end{example}
+\solution{
+Seat the 3 adults: $(3 - 1)! = 2$. There are 3 gaps between them; put the 3 children into the 3 gaps: $3!$. \ Total: \ $2 \times 6 = \ans{adultsKids}{12}$.
+}

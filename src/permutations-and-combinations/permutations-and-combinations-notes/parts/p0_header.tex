@@ -1,0 +1,79 @@
+% =====================================================================
+% Chapter \chapnum: Permutations and Combinations, H2 Mathematics 9758,
+% syllabus section 6.1 (the counting part of "Probability").
+% Every worked example is marked
+%   % EXAMPLE: placeholder, Maximus to review/replace
+% Blue `question' boxes = thought-provoking questions only.
+% Worked examples = `example' box (see preamble_build.tex).
+% Every outcome in a "list every possibility" diagram goes through \oc,
+% \ocy or \ocx, and every final answer through \ans{key}{value}
+% (../pnc_common.tex), so that ../checks/verify.py can brute-force them.
+% =====================================================================
+
+\chapter{Permutations and Combinations}
+
+\localtableofcontents
+
+\vspace{4mm}
+\subsection*{Why this chapter?}
+How many different outfits can you make from the clothes in your cupboard? How many ways can 6 friends sit at a round table? How many different TOTO tickets are there? Each of these questions asks us to \textbf{count}, and the answers are often far too large to count one by one. In this chapter we learn to count \emph{without listing}.
+
+People have been counting arrangements for a very long time. The ancient Chinese \emph{I Ching} uses $2^6 = 64$ hexagrams, each a stack of six lines that are either broken or unbroken. The Indian mathematician Bh\=askara (12th century) wrote down rules for the number of arrangements and selections, and in 17th-century France, Pascal and Fermat used counting to settle questions about games of chance. Counting is the starting point of probability, which is the next chapter.
+
+\begin{info}
+\textbf{How to read this chapter.} Every new idea starts with a \emph{small} case in which we list \textbf{every} possibility (tree diagrams, grids, tables and round tables). Count the list, see where the multiplication comes from, and only then use the formula. When you are stuck on an exam question, do the same: shrink the numbers and list.
+\end{info}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\small
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Question asks \ldots} & \textbf{Does order matter?} & \textbf{We use \ldots} \\ \hline
+arrange, order, line up, seat, form a number & \textbf{yes} & permutations: $n!$, \ $\nPr{n}{r}$, \ $n^r$ \\ \hline
+choose, select, form a team or a committee & \textbf{no} & combinations: $\nCr{n}{r}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection*{The chapter at a glance}
+Every counting question in this chapter can be started with the same few questions. Come back to this page when you revise.
+\begin{center}
+\begin{tikzpicture}[
+  q/.style={draw=blue!50!black, fill=blue!6, rounded corners, thick, align=center, text width=5.2cm, minimum height=10mm, font=\small},
+  a/.style={draw=teal!55!black, fill=teal!8, thick, align=center, text width=5.6cm, minimum height=10mm, font=\small},
+  lab/.style={font=\small\bfseries, fill=white, inner sep=1pt},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}]
+\node[q] (q1) at (0,0) {Does the \textbf{order} matter?};
+\node[q] (q2) at (0,-2.1) {Are the objects in a \textbf{circle}?};
+\node[q] (q3) at (0,-4.2) {Can an object be \textbf{used again}?};
+\node[q] (q4) at (0,-6.3) {Are some objects \textbf{identical}?};
+\node[a] (a0) at (0,-8.4) {Arrangements: $\nPr{n}{r} = \dfrac{n!}{(n - r)!}$\\ ($n!$ if all $n$ are used) \hfill \chapnum.2};
+\node[a] (a1) at (7.3,0) {Selections: $\nCr{n}{r} = \dfrac{n!}{r!\,(n - r)!}$ \hfill \chapnum.3};
+\node[a] (a2) at (7.3,-2.1) {$(n - 1)!$ \ (numbered seats: $n!$) \hfill \chapnum.6};
+\node[a] (a3) at (7.3,-4.2) {$n^r$ \ (repetition allowed) \hfill \chapnum.2.3};
+\node[a] (a4) at (7.3,-6.3) {$\dfrac{n!}{p!\,q!\cdots}$ if all are used;\\ otherwise a case table \hfill \chapnum.4, \chapnum.7.2};
+\draw[arr] (q1) -- node[lab] {no} (a1);
+\draw[arr] (q2) -- node[lab] {yes} (a2);
+\draw[arr] (q3) -- node[lab] {yes} (a3);
+\draw[arr] (q4) -- node[lab] {yes} (a4);
+\draw[arr] (q1) -- node[lab] {yes} (q2);
+\draw[arr] (q2) -- node[lab] {no} (q3);
+\draw[arr] (q3) -- node[lab] {no} (q4);
+\draw[arr] (q4) -- node[lab] {no} (a0);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Then deal with any restriction:}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{6.2cm}|p{8.1cm}|c|}
+\hline
+\textbf{The question says \ldots} & \textbf{Method} & \textbf{Section} \\ \hline
+``A must be at the end'', ``the number is even'' & fill the restricted places \textbf{first} & \chapnum.5.1 \\ \hline
+``A and B are together'' & \textbf{glue} them into one block, then arrange inside & \chapnum.5.2 \\ \hline
+``no two girls are next to each other'' & arrange the others, then put them in the \textbf{gaps} & \chapnum.5.3 \\ \hline
+``at least one'' & \textbf{complement}: total $-$ none (or cases) & \chapnum.3.2 \\ \hline
+``divided into groups'' & choose group by group; divide by $k!$ for $k$ equal, unlabelled groups & \chapnum.7.1 \\ \hline
+anything with several different situations & a \textbf{case table}: count each row, then add & \chapnum.7.2 \\ \hline
+\end{tabular}
+\end{center}

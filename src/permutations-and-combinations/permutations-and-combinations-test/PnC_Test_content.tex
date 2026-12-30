@@ -1,0 +1,280 @@
+% =====================================================================
+% PnC_Test_content.tex : questions, final answers (\ans, shown ONLY in
+% the solutions document) and mark-scheme solutions for the P&C Test.
+% Used by PnC_Test.tex (no answers printed) and PnC_Test_solutions.tex.
+% Marks: \tagm{M1} at the right of a displayed line, \award{A1} at the
+% end of a text line. Questions are school prelim questions (source in
+% small text), some adapted. Checked in checks/verify_all.py.
+% 41 marks, 50 minutes.
+% =====================================================================
+
+% ---------------------------------------------------------------- Q1
+\begin{qn}[MI 2024 Prelim P2 Q6, adapted]
+A group consists of 3 female students, 5 male students, 1 female teacher and 1 male teacher.
+\begin{parts}
+\item Find the number of ways the group can stand in a row for photo-taking if the 2 teachers are to stand at the two ends. \mk{2}
+
+State, with a reason, whether your answer will be different if the 2 teachers occupy the two positions at the centre instead. \mk{1}
+\end{parts}
+A team of 4 is to be formed from the group with at least 1 teacher.
+\begin{parts}[resume]
+\item Explain why the solution ``Number of ways to form the team $=\nCr{2}{1}\times\nCr{9}{3}=168$'' is incorrect. \mk{1}
+\item Find the number of ways to form the team. \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{TE-1a}{80\,640}; not different \quad \textbf{(c)}~\av{TE-1c}{140}}
+\begin{soln}
+\begin{spart}{(a)}
+\dstart
+\[2!\times8!=\fv{TE-1a}{80\,640} \tagm{M1 A1}\]
+No, the answer is not different: the 2 centre positions can still be filled by the teachers in $2!$ ways and the other 8 people still fill the other 8 positions in $8!$ ways. \award{B1}
+\end{spart}
+\begin{spart}{(b)}
+Teams with both teachers are counted twice: e.g.\ \{female teacher, male teacher, $P$, $Q$\} is counted once when the female teacher is the ``chosen teacher'' (and the male teacher is one of the 3 chosen from the 9), and again the other way round. \award{B1}
+\end{spart}
+\begin{spart}{(c)}
+\dstart
+\[\nCr{10}{4}-\nCr{8}{4}=210-70 \tagm{M1}\]
+\[=\fv{TE-1c}{140} \tagm{A1}\]
+\note{Or by cases: $\nCr{2}{1}\nCr{8}{3}+\nCr{2}{2}\nCr{8}{2}=112+28=140$.}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q2
+\begin{qn}[NYJC 2013 Prelim P2 Q9]
+Find the number of ways in which the letters of the word SYSTEMATIC can be arranged if
+\begin{parts}
+\item there are no restrictions, \mk{1}
+\item the two `T's must not be next to each other, \mk{2}
+\item there must be exactly 3 letters between the two `T's, \mk{2}
+\item the first letter is `Y' and the last letter is a consonant. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{TE-2a}{907\,200} \quad \textbf{(b)}~\av{TE-2b}{725\,760} \quad \textbf{(c)}~\av{TE-2c}{120\,960} \quad \textbf{(d)}~\av{TE-2d}{60\,480}}
+\begin{soln}
+\begin{spart}{(a)}
+SYSTEMATIC: S twice, T twice, Y, E, M, A, I, C once each.
+\[\dfrac{10!}{2!\,2!}=\fv{TE-2a}{907\,200} \tagm{B1}\]
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\[907\,200-\dfrac{9!}{2!} \tagm{M1}\]
+\[=\fv{TE-2b}{725\,760} \tagm{A1}\]
+\note{Ts together: glue them into one block (1 internal order, as they are identical); with the other 8 letters that is 9 units, S twice.}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+The Ts are in places $(1,5),(2,6),\dots,(6,10)$: 6 ways. The other 8 letters (S twice) fill the rest:
+\[6\times\dfrac{8!}{2!} \tagm{M1}\]
+\[=\fv{TE-2c}{120\,960} \tagm{A1}\]
+\sbsnext
+T\,$\square\,\square\,\square$\,T: the first T can be in places 1 to 6.
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+Y is first. Cases on the last letter (consonants left: S, S, T, T, M, C):
+
+Last S or last T: the middle 8 letters have one repeated letter:
+\[2\times\dfrac{8!}{2!}=40\,320 \tagm{M1}\]
+Last M or last C: the middle 8 letters have S twice and T twice:
+\[2\times\dfrac{8!}{2!\,2!}=20\,160 \tagm{M1}\]
+Total $=40\,320+20\,160=\fv{TE-2d}{60\,480}$. \award{A1}
+\sbsnext
+\xmark\ \ $6\times\dfrac{8!}{2!\,2!}$\\
+\note{the number of ways to arrange the middle depends on which consonant is last, so split into cases.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q3
+\begin{qn}[JJC 2012 Prelim P2 Q6]
+Find the number of ways in which 4-letter code-words can be obtained from the word ENDANGERED if
+\begin{parts}
+\item there are no repeated letters, \mk{1}
+\item there are three `E's, \mk{2}
+\item there is at least one repeated letter. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{TE-3a}{360} \quad \textbf{(b)}~\av{TE-3b}{20} \quad \textbf{(c)}~\av{TE-3c}{398}}
+\begin{soln}
+\begin{spart}{}
+ENDANGERED: E three times, N twice, D twice, and A, G, R once each (6 different letters).
+\end{spart}
+\begin{spart}{(a)}
+\dstart
+\[\nPr{6}{4}=\fv{TE-3a}{360} \tagm{B1}\]
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\[\nCr{5}{1}\times\dfrac{4!}{3!} \tagm{M1}\]
+\[=\fv{TE-3b}{20} \tagm{A1}\]
+\note{choose the 4th letter from N, D, A, G, R, then place it among E, E, E.}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Three the same: 20 (from (b)).
+
+One pair (E, N or D) $+$ 2 different others from the remaining 5 letters:
+\[3\times\nCr{5}{2}\times\dfrac{4!}{2!}=360 \tagm{M1}\]
+Two pairs (from E, N, D):
+\[\nCr{3}{2}\times\dfrac{4!}{2!\,2!}=18 \tagm{M1}\]
+Total $=20+360+18=\fv{TE-3c}{398}$. \award{A1}
+\sbsnext
+\xmark\ \ $\nPr{10}{4}-360=4680$\\
+\note{$\nPr{10}{4}$ treats the three Es (and the two Ns, two Ds) as different letters.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q4
+\begin{qn}[RI 2025 S1A Additional Practice Q9]
+A box contains 9 balls. Out of these 9 balls, there are 3 identical red balls, 2 identical yellow balls and 4 numbered green balls (each labelled with a different number from 1 to 4). 3 balls are to be picked out of the box, and the order in which they are picked out does not matter. Find the number of possible selections of 3 balls. \mk{3}
+\ans{\av{TE-4}{31}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+Cases on the number of green balls:
+
+0 green: RRR, RRY, RYY: 3
+
+1 green: $4\times3=12$ \ (the other two: RR, RY or YY)
+
+2 green: $\nCr{4}{2}\times2=12$ \ (the third: R or Y) \award{M1 M1}
+
+3 green: $\nCr{4}{3}=4$
+
+Total $=3+12+12+4=\fv{TE-4}{31}$. \award{A1}
+\sbsnext
+M1 for splitting into cases on the green balls; M1 for counting the red/yellow part of each case correctly.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q5
+\begin{qn}[YIJC 2024 Prelim P2 Q7(b), (c)]
+A company has 12 employees consisting of 3 men and 9 women.
+\begin{parts}
+\item How many ways are there to divide the 12 employees into three groups of 4 each such that each group consists of exactly one man? \mk{2}
+\item The 12 employees are now seated at a round table. How many ways are there to seat them such that no two men are seated next to each other? \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{TE-5a}{1680} \quad \textbf{(b)}~\av{TE-5b}{20\,321\,280}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Each group is named by its man. Choose 3 women for the first man, then 3 for the second; the last 3 go to the third:
+\[\nCr{9}{3}\times\nCr{6}{3}\times\nCr{3}{3} \tagm{M1}\]
+\[=\fv{TE-5a}{1680} \tagm{A1}\]
+\sbsnext
+No division by $3!$: the groups are different because they contain different men.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\[(9-1)!\times\nPr{9}{3}=40\,320\times504 \tagm{M1}\]
+\[=\fv{TE-5b}{20\,321\,280} \tagm{A1}\]
+\note{Seat the 9 women round the table, then slot the 3 men into 3 of the 9 gaps.}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q6
+\begin{qn}[TJC 2013 Prelim P2 Q7]
+\begin{parts}
+\item
+  \begin{rparts}
+  \item At a wedding dinner, 6 men and 4 women are to be seated at a round table with 10 identical seats. Find the number of different arrangements if there are no restrictions. \mk{1}
+  \item At another round table, 2 of the 10 identical seats are each tied with a red ribbon and are adjacent to each other. How many ways can 7 people be seated at the table? \mk{2}
+  \end{rparts}
+\item Eight students participate in the semi-final round of a Mathematics Quiz. They are randomly paired up to compete with each other and the winner of each pair will advance to the final round.
+  \begin{rparts}
+  \item Find the number of possible sets of results from the semi-final round. For example, one possible set of results is $A$ beats $C$, $B$ beats $H$, $D$ beats $F$, and $E$ beats $G$. \mk{2}
+  \item How many ways can the prizes be awarded to the four finalists if there are one \$500, one \$200 and two \$100 book prizes? \mk{1}
+  \end{rparts}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{TE-6ai}{362\,880} \quad \textbf{(ii)}~\av{TE-6aii}{604\,800} \quad \textbf{(b)(i)}~\av{TE-6bi}{1680} \quad \textbf{(ii)}~\av{TE-6bii}{12}}
+\begin{soln}
+\begin{spart}{(a)(i)}
+\dstart
+\[(10-1)!=9!=\fv{TE-6ai}{362\,880} \tagm{B1}\]
+\end{spart}
+\begin{spart}{(a)(ii)}
+\begin{sbs}{0.62}
+The ribbons make every seat different (each seat can be named by its position from the ribboned seats), so the 7 people choose 7 of 10 different seats, in order:
+\[\nPr{10}{7} \tagm{M1}\]
+\[=\fv{TE-6aii}{604\,800} \tagm{A1}\]
+\sbsnext
+\xmark\ \ $\dfrac{\nPr{10}{7}}{10}$ or $(7-1)!$\\
+\note{once some seats are marked, rotating the table gives a different seating.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(i)}
+\begin{sbs}{0.62}
+Pair up the 8 students (4 unlabelled pairs), then choose the winner of each pair:
+\[\dfrac{\nCr{8}{2}\nCr{6}{2}\nCr{4}{2}\nCr{2}{2}}{4!}\times2^{4}=105\times16 \tagm{M1}\]
+\[=\fv{TE-6bi}{1680} \tagm{A1}\]
+\sbsnext
+\textbf{Other method:} line up the 8 students as (winner, loser), (winner, loser), \dots: $8!$ ways; the order of the 4 matches does not matter: $\dfrac{8!}{4!}=1680$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)(ii)}
+\dstart
+\[\dfrac{4!}{2!}=\fv{TE-6bii}{12} \tagm{B1}\]
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- Q7
+\begin{qn}[ASRJC 2024 Prelim P2 Q8]
+An office team of 10 people includes 7 men and 3 women named Anne, Beth, and Cathie. For an upcoming fire drill exercise, 5 individuals will be chosen, each assigned a unique role, to carry out the drill. Determine the number of possible ways to select 5 people from this group of 10
+\begin{parts}
+\item to conduct the fire drill, \mk{1}
+\item such that at most 1 woman is selected to conduct the fire drill. \mk{2}
+\item After the fire drill exercise, the 10 people are to hold a discussion at a round table with 10 identical seats. Determine the number of ways in which Beth is seated between Anne and Cathie. \mk{1}
+\item A group photo of the 10 people, arranged in two rows of five, was taken after the discussion. Determine the number of ways in which Beth is not standing beside Anne or Cathie. \mk{4}
+\end{parts}
+\ans{\textbf{(a)}~\av{TE-7a}{30\,240} \quad \textbf{(b)}~\av{TE-7b}{15\,120} \quad \textbf{(c)}~\av{TE-7c}{10\,080} \quad \textbf{(d)}~\av{TE-7d}{2\,399\,040}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+\[\nPr{10}{5}=\fv{TE-7a}{30\,240} \tagm{B1}\]
+\sbsnext
+Each person gets a unique role, so order matters.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\dstart
+\[\nPr{7}{5}+\nCr{3}{1}\times\nCr{7}{4}\times5! =2520+12\,600 \tagm{M1}\]
+\[=\fv{TE-7b}{15\,120} \tagm{A1}\]
+\note{no woman, or exactly 1 woman (choose her and 4 men, then assign the 5 roles).}
+\end{spart}
+\begin{spart}{(c)}
+\dstart
+\[(8-1)!\times2=\fv{TE-7c}{10\,080} \tagm{B1}\]
+\note{block A\,B\,C or C\,B\,A with the other 7 people: 8 units round the table.}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+Complement. ``Beside'' means next to each other in the same row. A row of 5 has 4 pairs of neighbouring places, so there are $2\times4=8$ such pairs.
+
+Beth beside Anne: $8\times2\times8!=645\,120$ \award{M1}
+
+Beth beside Cathie: $645\,120$
+
+Beth beside both (A\,B\,C or C\,B\,A in 3 neighbouring places of one row: $2\times3$ positions):
+\[2\times3\times2\times7!=60\,480 \tagm{M1}\]
+Beth beside Anne or Cathie: $645\,120\times2-60\,480=1\,229\,760$ \award{M1}
+
+\[10!-1\,229\,760=\fv{TE-7d}{2\,399\,040} \tagm{A1}\]
+\sbsnext
+Two rows of five:\\[0.5ex]
+\begin{tikzpicture}[scale=0.45]
+\foreach \r in {0,1} \foreach \k in {0,...,4} \draw[fill=blue!6] (\k*1.1,-\r*1.1) rectangle ++(0.9,0.9);
+\end{tikzpicture}
+
+Places in different rows are not ``beside'' each other.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}

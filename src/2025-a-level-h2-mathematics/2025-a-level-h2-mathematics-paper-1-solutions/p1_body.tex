@@ -1,0 +1,549 @@
+%% 2025 GCE A-Level H2 Mathematics 9758/01. Questions retyped from the printed paper;
+%% solutions copied from the Achevas suggested solutions (content unchanged).
+\providecommand{\hwd}{\mathrm{d}}
+\providecommand{\defAns}[2]{\expandafter\long\expandafter\gdef\csname diAns@#1\endcsname{#2}}
+\newcommand{\cv}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\sfrac}[2]{{}^{#1}\!/\!{}_{#2}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rset}{\mathbb{R}}
+
+%% ===================================================================== 1
+\defQ{1}{}{%
+A sequence $u_{1},u_{2},u_{3},\ldots$ is defined by
+\[\begin{aligned}[t]&u_{1}=a,\\&u_{r+1}=3u_{r}+5,\ r\geqslant1,\end{aligned}\]
+where $a$ is a constant.
+\begin{qparts}
+\pt{(a)} Find expressions for $u_{2}$ and $u_{3}$ in terms of $a$. \mk{2}
+\pt{(b)} It is given that $\displaystyle\sum_{r=1}^{4}u_{r}=110$. Find the value of $a$. \mk{3}
+\end{qparts}}
+\defAns{1}{(a) $u_{2}=3a+5$, $u_{3}=9a+20$\quad (b) $a=\dfrac{1}{2}$}
+\defS{1}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+u_{2}&=3u_{1}+5=3a+5\\
+u_{3}&=3u_{2}+5=3(3a+5)+5=9a+20
+\end{topalign}
+\pt{(b)} \begin{topalign}
+u_{4}&=3u_{3}+5=3(9a+20)+5=27a+65
+\end{topalign}
+\begin{topalign}
+&\sum_{r=1}^{4}u_{r}=110\\
+&u_{1}+u_{2}+u_{3}+u_{4}=110\\
+&(a)+(3a+5)+(9a+20)+(27a+65)=110\\
+&40a=20\Rightarrow a=\dfrac{1}{2}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 2
+\defQ{2}{}{%
+\begin{qparts}
+\pt{(a)} The sum of the first 20 terms of an arithmetic sequence is 65. The sum of the next 8 terms is $-30$.\par
+Find the first term and the common difference of this sequence. \mk{3}
+\pt{(b)} A sequence has $n$th term given by $u_{n}=\e^{k(n+1)}$, where $k$ is a constant and $k\neq0$.\par
+Show that this sequence is geometric. \mk{2}
+\end{qparts}}
+\defAns{2}{(a) $a=8$, $d=-\dfrac{1}{2}$\quad (b) show}
+\defS{2}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+S_{20}&=65\\
+\dfrac{20}{2}\big[2a+(20-1)d\big]&=65\\
+4a+38d&=13---(1)
+\end{topalign}
+\begin{topalign}
+S_{28}-S_{20}&=-30\\
+S_{28}&=S_{20}-30\\
+&=65-30=35\\
+\dfrac{28}{2}\big[2a+(28-1)d\big]&=35\\
+28a+378d&=35---(2)
+\end{topalign}
+Solving $(1)$ and $(2)$: $a=8,d=-\dfrac{1}{2}$
+\pt{(b)} \begin{topalign}
+\dfrac{u_{n+1}}{u_{n}}&=\dfrac{\e^{k(n+2)}}{\e^{k(n+1)}}\\
+&=\e^{k(n+2)-k(n+1)}\\
+&=\e^{k}\ \text{(constant)}
+\end{topalign}
+$\therefore$ The sequence is geometric with common ratio of $\e^{k}$.
+\end{qparts}}
+
+%% ===================================================================== 3
+\defQ{3}{}{%
+\textbf{Do not use a calculator in answering this question.}\par
+A complex number $z$ is given by $z=\dfrac{\sqrt{3}+\ii}{\sqrt{3}-\ii}$.
+\begin{qparts}
+\pt{(a)} Find $\lvert z\rvert$ and $\arg(z)$. \mk{4}
+\end{qparts}
+The point $A$ represents the complex number $z$ on an Argand diagram. The point $A$ is rotated anticlockwise through $\tfrac{1}{2}\pi$ about the origin $O$ to the point $B$.
+\begin{qparts}
+\pt{(b)} Plot the points $A$ and $B$ on an Argand diagram. State in terms of $z$ the complex number that is represented by $B$, explaining your answer. \mk{3}
+\end{qparts}}
+\defAns{3}{(a) $\lvert z\rvert=1$, $\arg z=\dfrac{\pi}{3}$\quad (b) $B:w=\ii z$}
+\defS{3}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+z&=\dfrac{\sqrt{3}+\ii}{\sqrt{3}-\ii}\\
+&=\dfrac{\sqrt{3}+\ii}{\sqrt{3}-\ii}\times\dfrac{\sqrt{3}+\ii}{\sqrt{3}+\ii}\\
+&=\dfrac{3+2\sqrt{3}\ii-1}{\big(\sqrt{3}\big)^{2}+1^{2}}=\dfrac{2+2\sqrt{3}\ii}{4}\\
+&=\dfrac{1}{2}+\dfrac{\sqrt{3}}{2}\ii
+\end{topalign}
+\begin{topalign}
+\lvert z\rvert&=\sqrt{\left(\dfrac{1}{2}\right)^{2}+\left(\dfrac{\sqrt{3}}{2}\right)^{2}}=1
+\end{topalign}
+\begin{topalign}
+\text{Basic angle }&=\tan^{-1}\left(\dfrac{\sfrac{\sqrt{3}}{2}}{\sfrac{1}{2}}\right)=\dfrac{\pi}{3}\\
+\arg(z)&=\dfrac{\pi}{3}\ \text{($1^{\text{st}}$ Quadrant)}
+\end{topalign}
+\pt{(b)} Let $w$ be the complex number representing point $B$.
+\begin{center}
+\begin{tikzpicture}[scale=1.3,font=\small]
+\draw[-{Stealth[length=1.6mm]}] (-1.3,0)--(1.4,0) node[right]{Re};
+\draw[-{Stealth[length=1.6mm]}] (0,-0.4)--(0,1.25) node[above]{Im};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (0,0)--(60:1) node[above right]{$A$};
+\draw[dashed] (0,0)--(150:1) node[above left]{$B$};
+\fill (60:1) circle (1.2pt); \fill (150:1) circle (1.2pt);
+\node at (55:0.62) [right] {$1$}; \node at (150:0.55) [above] {$1$};
+\draw (0,0) ++(60:0.12) -- ++(150:0.12) -- ++(240:0.12);
+\draw (0.3,0) arc (0:60:0.3); \node at (30:0.48) {$\sfrac{\pi}{3}$};
+\end{tikzpicture}
+\end{center}
+$w=\ii z$.\par
+As point $B$ is obtained by the rotation of point $A$ through $\dfrac{\pi}{2}$ in an anti-clockwise direction about the origin $O$ with $OA=OB$, the complex number $w$ will be derived by mulitplying $z$ by $\ii$.
+\end{qparts}}
+
+%% ===================================================================== 4
+\defQ{4}{}{%
+A curve is given by the equation $y=\dfrac{3x+10}{\sqrt{x+1}}$.
+\begin{qparts}
+\pt{(a)} Find $\dfrac{\hwd y}{\hwd x}$ and hence find the $x$-coordinate of the turning point of the curve. \mk{3}
+\pt{(b)} Use calculus to find the value of the second derivative at the turning point and state the nature of this turning point. \mk{3}
+\end{qparts}}
+\defAns{4}{(a) $\dfrac{\hwd y}{\hwd x}=\dfrac{3x-4}{2(x+1)^{\frac{3}{2}}}$, $x=\dfrac{4}{3}$\quad (b) $\dfrac{\hwd^{2}y}{\hwd x^{2}}=0.421$; minimum point}
+\defS{4}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+y&=\dfrac{3x+10}{\sqrt{x+1}}\\
+\dfrac{\hwd y}{\hwd x}&=\dfrac{\sqrt{x+1}(3)-(3x+10)\frac{1}{2}(x+1)^{-\frac{1}{2}}}{x+1}\\
+&=\dfrac{3\sqrt{x+1}-\dfrac{3x+10}{2\sqrt{x+1}}}{x+1}\\
+&=\dfrac{6(x+1)-(3x+10)}{2(x+1)^{\frac{3}{2}}}\\
+&=\dfrac{3x-4}{2(x+1)^{\frac{3}{2}}}
+\end{topalign}
+For turning point, let $\dfrac{\hwd y}{\hwd x}=0$,
+\begin{topalign}
+\dfrac{3x-4}{2(x+1)^{\frac{3}{2}}}&=0\\
+x&=\dfrac{4}{3}\ \text{($x$-coordinate of turning point)}
+\end{topalign}
+\pt{(b)} \begin{topalign}
+\dfrac{\hwd y}{\hwd x}&=\dfrac{3x-4}{2(x+1)^{\frac{3}{2}}}\\
+\dfrac{\hwd^{2}y}{\hwd x^{2}}&=\dfrac{2(x+1)^{\frac{3}{2}}(3)-(3x-4)\frac{3}{2}\Big[2(x+1)^{\frac{1}{2}}\Big]}{4(x+1)^{3}}\\
+&=\dfrac{6(x+1)^{\frac{3}{2}}-3(3x-4)(x+1)^{\frac{1}{2}}}{4(x+1)^{3}}\\
+&=\dfrac{3(x+1)^{\frac{1}{2}}\big[2(x+1)-(3x-4)\big]}{4(x+1)^{3}}=\dfrac{3(x+1)^{\frac{1}{2}}(6-x)}{4(x+1)^{3}}
+\end{topalign}
+When $x=\dfrac{4}{3}$,
+\begin{topalign}
+\dfrac{\hwd^{2}y}{\hwd x^{2}}&=0.421>0
+\end{topalign}
+$\therefore$ The is a minimum point.
+\end{qparts}}
+
+%% ===================================================================== 5
+\defQ{5}{}{%
+\begin{qparts}
+\pt{(a)} Solve exactly the inequality $\e^{x}\geqslant2\e^{-x}+1$. \mk{3}
+\pt{(b)} Hence find $\displaystyle\int_{0}^{1}\left\lvert\e^{x}-2\e^{-x}-1\right\rvert\hwd x$, giving your answer in exact form. \mk{4}
+\end{qparts}}
+\defAns{5}{(a) $x\geqslant\ln2$\quad (b) $2\ln2-4+\e+\dfrac{2}{\e}$}
+\defS{5}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\e^{x}&\geqslant2\e^{-x}+1\\
+\e^{x}-2\e^{-x}-1&\geqslant0\\
+\e^{2x}-\e^{x}-2&\geqslant0\quad(\because\e^{x}>0)\\
+\left(\e^{x}-2\right)\left(\e^{x}+1\right)&\geqslant0
+\end{topalign}
+\begin{topalign}
+&\e^{x}\leqslant-1\ \text{(NA) or }\e^{x}\geqslant2\\
+&\therefore x\geqslant\ln2
+\end{topalign}
+\pt{(b)} \begin{topalign}
+&\int_{0}^{1}\left\lvert\e^{x}-2\e^{-x}-1\right\rvert\hwd x\\
+&=\int_{0}^{\ln2}-\left(\e^{x}-2\e^{-x}-1\right)\hwd x+\int_{\ln2}^{1}\e^{x}-2\e^{-x}-1\,\hwd x\\
+&=-\Big[\e^{x}+2\e^{-x}-x\Big]_{0}^{\ln2}+\Big[\e^{x}+2\e^{-x}-x\Big]_{\ln2}^{1}\\
+&=-\Big[\e^{\ln2}+2\e^{-\ln2}-\ln2-(1+2-0)\Big]\\&\qquad+\Big[\e+2\e^{-1}-1-\left(\e^{\ln2}+2\e^{-\ln2}-\ln2\right)\Big]\\
+&=-\left(2+\dfrac{2}{2}-\ln2-3\right)+\left(\e+\dfrac{2}{\e}-1-2-\dfrac{2}{2}+\ln2\right)\\
+&=2\ln2-4+\e+\dfrac{2}{\e}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 6
+\defQ{6}{}{%
+The carbon content of plants includes a small proportion of the radioactive isotope carbon-14. The mass of carbon-14 in dead plants decreases over time. Scientists measure the mass of carbon-14 in plants to estimate how long ago they died.\par
+The mass of carbon-14 in dead plants decreases by 50\% in 5730 years.\par
+The mass, $M$, of carbon-14 in a plant $t$ years after it has died is modelled by the differential equation
+\[\dfrac{\hwd M}{\hwd t}=-kM,\]
+where $k$ is a positive constant. The initial value of $M$ is $M_{0}$.
+\begin{qparts}
+\pt{(a)} By solving the differential equation, find the value of $k$. \mk{4}
+\pt{(b)} A dead plant has 20\% of its original mass of carbon-14 remaining. Determine, to the nearest 100 years, how long ago the plant died. \mk{2}
+\end{qparts}}
+\defAns{6}{(a) $k=\dfrac{1}{5730}\ln2$\quad (b) 13300 years}
+\defS{6}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\dfrac{\hwd M}{\hwd t}&=-kM
+\end{topalign}
+\begin{topalign}
+\int\dfrac{1}{M}\,\hwd M&=\int-k\,\hwd t\\
+\ln\lvert M\rvert&=-kt+C\\
+M&=\pm\e^{C}\e^{-kt}\\
+M&=A\e^{-kt},\ \text{where }A=\pm\e^{C}
+\end{topalign}
+When $t=0$, $M=M_{0}$
+\begin{topalign}
+&\Rightarrow A=M_{0}\\
+&\therefore M=M_{0}\e^{-kt}
+\end{topalign}
+When $t=5730$, $M=\dfrac{1}{2}M_{0}$
+\begin{topalign}
+\dfrac{1}{2}M_{0}&=M_{0}\e^{-k(5730)}\\
+\e^{-k(5730)}&=\dfrac{1}{2}\\
+-5730k&=\ln\left(\dfrac{1}{2}\right)\\
+k&=-\dfrac{1}{5730}\ln\left(\dfrac{1}{2}\right)\\
+k&=\dfrac{1}{5730}\ln2
+\end{topalign}
+\pt{(b)} Let $M=0.2M_{0}$
+\begin{topalign}
+0.2M_{0}&=M_{0}\e^{-\left(\frac{1}{5730}\ln2\right)t}\\
+0.2&=\e^{-\left(\frac{1}{5730}\ln2\right)t}\\
+-\left(\dfrac{1}{5730}\ln2\right)t&=\ln0.2\\
+t&=13300\ \text{years (to the nearest 100 years)}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 7
+\defQ{7}{}{%
+\begin{qparts}
+\pt{(a)} Show that $\dfrac{\hwd}{\hwd x}(x\ln x-x)=\ln x$. \mk{2}
+\end{qparts}
+A curve $C$ is given by the equation $y=\ln x$. The region $R$ is bounded by $C$, the $x$-axis and the line $x=\e$.
+\begin{qparts}
+\pt{(b)} Using the result in part \textbf{(a)}, find the exact volume generated when $R$ is rotated $360^{\circ}$ about the $x$-axis. \mk{4}
+\pt{(c)} Find the volume generated when $R$ is rotated $360^{\circ}$ about the $y$-axis, giving your answer correct to 2 decimal places. \mk{3}
+\end{qparts}}
+\defAns{7}{(a) show\quad (b) $\pi(\e-2)$ units$^{2}$\quad (c) $13.18$ units$^{3}$}
+\defS{7}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\dfrac{\hwd}{\hwd x}(x\ln x-x)=x\left(\dfrac{1}{x}\right)+\ln x(1)-1=\ln x\ \text{(shown)}
+\end{topalign}
+\pt{(b)} \begin{sbsplain}{0.62}
+Volume ($x$-axis)
+\begin{topalign}
+&=\pi\int_{1}^{\e}y^{2}\,\hwd x\\
+&=\pi\int_{1}^{\e}(\ln x)^{2}\,\hwd x
+\end{topalign}
+\sbsnext
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\small]
+\draw[-{Stealth[length=1.6mm]}] (-0.4,0)--(3.2,0) node[right]{$x$};
+\draw[-{Stealth[length=1.6mm]}] (0,-1.9)--(0,1.5) node[above]{$y$};
+\fill[black!12] plot[domain=1:2.71828,samples=40] (\x,{ln(\x)}) -- (2.71828,0) -- cycle;
+\draw[semithick,domain=0.16:3,samples=80] plot (\x,{ln(\x)}) node[above]{$y=\ln x$};
+\draw (0,1)--(2.71828,1); \draw (2.71828,0)--(2.71828,1);
+\node[left] at (0,1) {$1$}; \node[below] at (1,0) {$1$}; \node[below] at (2.71828,0) {$\e$};
+\node at (2.2,0.35) {$R$};
+\node[left] at (0,-1.5) {$x=0$};
+\end{tikzpicture}
+\end{sbsplain}
+\begin{topalign}
+\text{Let }u=(\ln x)^{2},\ \dfrac{\hwd v}{\hwd x}&=1\\
+\dfrac{\hwd u}{\hwd x}=2(\ln x)\dfrac{1}{x},\ v&=x
+\end{topalign}
+\begin{topalign}
+&=\pi\left\{\Big[x(\ln x)^{2}\Big]_{1}^{\e}-\int_{1}^{\e}x\left[2(\ln x)\dfrac{1}{x}\right]\hwd x\right\}\\
+&=\pi\left\{\e(\ln\e)^{2}-(0)-2\int_{1}^{\e}\ln x\,\hwd x\right\}\\
+&=\pi\Big\{\e-2\big[x\ln x-x\big]_{1}^{\e}\Big\}\\
+&=\pi\Big\{\e-2\big[(\e\ln\e-\e)-(0-1)\big]\Big\}\\
+&=\pi(\e-2)
+\end{topalign}
+\pt{(c)} Volume ($y$-axis)
+\begin{topalign}
+&=\pi(\e)^{2}(1)-\pi\int_{0}^{1}x^{2}\,\hwd y\\
+&=\pi\e^{2}-\pi\int_{0}^{1}\e^{2y}\,\hwd y\\
+&=13.18
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 8
+\defQ{8}{}{%
+The plane $\pi_{1}$ has equation $2x+y+3z=2$. A point $P$ has position vector $\cv{-3\\1\\0}$.
+\begin{qparts}
+\pt{(a)} Find the foot of the perpendicular from $P$ to the plane $\pi_{1}$. \mk{4}
+\pt{(b)} Find the position vector of the reflection of $P$ in the plane $\pi_{1}$. \mk{2}
+\end{qparts}
+A second plane $\pi_{2}$ has equation $\mathbf{r}=\cv{1\\4\\-1}+\lambda\cv{2\\-1\\5}+\mu\cv{2\\2\\3}$, where $\lambda$ and $\mu$ are parameters.
+\begin{qparts}
+\pt{(c)} Find the acute angle between $\pi_{1}$ and $\pi_{2}$. \mk{3}
+\end{qparts}}
+\defAns{8}{(a) $\cv{-2\\\sfrac{3}{2}\\\sfrac{3}{2}}$\quad (b) $\cv{-1\\2\\3}$\quad (c) $85.9^{\circ}$}
+\defS{8}{%
+\begin{qparts}
+\pt{(a)} Let $F$ be the foot of perpendicular from $P$ to the plane $\pi_{1}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1,font=\small]
+\draw (-0.3,0.15)--(3.6,0.55) node[right]{$\pi_{1}$};
+\coordinate (O) at (0,-0.6); \coordinate (P) at (2.3,1.6); \coordinate (F) at (2.3,0.40); \coordinate (Q) at (2.3,-0.8);
+\draw[dashed] (P)--(F)--(Q); \draw[dashed] (O)--(P); \draw[dashed] (O)--(F); \draw[dashed] (O)--(Q);
+\fill (P) circle (1.5pt) node[above]{$P$}; \fill (F) circle (1.5pt) node[above right]{$F$}; \fill (Q) circle (1.5pt) node[below right]{$P'$};
+\node[left] at (O) {$O$};
+\node[right] at (2.3,1.0) {$(1)$}; \node[right] at (2.3,-0.2) {$(1)$};
+\draw (2.3,0.62)--(2.12,0.60)--(2.12,0.38);
+\end{tikzpicture}
+\end{center}
+\begin{topalign}
+\pi_{1}:\mathbf{r}.\cv{2\\1\\3}&=2\\
+l_{PF}:\mathbf{r}=\cv{-3\\1\\0}+\lambda\cv{2\\1\\3}&=\cv{-3+2\lambda\\1+\lambda\\3\lambda}
+\end{topalign}
+Since $F$ lies on both $\pi_{1}$ and $l_{PF}$, $\cv{-3+2\lambda\\1+\lambda\\3\lambda}.\cv{2\\1\\3}=2$
+\begin{topalign}
+&2(-3+2\lambda)+1(1+\lambda)+3(3\lambda)=2\Rightarrow\lambda=\dfrac{1}{2}\\
+&\therefore\overrightarrow{OF}=\cv{-3+2\left(\sfrac{1}{2}\right)\\1+\left(\sfrac{1}{2}\right)\\3\left(\sfrac{1}{2}\right)}=\cv{-2\\\sfrac{3}{2}\\\sfrac{3}{2}}
+\end{topalign}
+\pt{(b)} Let $P'$ be the required reflected point.\par
+By ratio theorem, $\overrightarrow{OF}=\dfrac{(1)\overrightarrow{OP}+(1)\overrightarrow{OP'}}{1+1}=\dfrac{1}{2}\left(\overrightarrow{OP}+\overrightarrow{OP'}\right)$
+\begin{topalign}
+\overrightarrow{OP'}&=2\overrightarrow{OF}-\overrightarrow{OP}=2\cv{-2\\\sfrac{3}{2}\\\sfrac{3}{2}}-\cv{-3\\1\\0}=\cv{-1\\2\\3}
+\end{topalign}
+\pt{(c)} Normal of $\pi_{2}=\cv{2\\-1\\5}\times\cv{2\\2\\3}=\cv{-13\\4\\6}$\par
+Let $\theta$ be the required angle between $\pi_{1}$ and $\pi_{2}$.
+\begin{topalign}
+\cos\theta&=\left\lvert\dfrac{\cv{2\\1\\3}\cdot\cv{-13\\4\\6}}{\sqrt{2^{2}+1^{2}+3^{2}}\sqrt{13^{2}+4^{2}+6^{2}}}\right\rvert=\left\lvert\dfrac{4}{\sqrt{14}\sqrt{221}}\right\rvert\Rightarrow\theta=85.9^{\circ}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 9
+\defQ{9}{}{%
+It is given that $y=\sin^{-1}px$, where $p$ is a constant.
+\begin{qparts}
+\pt{(a)} Show that $\dfrac{\hwd y}{\hwd x}=p\sec y$. \mk{2}
+\pt{(b)} By further differentiation of the result in part \textbf{(a)} find, in terms of $p$, the Maclaurin series for $y$ up to and including the term in $x^{3}$. \mk{5}
+\pt{(c)} Use your answer to part \textbf{(b)} to find the series expansion of $\dfrac{1}{\sqrt{1-9x^{2}}}$, up to and including the term in $x^{2}$. \mk{3}
+\end{qparts}}
+\defAns{9}{(a) show\quad (b) $\sin^{-1}px=px+\dfrac{p^{3}}{6}x^{3}+\ldots$\quad (c) $\dfrac{1}{\sqrt{1-9x^{2}}}=1+\dfrac{9}{2}x^{2}+\ldots$}
+\defS{9}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+y&=\sin^{-1}px\\
+\sin y&=px\\
+\cos y\dfrac{\hwd y}{\hwd x}&=p\\
+\dfrac{\hwd y}{\hwd x}&=p\sec y\ \text{(shown)}
+\end{topalign}
+\pt{(b)} \begin{topalign}
+\dfrac{\hwd^{2}y}{\hwd x^{2}}=p\sec y\tan y\dfrac{\hwd y}{\hwd x}\Rightarrow\dfrac{\hwd^{2}y}{\hwd x^{2}}=p^{2}\sec^{2}y\tan y
+\end{topalign}
+\begin{topalign}
+\dfrac{\hwd^{3}y}{\hwd x^{3}}&=p^{2}\left[\sec^{2}y\left(\sec^{2}y\dfrac{\hwd y}{\hwd x}\right)+\tan y\left(2\sec y\sec y\tan y\dfrac{\hwd y}{\hwd x}\right)\right]\\
+\dfrac{\hwd^{3}y}{\hwd x^{3}}&=p^{2}\left(\sec^{4}y\dfrac{\hwd y}{\hwd x}+2\sec^{2}y\tan^{2}y\dfrac{\hwd y}{\hwd x}\right)
+\end{topalign}
+When $x=0$,
+\begin{topalign}
+y=0,\quad\dfrac{\hwd y}{\hwd x}=p,\quad\dfrac{\hwd^{2}y}{\hwd x^{2}}=0,\quad\dfrac{\hwd^{3}y}{\hwd x^{3}}=p^{2}\big[(1)(p)+2(1)(0)(p)\big]=p^{3}
+\end{topalign}
+\begin{topalign}
+&\therefore\sin^{-1}px=0+x(p)+\dfrac{x^{2}}{2!}(0)+\dfrac{x^{3}}{3!}\left(p^{3}\right)+\ldots\\
+&\sin^{-1}px=px+\dfrac{p^{3}}{6}x^{3}+\ldots
+\end{topalign}
+\pt{(c)} \begin{topalign}
+y=\sin^{-1}px&=px+\dfrac{p^{3}}{6}x^{3}+\ldots\\
+\dfrac{\hwd y}{\hwd x}=\dfrac{p}{\sqrt{1-(px)^{2}}}&=p+\dfrac{p^{3}}{2}x^{2}+\ldots
+\end{topalign}
+Let $p=3$,
+\begin{topalign}
+\dfrac{3}{\sqrt{1-(3x)^{2}}}&=3+\dfrac{3^{3}}{2}x^{2}+\ldots\\
+\therefore\dfrac{1}{\sqrt{1-9x^{2}}}&=1+\dfrac{9}{2}x^{2}+\ldots
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 10
+\defQ{10}{}{%
+The function f is given by
+\[\mathrm{f}:x\mapsto\dfrac{4-ax}{x+b},\qquad x\in\Rset,\qquad x\neq-b,\]
+where $a$ and $b$ are positive constants.
+\begin{qparts}
+\pt{(a)} Sketch the graph of $y=\mathrm{f}(x)$, stating the equations of any asymptotes and the coordinates of any points where the curve crosses the axes. \mk{4}
+\pt{(b)} Describe a sequence of 3 transformations that would transform the graph of $y=\mathrm{f}(x)$ onto the graph of $y=\dfrac{1}{x}$. \mk{4}
+\pt{(c)} Find $\mathrm{f}^{-1}(x)$ and state its range. \mk{3}
+\end{qparts}
+It is now given that $b=a$.
+\begin{qparts}
+\pt{(d)} Find the value of the composite function $\mathrm{f}^{2025}(x)$ when $x=2$, giving your answer in terms of $a$. \mk{1}
+\end{qparts}}
+\defAns{10}{(a) sketch\quad (b) describe\quad (c) $\mathrm{f}^{-1}(x)=\dfrac{4-bx}{x+a}$, $R_{\mathrm{f}^{-1}}=\Rset\backslash\{-b\}$\quad (d) $\mathrm{f}^{2025}(x)=\dfrac{4-2a}{2+a}$}
+\defS{10}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+\mathrm{f}(x)=\dfrac{4-ax}{x+b}=-a+\dfrac{4+ab}{x+b}
+\end{topalign}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\small]
+% illustrative a=1, b=1.5
+\draw[-{Stealth[length=1.6mm]}] (-4.5,0)--(5.5,0) node[right]{$x$};
+\draw[-{Stealth[length=1.6mm]}] (0,-4.2)--(0,4.6) node[above]{$y$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (-1.5,-4.2)--(-1.5,4.6) node[above]{$x=-b$};
+\draw[dashed] (-4.5,-1)--(5.5,-1) node[below left]{$y=-a$};
+\draw[semithick,domain=-0.5:5.4,samples=100] plot (\x,{-1+5.5/(\x+1.5)});
+\draw[semithick,domain=-4.4:-3.2,samples=100] plot (\x,{-1+5.5/(\x+1.5)});
+\fill (0,2.667) circle (1.3pt) node[right]{$\left(0,\dfrac{4}{b}\right)$};
+\fill (4,0) circle (1.3pt) node[above]{$\left(\dfrac{4}{a},0\right)$};
+\node at (3.5,2.6) {$\mathrm{f}(x)=\dfrac{4-ax}{x+b}$};
+\end{tikzpicture}
+\end{center}
+\pt{(b)} Let $y=\dfrac{4-ax}{x+b}=-a+\dfrac{4+ab}{x+b}\xrightarrow{(1)}y=\dfrac{4+ab}{x+b}\xrightarrow{(2)}y=\dfrac{1}{x+b}\xrightarrow{(3)}y=\dfrac{1}{x}$\par
+$(1)$: Translate $a$ units in the positive direction of $y$.\par
+$(2)$: Scaling parallel to the $y$-axis by a factor of $\dfrac{1}{4+ab}$.\par
+$(3)$: Translate $b$ units in the positive direction of $x$.
+\pt{(c)} \begin{topalign}
+y&=\dfrac{4-ax}{x+b}\\
+xy+by&=4-ax\\
+xy+ax=4-by\Rightarrow x&=\dfrac{4-by}{y+a}
+\end{topalign}
+\begin{topalign}
+&\therefore\mathrm{f}^{-1}(x)=\dfrac{4-bx}{x+a}\\
+&R_{\mathrm{f}^{-1}}=D_{\mathrm{f}}=\Rset\backslash\{-b\}
+\end{topalign}
+\pt{(d)} When $b=a\Rightarrow\mathrm{f}(x)=\mathrm{f}^{-1}(x)=\dfrac{4-ax}{x+a}\Rightarrow\mathrm{f}$ is a self-inverse function.
+\begin{topalign}
+&\mathrm{f}^{2}(x)=\mathrm{ff}(x)=\mathrm{ff}^{-1}(x)=x\\
+&\therefore\mathrm{f}^{2}(x)=\mathrm{f}^{4}(x)=\mathrm{f}^{6}(x)=\ldots=\mathrm{f}^{2024}(x)=x
+\end{topalign}
+\begin{topalign}
+\mathrm{f}^{2025}(x)&=\mathrm{ff}^{2024}(x)=\mathrm{f}(x)\\
+\mathrm{f}(2)&=\dfrac{4-a(2)}{2+a}=\dfrac{4-2a}{2+a}
+\end{topalign}
+\end{qparts}}
+
+%% ===================================================================== 11
+\defQ{11}{}{%
+\mbox{}\par\vspace{-3ex}
+\begin{center}
+\begin{tikzpicture}[x=0.95mm,y=0.95mm,font=\small]
+\draw[-{Stealth[length=1.8mm]}] (-3,0)--(66,0) node[below]{$x$};
+\draw[-{Stealth[length=1.8mm]}] (0,-2)--(0,47) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\draw[semithick,domain=-2.0944:2.0944,samples=200,variable=\t] plot ({28*(\t*cos(\t r)+1)},{20*(2-\t*sin(\t r))});
+\draw[dashed] (28,40)--(28,8.5841);
+\draw[dashed] (12.289,26.956)--(43.711,26.956);
+\node[above] at (28,40) {$A$}; \node[below] at (28,8.5841) {$B$};
+\node[left] at (12.289,26.956) {$C$}; \node[right] at (43.711,26.956) {$D$};
+\node[above right] at (28,26.956) {$E$};
+\end{tikzpicture}
+\end{center}
+Engineers are designing a roller coaster. The diagram shows the side view of a section of track with a loop. This section is modelled by the curve with parametric equations
+\[x=28(\theta\cos\theta+1),\qquad y=20(2-\theta\sin\theta),\]
+for $-\frac{2}{3}\pi\leqslant\theta\leqslant\frac{2}{3}\pi$, where $x$ and $y$ are measured in metres. The $x$-axis models the horizontal ground.\par
+The maximum point on the curve is at $A$, and the line $AB$ is vertical. Points $C$ and $D$ are where the tangent to the curve is parallel to the $y$-axis. Point $E$ is the intersection of the lines $AB$ and $CD$.
+\begin{qparts}
+\pt{(a)} Find $\dfrac{\hwd y}{\hwd x}$ in terms of $\theta$. \mk{3}
+\pt{(b)} \begin{qparts}
+\pt{(i)} Find the values of $\theta$ at points $C$ and $D$, giving your answers correct to 2 significant figures. \mk{3}
+\pt{(ii)} Hence find the greatest width, $CD$, of the loop. \mk{2}
+\end{qparts}
+\end{qparts}
+The $x$-coordinate of point $A$ is 28.
+\begin{qparts}
+\pt{(c)} \begin{qparts}
+\pt{(i)} Find the value of $\theta$ at point $A$. \mk{1}
+\pt{(ii)} Find the 2 possible values of $\theta$ at point $B$. \mk{2}
+\pt{(iii)} Hence find the distance $AB$. \mk{1}
+\end{qparts}
+\end{qparts}
+Engineers know that, for safety reasons, the distance $AE$ should be within 10\% of the distance $\frac{1}{2}CD$.
+\begin{qparts}
+\pt{(d)} Determine whether the design of this section of track satisfies this condition. \mk{2}
+\end{qparts}}
+\defAns{11}{(a) $\dfrac{\hwd y}{\hwd x}=\dfrac{5(\theta\cos\theta+\sin\theta)}{7(\theta\sin\theta-\cos\theta)}$\quad (b)(i) $\theta=-0.86$, $0.86$\quad (ii) $CD=31.4$\quad (c)(i) $\theta=0$\quad (ii) $\theta=\pm\dfrac{\pi}{2}$\quad (iii) $AB=31.4$\quad (d) no}
+\defS{11}{%
+\begin{qparts}
+\pt{(a)} \begin{topalign}
+x=28(\theta\cos\theta+1)\Rightarrow\dfrac{\hwd x}{\hwd\theta}&=28(-\theta\sin\theta+\cos\theta)\\
+y=20(2-\theta\sin\theta)\Rightarrow\dfrac{\hwd y}{\hwd\theta}&=20(-\theta\cos\theta-\sin\theta)
+\end{topalign}
+\begin{topalign}
+\dfrac{\hwd y}{\hwd x}=\dfrac{20(-\theta\cos\theta-\sin\theta)}{28(-\theta\sin\theta+\cos\theta)}=\dfrac{5(\theta\cos\theta+\sin\theta)}{7(\theta\sin\theta-\cos\theta)}
+\end{topalign}
+\pt{(b)} \begin{qparts}
+\pt{(i)} At point $C$ and $D$,
+\begin{topalign}
+&\dfrac{\hwd y}{\hwd x}\text{ is undefined}\Rightarrow\theta\sin\theta-\cos\theta=0\\
+&\text{Using GC, }\theta=-0.86033,0.86033\\
+&\therefore\theta=-0.86,\theta=0.86\ \text{(2 significant figures)}
+\end{topalign}
+\pt{(ii)} When $\theta=-0.86033$, $x=12.289$, $y=26.956$ (Point $C$)\par
+When $\theta=0.86033$, $x=43.711$, $y=26.956$ (Point $D$)
+\begin{topalign}
+\therefore CD=43.711-12.289=31.4
+\end{topalign}
+\end{qparts}
+\pt{(c)} \begin{qparts}
+\pt{(i)} When $x=28$ (given),
+\begin{topalign}
+28=28(\theta\cos\theta+1)\Rightarrow\theta\cos\theta=0\Rightarrow\theta=0\text{ or }\theta=\pm\dfrac{\pi}{2}
+\end{topalign}
+When $\theta=0$, $y=40$;\par
+When $\theta=-\dfrac{\pi}{2}$, $y=8.5841$;\par
+When $\theta=\dfrac{\pi}{2}$, $y=8.5841$\par
+$\therefore\theta=0$ since it gives the highest point of the three, which will be point $A$.
+\pt{(ii)} The 2 possible values of $\theta=\pm\dfrac{\pi}{2}$ (from part (c)(i))
+\pt{(iii)} $AB=40-8.5841=31.4$
+\end{qparts}
+\pt{(d)} $y$-coordinates of $E$ is same as that of $C$ and $D$, which is $y=26.956$
+\begin{topalign}
+AE&=40-26.956=13.044\\
+\dfrac{1}{2}CD&=\dfrac{1}{2}(43.711-12.289)=15.711
+\end{topalign}
+To comply with the safety regulation,
+\begin{topalign}
+0.9(15.711)<AE<1.1(15.711)\Rightarrow14.140<AE<17.282
+\end{topalign}
+Since $AE=13.044$ falls outside the specified range, the design of the track does not satisfy the safety regulation.
+\end{qparts}}
+
+%% ===================================================================== 12
+\defQ{12}{}{%
+\textbf{Do not use a calculator in answering this question.}\par
+It is given that $1+2\ii$ is a complex root of the equation $z^{3}+pz^{2}+qz-10=0$, where $p$ and $q$ are real numbers.
+\begin{qparts}
+\pt{(a)} State another complex root of the equation in the form $a+\ii b$, where $a$ and $b$ are real numbers and $b\neq0$. Justify your answer. \mk{2}
+\pt{(b)} Find the values of $p$ and $q$, and find the third root. \mk{6}
+\pt{(c)} Hence find the roots of the equation $1+pw+qw^{2}-10w^{3}=0$. \mk{2}
+\end{qparts}}
+\defAns{12}{(a) $1-2\ii$\quad (b) $p=-4$, $q=9$, $2$\quad (c) $w=\dfrac{1}{5}-\dfrac{2}{5}\ii,\ \dfrac{1}{5}+\dfrac{2}{5}\ii,\ \dfrac{1}{2}$}
+\defS{12}{%
+\begin{qparts}
+\pt{(a)} Let $\mathrm{f}(z)=z^{3}+pz^{2}+qz-10$\par
+As all the coefficients of $\mathrm{f}(z)$ are real, by conjugate root theorem, since $1+2\ii$ is a root of $\mathrm{f}(z)=0$, the other root will be $1-2\ii$.
+\pt{(b)} A quadratic factor $\mathrm{f}(z)$
+\begin{topalign}
+&=\big[z-(1+2\ii)\big]\big[z-(1-2\ii)\big]=z^{2}-2z+5
+\end{topalign}
+\begin{topalign}
+\text{Let }z^{3}+pz^{2}+qz-10=\left(z^{2}-2z+5\right)(z-2)
+\end{topalign}
+Coefficient of $z^{2}$: $p=-2-2=-4$\par
+Coefficient of $z^{1}$: $q=4+5=9$\par
+The third root is $2$.
+\pt{(c)} \begin{topalign}
+&1+pw+qw^{2}-10w^{3}=0\\
+&\left(\dfrac{1}{w}\right)^{3}+p\left(\dfrac{1}{w}\right)^{2}+q\left(\dfrac{1}{w}\right)-10=0\quad(\because w\neq0)
+\end{topalign}
+Replacing $z$ with $\dfrac{1}{w}$,
+\begin{topalign}
+\dfrac{1}{w}=1+2\ii,\ 1-2\ii,\ 2
+\end{topalign}
+Roots are:
+\begin{topalign}
+w&=\dfrac{1}{1+2\ii}\times\dfrac{1-2\ii}{1-2\ii}=\dfrac{1}{5}-\dfrac{2}{5}\ii\\
+w&=\dfrac{1}{1-2\ii}\times\dfrac{1+2\ii}{1+2\ii}=\dfrac{1}{5}+\dfrac{2}{5}\ii\\
+w&=\dfrac{1}{2}
+\end{topalign}
+\end{qparts}}

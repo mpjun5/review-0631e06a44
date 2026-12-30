@@ -1,0 +1,81 @@
+%% Diagrams redrawn in TikZ (uniform scaling: x and y units equal in every picture).
+\tikzset{dimarr/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, thick},
+  oneway/.style={-{Latex[length=2mm]}, thick}}
+% RI 2026 P1 Q3: open hemisphere, inside radius 3, water depth h
+\newcommand{\figRIhemi}{\begin{tikzpicture}[x=0.75cm,y=0.75cm,line cap=round]
+\def\R{3}\def\w{2.236}
+\draw[thin] (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=\R];
+\draw[thin] (0,0) ellipse[x radius=\R,y radius=0.85];
+\draw[densely dashed,thin] (0,-2) ellipse[x radius=\w,y radius=0.35];
+\draw[densely dashed,thin] (0,1.6) -- (0,-3.3);
+\fill (0,0) circle[radius=1.5pt]; \fill (0,-2) circle[radius=1.5pt];
+\draw[densely dashed,thin] (0,0) -- (4.5,0); \draw[densely dashed,thin] (0,-2) -- (3.4,-2);
+\draw[densely dashed,thin] (0,-3) -- (4.5,-3);
+\draw[dimarr] (4.2,0) -- (4.2,-3) node[midway,right=2pt] {$3$};
+\draw[dimarr] (3.1,-2) -- (3.1,-3) node[midway,right=2pt] {$h$};
+\end{tikzpicture}}
+% RI 2026 solution (b): cross-section with right-angled triangle
+\newcommand{\figRIsec}{\begin{tikzpicture}[x=0.75cm,y=0.75cm,line cap=round]
+\def\w{2.236}
+\draw[very thick,blue!40!black] (-3,0) -- (3,0) arc[start angle=0,end angle=-180,radius=3];
+\draw[thick,cyan!70!blue] (-\w,-2) -- (\w,-2);
+\foreach \y in {-2.3,-2.6}{\draw[densely dashed,thin,cyan!70!blue] ({-sqrt(9-\y*\y)},\y) -- ({sqrt(9-\y*\y)},\y);}
+\draw[thick,orange] (0,0) -- (0,-2) -- (\w,-2) -- cycle;
+\draw[thin] (0.25,-2) -- (0.25,-1.75) -- (0,-1.75);
+\node[left] at (0,-1) {$3-h$}; \node[above right] at (1.15,-1) {$3$}; \node[above] at (1.2,-2) {$r$};
+\draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]},thick,cyan!60!blue] (0,-2) -- (0,-3) node[midway,left] {$h$};
+\end{tikzpicture}}
+% RI 2026 solution, alternative: full circle, similar triangles
+\newcommand{\figRIalt}{\begin{tikzpicture}[x=0.75cm,y=0.75cm,line cap=round]
+\def\w{2.236}
+\draw[densely dashed,thin] (0,0) circle[radius=3];
+\draw[very thick,blue!40!black] (-3,0) -- (3,0) arc[start angle=0,end angle=-180,radius=3];
+\draw[thick,cyan!70!blue] (-\w,-2) -- (\w,-2);
+\draw[thick,orange] (0,3) -- (0,-2); \draw[thick,orange] (0,3) -- (\w,-2);
+\draw[thick,cyan!60!blue] (\w,-2) -- (0,-3);
+\draw[thin] (0.25,-2) -- (0.25,-1.75) -- (0,-1.75);
+\node[above] at (0,3) {$A$}; \node[right] at (\w,-2) {$B$}; \node[above left] at (0,-2) {$C$};
+\node[below] at (0,-3) {$D$};
+\node[left] at (0,1.5) {$3$}; \node[left] at (0,-1) {$3-h$}; \node[above] at (1.2,-2) {$r$};
+\draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]},thick,cyan!60!blue] (0,-2) -- (0,-3) node[midway,left] {$h$};
+\end{tikzpicture}}
+% JPJC 2026 P1 Q2: inverted cone, radius 6 cm, height 12 cm
+\newcommand{\figJPcone}{\begin{tikzpicture}[x=0.3cm,y=0.3cm]
+\fill[black!25] (-4,-4) -- (4,-4) -- (0,-12) -- cycle;
+\draw[thin] (-6,0) -- (6,0) -- (0,-12) -- cycle; \draw[thin] (-4,-4) -- (4,-4);
+\draw[densely dashed,thin] (0,0) -- (0,-12);
+\draw[dimarr] (0,1) -- (6,1) node[midway,above] {6 cm};
+\draw[dimarr] (7,0) -- (7,-12) node[midway,right] {12 cm};
+\end{tikzpicture}}
+\newcommand{\figJPconesol}{\begin{tikzpicture}[x=0.17cm,y=0.17cm]
+\draw[thin] (-6,0) -- (6,0) -- (0,-12) -- cycle; \draw[thin] (-4,-4) -- (4,-4);
+\draw[densely dashed,thin] (0,0) -- (0,-12);
+\draw[dimarr] (0,1.2) -- (6,1.2) node[midway,above] {$6$};
+\draw[dimarr] (0,-3.3) -- (3.2,-3.3) node[midway,above] {$r$};
+\draw[dimarr] (7.5,0) -- (7.5,-12) node[midway,right] {$12$};
+\draw[dimarr] (-5.5,-4) -- (-5.5,-12) node[midway,left] {$h$};
+\end{tikzpicture}}
+% TMJC 2025 solution (a): half cross-section of the cone
+\newcommand{\figTMcone}{\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\draw[thin] (0,0) -- (0,6) -- (2,6) -- cycle; \draw[thin] (0,3.6) -- (1.2,3.6);
+\draw[densely dashed,thin] (0,0) -- (2.7,0);
+\node[above] at (1,6) {2 m}; \node[above] at (0.6,3.6) {$r$ m}; \node[left] at (0,2.4) {$h$ m};
+\draw[{Latex[length=2mm]}-{Latex[length=2mm]},thick] (2.7,6) -- (2.7,0) node[midway,right] {6 m};
+\end{tikzpicture}}
+% JPJC 2025 P1 Q3: ladder against a wall
+\newcommand{\figJPladder}{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thin] (0,4.6) -- (0,0) -- (5,0);
+\draw[line width=4pt,blue!35!black] (0.05,4) -- (3.6,0.05);
+\node[anchor=north west] at (0,4.55) {Top of ladder}; \node at (2.4,2.6) {ladder};
+\node[left] at (0,2) {wall}; \node at (1.3,-0.3) {floor};
+\node[anchor=south west] at (3.4,0.05) {Foot of ladder};
+\draw[oneway] (-0.35,4) -- (-0.35,3.2); \draw[oneway] (3.5,-0.3) -- (4.6,-0.3);
+\end{tikzpicture}}
+\newcommand{\figJPladdersol}{\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\draw[thin] (0,4.6) -- (0,0) -- (5,0);
+\draw[line width=3.5pt,blue!35!black] (0.05,4) -- (3.6,0.05);
+\node[anchor=south west] at (0,4) {T}; \node[anchor=south west] at (3.65,0.05) {F};
+\node at (2.5,2.6) {ladder}; \node[left] at (0,1.9) {$h$}; \node[below] at (1.8,-0.1) {$x$};
+\draw[oneway] (-0.35,4) -- (-0.35,3.2);
+\draw[oneway] (3.7,-0.3) -- (4.7,-0.3) node[midway,below] {0.2 m/s};
+\end{tikzpicture}}

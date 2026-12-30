@@ -1,0 +1,23 @@
+% =====================================================================
+% preamble_local.tex: extra packages and styles for the Functions chapter
+% ONLY. Loaded after preamble_build.tex (a verbatim copy of the shared
+% book preamble from the PnC / DE / Vectors build, so that it can be
+% re-synced by copying it over again).
+% =====================================================================
+\usepackage{array, booktabs, multicol}
+\usetikzlibrary{arrows.meta, calc, positioning, decorations.pathreplacing, shapes.geometric}
+\input{fn_common}
+
+% A little air between the parts of an example, and between lines of a list.
+\setlength{\itemsep}{0.85ex}
+\setlength{\parsep}{0.35ex}
+
+% Student copy: minimum working space under each example.
+\setlength\workspace{0.8cm plus 1fill}
+
+% Graph sizes used in the notes
+\pgfplotsset{every axis/.append style={width=7cm, height=5.4cm}}
+\newcommand{\pairgap}{\hspace{6mm}}
+
+% [HOUSE 2026-11-09] notes in Times New Roman + TeX Gyre Termes Math (house_format/SPEC.md)
+\input{house_fonts}

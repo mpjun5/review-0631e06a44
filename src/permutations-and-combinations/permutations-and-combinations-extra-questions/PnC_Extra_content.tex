@@ -1,0 +1,625 @@
+% =====================================================================
+% PnC_Extra_content.tex : questions, final answers (\ans) and worked
+% solutions (soln) for the P&C Extra Questions. Used by BOTH
+% PnC_Extra.tex (question paper) and PnC_Extra_solutions.tex.
+% Genuine 2024-2026 JC Prelim P2 questions (counting parts only), with
+% original wording, part labels and marks. ACJC 2025 Q7(c) was a
+% probability part; it is reworded here as the matching counting part.
+% Every number in \av{..}{..} / \fv{..}{..} is checked by
+% checks/verify_all.py (brute force with itertools).
+% =====================================================================
+
+\qsection{Section A: Arrangements in a line}
+
+% ---------------------------------------------------------------- E1
+\begin{qn}[NJC 2025 Prelim P2 Q7]
+A toy train is made up of 3 types of train units: engine, carriage, and wagon. There are 4 identical engines (E), 3 identical carriages (C), and 2 identical wagons (W).
+\begin{parts}
+\item All the train units are placed in a line such that either the first unit is an engine or the last two units are engines, or both. Find the number of ways to form the toy train. \mk{4}
+\item For another kind of toy train, all the train units are placed in a line such that the first train unit is an engine and all the carriages are in front of the wagons. An example of such a toy train would be:
+\[\text{E\ C\ C\ E\ E\ C\ W\ E\ W.}\]
+Find the number of ways to form the toy train. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-1a}{710} \quad \textbf{(b)}~\av{EX-1b}{56}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Let $A$: first unit is E, \ $B$: last two units are E E.
+\[n(A)=\dfrac{8!}{3!\,3!\,2!}=560\]
+(the other 8 units are 3 E, 3 C, 2 W)
+\[n(B)=\dfrac{7!}{2!\,3!\,2!}=210\]
+(the other 7 units are 2 E, 3 C, 2 W)
+\[n(A\cap B)=\dfrac{6!}{3!\,2!}=60\]
+(the middle 6 units are 1 E, 3 C, 2 W)
+\[n(A\cup B)=560+210-60=\fv{EX-1a}{710}.\]
+\sbsnext
+``Either \dots\ or \dots, or both'' is $A\cup B$:
+\[n(A\cup B)=n(A)+n(B)\]\[\qquad\qquad-n(A\cap B).\]
+\xmark\ \ $560+210=770$\\
+\note{counts trains such as E\,C\,C\,C\,W\,W\,E\,E\,E twice.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+The first unit is E. The other 8 places hold 3 E, 3 C and 2 W.
+
+Choose the places of the 3 engines among the 8: $\nCr{8}{3}=56$. The 5 places left must be filled C, C, C, W, W in this order (carriages in front of wagons): 1 way.
+\[\nCr{8}{3}\times1=\fv{EX-1b}{56}.\]
+\sbsnext
+Once the engines are placed, the order of the non-engines is \textbf{forced}: C\,C\,C\,W\,W.
+
+In the example the non-engine places are 2, 3, 6, 7, 9.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E2
+\begin{qn}[HCI 2025 Prelim P2 Q5(a)]
+The eleven letters in the word INSPIRATION are each printed on separate, identical cards.
+
+Find the number of ways in which the cards can be arranged in a row if,
+\begin{rparts}
+\item there are no restrictions, \mk{1}
+\item the letters N are together or the letters I must all be separated, but not both. \mk{3}
+\end{rparts}
+\ans{\textbf{(i)}~\av{EX-2i}{3\,326\,400} \quad \textbf{(ii)}~\av{EX-2ii}{1\,733\,760}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+INSPIRATION: I three times, N twice, and S, P, R, A, T, O once each.
+\sbsnext
+I, I, I, N, N, S, P, R, A, T, O
+\end{sbs}
+\end{spart}
+\begin{spart}{(i)}
+$\dfrac{11!}{3!\,2!}=\fv{EX-2i}{3\,326\,400}$.
+\end{spart}
+\begin{spart}{(ii)}
+\begin{sbs}{0.62}
+Let $A$: the Ns are together, \ $B$: the Is are all separated.
+
+$n(A)$: block \fbox{NN} $+$ 3 I $+$ 6 others $=10$ units:
+\[\dfrac{10!}{3!}=604\,800\]
+$n(B)$: arrange N, N and the 6 others, then slot the 3 Is into 3 of the 9 gaps:
+\[\dfrac{8!}{2!}\times\nCr{9}{3}=20\,160\times84=1\,693\,440\]
+$n(A\cap B)$: arrange \fbox{NN} and the 6 others (7 units), then slot the Is into 3 of the 8 gaps:
+\[7!\times\nCr{8}{3}=5040\times56=282\,240\]
+``$A$ or $B$ but not both'':
+\[n(A)+n(B)-2\,n(A\cap B)=\fv{EX-2ii}{1\,733\,760}.\]
+\sbsnext
+The Is are identical, so choose their gaps with ${}^{n}C_{3}$, not ${}^{n}P_{3}$.
+
+\xmark\ \ $n(A)+n(B)-n(A\cap B)$\\
+\note{this is ``or both''. The arrangements in $A\cap B$ are counted once in $n(A)$ and once in $n(B)$, so to remove them completely subtract them \textbf{twice}.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E3
+\begin{qn}[TJC 2024 Prelim P2 Q6]
+\begin{parts}
+\item The 11 letters of the word REFRESHMENT are arranged in a row.
+  \begin{rparts}
+  \item Find the number of different arrangements that can be made. \mk{2}
+  \item Find the number of different arrangements that can be made such that all the E's are together and all the R's are together but the E's and the R's are not together. \mk{2}
+  \end{rparts}
+\item A 4-letter codeword is formed using the letters in the word REFRESHMENT. Find the number of different codewords that can be formed. \mk{4}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{EX-3ai}{3\,326\,400} \quad \textbf{(ii)}~\av{EX-3aii}{30\,240} \quad \textbf{(b)}~\av{EX-3b}{2218}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+REFRESHMENT: E three times, R twice, and F, S, H, M, N, T once each (8 different letters).
+\sbsnext
+E, E, E, R, R, F, S, H, M, N, T
+\end{sbs}
+\end{spart}
+\begin{spart}{(a)(i)}
+$\dfrac{11!}{3!\,2!}=\fv{EX-3ai}{3\,326\,400}$.
+\end{spart}
+\begin{spart}{(a)(ii)}
+\begin{sbs}{0.62}
+Arrange F, S, H, M, N, T: $6!=720$. Slot the blocks \fbox{EEE} and \fbox{RR} into 2 different gaps of the 7 gaps (the blocks are different, so order matters): $\nPr{7}{2}=42$.
+\[720\times42=\fv{EX-3aii}{30\,240}.\]
+\sbsnext
+Putting the two blocks in different gaps keeps them apart; each block has only 1 internal arrangement.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Split by the letters used (E up to 3 times, R up to 2 times):
+
+\textbf{All 4 different} (from 8 letters): $\nPr{8}{4}=1680$
+
+\textbf{One pair} (EE or RR) $+$ 2 different others from the remaining 7 letters:
+\[2\times\nCr{7}{2}\times\dfrac{4!}{2!}=2\times21\times12=504\]
+\textbf{Two pairs} (EERR): $\dfrac{4!}{2!\,2!}=6$
+
+\textbf{Three Es} $+$ 1 other (7 letters): $7\times\dfrac{4!}{3!}=28$
+
+Total $=1680+504+6+28=\fv{EX-3b}{2218}$.
+\sbsnext
+Check that no case is missed: the patterns of a 4-letter word are $1{+}1{+}1{+}1$, $2{+}1{+}1$, $2{+}2$, $3{+}1$ and $4$; the last is impossible (only 3 Es).
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E4
+\begin{qn}[NYJC 2024 Prelim P2 Q6]
+A carpark has a row of 10 parking lots. On one day the carpark has 9 cars of different makes and 1 empty lot. Of the 9 cars, 2 are blue, 2 are red and the remaining 5 are of other distinct colours.
+\begin{parts}
+\item Find the number of different arrangements of the cars in the carpark. \mk{1}
+\item Find the number of different arrangements that can be made with both the blue cars next to each other and both the red cars next to each other. \mk{2}
+\item Find the number of different arrangements that can be made with no two adjacent cars the same colour. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-4a}{3\,628\,800} \quad \textbf{(b)}~\av{EX-4b}{161\,280} \quad \textbf{(c)}~\av{EX-4c}{2\,338\,560}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Treat the empty lot as a 10th object: $10!=\fv{EX-4a}{3\,628\,800}$.
+\sbsnext
+The cars are of different makes, so all 9 are different.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+Blocks \fbox{B\,B} and \fbox{R\,R} (2 orders each), with the 5 other cars and the empty lot: 8 units.
+\[8!\times2\times2=\fv{EX-4b}{161\,280}.\]
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Only the blues or the reds can clash. Complement:
+\[n(\text{BB together})=9!\times2=725\,760\]
+\[n(\text{RR together})=725\,760\]
+\[n(\text{both})=161\,280\ \text{from (b)}\]
+\[10!-(725\,760+725\,760-161\,280)=\fv{EX-4c}{2\,338\,560}.\]
+\sbsnext
+``Adjacent'' means in neighbouring lots, so two blue cars with the empty lot between them are \textbf{not} adjacent; that is why the empty lot is treated as an ordinary object.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E5
+\begin{qn}[YIJC 2025 Prelim P2 Q6]
+A children's game set consists of 1 red brick, 2 white bricks, 3 orange bricks and 4 blue bricks. All bricks are identical except for their colour.
+\begin{parts}
+\item Find the number of ways to arrange the 10 bricks in a row if all the orange bricks are separated. \mk{2}
+\end{parts}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+A girl plans to arrange the 10 bricks in 4 rows as shown.
+
+Find the number of arrangements if there are
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\foreach \r/\n in {0/1,1/2,2/3,3/4} {
+  \foreach \k in {1,...,\n} \draw[fill=orange!10] ({\k*1.2-\n*0.6-0.55},{-\r*0.75}) rectangle ++(1.1,0.6);
+  \node[font=\scriptsize, right] at (3.1,{-\r*0.75+0.3}) {\ifcase\r First\or Second\or Third\or Fourth\fi\ row};}
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}[resume]
+\item no restrictions, \mk{1}
+\item exactly two orange bricks and only one white brick in the same row. \mk{3}
+\end{parts}
+All the 10 bricks are now numbered from 1 to 10.
+\begin{parts}[resume]
+\item In how many ways can the bricks be arranged in a circle so that the ones with the same colour are next to each other? \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-5a}{5880} \quad \textbf{(b)}~\av{EX-5b}{12\,600} \quad \textbf{(c)}~\av{EX-5c}{2430} \quad \textbf{(d)}~\av{EX-5d}{1728}}
+\begin{soln}
+\begin{spart}{(a)}
+Arrange R, W, W, B, B, B, B: $\dfrac{7!}{2!\,4!}=105$. Choose 3 of the 8 gaps for the (identical) orange bricks: $\nCr{8}{3}=56$.
+\[105\times56=\fv{EX-5a}{5880}.\]
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+The 10 places in the rows are all different, so this is the same as a row of 10:
+\[\dfrac{10!}{2!\,3!\,4!}=\fv{EX-5b}{12\,600}.\]
+\sbsnext
+The rows only label the places; the shape does not change the count.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+A row holding 2 orange and 1 white brick needs at least 3 places: the third row (3 places) or the fourth row (4 places). Both cannot happen (that needs 4 orange bricks).
+
+\textbf{Third row} $=$ O, O, W: $\dfrac{3!}{2!}=3$; the other 7 places get R, W, O, B, B, B, B: $\dfrac{7!}{4!}=210$. \ Subtotal $630$.
+
+\textbf{Fourth row} $=$ O, O, W $+$ one more brick:
+\begin{itemize}[leftmargin=4mm]
+\item[--] the 4th brick is R: $\dfrac{4!}{2!}\times\dfrac{6!}{4!}=12\times30=360$
+\item[--] the 4th brick is B: $\dfrac{4!}{2!}\times\dfrac{6!}{3!}=12\times120=1440$
+\end{itemize}
+Total $=630+360+1440=\fv{EX-5c}{2430}$.
+\sbsnext
+In the fourth row the extra brick cannot be O (``exactly two orange'') or W (``only one white'').
+
+After the fourth row takes O, O, W, R, the other 6 places get W, O, B, B, B, B.
+\end{sbs}
+\end{spart}
+\begin{spart}{(d)}
+\begin{sbs}{0.62}
+4 colour blocks round a circle: $(4-1)!=6$. Inside the blocks (the bricks are now numbered): $1!\times2!\times3!\times4!=288$.
+\[6\times288=\fv{EX-5d}{1728}.\]
+\sbsnext
+\rtable[0.55]{R,W,O,B}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qnnewpage
+\qsection{Section B: Circular arrangements and mixed problems}
+
+% ---------------------------------------------------------------- E6
+\begin{qn}[RI 2025 Prelim P2 Q6]
+Kitty has 5 small, 3 medium and 2 large spherical charms and each of the 10 charms is uniquely designed.
+\begin{parts}
+\item Kitty arranges all the charms in a circle on a corkboard with charms of the same sizes next to each other. How many ways are there for her to do so? \mk{2}
+\item On another occasion, Kitty arranges all the charms in a line at the base of a photo frame with none of the small charms next to each other. How many ways are there for her to do so? \mk{2}
+\end{parts}
+The diameters of all the small, medium and large charms are 0.5\,cm, 1\,cm and 2\,cm respectively. Each of the spherical charms has a hole through its centre that allows it to be threaded through a chain.
+\begin{parts}[resume]
+\item Kitty makes a keychain that includes a 6\,cm chain with one end attached to a keyring, as shown in Fig.~1. It is given that the 6\,cm chain is fully threaded with charms, with no gaps between them, and is stretched taut in a straight line. For example, Fig.~2 shows the 6\,cm chain threaded with 2 large and 2 medium charms.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,0) circle (0.45); \node[font=\scriptsize, left] at (-0.45,0) {Key ring};
+\draw[dashed] (0.45,0) -- (6.45,0);
+\draw[decorate, decoration={brace, amplitude=4pt}] (0.45,0.3) -- (6.45,0.3) node[midway, above=4pt, font=\scriptsize, align=center] {6\,cm chain where the charms are threaded};
+\node[font=\small] at (3.4,-1.8) {Fig. 1};
+\begin{scope}[xshift=9.2cm]
+\draw[thick] (0,0) circle (0.45); \node[font=\scriptsize, left] at (-0.45,0) {Key ring};
+\draw (0.45,0) -- (6.45,0);
+\foreach \c/\r in {1.45/1, 3.45/1, 4.95/0.5, 5.95/0.5} \draw[fill=blue!12] (\c,0) circle ({\r*0.99});
+\draw[decorate, decoration={brace, amplitude=4pt}] (0.45,1.1) -- (6.45,1.1) node[midway, above=4pt, font=\scriptsize] {6\,cm};
+\node[font=\scriptsize] at (3.4,-1.3) {2 large \quad 2 medium};
+\node[font=\small] at (3.4,-1.8) {Fig. 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+How many different ways can she make a keychain with at least one charm of each of the three sizes? \mk{4}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-6a}{2880} \quad \textbf{(b)}~\av{EX-6b}{86\,400} \quad \textbf{(c)}~\av{EX-6c}{169\,200}}
+\begin{soln}
+\begin{spart}{(a)}
+3 size blocks round a circle, then arrange inside each block:
+\[(3-1)!\times5!\times3!\times2!=2\times120\times6\times2=\fv{EX-6a}{2880}.\]
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Arrange the 5 medium and large charms: $5!=120$. Slot the 5 (different) small charms into 5 of the 6 gaps: $\nPr{6}{5}=720$.
+\[120\times720=\fv{EX-6b}{86\,400}.\]
+\sbsnext
+$\wedge$M$\wedge$M$\wedge$M$\wedge$L$\wedge$L$\wedge$\\
+5 small charms, 6 gaps: one gap stays empty.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Let the keychain use $s$ small, $m$ medium and $l$ large charms, each at least 1:
+\[0.5s+m+2l=6,\quad s\le5,\ m\le3,\ l\le2.\]
+$l=1$: $0.5s+m=4$ gives $(s,m)=(2,3)$ or $(4,2)$.\\
+$l=2$: $0.5s+m=2$ gives $(s,m)=(2,1)$.
+
+For each case choose the charms, then arrange them along the chain (the keyring end is fixed, so this is a line):
+
+$(2,3,1)$: \ $\nCr{5}{2}\nCr{3}{3}\nCr{2}{1}\times6!=14\,400$
+
+$(4,2,1)$: \ $\nCr{5}{4}\nCr{3}{2}\nCr{2}{1}\times7!=151\,200$
+
+$(2,1,2)$: \ $\nCr{5}{2}\nCr{3}{1}\nCr{2}{2}\times5!=3600$
+
+Total $=14\,400+151\,200+3600=\fv{EX-6c}{169\,200}$.
+\sbsnext
+$(s,m)=(6,1)$ is impossible: only 5 small charms.
+
+$l=2$ with $m=2$ would leave no room for a small charm.
+
+\note{RI's published working shows the middle case as 51\,200 (a typo for 151\,200); its final answer 169\,200 is correct.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E7
+\begin{qn}[RI 2026 Prelim P2 Q6]
+\begin{parts}
+\item For a special opening act in a talent show, 8 performers (3 singers, 3 dancers and 2 musicians) are to stand in a circle on stage. Find the number of possible arrangements if
+  \begin{rparts}
+  \item there are no restrictions, \mk{1}
+  \item all performers of the same role must stand together. \mk{2}
+  \end{rparts}
+\item For the main performance, 12 performers (3 singers, 5 dancers and 4 musicians) are arranged in a line on stage such that no two musicians are adjacent. Find the number of possible arrangements. \mk{2}
+\item 7 performers are selected from 15 performers (6 singers, 5 dancers and 4 musicians) for the closing act. Find the number of possible selections if there must be at least 2 performers from each role. \mk{3}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{EX-7ai}{5040} \quad \textbf{(ii)}~\av{EX-7aii}{144} \quad \textbf{(b)}~\av{EX-7b}{121\,927\,680} \quad \textbf{(c)}~\av{EX-7c}{2700}}
+\begin{soln}
+\begin{spart}{(a)(i)}
+$(8-1)!=\fv{EX-7ai}{5040}$.
+\end{spart}
+\begin{spart}{(a)(ii)}
+3 role blocks round the circle: $(3-1)!$. Inside: $3!\times3!\times2!$.
+\[2\times6\times6\times2=\fv{EX-7aii}{144}.\]
+\end{spart}
+\begin{spart}{(b)}
+Arrange the 8 singers and dancers: $8!$. Slot the 4 musicians into 4 of the 9 gaps: $\nPr{9}{4}$.
+\[8!\times\nPr{9}{4}=40\,320\times3024=\fv{EX-7b}{121\,927\,680}.\]
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+With at least 2 of each role and 7 in total, one role has 3 and the others have 2:
+
+3S, 2D, 2M: $\nCr{6}{3}\nCr{5}{2}\nCr{4}{2}=20\times10\times6=1200$
+
+2S, 3D, 2M: $\nCr{6}{2}\nCr{5}{3}\nCr{4}{2}=15\times10\times6=900$
+
+2S, 2D, 3M: $\nCr{6}{2}\nCr{5}{2}\nCr{4}{3}=15\times10\times4=600$
+
+Total $=\fv{EX-7c}{2700}$.
+\sbsnext
+\xmark\ \ $\nCr{6}{2}\nCr{5}{2}\nCr{4}{2}\times\nCr{9}{1}$\\
+\note{``choose 2 of each first, then 1 more from the remaining 9'' counts each team with 3 singers three times (any of the 3 singers could be ``the extra one'').}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E8
+\qnneed{16}
+\begin{qn}[EJC 2025 Prelim P2 Q5]
+\begin{minipage}[t]{0.68\linewidth}\vspace{0pt}
+Mary is setting up a tabletop display using 6 glasses, arranged around a circular tray, as shown in the diagram. There are 4 different colours of glasses -- Red, Blue, Green and Yellow. For each colour, Mary owns one tall and one short glass, so she has 8 glasses in total.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.55]
+\draw[thick] (0,0) circle (1.8);
+\foreach \k in {0,...,5} \draw[fill=black!15] ({90-60*\k}:1.15) circle (0.33);
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\item In how many ways can Mary arrange 6 of the 8 glasses around the circular tray, such that at least one glass of each colour is used? \mk{3}
+\item Mary decides to give away one tall glass and one short glass to support a charity drive. In how many ways can she choose the two glasses to give away? \mk{1}
+\item Mary decides to give away the red tall glass and green short glass. She now wants to arrange the remaining 6 glasses in a straight row, such that no two adjacent glasses are of the same colour. Find the number of different arrangements. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-8a}{2880} \quad \textbf{(b)}~\av{EX-8b}{16} \quad \textbf{(c)}~\av{EX-8c}{336}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Choose the 6 glasses: this means leaving out 2 glasses of \textbf{different} colours (leaving out both glasses of one colour would lose that colour).
+\[\nCr{8}{2}-4=24\ \text{ choices}\]
+Arrange 6 different glasses round the tray: $(6-1)!=120$.
+\[24\times120=\fv{EX-8a}{2880}.\]
+\sbsnext
+\textbf{Check:} choose the 2 colours of the glasses left out, $\nCr{4}{2}=6$, and which glass of each, $2\times2$: $6\times4=24$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+4 tall glasses and 4 short glasses: $4\times4=\fv{EX-8b}{16}$.
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Left: red short, green tall, and both blue and both yellow glasses. Only B--B or Y--Y can clash.
+\[n(\text{BB together})=5!\times2=240\]
+\[n(\text{YY together})=240\]
+\[n(\text{both together})=4!\times2\times2=96\]
+\[6!-(240+240-96)=\fv{EX-8c}{336}.\]
+\sbsnext
+All 6 glasses are different (tall and short), so blocks have 2 internal orders.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% ---------------------------------------------------------------- E9
+\begin{qn}[ACJC 2026 Prelim P2 Q8]
+A pop group consists of 3 rappers and 4 vocalists.
+\begin{parts}
+\item During a variety show, the 7 members are to be allocated into 3 distinct rooms, labelled $X$, $Y$ and $Z$, and the following conditions are met:
+\begin{itemize}[leftmargin=6mm]
+\item Room $X$ must contain exactly 2 members
+\item Room $Y$ must contain at least 2 members
+\item Each room must contain exactly 1 rapper
+\end{itemize}
+Find the number of ways the 7 members can be allocated among the 3 rooms. \mk{3}
+\item During a formal dinner, the 7 members and their manager are seated in a round table with 8 identical seats, and the following conditions are met:
+\begin{itemize}[leftmargin=6mm]
+\item The manager and the 3 rappers must be seated adjacent to each other
+\item The manager must be seated between 2 rappers
+\item Two particular vocalists must not be seated next to each other
+\end{itemize}
+Find the number of ways these 8 people can be seated in a round table. \mk{3}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-9a}{168} \quad \textbf{(b)}~\av{EX-9b}{144}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+Rappers: one to each room, $3!=6$ ways.
+
+Vocalists: room $X$ needs exactly 1 more member: $\nCr{4}{1}=4$. Each of the other 3 vocalists goes to $Y$ or $Z$, but $Y$ needs at least 1 of them: $2^{3}-1=7$.
+\[6\times4\times7=\fv{EX-9a}{168}.\]
+\sbsnext
+$2^{3}-1$: all assignments of 3 vocalists to $Y$/$Z$, minus the one with all three in $Z$.
+
+Room $Z$ always has its rapper, so it is never empty.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+The manager and 3 rappers form a block of 4 with the manager \textbf{not} at an end: the manager is 2nd or 3rd, and the rappers fill the other places: $2\times3!=12$.
+
+Seat the block and the other 2 vocalists round the table (3 units): $(3-1)!=2$. Slot the two particular vocalists into 2 of the 3 gaps: $\nPr{3}{2}=6$.
+\[12\times2\times6=\fv{EX-9b}{144}.\]
+\sbsnext
+Block: R\,\textbf{M}\,R\,R or R\,R\,\textbf{M}\,R.
+
+\xmark\ \ $4!\times2\times6=288$\\
+\note{$4!$ orders of the block include R\,R\,R\,\textbf{M}, where the manager sits at the end, next to a vocalist.}
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qsection{Section C: Selections, groups and distributions}
+
+% --------------------------------------------------------------- E10
+\begin{qn}[ACJC 2025 Prelim P2 Q7; part (c) reworded as a counting question]
+A gathering of 12 people break into 3 groups of 4 to play 3 different games: carrom, UNO and bridge.
+\begin{parts}
+\item Find the number of ways these 12 people can be grouped. \mk{1}
+\item Aaron and Sandy do not get along with each other and do not want to be in the same group. Find the number of ways these 12 people can be grouped with this restriction. \mk{3}
+\item Find the number of ways these 12 people can be grouped if Aaron and Sandy are not in the same group and a third person Billy is in the same group as Aaron. \mk{2}
+\end{parts}
+\ans{\textbf{(a)}~\av{EX-10a}{34\,650} \quad \textbf{(b)}~\av{EX-10b}{25\,200} \quad \textbf{(c)}~\av{EX-10c}{7560}}
+\begin{soln}
+\begin{spart}{(a)}
+\begin{sbs}{0.62}
+The groups play different games, so they are labelled:
+\[\nCr{12}{4}\times\nCr{8}{4}\times\nCr{4}{4}=495\times70=\fv{EX-10a}{34\,650}.\]
+\sbsnext
+No division by $3!$: swapping the carrom and UNO groups gives a different grouping.
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Complement. Aaron and Sandy in the same group: choose their game, 3; 2 more people for their group, $\nCr{10}{2}=45$; split the other 8 into the other two games, $\nCr{8}{4}=70$:
+\[3\times45\times70=9450\]
+\[34\,650-9450=\fv{EX-10b}{25\,200}.\]
+\sbsnext
+\textbf{Check directly:} Aaron's game 3, Sandy's game 2; Aaron's group needs 3 more from 10: $\nCr{10}{3}$; Sandy's group 3 more from 7: $\nCr{7}{3}$:\\
+$6\times120\times35=25\,200$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(c)}
+\begin{sbs}{0.62}
+Aaron's game: 3; Sandy's game: 2. Aaron's group has Aaron and Billy and needs 2 more from the 9 others: $\nCr{9}{2}=36$. Sandy's group needs 3 more from the 7 left: $\nCr{7}{3}=35$. The last 4 form the third group.
+\[3\times2\times36\times35=\fv{EX-10c}{7560}.\]
+\sbsnext
+The original part (c) asked for a probability; it equals $\dfrac{7560}{25\,200}=\dfrac{3}{10}$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+\qnneed{30}
+% --------------------------------------------------------------- E11
+\begin{qn}[TJC 2025 Prelim P2 Q6]
+A treasure hunt game is to be played in a 3-storey building. There are 12 specific locations where 5 treasures are to be hidden. Among the 5 treasures, 4 of them are identical. The locations are distributed across the storeys as follows:
+\begin{itemize}[leftmargin=8mm]
+\item 3 locations on the 1st storey,
+\item 3 locations on the 2nd storey, and
+\item 6 locations on the 3rd storey.
+\end{itemize}
+Each location can hold at most one treasure.
+\begin{parts}
+\item Find the number of ways to distribute the 5 treasures among the 12 locations for each of the following separate cases:
+  \begin{rparts}
+  \item The 5 treasures can be hidden in any of the 12 locations. \mk{1}
+  \item Exactly 2 treasures must be hidden on the 3rd storey. \mk{2}
+  \item There must be at least one treasure on each of the 1st and 2nd storeys, and at least 2 treasures on the 3rd storey. \mk{3}
+  \end{rparts}
+\end{parts}
+Five teams of 2 players each take part in the game. The 10 players and 2 game masters are to be seated around a round table for a briefing.
+\begin{parts}[resume]
+\item Find the number of different seating arrangements such that players from the same team must be seated next to each other but the two game masters must not be seated next to each other. \mk{3}
+\end{parts}
+\ans{\textbf{(a)(i)}~\av{EX-11ai}{3960} \quad \textbf{(ii)}~\av{EX-11aii}{1500} \quad \textbf{(iii)}~\av{EX-11aiii}{2250} \quad \textbf{(b)}~\av{EX-11b}{15\,360}}
+\begin{soln}
+\begin{spart}{}
+\begin{sbs}{0.62}
+\textbf{Strategy for (a):} choose the 5 locations used, then choose which of them holds the different treasure (5 ways); the 4 identical treasures fill the rest.
+\sbsnext
+Equivalently: the different treasure first ($12$ ways), then $\nCr{11}{4}$ for the identical ones.
+\end{sbs}
+\end{spart}
+\begin{spart}{(a)(i)}
+$\nCr{12}{5}\times5=792\times5=\fv{EX-11ai}{3960}$.
+\end{spart}
+\begin{spart}{(a)(ii)}
+\begin{sbs}{0.62}
+2 of the 6 locations on the 3rd storey, and 3 of the 6 locations on the 1st and 2nd storeys:
+\[\nCr{6}{2}\times\nCr{6}{3}\times5=15\times20\times5=\fv{EX-11aii}{1500}.\]
+\sbsnext
+\textbf{Check by cases:} different treasure on the 3rd storey: $6\times5\times\nCr{6}{3}=600$; not on the 3rd: $6\times\nCr{6}{2}\times\nCr{5}{2}=900$. Total 1500.
+\end{sbs}
+\end{spart}
+\begin{spart}{(a)(iii)}
+\begin{sbs}{0.62}
+Numbers of treasures on storeys (1st, 2nd, 3rd), with at least 1, 1, 2 and total 5:
+
+$(1,1,3)$: $\nCr{3}{1}\nCr{3}{1}\nCr{6}{3}=180$
+
+$(1,2,2)$: $\nCr{3}{1}\nCr{3}{2}\nCr{6}{2}=135$
+
+$(2,1,2)$: $\nCr{3}{2}\nCr{3}{1}\nCr{6}{2}=135$
+
+Sets of locations: $180+135+135=450$.
+\[450\times5=\fv{EX-11aiii}{2250}.\]
+\sbsnext
+\xmark\ \ $\nCr{3}{1}\nCr{3}{1}\nCr{6}{2}\times\nCr{9}{1}\times5$\\
+\note{``1 + 1 + 2 first, then any one more'' counts the same set of locations more than once.}
+\end{sbs}
+\end{spart}
+\begin{spart}{(b)}
+\begin{sbs}{0.62}
+Make each team a block (2 internal orders each). Seat the 5 blocks round the table: $(5-1)!=24$. This gives 5 gaps; put the 2 game masters into 2 different gaps: $\nPr{5}{2}=20$.
+\[24\times2^{5}\times20=\fv{EX-11b}{15\,360}.\]
+\sbsnext
+Game masters in different gaps are never next to each other, and they never split a team.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
+
+% --------------------------------------------------------------- E12
+\begin{qn}[SAJC 2025 Prelim P2 Q6]
+A group of 8 tourists -- 2 married couples and 4 singles -- travels to the airport in two taxis, $X$ and $Y$. Each taxi can take 4 passengers.
+
+The 8 tourists divide themselves into two groups of 4, one group for taxi $X$ and one group for taxi $Y$.
+\begin{rparts}
+\item Find the number of different ways in which this can be done if each married couple must travel together in the same taxi. \mk{2}
+\end{rparts}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+Each taxi can take 1 passenger in the front and 3 passengers in the back (see diagram).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\foreach \t/\x in {X/0, Y/8.5} {
+  \draw ({\x},0) rectangle ({\x+4},3.6);
+  \node[font=\scriptsize, above] at ({\x+2},3.6) {Taxi $\t$};
+  \foreach \y in {0.6,1.8,3.0} \draw[fill=black!12] ({\x+0.6},{\y-0.4}) rectangle ++(0.7,0.8);
+  \draw[fill=black!12] ({\x+2.4},2.6) rectangle ++(0.7,0.8);
+  \node[font=\tiny, left] at ({\x},1.8) {Back};
+  \node[font=\tiny, right] at ({\x+4},1.8) {Front};}
+\end{tikzpicture}
+\end{minipage}
+\begin{rparts}[resume]
+\item Find the number of seating arrangements so that each married couple sit next to each other at the back of the taxi. \mk{3}
+\end{rparts}
+\ans{\textbf{(i)}~\av{EX-12i}{14} \quad \textbf{(ii)}~\av{EX-12ii}{768}}
+\begin{soln}
+\begin{spart}{(i)}
+\begin{sbs}{0.62}
+\textbf{Both couples in the same taxi:} that taxi is full; choose the taxi: 2 ways.
+
+\textbf{One couple in each taxi:} choose the couple for $X$: 2 ways; each taxi needs 2 singles: $\nCr{4}{2}=6$.
+\[2+2\times6=\fv{EX-12i}{14}.\]
+\sbsnext
+The taxis are labelled $X$ and $Y$, so there is no dividing by $2!$.
+\end{sbs}
+\end{spart}
+\begin{spart}{(ii)}
+\begin{sbs}{0.62}
+Two couples cannot both sit together in one back row of 3 seats, so there is one couple in each taxi: $2\times6=12$ ways to form the groups (from (i)).
+
+In each taxi: the couple takes 2 neighbouring back seats (front pair or back pair of the row of 3): 2 ways, in 2 orders; the 2 singles take the other 2 seats: $2!$.
+\[\text{per taxi: }2\times2\times2=8\]
+\[12\times8\times8=\fv{EX-12ii}{768}.\]
+\sbsnext
+Back row of 3 seats: \fbox{1}\fbox{2}\fbox{3}. Neighbouring pairs: $(1,2)$ and $(2,3)$.
+\end{sbs}
+\end{spart}
+\end{soln}
+\end{qn}
